@@ -47,7 +47,9 @@
   .gf-active button { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; cursor: pointer; }
   .gf-active button:hover { border-color: var(--ink); color: var(--ink); }
   .gf-cats { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
-  .gf-results { scroll-margin-top: 70px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+  /* A short gold rule on the line above the results, shared with the home, Partner with us and Industry Events pages. */
+  .gf-results::before { content: ""; position: absolute; top: -1px; left: 0; width: 26px; height: 2px; background: #C9A961; }
   .gf-results .gf-active { margin-top: 0; margin-bottom: 8px; }
   .gf-count { margin-top: 0; font-size: 13px; color: var(--ghost); }
 

@@ -418,6 +418,15 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(home.includes('html body header.d-only, html body header.m-only { display: none !important; }'), 'home hides the design headers (and their search box)');
   const headerJs = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
   assert.ok(!/runSearch|Search news, funds and firms|fxh-search-panel/.test(headerJs) && headerJs.includes("header.fxb button[aria-label=\"Open menu\"]"), 'header script: menu only, no search');
+  // The same subtle gold touch on Watch & Learn (section headings), Funding Opportunities (results line) and Careers (box headings).
+  {
+    const pageOf = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
+    assert.ok(pageOf('Videos.dc.html').includes('.vp-head h2::after { content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: #C9A961; }'), 'Watch & Learn gold rule');
+    assert.ok(pageOf('GrantsFunding.dc.html').includes('.gf-results::before { content: ""; position: absolute; top: -1px; left: 0; width: 26px; height: 2px; background: #C9A961; }'), 'Funding Opportunities gold rule');
+    const careersCss = pageOf('Careers.dc.html');
+    assert.ok(careersCss.includes('width: 30px; height: 3px; border-radius: 2px; background: #C9A961; transform: none;') && careersCss.includes('.top-hiring h2::before { content: ""; position: absolute; left: 0; bottom: 0; width: 30px; height: 3px; border-radius: 2px; background: #C9A961; }') &&
+      careersCss.includes('.role-accent { position: relative; display: block; width: 30px; height: 3px; margin: 13px 0 14px; border-radius: 2px; background: #2F8A8C; }'), 'Careers box headings gold, job cards teal');
+  }
   // Home box labels carry the short gold rule shared with the Partner with us and Industry Events pages.
   assert.ok(home.includes('content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: #C9A961;'), 'gold rule under home box labels');
   // One bar in the header: Property News | Watch & Learn, Funding Opportunities, Finance Careers, Industry Events.
