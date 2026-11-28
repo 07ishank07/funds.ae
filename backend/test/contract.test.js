@@ -643,7 +643,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   for (const price of ['AED 9,000', 'AED 15,000', 'AED 35,000']) assert.ok(advertise.includes('<div class="price">' + price + ' <small>/ month</small></div>'), price);
   assert.ok(advertise.includes('<span class="badge">Exclusive Partnership</span>') && !advertise.includes('One partner only'), 'Exclusive Partner badge');
   assert.ok(exclusiveCard.includes('<ul class="placements" hidden></ul>') && /<p class="tier-lead">Everything in Elite Partner, plus:\r?\nSelective partnership for:<\/p>/.test(exclusiveCard), 'Exclusive Partner lead-in, no placement lines');
-  for (const [h, d] of [['Category exclusivity', 'The only partner in your category'], ['Home page banner', 'Your brand in the banner on the home page'],
+  for (const [h, d] of [['Category exclusivity', 'The only partner in your category'], ['Home page banner', 'Your brand in the banner on the home page'], ['Industry event', 'Headline partner of a Funds.ae industry event, featured in Industry Events'],
     ['Business growth', 'A strategic business growth partnership'], ['Consulting', 'A consulting-based solution'], ['Monthly review', 'A meeting each month to review and adjust the approach']]) {
     assert.ok(exclusiveCard.includes(benefit(h, d)), `Exclusive Partner: ${h}`);
   }
