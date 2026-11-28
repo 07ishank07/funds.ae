@@ -648,7 +648,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   }
   // Elite Partner (the dark card, #elite-partner): Elite and Exclusive combined, no price shown.
   const eliteCard = cardOf('Elite Partner', 'exclusive');
-  assert.ok(eliteCard.includes('<p class="tier-lead">Everything in Gold Partner, plus:</p>') && eliteCard.includes('<div class="price" hidden>On request</div>'), 'Elite Partner lead-in, no price');
+  assert.ok(eliteCard.includes('<p class="tier-lead">Gold Partners invited to unlock additional opportunities:</p>') && eliteCard.includes('<div class="price" hidden>On request</div>'), 'Elite Partner lead-in, no price');
   assert.ok(advertise.includes('<span class="badge">Elite Partnership</span>'), 'Elite Partner badge');
   for (const [h, d] of [['Videos and Podcasts', '1 video pinned on the home page per month'], ['Thought Leaders and Influencers', 'A feature in Thought Leaders on the home page'],
     ['Spotlight logo on Home Page', 'Your logo in the high-visibility Spotlight box on the home page'], ['Executive interview', 'A video interview with one of your senior leaders in Watch &amp; Learn'],
