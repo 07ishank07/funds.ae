@@ -78,6 +78,27 @@
   .why-list li { font-size: 15px; font-weight: 500; line-height: 1.3; color: #F1F5F4; }
   .why-list li::before { content: ''; display: block; width: 22px; height: 2px; margin-bottom: 10px; background: #C9A961; }
 
+  /* Why partner + Contact us (one block below the packages): the photo banner darkened from the left, the benefits in
+     two gold-ruled columns and the contact details in white on the left, the message form as a white card on the right. */
+  .why-contact { align-items: stretch; min-height: 0; }
+  .why-contact::before { background: linear-gradient(90deg, rgba(6, 24, 30, 0.93) 0%, rgba(6, 24, 30, 0.8) 48%, rgba(6, 24, 30, 0.5) 100%); }
+  .why-contact .why-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, 1fr); gap: 40px; align-items: center; padding: 52px 48px; }
+  .why-contact .why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+  .why-contacts-title { margin-top: 30px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #E6C982; }
+  .why-contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin-top: 12px; }
+  .why-contacts dt { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(241, 245, 244, 0.7); }
+  .why-contacts dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: #FFFFFF; overflow-wrap: anywhere; }
+  .why-contacts dd span { display: block; margin-top: 1px; font-size: 12px; font-weight: 400; color: rgba(241, 245, 244, 0.75); }
+  .why-contact .why-form { padding: 28px; border: 0; border-top: 3px solid #C9A961; border-radius: 10px; background: #FFFFFF; color: var(--ink); text-shadow: none; box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.6); }
+  .why-contact .why-form .eyebrow { color: var(--accent); }
+  .why-contact .why-form h3 { margin-top: 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
+  .why-contact .why-form form { margin-top: 16px; }
+  @media (max-width: 980px) {
+    .why-contact .why-in { grid-template-columns: minmax(0, 1fr); padding: 36px 24px; }
+    .why-contact::before { background: rgba(6, 24, 30, 0.86); }
+  }
+  @media (max-width: 620px) { .why-contact .why-in { padding: 28px 18px; } .why-contact .why-form { padding: 22px 18px; } .why-contacts { grid-template-columns: minmax(0, 1fr); } }
+
   /* Packages: three equal cards; Gold is highlighted, Elite Exclusive is the dark premium card */
   /* Three or four packages sit on one row (editors can publish up to four). */
   .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; align-items: stretch; margin-top: 32px; }
@@ -252,24 +273,6 @@
     </aside>
   </section>
 
-  <!-- Why partner: Downtown Dubai at sunrise (Unsplash, free licence; see img/CREDITS.md), darkened towards the bottom,
-       with the six benefits in a gold-ruled strip. -->
-  <section class="section why" aria-labelledby="why-title">
-    <img class="why-img" src="img/partner-banner.jpg" alt="Downtown Dubai and the Burj Khalifa in early morning sunlight" width="1920" height="1440" loading="lazy" decoding="async">
-    <div class="why-in">
-      <p class="why-eb">Why partner with Funds.ae</p>
-      <h2 id="why-title">Be seen.</h2>
-      <ul class="why-list">
-        <li>Reach the decision-makers</li>
-        <li>A trusted setting</li>
-        <li>Seen every day</li>
-        <li>Focused on your market</li>
-        <li>Talent and events reach</li>
-        <li>Clear and accountable</li>
-      </ul>
-    </div>
-  </section>
-
   <!-- Packages, managed in Sanity (Partner with us packages). js/fundsae-connector.js (slot "advertise-tiers") redraws these
        cards from api/v1/content.json (each button opens Contact us below); the cards below only show if the API is
        unreachable. The "exclusive" card gets id="elite-partner", which the Elite Founding Sponsor banner links to. -->
@@ -330,18 +333,36 @@
     <p class="tiers-foot">Every paid placement is labelled as sponsored.</p>
   </section>
 
-  <!-- Contact us (this replaces the separate Contact page and the old sponsorship enquiry; the footer's "Contact us"
-       and the package buttons open #contact): a general message form and the contact details. -->
-  <section class="section" id="contact" aria-labelledby="contact-title">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Contact us</p>
-        <h2 id="contact-title">Get in touch with Funds.ae</h2>
+  <!-- Why partner + Contact us, one block below the packages: the "Be seen." photo banner (Downtown Dubai at sunrise,
+       Unsplash, free licence; see img/CREDITS.md), darkened from the left, with the eyebrow, headline, six gold-ruled
+       benefits and the contact details on the left, and the message form as a white card on the right. The footer's
+       "Contact us" and the package buttons open #contact. -->
+  <section class="section why why-contact" id="contact" aria-labelledby="why-title">
+    <img class="why-img" src="img/partner-banner.jpg" alt="Downtown Dubai and the Burj Khalifa in early morning sunlight" width="1920" height="1440" decoding="async">
+    <div class="why-in">
+      <div class="why-copy">
+        <p class="why-eb">Why partner with Funds.ae</p>
+        <h2 id="why-title">Be seen.</h2>
+        <ul class="why-list">
+          <li>Reach the decision-makers</li>
+          <li>A trusted setting</li>
+          <li>Seen every day</li>
+          <li>Focused on your market</li>
+          <li>Talent and events reach</li>
+          <li>Clear and accountable</li>
+        </ul>
+        <h3 class="why-contacts-title">Contact details</h3>
+        <dl class="why-contacts">
+          <div><dt>General enquiries</dt><dd>hello@funds-ae-dummy.com</dd></div>
+          <div><dt>Press &amp; media</dt><dd>press@funds-ae-dummy.com</dd></div>
+          <div><dt>Partnerships &amp; sponsorship</dt><dd>partnerships@funds-ae-dummy.com</dd></div>
+          <div><dt>Phone</dt><dd>+971 4 555 0198<span>Sun&ndash;Thu, 9am&ndash;6pm Gulf Standard Time (dummy)</span></dd></div>
+          <div><dt>Office</dt><dd>Funds.ae Media Ltd (dummy)<span>Level 12, Gate Building, DIFC, Dubai, UAE</span></dd></div>
+        </dl>
       </div>
-    </div>
-    <div class="contact-grid">
-      <div class="enquiry">
-        <h3>Send us a message</h3>
+      <div class="enquiry why-form">
+        <p class="eyebrow">Contact us</p>
+        <h3 id="contact-title">Get in touch with Funds.ae</h3>
         <!-- Field names are the API contract (POST /api/v1/submissions/contact). method="post" keeps
              anything typed out of the URL even if the script fails to load. -->
         <form method="post" data-fundsae-form="contact">
@@ -366,19 +387,8 @@
           <p class="fx-form-status" data-fundsae-form-status role="status" aria-live="polite"></p>
         </form>
       </div>
-      <div class="contact-card">
-        <h3>Contact details</h3>
-        <dl class="contact-list">
-          <div class="contact-item"><dt>General enquiries</dt><dd>hello@funds-ae-dummy.com</dd></div>
-          <div class="contact-item"><dt>Press &amp; media</dt><dd>press@funds-ae-dummy.com</dd></div>
-          <div class="contact-item"><dt>Partnerships &amp; sponsorship</dt><dd>partnerships@funds-ae-dummy.com</dd></div>
-          <div class="contact-item"><dt>Phone</dt><dd>+971 4 555 0198<span>Sun&ndash;Thu, 9am&ndash;6pm Gulf Standard Time (dummy)</span></dd></div>
-          <div class="contact-item"><dt>Office</dt><dd>Funds.ae Media Ltd (dummy)<span>Level 12, Gate Building, DIFC, Dubai, UAE</span></dd></div>
-        </dl>
-      </div>
     </div>
   </section>
-
 </main>
 <footer class="site-footer">
   <div class="foot-inner">

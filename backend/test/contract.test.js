@@ -635,7 +635,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   // The page shares the light brand look (white cards, original teal, gold touches); Contact us has no intro line.
   assert.ok(!advertise.includes('#091C21') && advertise.includes('--gold: #C9A961;') && advertise.includes('.tier.featured .badge { background: var(--gold); color: var(--ink); }') &&
     advertise.includes('.section-head h2::after { content: ""; display: block; width: 34px; height: 2px;'), 'light brand look with gold touches');
-  assert.ok(!advertise.includes('news tips, corrections, press') && /<h2 id="contact-title">Get in touch with Funds\.ae<\/h2>\s*<\/div>\s*<\/div>/.test(advertise), 'Contact us has no intro line');
+  assert.ok(!advertise.includes('news tips, corrections, press') && advertise.includes('<h3 id="contact-title">Get in touch with Funds.ae</h3>'), 'Contact us has no intro line');
   // Every benefit is a dark heading over a short description; the lead-in line sits above the benefits.
   const cardOf = (name, tier) => advertise.slice(advertise.indexOf(`<h2>${name}</h2>`), advertise.indexOf(`data-fundsae-tier="${tier}"`));
   const benefit = (heading, detail) => `><span><strong>${heading}</strong><span class="detail">${detail}</span></span></li>`;
@@ -664,12 +664,15 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(advertise.includes('<div class="tier featured">\n        <span class="badge">Recommended</span>\n        <h2>Gold Partner</h2>'.split('\n').join(advertise.includes('\r\n') ? '\r\n' : '\n')), 'Gold Partner is the recommended package');
   assert.ok(advertise.indexOf('id="pitch-title"') < advertise.indexOf('id="packages"'), 'pitch sits above the packages');
   // Why partner (Option B): the licensed Dubai photo banner with "Be seen." and the six benefits, between the pitch and the packages.
-  const why = advertise.slice(advertise.indexOf('<section class="section why"'), advertise.indexOf('</section>', advertise.indexOf('<section class="section why"')));
+  const why = advertise.slice(advertise.indexOf('<section class="section why why-contact"'), advertise.indexOf('</section>', advertise.indexOf('<section class="section why why-contact"')));
   assert.ok(why.includes('<img class="why-img" src="img/partner-banner.jpg" alt="') && why.includes('<h2 id="why-title">Be seen.</h2>'), 'why-partner banner photo and headline');
   for (const b of ['Reach the decision-makers', 'A trusted setting', 'Seen every day', 'Focused on your market', 'Talent and events reach', 'Clear and accountable']) {
     assert.ok(why.includes(`<li>${b}</li>`), `benefit: ${b}`);
   }
-  assert.ok(advertise.indexOf('id="pitch-title"') < advertise.indexOf('class="section why"') && advertise.indexOf('class="section why"') < advertise.indexOf('id="packages"'), 'banner between the pitch and the packages');
+  // The banner and Contact us are one block below the packages: benefits and contact details on the photo, the form beside them.
+  assert.ok(advertise.indexOf('id="packages"') < advertise.indexOf('<section class="section why why-contact" id="contact" aria-labelledby="why-title">'), 'banner with Contact us below the packages');
+  assert.ok(why.includes('<dl class="why-contacts">') && why.includes('<div class="enquiry why-form">') && why.includes('<form method="post" data-fundsae-form="contact">'), 'contact details and form inside the banner');
+  assert.equal(advertise.split('class="section why').length - 1, 1, 'one banner block');
   assert.ok(!/Benefits of partnering|class="benefit|Gulf capital reads/.test(advertise), 'the old benefits grid and the cut text are gone');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'partner-banner.jpg')).size < 600 * 1024 && readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8').includes('partner-banner.jpg'), 'banner photo is light and credited');
   assert.ok(!advertise.includes('advertise-exclusive') && !connector.includes("'advertise-exclusive'"), 'no separate Elite Exclusive hero');
@@ -840,8 +843,8 @@ test('the old news feed page is removed: News.dc.html only forwards to Real Esta
 test('Contact us is part of Partner with us: the footer opens it, and the old page only forwards there', () => {
   const read = (...p) => readFileSync(path.join(repo, ...p), 'utf8');
   const partner = read('frontend_demo', 'PartnerWithUs.dc.html');
-  assert.ok(partner.includes('<section class="section" id="contact" aria-labelledby="contact-title">') && partner.includes('<form method="post" data-fundsae-form="contact">') &&
-    partner.includes('<h3>Contact details</h3>') && partner.includes('src="../js/fundsae-forms.js"'), 'Partner with us has the contact form and details');
+  assert.ok(partner.includes('<section class="section why why-contact" id="contact" aria-labelledby="why-title">') && partner.includes('<form method="post" data-fundsae-form="contact">') &&
+    partner.includes('<h3 class="why-contacts-title">Contact details</h3>') && partner.includes('src="../js/fundsae-forms.js"'), 'Partner with us has the contact form and details');
   // One form only: the separate sponsorship enquiry is gone and the package buttons open Contact us instead.
   assert.ok(!partner.includes('data-fundsae-form="advertise"') && !partner.includes('id="enquiry"') && !partner.includes('Talk to our partnerships team'), 'no separate sponsorship enquiry');
   assert.equal([...partner.matchAll(/href="#contact" data-fundsae-tier="/g)].length, 2, 'each package button opens Contact us');
