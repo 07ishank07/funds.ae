@@ -626,11 +626,12 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   // Partner with us: one package card button per API tier (each opens Contact us), and the Exclusive Partner card is #elite-partner.
   const advertise = read('PartnerWithUs.dc.html');
   const cardTiers = [...advertise.matchAll(/data-fundsae-tier="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(cardTiers.sort(), [...ADVERTISING_TIERS].sort());
+  assert.deepEqual(cardTiers.sort(), ['exclusive', 'silver'], 'two packages: Gold Partner (silver) and Elite Partner (exclusive)');
   assert.match(advertise, /id="elite-partner"[\s\S]*data-fundsae-tier="exclusive"/);
   // Three package cards (Gold Partner, the recommended one; Elite Partner; Exclusive Partner) under a benefits pitch.
-  assert.equal([...advertise.matchAll(/<div class="tier[ "]/g)].length, 3, 'three package cards');
-  for (const name of ['Gold Partner', 'Elite Partner', 'Exclusive Partner']) assert.ok(advertise.includes(`<h2>${name}</h2>`), name);
+  assert.equal([...advertise.matchAll(/<div class="tier[ "]/g)].length, 2, 'two package cards');
+  for (const name of ['Gold Partner', 'Elite Partner']) assert.ok(advertise.includes(`<h2>${name}</h2>`), name);
+  assert.ok(!advertise.includes('<h2>Exclusive Partner</h2>'), 'Exclusive Partner is now part of Elite Partner');
   // The page shares the light brand look (white cards, original teal, gold touches); Contact us has no intro line.
   assert.ok(!advertise.includes('#091C21') && advertise.includes('--gold: #C9A961;') && advertise.includes('.tier.featured .badge { background: var(--gold); color: var(--ink); }') &&
     advertise.includes('.section-head h2::after { content: ""; display: block; width: 34px; height: 2px;'), 'light brand look with gold touches');
@@ -645,21 +646,19 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
     ['Career Resources', 'A link to your firm on the Careers page'], ['Job posts', '10 job posts a month, 1 pinned in Top Jobs'], ['Logo on job postings', 'Your logo on every job you post on the Careers page']]) {
     assert.ok(goldCard.includes(benefit(h, d)), `Gold Partner: ${h}`);
   }
-  const eliteCard = cardOf('Elite Partner', 'gold');
-  assert.ok(eliteCard.includes('<p class="tier-lead">Everything in Gold Partner, plus:</p>'), 'Elite Partner lead-in');
+  // Elite Partner (the dark card, #elite-partner): Elite and Exclusive combined, no price shown.
+  const eliteCard = cardOf('Elite Partner', 'exclusive');
+  assert.ok(eliteCard.includes('<p class="tier-lead">Everything in Gold Partner, plus:</p>') && eliteCard.includes('<div class="price" hidden>On request</div>'), 'Elite Partner lead-in, no price');
+  assert.ok(advertise.includes('<span class="badge">Elite Partnership</span>'), 'Elite Partner badge');
   for (const [h, d] of [['Videos and Podcasts', '1 video pinned on the home page per month'], ['Thought Leaders and Influencers', 'A feature in Thought Leaders on the home page'],
-    ['Spotlight logo on Home Page', 'Your logo in the high-visibility Spotlight box on the home page'], ['Executive interview', 'A video interview with one of your senior leaders in Watch &amp; Learn'], ['Job posts', '20 job posts a month, 2 pinned in Top Jobs'], ['Limited partners', 'A limited number of partners']]) {
+    ['Spotlight logo on Home Page', 'Your logo in the high-visibility Spotlight box on the home page'], ['Executive interview', 'A video interview with one of your senior leaders in Watch &amp; Learn'],
+    ['Job posts', '20 job posts a month, 2 pinned in Top Jobs'], ['Category exclusivity', 'The only partner in your category'], ['Home page banner', 'Your brand in the banner on the home page'],
+    ['Industry event', 'Headline partner of a Funds.ae industry event, featured in Industry Events'], ['Business growth', 'A strategic business growth partnership'],
+    ['Consulting', 'A consulting-based solution'], ['Monthly review', 'A meeting each month to review and adjust the approach']]) {
     assert.ok(eliteCard.includes(benefit(h, d)), `Elite Partner: ${h}`);
   }
-  const exclusiveCard = cardOf('Exclusive Partner', 'exclusive');
-  assert.equal(advertise.split('<small>/ month</small>').length - 1, 3, 'every price reads per month, with no billing terms');
-  for (const price of ['AED 9,000', 'AED 15,000', 'AED 35,000']) assert.ok(advertise.includes('<div class="price">' + price + ' <small>/ month</small></div>'), price);
-  assert.ok(advertise.includes('<span class="badge">Exclusive Partnership</span>') && !advertise.includes('One partner only'), 'Exclusive Partner badge');
-  assert.ok(exclusiveCard.includes('<ul class="placements" hidden></ul>') && /<p class="tier-lead">Everything in Elite Partner, plus:\r?\nSelective partnership for:<\/p>/.test(exclusiveCard), 'Exclusive Partner lead-in, no placement lines');
-  for (const [h, d] of [['Category exclusivity', 'The only partner in your category'], ['Home page banner', 'Your brand in the banner on the home page'], ['Industry event', 'Headline partner of a Funds.ae industry event, featured in Industry Events'],
-    ['Business growth', 'A strategic business growth partnership'], ['Consulting', 'A consulting-based solution'], ['Monthly review', 'A meeting each month to review and adjust the approach']]) {
-    assert.ok(exclusiveCard.includes(benefit(h, d)), `Exclusive Partner: ${h}`);
-  }
+  assert.equal(advertise.split('<small>/ month</small>').length - 1, 1, 'only Gold Partner shows a price, per month');
+  assert.ok(advertise.includes('<div class="price">AED 9,000 <small>/ month</small></div>'), 'Gold Partner price');
   const tierJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   assert.ok(tierJs.includes("var lead = fillBenefits(features, tier.features);") && tierJs.includes("var cut = line.indexOf(': ');"), 'connector draws heading and description benefits');
   assert.ok(advertise.includes('<div class="tier featured">\n        <span class="badge">Recommended</span>\n        <h2>Gold Partner</h2>'.split('\n').join(advertise.includes('\r\n') ? '\r\n' : '\n')), 'Gold Partner is the recommended package');
@@ -845,7 +844,7 @@ test('Contact us is part of Partner with us: the footer opens it, and the old pa
     partner.includes('<h3>Contact details</h3>') && partner.includes('src="../js/fundsae-forms.js"'), 'Partner with us has the contact form and details');
   // One form only: the separate sponsorship enquiry is gone and the package buttons open Contact us instead.
   assert.ok(!partner.includes('data-fundsae-form="advertise"') && !partner.includes('id="enquiry"') && !partner.includes('Talk to our partnerships team'), 'no separate sponsorship enquiry');
-  assert.equal([...partner.matchAll(/href="#contact" data-fundsae-tier="/g)].length, 3, 'each package button opens Contact us');
+  assert.equal([...partner.matchAll(/href="#contact" data-fundsae-tier="/g)].length, 2, 'each package button opens Contact us');
   assert.ok(partner.indexOf('id="packages"') < partner.indexOf('id="contact"'), 'Contact us follows the packages');
   const forms = read('js', 'fundsae-forms.js');
   assert.ok(forms.includes(`document.querySelector('[data-fundsae-form="contact"]')`) && forms.includes("filled = (heading.textContent.trim() + ' enquiry').slice(0, 120);"), 'a package button fills the subject');

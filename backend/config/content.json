@@ -52,12 +52,11 @@
       "featured": true
     },
     {
-      "id": "gold",
+      "id": "exclusive",
       "name": "Elite Partner",
-      "badge": "Thought leadership",
-      "price": "AED 15,000",
-      "priceNote": "/ month",
-      "showPrice": true,
+      "badge": "Elite Partnership",
+      "price": "On request",
+      "showPrice": false,
       "placements": [
         {
           "placement": "sponsoredPosts",
@@ -90,47 +89,6 @@
         "Spotlight logo on Home Page: your logo in the high-visibility Spotlight box on the home page",
         "Executive interview: a video interview with one of your senior leaders in Watch & Learn",
         "Job posts: 20 job posts a month, 2 pinned in Top Jobs",
-        "Limited partners: a limited number of partners"
-      ],
-      "featured": false
-    },
-    {
-      "id": "exclusive",
-      "name": "Exclusive Partner",
-      "badge": "Exclusive Partnership",
-      "price": "AED 35,000",
-      "priceNote": "/ month",
-      "showPrice": true,
-      "placements": [
-        {
-          "placement": "sponsoredPosts",
-          "enabled": false,
-          "detail": "Agreed in the partnership"
-        },
-        {
-          "placement": "videos",
-          "enabled": false,
-          "detail": "Agreed in the partnership"
-        },
-        {
-          "placement": "events",
-          "enabled": false,
-          "detail": "Agreed in the partnership"
-        },
-        {
-          "placement": "influencers",
-          "enabled": false,
-          "detail": "Agreed in the partnership"
-        },
-        {
-          "placement": "tweets",
-          "enabled": false,
-          "detail": "Agreed in the partnership"
-        }
-      ],
-      "features": [
-        "Everything in Elite Partner, plus:",
-        "Selective partnership for:",
         "Category exclusivity: the only partner in your category",
         "Home page banner: your brand in the banner on the home page",
         "Industry event: headline partner of a Funds.ae industry event, featured in Industry Events",

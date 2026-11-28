@@ -233,7 +233,7 @@ test('invalid content is explained in plain language', () => {
   assert.match(errorsFor({ socialHighlights: Array.from({ length: 6 }, (_, i) => ({ ...highlight, id: `account-${i}` })) }), /room for 5/);
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, id: 'Diamond Tier' }] }), /"id" Use lowercase letters, numbers and dashes only/);
   assert.match(errorsFor({ advertiseTiers: [tier, { ...tier }] }), /duplicate id/);
-  assert.match(errorsFor({ advertiseTiers: [{ ...tier, features: Array(9).fill('A line') }] }), /Give 0 to 8 lines/);
+  assert.match(errorsFor({ advertiseTiers: [{ ...tier, features: Array(13).fill('A line') }] }), /Give 0 to 12 lines/);
   // Packages: placements, show-price, CTA and the "something to offer" rule.
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, features: [] }] }), /at least one line, or switch on at least one placement/);
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, placements: [{ placement: 'banners', detail: 'A banner' }] }] }), /choose one of sponsoredPosts, videos, events, influencers, tweets/);
@@ -337,7 +337,7 @@ test('the seed import (npm run cms:seed) holds today\'s content and passes the b
   const of = (type) => docs.filter((d) => d._type === type);
   assert.ok(docs.every((d) => /^[A-Za-z0-9_-]+$/.test(d._id)), 'ids without dots, so the documents are not private paths');
   assert.deepEqual(of('page').map((p) => p._id).sort(), ['page-about', 'page-privacy', 'page-terms'], 'the fixed page documents the Studio opens');
-  assert.deepEqual(of('advertiseTier').map((t) => t.tier).sort(), [...ADVERTISING_TIERS].sort());
+  assert.deepEqual(of('advertiseTier').map((t) => t.tier).sort(), ['exclusive', 'silver'], 'Gold Partner (silver) and Elite Partner (exclusive)');
   assert.ok(of('page').every((p) => !p.body.some((b) => b.children.some((c) => /Our team|Rania/.test(c.text)))), 'About keeps its team grid out of the copy');
 
   // What CONTENT_QUERY would return for these documents once published (images aside).
@@ -354,12 +354,12 @@ test('the seed import (npm run cms:seed) holds today\'s content and passes the b
   assert.deepEqual(validateSponsors(mapped.sponsors).errors, [], 'every seeded sponsor is valid and every slot is within its limit');
   const content = validateContent(mapped.content, { now: NOW });
   assert.deepEqual(content.errors, []);
-  assert.equal(content.content.slots.advertiseTiers.length, 3, 'Gold Partner, Elite Partner and Exclusive Partner');
+  assert.equal(content.content.slots.advertiseTiers.length, 2, 'Gold Partner and Elite Partner');
   // An Elite Partner (retired 'platinum') entry still enabled in Sanity is skipped, not an error.
   const withRetired = { ...mapped.content, advertiseTiers: [...mapped.content.advertiseTiers, { id: 'platinum', name: 'Elite Partner', price: 'AED 1', features: ['One line'] }] };
   const skipped = validateContent(withRetired, { now: NOW });
   assert.deepEqual(skipped.errors, []);
-  assert.deepEqual(skipped.content.slots.advertiseTiers.map((t) => t.id), ['silver', 'gold', 'exclusive']);
+  assert.deepEqual(skipped.content.slots.advertiseTiers.map((t) => t.id), ['silver', 'exclusive']);
   const privacy = content.content.pages.privacy;
   assert.ok(privacy.blocks.some((b) => b.spans.some((s) => s.href === 'https://funds.ae/frontend_demo/PartnerWithUs.dc.html#contact')), 'relative links become https links on the site');
   assert.ok(privacy.blocks.some((b) => b.type === 'li' && b.list === 'bullet'));

@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-28T22:48:41.179Z",
+  "generatedAt": "2026-11-28T23:46:13.087Z",
   "notice": "Editorial content written by the Funds.ae team. Top Tweets items link to the original posts.",
   "slots": {
     "socialHighlights": [],
@@ -49,12 +49,12 @@
         "featured": true
       },
       {
-        "id": "gold",
+        "id": "exclusive",
         "name": "Elite Partner",
-        "badge": "Thought leadership",
-        "price": "AED 15,000",
-        "priceNote": "/ month",
-        "showPrice": true,
+        "badge": "Elite Partnership",
+        "price": "On request",
+        "priceNote": null,
+        "showPrice": false,
         "duration": null,
         "placements": [
           {
@@ -73,24 +73,6 @@
           "Spotlight logo on Home Page: your logo in the high-visibility Spotlight box on the home page",
           "Executive interview: a video interview with one of your senior leaders in Watch & Learn",
           "Job posts: 20 job posts a month, 2 pinned in Top Jobs",
-          "Limited partners: a limited number of partners"
-        ],
-        "ctaLabel": null,
-        "ctaUrl": null,
-        "featured": false
-      },
-      {
-        "id": "exclusive",
-        "name": "Exclusive Partner",
-        "badge": "Exclusive Partnership",
-        "price": "AED 35,000",
-        "priceNote": "/ month",
-        "showPrice": true,
-        "duration": null,
-        "placements": [],
-        "features": [
-          "Everything in Elite Partner, plus:",
-          "Selective partnership for:",
           "Category exclusivity: the only partner in your category",
           "Home page banner: your brand in the banner on the home page",
           "Industry event: headline partner of a Funds.ae industry event, featured in Industry Events",

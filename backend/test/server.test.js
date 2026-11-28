@@ -258,8 +258,8 @@ test('the admin listing needs the token, and is off without one', async () => {
 
 test('advertise enquiries must name a package currently published on the Partner with us page', async () => {
   const enquiry = { name: 'Sara Ali', email: 'sara@example.ae', company: 'Example Capital' };
-  assert.equal((await post('advertise', { ...enquiry, tier: 'gold' })).status, 202, 'a published package');
-  for (const tier of ['platinum', 'silver-plus']) {
+  assert.equal((await post('advertise', { ...enquiry, tier: 'exclusive' })).status, 202, 'a published package');
+  for (const tier of ['platinum', 'gold', 'silver-plus']) {
     const res = await post('advertise', { ...enquiry, tier });
     assert.equal(res.status, 400, `${tier} is not published`);
     assert.ok((await res.json()).error.fields.tier, `${tier} error names the field`);
