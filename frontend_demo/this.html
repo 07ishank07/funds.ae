@@ -1734,6 +1734,10 @@ document.addEventListener('DOMContentLoaded', async function() {
           font-family: var(--fx-sans) !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0.14em; text-transform: uppercase;
         }
         main.wrap aside li { border-bottom-color: var(--fx-line-2) !important; }
+        /* A short gold rule under each box label, shared with the Partner with us and Industry Events pages. */
+        main.wrap aside h2[id$="-title"]::after, main.wrap aside h2[id^="brief-title"]::after, .news > h2::after, .fx-fundzone > h2::after {
+          content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: #C9A961;
+        }
         main.wrap aside a[style*="Newsreader"] { font-size: 16px !important; line-height: 1.3 !important; }
         main.wrap aside a[style*="Newsreader"]:hover { color: var(--fx-accent) !important; }
 

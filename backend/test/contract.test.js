@@ -418,6 +418,8 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(home.includes('html body header.d-only, html body header.m-only { display: none !important; }'), 'home hides the design headers (and their search box)');
   const headerJs = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
   assert.ok(!/runSearch|Search news, funds and firms|fxh-search-panel/.test(headerJs) && headerJs.includes("header.fxb button[aria-label=\"Open menu\"]"), 'header script: menu only, no search');
+  // Home box labels carry the short gold rule shared with the Partner with us and Industry Events pages.
+  assert.ok(home.includes('content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: #C9A961;'), 'gold rule under home box labels');
   // One bar in the header: Property News | Watch & Learn, Funding Opportunities, Finance Careers, Industry Events.
   assert.ok(home.includes("[['Property News', null]],"), 'category bar starts with Property News');
   // No grants news box on the home page (its tiles, images and links are gone); the funding-type tiles sit under
@@ -557,8 +559,9 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   // The Exclusive Elite Sponsor box is gone from Careers (and Events), the connector no longer fills it and the
   // Elite package no longer promises it.
   const events = read('Events.dc.html');
-  // Industry Events carries the Partner with us page's exclusive look: deep teal-black, gold accents, a gold eyebrow.
-  assert.ok(events.includes('  body { background: #091C21; }') && events.includes('--gold: #C9A961;') && events.includes('<p class="eyebrow">Industry Events</p>'), 'Events uses the Partner page look');
+  // Industry Events shares the light brand look: the list and form as white cards with a gold top edge, a teal eyebrow.
+  assert.ok(!events.includes('body { background: #091C21; }') && events.includes('.events { padding: 22px 24px 8px; border: 1px solid var(--card-line); border-top: 2px solid var(--gold);') &&
+    events.includes('<p class="eyebrow">Industry Events</p>') && events.includes('.ad-travel {'), 'Events uses the light brand look and keeps the travel advert');
   assert.ok(!/elite-sponsor|sponsor-elite-exclusive/.test(careers), 'Careers has no Exclusive Elite Sponsor box');
   assert.ok(!/elite-sponsor|sponsor-elite-exclusive/.test(events), 'Events has no Exclusive Elite Sponsor box');
   assert.ok(!read('PartnerWithUs.dc.html').includes('Exclusive Elite Sponsor box') &&
@@ -619,8 +622,9 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   // Three package cards (Gold Partner, the recommended one; Elite Partner; Exclusive Partner) under a benefits pitch.
   assert.equal([...advertise.matchAll(/<div class="tier[ "]/g)].length, 3, 'three package cards');
   for (const name of ['Gold Partner', 'Elite Partner', 'Exclusive Partner']) assert.ok(advertise.includes(`<h2>${name}</h2>`), name);
-  // The page carries the "Be seen." banner's look (deep teal-black, gold accents); Contact us has no intro line.
-  assert.ok(advertise.includes('  body { background: #091C21; }') && advertise.includes('--gold: #C9A961;') && advertise.includes('.tier.featured .badge { background: var(--gold);'), 'dark and gold brand look');
+  // The page shares the light brand look (white cards, original teal, gold touches); Contact us has no intro line.
+  assert.ok(!advertise.includes('#091C21') && advertise.includes('--gold: #C9A961;') && advertise.includes('.tier.featured .badge { background: var(--gold); color: var(--ink); }') &&
+    advertise.includes('.section-head h2::after { content: ""; display: block; width: 34px; height: 2px;'), 'light brand look with gold touches');
   assert.ok(!advertise.includes('news tips, corrections, press') && /<h2 id="contact-title">Get in touch with Funds\.ae<\/h2>\s*<\/div>\s*<\/div>/.test(advertise), 'Contact us has no intro line');
   // Every benefit is a dark heading over a short description; the lead-in line sits above the benefits.
   const cardOf = (name, tier) => advertise.slice(advertise.indexOf(`<h2>${name}</h2>`), advertise.indexOf(`data-fundsae-tier="${tier}"`));
