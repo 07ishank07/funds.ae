@@ -851,6 +851,8 @@ test('Contact us is part of Partner with us: the footer opens it, and the old pa
   assert.equal([...partner.matchAll(/href="#contact" data-fundsae-tier="/g)].length, 2, 'each package button opens Contact us');
   assert.ok(partner.indexOf('id="packages"') < partner.indexOf('id="contact"'), 'Contact us follows the packages');
   const forms = read('js', 'fundsae-forms.js');
+  // Subject is a menu: Partnerships or General Enquiry; a package button chooses Partnerships.
+  assert.ok(partner.includes('<select id="ct-subject" name="subject" required>') && partner.includes('<option value="Partnerships">Partnerships</option>') && partner.includes('<option value="General Enquiry">General Enquiry</option>') && forms.includes("if (!subject.value) subject.value = 'Partnerships';"), 'Subject menu');
   assert.ok(forms.includes(`document.querySelector('[data-fundsae-form="contact"]')`) && forms.includes("filled = (heading.textContent.trim() + ' enquiry').slice(0, 120);"), 'a package button fills the subject');
   const ids = [...partner.replace(/<!--[\s\S]*?-->/g, '').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, 'no repeated ids on the page (two forms)');

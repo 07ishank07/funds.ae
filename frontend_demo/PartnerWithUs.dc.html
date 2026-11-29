@@ -203,7 +203,9 @@
   .tier.exclusive .cta:hover { border-color: var(--gold-2); background: var(--gold-2); }
   /* Contact us: white cards with a gold top edge. */
   .enquiry, .contact-card { border: 1px solid var(--card-line); border-top: 2px solid var(--gold); border-radius: 10px; box-shadow: var(--card-shadow); }
-  .enquiry input, .enquiry textarea { border-radius: 6px; }
+  .enquiry input, .enquiry textarea, .enquiry select { border-radius: 6px; }
+  .enquiry select { cursor: pointer; }
+  .enquiry select:invalid { color: var(--muted); }
 
   /* Site footer, shared with this.html: double rule, brand, tagline, links. Pinned to the bottom on short pages. */
   body { min-height: 100vh; display: flex; flex-direction: column; }
@@ -373,7 +375,11 @@
           </div>
           <div class="field wide">
             <label for="ct-subject">Subject</label>
-            <input id="ct-subject" name="subject" type="text" placeholder="What's this about?" required minlength="2" maxlength="120">
+            <select id="ct-subject" name="subject" required>
+              <option value="" disabled selected>Choose a subject</option>
+              <option value="Partnerships">Partnerships</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
           </div>
           <div class="field wide">
             <label for="ct-message">Message</label>

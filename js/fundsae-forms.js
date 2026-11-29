@@ -193,8 +193,8 @@
   }
 
   /**
-   * Partner with us page: "Get started" on a package opens Contact us with the subject "<package> enquiry" (unless the
-   * visitor already typed one). One delegated listener, so package cards the connector renders from the API work too.
+   * Partner with us page: "Get started" on a package opens Contact us and chooses "Partnerships" in the Subject menu
+   * (unless the visitor already chose one); a plain Subject box gets "<package> enquiry" (unless the visitor typed one). One delegated listener, so package cards the connector renders from the API work too.
    */
   function bindTierButtons() {
     var filled = '';
@@ -206,7 +206,9 @@
       var card = button.closest('.tier');
       var heading = card ? card.querySelector('h2') : null;
       var subject = form.elements.namedItem('subject');
-      if (heading && subject && (!subject.value || subject.value === filled)) {
+      if (subject && subject.tagName === 'SELECT') {
+        if (!subject.value) subject.value = 'Partnerships';
+      } else if (heading && subject && (!subject.value || subject.value === filled)) {
         filled = (heading.textContent.trim() + ' enquiry').slice(0, 120);
         subject.value = filled;
       }
