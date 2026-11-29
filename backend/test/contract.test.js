@@ -228,9 +228,10 @@ test('home page: the Gulf Economy box sits directly above Spotlight and is fille
   const topJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const topFn = topJs.slice(topJs.indexOf('function renderTopUae('), topJs.indexOf('function renderNews('));
   assert.ok(topFn.includes('regionOf(s) === region') && topFn.includes('s.featured') && topFn.includes("region === 'News' && siteSettings.topUaeStoryId") && !/innerHTML/.test(topFn), 'connector picks each tab\'s featured (else newest) story, the UAE pin first, with textContent');
-  // Top Tweets closes the third column, directly under Events and Expos.
-  assert.ok(home.includes(`const eventsForTweets = document.querySelector('[aria-labelledby="events-title"]');`) &&
-    home.includes("eventsForTweets.insertAdjacentElement('afterend', tweetsBox);"), 'Top Tweets sits under Events and Expos');
+  // Top Tweets closes the news column (the third column now ends with Events and Expos), above Business Grants & Funding Resources.
+  assert.ok(home.includes("const newsForTweets = document.querySelector('main.wrap > .news');") && home.includes('newsForTweets.appendChild(tweetsBox);') &&
+    !home.includes("eventsForTweets.insertAdjacentElement('afterend', tweetsBox);"), 'Top Tweets sits at the bottom of the news column');
+  assert.ok(home.includes('.fx-tweets > div { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));') && home.includes('.fx-tweets > div > a:nth-child(n+7) { display: none !important; }'), 'six tweet cards across the column');
   // Headed as on imf.org: "Gulf Economy at a Glance", "<year> Projected Real GDP (% Change)", "<year> Projected Consumer Prices (% Change)".
   assert.ok(home.includes('<h2 id="gulf-economy-title">Gulf Economy at a Glance</h2>'), 'box title');
   assert.ok(home.includes('<th scope="col" data-econ-col="gdp">Projected Real GDP (% Change)</th>') &&

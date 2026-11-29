@@ -1505,16 +1505,16 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
         influencersBox.appendChild(makeViewAll());
       }
-      // Top Tweets closes the third column, directly under Events and Expos (the column's gap spaces it), with its
-      // View All link inside the card. Five tweets show (see .fx-tweets). Without the events box it stays in the second
-      // column, under Thought Leaders and Influencers.
+      // Top Tweets closes the news column, in the space under the last Real Estate News box and above Business Grants &
+      // Funding Resources, with its View All link inside the card. Six tweets show as cards across the column (see
+      // .fx-tweets). Without the news column it stays in the second column, under Thought Leaders and Influencers.
       const tweetsBox = document.querySelector('#tweets-title') && document.querySelector('#tweets-title').closest('section');
       if (tweetsBox) {
         tweetsBox.classList.add('fx-tweets');
-        const eventsForTweets = document.querySelector('[aria-labelledby="events-title"]');
-        if (eventsForTweets) {
-          tweetsBox.style.marginTop = '0';
-          eventsForTweets.insertAdjacentElement('afterend', tweetsBox);
+        const newsForTweets = document.querySelector('main.wrap > .news');
+        if (newsForTweets) {
+          tweetsBox.style.marginTop = '32px';
+          newsForTweets.appendChild(tweetsBox);
         } else {
           tweetsBox.style.marginTop = '28px';
           const tweetsAnchor = influencersBox || sponsoredForVoices;
@@ -1981,11 +1981,13 @@ document.addEventListener('DOMContentLoaded', async function() {
         .fx-voices > a.fx-voice-lead:hover .fx-voice-img { filter: brightness(1.05); }
         main.wrap aside > section[aria-labelledby="uae-influencers-title"] > p { margin-top: 6px !important; }
 
-        /* Top Tweets (third column, bottom, under Events and Expos): social-feed list. Avatar, bold name and tweet text per row with hairline
-           dividers; the first five show, View All opens the rest. */
-        .fx-tweets > div { gap: 0 !important; margin-top: 8px !important; }
-        .fx-tweets > div > a { align-items: flex-start !important; gap: 12px !important; padding: 12px 0; border-bottom: 1px solid var(--fx-line-2); }
-        .fx-tweets > div > a:nth-child(n+6) { display: none !important; }
+        /* Top Tweets (news column, bottom, above Business Grants & Funding Resources): tweet cards across the column, two
+           or three a row by width. Avatar, bold name and tweet text per card; the first six show, View All opens the rest. */
+        .fx-tweets > div { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 14px !important; margin-top: 12px !important; }
+        .fx-tweets > div > a { align-items: flex-start !important; gap: 12px !important; padding: 12px; border: 1px solid var(--fx-line-2); border-radius: 10px; background: #FBFDFC; }
+        .fx-tweets > div > a:hover { border-color: rgba(31, 106, 110, 0.35); }
+        .fx-tweets > div > a:nth-child(n+7) { display: none !important; }
+        .fx-tweets > .fx-view-all { margin-top: 12px; }
         .fx-tweets > div > a > span:last-child { min-width: 0; font-size: 13.5px !important; line-height: 1.45 !important; }
         .fx-tweets > div > a > span:last-child strong { font-size: 14px; font-weight: 700; }
         .fx-tweets > div > a > span:last-child span { font-size: 12px; }
