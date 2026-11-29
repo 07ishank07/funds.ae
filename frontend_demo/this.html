@@ -1374,6 +1374,122 @@ document.addEventListener('DOMContentLoaded', async function() {
       });
     }
 
+    // Across the Pillars: under the Real Estate boxes, one box with a tab for each other pillar (Funds, Private Capital,
+    // Business Funding, Wealth, Markets), six tiles each, and a View All link to that pillar's page. js/fundsae-connector.js
+    // (slot "pillar-tiles") fills each tab from its pillar's sections; in live mode it hides a tab with no stories, and the
+    // whole box when every tab is empty. Until then these demo tiles show. Tabs switch by one listener on the document.
+    {
+      const newsForPillars = document.querySelector('main.wrap > .news');
+      if (newsForPillars && !document.querySelector('.fx-pillars')) {
+        const PILLAR_TABS = [
+          ['funds', 'Funds', 'FundsNews.dc.html', ['#0E3A43', '#31556D', '#356A78', '#1F6A6E', '#2F4E6D', '#416C56'], [
+            ['DIFC fund managers pass 500 as hedge funds keep arriving', 'Gulf Property Wire'],
+            ['Abu Dhabi manager closes its second private markets fund', 'Khaleej Capital Report'],
+            ['Gulf sovereign fund lifts its allocation to private credit', 'UAE Markets Today'],
+            ['Dubai asset manager lists its first active ETF', 'The National Ledger'],
+            ['Kuwait pension fund commits to global infrastructure managers', 'Dirham Daily'],
+            ['Secondaries fund reaches first close with GCC investors', 'Gulf Property Wire']
+          ]],
+          ['private-capital', 'Private Capital', 'PrivateCapitalNews.dc.html', ['#5B4675', '#874E4B', '#3F5A3A', '#7A5C3E', '#31556D', '#8A6330'], [
+            ['Dubai fintech raises $45m Series B to expand across the Gulf', 'Khaleej Capital Report'],
+            ['Abu Dhabi buyout firm agrees a $1.2bn ports takeover', 'UAE Markets Today'],
+            ['VC funding to MENA start-ups rose 18% in the third quarter', 'The National Ledger'],
+            ['Tokenised private credit fund launches for Gulf SMEs', 'Dirham Daily'],
+            ['Sharjah family office launches $200m venture fund', 'Gulf Property Wire'],
+            ['Regional buyout fund closes above target', 'Khaleej Capital Report']
+          ]],
+          ['business-funding', 'Business Funding', 'BusinessFundingNews.dc.html', ['#8A6330', '#0E3A43', '#607A5A', '#875F4A', '#356A78', '#4E7A5C'], [
+            ['Emirati SME grant scheme opens AED 100m programme', 'UAE Markets Today'],
+            ['UAE banks report steady growth in SME lending', 'The National Ledger'],
+            ['Abu Dhabi innovation fund awards grants to 40 founders', 'Dirham Daily'],
+            ['Trade finance platform signs up 500 UAE exporters', 'Gulf Property Wire'],
+            ['Dubai SME fund offers soft loans to food companies', 'Khaleej Capital Report'],
+            ['Project finance closes for an Abu Dhabi solar park', 'UAE Markets Today']
+          ]],
+          ['wealth', 'Wealth', 'WealthNews.dc.html', ['#5B4675', '#0E3A43', '#8A6330', '#31556D', '#874E4B', '#416C56'], [
+            ['Swiss private bank adds 30 relationship managers in Dubai', 'The National Ledger'],
+            ['DIFC family offices pass 800 as wealthy families arrive', 'Dirham Daily'],
+            ['Wealth managers add private credit to client portfolios', 'Gulf Property Wire'],
+            ['Multi-family office opens in Abu Dhabi', 'Khaleej Capital Report'],
+            ['Succession planning demand rises among Gulf families', 'UAE Markets Today'],
+            ['Abu Dhabi bank launches a digital wealth platform', 'The National Ledger']
+          ]],
+          ['markets', 'Markets', 'MarketsNews.dc.html', ['#31556D', '#0E3A43', '#2F4E6D', '#356A78', '#607A5A', '#1F6A6E'], [
+            ['UAE non-oil PMI holds near its highest level in years', 'Dirham Daily'],
+            ['UAE central bank holds its base rate steady', 'Gulf Property Wire'],
+            ['Saudi exchange sees record listings from mid-sized firms', 'Khaleej Capital Report'],
+            ['Qatar posts a budget surplus on strong LNG revenue', 'UAE Markets Today'],
+            ['Abu Dhabi bank prices a green bond', 'The National Ledger'],
+            ['IMF lifts its GDP forecast for the UAE', 'Dirham Daily']
+          ]]
+        ];
+        const pillarsBox = document.createElement('section');
+        pillarsBox.className = 'fx-pillars';
+        pillarsBox.setAttribute('aria-labelledby', 'pillars-title');
+        const pillarsTitle = document.createElement('h2');
+        pillarsTitle.id = 'pillars-title';
+        pillarsTitle.textContent = 'Across the Pillars';
+        const tabList = document.createElement('div');
+        tabList.className = 'fx-pillar-tabs';
+        tabList.setAttribute('role', 'tablist');
+        tabList.setAttribute('aria-label', 'News pillars');
+        pillarsBox.append(pillarsTitle, tabList);
+        PILLAR_TABS.forEach(([id, label, href, colours, tiles], index) => {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = 'fx-pillar-tab';
+          tab.id = 'pillar-tab-' + id;
+          tab.setAttribute('role', 'tab');
+          tab.setAttribute('aria-controls', 'pillar-panel-' + id);
+          tab.setAttribute('aria-selected', String(index === 0));
+          tab.dataset.pillarTab = id;
+          tab.dataset.pillarHref = href;
+          tab.textContent = label;
+          tabList.appendChild(tab);
+          const panel = document.createElement('div');
+          panel.className = 'fx-pillar-panel';
+          panel.id = 'pillar-panel-' + id;
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', tab.id);
+          panel.dataset.pillarPanel = id;
+          // Shown and hidden with display (the page runtime does not keep the hidden attribute).
+          panel.style.display = index === 0 ? '' : 'none';
+          tiles.forEach(([headline, source], i) => {
+            const article = document.createElement('article');
+            const image = document.createElement('div');
+            image.setAttribute('data-fundsae-tag', '');
+            image.setAttribute('aria-hidden', 'true');
+            image.style.background = colours[i % colours.length];
+            const link = document.createElement('a');
+            link.href = '#';
+            link.textContent = headline;
+            const line = document.createElement('p');
+            line.className = 'fx-tile-source';
+            line.textContent = 'Source: ' + source + ' (dummy)';
+            article.append(image, link, line);
+            panel.appendChild(article);
+          });
+          pillarsBox.appendChild(panel);
+        });
+        const pillarsMore = document.createElement('a');
+        pillarsMore.className = 'fx-view-all';
+        pillarsMore.href = PILLAR_TABS[0][2];
+        pillarsMore.textContent = 'View All';
+        pillarsBox.appendChild(pillarsMore);
+        newsForPillars.appendChild(pillarsBox);
+        document.addEventListener('click', (event) => {
+          const target = event.target.closest ? event.target : event.target.parentElement;
+          const tab = target && target.closest('.fx-pillars [data-pillar-tab]');
+          if (!tab) return;
+          const box = tab.closest('.fx-pillars');
+          box.querySelectorAll('[data-pillar-tab]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          box.querySelectorAll('[data-pillar-panel]').forEach((p) => { p.style.display = p.dataset.pillarPanel === tab.dataset.pillarTab ? '' : 'none'; });
+          const more = box.querySelector(':scope > .fx-view-all');
+          if (more) more.href = tab.dataset.pillarHref;
+        });
+      }
+    }
+
     // Real estate tile photos: every tile of the Residential, Commercial and Alternative boxes shows a licensed Unsplash
     // photo (img/re/, credited in img/CREDITS.md) matching its topic, with no label text on the image; only the headline
     // and source line sit underneath. js/fundsae-connector.js keeps each tile's photo, by position, for live stories.
@@ -1775,7 +1891,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
         main.wrap aside li { border-bottom-color: var(--fx-line-2) !important; }
         /* A short gold rule under each box label, shared with the Partner with us and Industry Events pages. */
-        main.wrap aside h2[id$="-title"]::after, main.wrap aside h2[id^="brief-title"]::after, .news > h2::after, .fx-fundzone > h2::after {
+        main.wrap aside h2[id$="-title"]::after, main.wrap aside h2[id^="brief-title"]::after, .news > h2::after, .fx-fundzone > h2::after, .fx-pillars > h2::after {
           content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: #C9A961;
         }
         main.wrap aside a[style*="Newsreader"] { font-size: 16px !important; line-height: 1.3 !important; }
@@ -1823,7 +1939,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         .news a[data-more-news-region] { font-size: 13px !important; letter-spacing: 0.12em; text-transform: uppercase; }
 
         /* News-column section blocks: ruled label, then a flat grid */
-        .news > h2, .fx-fundzone > h2 {
+        .news > h2, .fx-fundzone > h2, .fx-pillars > h2 {
           margin-top: 44px !important; padding-top: 12px !important; border-top: 2px solid var(--fx-ink) !important;
           font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0.14em; text-transform: uppercase;
         }
@@ -1836,6 +1952,28 @@ document.addEventListener('DOMContentLoaded', async function() {
         .news > section[aria-label] [role="img"][style*="height: 116px"], .news > section[aria-label] [role="img"][style*="height:116px"], .news > section[aria-label] [data-fundsae-tag][style*="height: 116px"], .news > section[aria-label] [data-fundsae-tag][style*="height:116px"] { box-sizing: border-box; width: 100% !important; max-width: none !important; height: 68px !important; padding: 6px 8px !important; font-family: var(--fx-mono); font-size: 9px !important; letter-spacing: 0.06em !important; line-height: 1.2; }
         .news > section[aria-label] article > a { margin-top: 8px !important; font-size: 13px !important; line-height: 1.3 !important; }
         @media (max-width: 480px) { .news > section[aria-label="Residential Estate News"], .news > section[aria-label="Commercial Real Estate News"], .news > section[aria-label="Alternative Real Estate News"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+        /* Real Estate boxes: nine tiles each (three rows), so the Across the Pillars box fits below without lengthening the column. */
+        .news > section[aria-label="Residential Estate News"] > article:nth-child(n+10), .news > section[aria-label="Commercial Real Estate News"] > article:nth-child(n+10), .news > section[aria-label="Alternative Real Estate News"] > article:nth-child(n+10) { display: none !important; }
+        /* Across the Pillars: tabs for the other five pillars, six tiles each (same tile format as the Real Estate boxes). */
+        .fx-pillar-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .fx-pillar-tab { padding: 6px 12px; border: 1px solid var(--fx-line-2); border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--fx-ink-2); cursor: pointer; }
+        .fx-pillar-tab:hover { border-color: var(--fx-accent); color: var(--fx-ink); }
+        .fx-pillar-tab[aria-selected="true"] { border-color: var(--fx-ink); background: var(--fx-ink); color: #FFFFFF; }
+        .fx-pillar-tab:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 2px; }
+        .fx-pillar-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; row-gap: 18px; margin-top: 14px; }
+        .fx-pillar-panel > article { min-width: 0; }
+        .fx-pillar-panel [data-fundsae-tag] { height: 68px; border-radius: 10px; }
+        .fx-pillar-panel article > a { display: block; margin-top: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--fx-ink); text-decoration: none; }
+        .fx-pillar-panel article > a:hover { color: var(--fx-accent); text-decoration: underline; text-underline-offset: 2px; }
+        .fx-pillar-panel .fx-tile-source { margin: 4px 0 0; font-size: 11px; font-weight: 500; line-height: 1.3; color: #7F9A97; }
+        @media (max-width: 480px) { .fx-pillar-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        /* Pillar chips above the headline list (js/fundsae-connector.js): All, then each pillar that has stories. */
+        .fx-pillar-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+
+        .fx-pillar-chip { padding: 4px 11px; border: 1px solid var(--fx-line-2); border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12px; font-weight: 500; color: var(--fx-ink-2); cursor: pointer; }
+        .fx-pillar-chip:hover { border-color: var(--fx-accent); color: var(--fx-ink); }
+        .fx-pillar-chip[aria-pressed="true"] { border-color: #C9A961; background: #FBF6EA; color: var(--fx-ink); font-weight: 600; }
+        .fx-pillar-chip:focus-visible { outline: 2px solid var(--fx-accent); outline-offset: 2px; }
         /* Business Grants & Funding Resources: funding-type tiles (icon, title, short description, programme count), two across;
            each opens the Grants & Funding page filtered to that type. */
         .fx-fundtypes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
@@ -1896,7 +2034,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         /* View All links: sentence-case bold in the sidebar boxes (like the Sponsored Posts link), small caps under news-column blocks (like the news list link). */
         .fx-view-all { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--fx-accent) !important; text-decoration: none; }
         .fx-view-all:hover { color: #0E3A43 !important; text-decoration: underline; text-underline-offset: 3px; }
-        .news > .fx-view-all, .fx-fundzone > .fx-view-all { margin-top: 14px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+        .news > .fx-view-all, .fx-fundzone > .fx-view-all, .fx-pillars > .fx-view-all { margin-top: 14px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
 
 
         /* UAE Influencers in the news column: same treatment as Top Tweets (dark rule, small-caps title), profiles two across. */
@@ -2047,6 +2185,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       tag(document.querySelector('.news > section[aria-label="Commercial Real Estate News"]'), 'tiles-commercial-real-estate');
       // Alternative Real Estate News: the Infrastructure and Special & Alternative stories together (js/fundsae-connector.js).
       tag(document.querySelector('.news > section[aria-label="Alternative Real Estate News"]'), 'tiles-alternative-real-estate');
+      tag(document.querySelector('.fx-pillars'), 'pillar-tiles');
       tag(inBox('tweets-title', ':scope > div'), 'social-highlights');
       // The date and Demo data badge are the header's date line (.fxb-top, built with the header above).
       // The UAE Careers box is no longer shown on the home page. It is removed only now, after

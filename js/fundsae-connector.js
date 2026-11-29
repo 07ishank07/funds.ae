@@ -25,7 +25,19 @@
 
   var LIMITS = { newsPerRegion: 15, newsMore: 35, headline: 92, tileHeadline: 110, tiles: 15, eventsPerList: 10, eventsMax: 100, topJobs: 20, topHiring: 10 };
   var ROLES_DEMO_TOTAL = 120; // Careers page, demo mode: live roles are topped up with dummy roles to this many (6 pages of PER_PAGE = 20 in Careers.dc.html)
-  var TILES_SHOWN = 12; // Residential, Commercial Real Estate, Infrastructure and Special & Alternative boxes
+  var TILES_SHOWN = 9; // Residential, Commercial and Alternative Real Estate boxes (three rows of three)
+  // The six news pillars (backend/config/taxonomy.json "pillars"): short labels for the headline chips and source lines,
+  // and the page sections behind each tab of the home "Across the Pillars" box (Real Estate has its own three boxes).
+  var PILLAR_ORDER = ['real-estate', 'funds', 'private-capital', 'business-funding', 'wealth', 'markets'];
+  var PILLAR_SHORT = { 'real-estate': 'Real Estate', funds: 'Funds', 'private-capital': 'Private Capital', 'business-funding': 'Business Funding', wealth: 'Wealth', markets: 'Markets' };
+  var PILLAR_SECTIONS = {
+    funds: ['asset-managers', 'institutional-investors'],
+    'private-capital': ['private-equity-ma', 'venture-capital', 'private-credit'],
+    'business-funding': ['grants-funding', 'business-finance'],
+    wealth: ['wealth-management', 'family-offices'],
+    markets: ['gcc-economy', 'banking-markets']
+  };
+  var PILLAR_TILES = 6;
   // Home news tabs, each in the API's order: UAE Stories (key "News"), GCC Stories ("GCC": the other five GCC states,
   // no UAE) and International Stories ("Global": no GCC country). regionOf() puts every story in exactly one tab.
   var REGIONS = { uae: 'News', world: 'Global' };
@@ -340,13 +352,14 @@
         var capital = (Array.isArray(story.capitalTypes) ? story.capitalTypes : [])
           .filter(function (c) { return c && NAV_ID.test(c.id); })
           .map(function (c) { return 'capital:' + c.id; });
-        art.setAttribute('data-fundsae-topics', [story.topic].concat(story.topics || [], capital).join(' '));
+        var pillarKey = PILLAR_SHORT[story.pillar] ? ['pillar:' + story.pillar] : [];
+        art.setAttribute('data-fundsae-topics', [story.topic].concat(story.topics || [], capital, pillarKey).join(' '));
         art.setAttribute('data-fundsae-text', (story.headline + ' ' + story.source).toLowerCase());
         var a = art.querySelector('h2 a');
         a.textContent = truncate(story.headline, LIMITS.headline);
         a.title = story.headline;
         api.setLink(a, story.url);
-        art.querySelector(':scope > p').textContent = 'Source: ' + story.source;
+        art.querySelector(':scope > p').textContent = (PILLAR_SHORT[story.pillar] ? PILLAR_SHORT[story.pillar] + ' · ' : '') + 'Source: ' + story.source;
         news.insertBefore(art, anchor);
       });
     });
@@ -365,7 +378,46 @@
         if (first) first.focus();
       });
     });
+    renderPillarChips(news, stories);
     applyNewsVisibility(news);
+  }
+
+  /**
+   * Pillar chips above the headline list: All, then each pillar that has stories (Real Estate first). A chip filters
+   * the headlines through the same "fundsae:news-topics" filter as before (key "pillar:<id>"); fewer than two pillars
+   * with stories hides the row. Buttons built with textContent.
+   */
+  function renderPillarChips(news, stories) {
+    var counts = {};
+    stories.forEach(function (s) { if (PILLAR_SHORT[s.pillar]) counts[s.pillar] = (counts[s.pillar] || 0) + 1; });
+    var row = news.querySelector(':scope > .fx-pillar-chips');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'fx-pillar-chips';
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', 'Filter the headlines by pillar');
+      news.insertBefore(row, news.querySelector(':scope > article'));
+      row.addEventListener('click', function (event) {
+        var chip = event.target.closest ? event.target.closest('button[data-pillar]') : null;
+        if (!chip) return;
+        var id = chip.getAttribute('data-pillar');
+        Array.prototype.forEach.call(row.querySelectorAll('button[data-pillar]'), function (b) { b.setAttribute('aria-pressed', String(b === chip)); });
+        document.dispatchEvent(new CustomEvent('fundsae:news-topics', { detail: id ? { topics: ['pillar:' + id], label: PILLAR_SHORT[id] } : null }));
+      });
+    }
+    var current = newsView.topics && newsView.topics.length === 1 && newsView.topics[0].indexOf('pillar:') === 0 ? newsView.topics[0].slice(7) : '';
+    var chips = [['', 'All']].concat(PILLAR_ORDER.filter(function (id) { return counts[id]; }).map(function (id) { return [id, PILLAR_SHORT[id]]; }));
+    row.textContent = '';
+    row.style.display = chips.length < 3 ? 'none' : '';
+    chips.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fx-pillar-chip';
+      b.setAttribute('data-pillar', c[0]);
+      b.setAttribute('aria-pressed', String(c[0] === current));
+      b.textContent = c[1];
+      row.appendChild(b);
+    });
   }
 
   /** The masthead search box filters the loaded stories (both regions) as you type. */
@@ -428,7 +480,45 @@
 
   function renderTiles(slotName, doc, padTo) {
     var stories = api.items(doc.items, api.valid.story, 'stories').slice(0, padTo || LIMITS.tiles);
-    slots(slotName).forEach(function (box) {
+    slots(slotName).forEach(function (box) { fillTiles(box, stories, padTo); });
+  }
+
+  /**
+   * Home "Across the Pillars" (slot "pillar-tiles"): each tab's tiles from its pillar's sections, newest first, only
+   * stories whose pillar is that tab's. Live mode hides an empty tab (and the box when all are empty) and opens the
+   * first tab that has stories.
+   */
+  function renderPillarTiles(box) {
+    var panels = Array.prototype.slice.call(box.querySelectorAll('[data-pillar-panel]'));
+    return Promise.all(panels.map(function (panel) {
+      var id = panel.getAttribute('data-pillar-panel');
+      return Promise.all((PILLAR_SECTIONS[id] || []).map(function (section) {
+        return load('news/sections/' + section + '.json', 'news').catch(function () { return null; });
+      })).then(function (docs) {
+        var stories = api.items(mergeStoryDocs(docs).items, api.valid.story, 'stories')
+          .filter(function (s) { return !s.pillar || s.pillar === id; }).slice(0, PILLAR_TILES);
+        fillTiles(panel, stories, PILLAR_TILES);
+        var empty = !stories.length && state.mode === 'live';
+        var tab = box.querySelector('[data-pillar-tab="' + id + '"]');
+        // Hidden with display (the page runtime does not keep the hidden attribute).
+        if (tab) {
+          tab.style.display = empty ? 'none' : '';
+          tab.setAttribute('data-pillar-empty', String(empty));
+        }
+        return !empty;
+      });
+    })).then(function (filled) {
+      if (!filled.some(Boolean)) { box.style.display = 'none'; return; }
+      var open = box.querySelector('[data-pillar-tab][aria-selected="true"]');
+      if (!open || open.getAttribute('data-pillar-empty') === 'true') {
+        var first = box.querySelector('[data-pillar-tab][data-pillar-empty="false"]');
+        if (first) first.click();
+      }
+    });
+  }
+
+  function fillTiles(box, stories, padTo) {
+    (function () {
       var dummies = padTo ? children(box, ':scope > article').filter(function (r) { return !r.hasAttribute('data-fundsae-row'); }).map(function (r) { return r.cloneNode(true); }) : [];
       var palette = backgroundsOf(children(box, ':scope > article [role="img"], :scope > article [data-fundsae-tag]'));
       fillList(box, ':scope > article', stories, function (art, story, i) {
@@ -452,7 +542,7 @@
       if (padTo && state.mode === 'demo' && stories.length) {
         dummies.slice(stories.length, padTo).forEach(function (tile) { box.appendChild(tile); });
       }
-    });
+    })();
   }
 
   /* ------------------------------------ jobs ----------------------------------- */
@@ -1707,6 +1797,7 @@
         guard('Real estate news column', Promise.all(sections.map(function (id) { return load('news/sections/' + id + '.json', 'news'); }))
           .then(function (docs) { renderNewsColumn(box, docs); }));
       });
+      if (hasSlot('pillar-tiles')) slots('pillar-tiles').forEach(function (box) { guard('Across the Pillars', renderPillarTiles(box)); });
       if (hasSlot('gcc-economy')) guard('GCC economy news', load('news/sections/gcc-economy.json', 'news').then(renderGccEconomy));
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
