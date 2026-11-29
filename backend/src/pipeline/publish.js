@@ -35,7 +35,7 @@ import { log } from '../lib/logger.js';
 import { selectPublic, licenseLookup, excerptLookup, aiSummaryLookup } from '../news/publicFilter.js';
 import { DEMO_APPROVER_ID } from '../news/demoDecisions.js';
 import { buildTaxonomyIndex } from '../news/reviewDocs.js';
-import { NEWS_GEOGRAPHIES, NEWS_GEOGRAPHY_LABELS, NEWS_TRANSACTION_LABELS, NEWS_TRANSACTION_TYPES } from '../news/rules.js';
+import { NEWS_PILLAR_LABELS, NEWS_GEOGRAPHIES, NEWS_GEOGRAPHY_LABELS, NEWS_TRANSACTION_LABELS, NEWS_TRANSACTION_TYPES } from '../news/rules.js';
 import { sanityImageConfigFromEnv, sanityImageUrl } from '../cms/mapping.js';
 import { writeStoryPages } from './storyPages.js';
 import { toStoryDto, toJobDto, toEmployerDto, toEventDto, toSourceDto } from '../contracts/serializers.js';
@@ -68,6 +68,29 @@ export function resolveSections(taxonomy, newsTaxonomy) {
   }));
 }
 
+/** The pillars (taxonomy.json "pillars") with their labels and the Asset Classes of their sections. */
+export function resolvePillars(taxonomy, sections) {
+  return (taxonomy.pillars || []).map((p) => ({
+    id: p.id,
+    label: NEWS_PILLAR_LABELS[p.id] || p.id,
+    topics: p.topics,
+    sections: p.sections,
+    assetClasses: sections.filter((s) => p.sections.includes(s.id)).flatMap((s) => s.assetClasses)
+  }));
+}
+
+/**
+ * A story's one pillar: the editor's choice; otherwise the first pillar (Real Estate first) whose sections take one
+ * of its Asset Classes; otherwise the pillar of its main topic, then of its other topics. null when none claims it.
+ */
+export function pillarOf({ pillar, topic, topics = [], assetClasses = [] }, pillars) {
+  if (pillars.some((p) => p.id === pillar)) return pillar;
+  const byAsset = pillars.find((p) => assetClasses.some((a) => p.assetClasses.includes(a)));
+  if (byAsset) return byAsset.id;
+  const byTopic = pillars.find((p) => p.topics.includes(topic)) || pillars.find((p) => topics.some((t) => p.topics.includes(t)));
+  return byTopic ? byTopic.id : null;
+}
+
 /** A story DTO belongs to a resolved section by topic or by Asset Class. */
 export function storyMatchesSection(story, section) {
   const inTopics = section.topics.includes(story.topic) || story.topics.some((t) => section.topics.includes(t));
@@ -82,7 +105,9 @@ export function publishNews(ctx, docs) {
   const index = buildTaxonomyIndex(newsTaxonomy);
   const imagesAllowed = new Set(allNewsSources.filter((s) => s.allowImages === true).map((s) => s.id));
   const imageConfig = ctx.sanityImages === undefined ? sanityImageConfigFromEnv() : ctx.sanityImages;
+  const pillars = resolvePillars(taxonomy, resolveSections(taxonomy, newsTaxonomy));
   const dtoCtx = {
+    pillarOf: (story) => pillarOf(story, pillars),
     topicLabels: classifier.topicLabels,
     categories: taxonomy.categories,
     allowsImages: (id) => imagesAllowed.has(id),
@@ -134,6 +159,7 @@ export function publishNews(ctx, docs) {
     categories: taxonomy.categories.map(({ id, label, uiLabel }) => ({ id, label, uiLabel: uiLabel || label })),
     topics: Object.entries(classifier.topicLabels).map(([id, label]) => ({ id, label })),
     sections,
+    pillars: pillars.map(({ id, label, sections: ids }) => ({ id, label, sections: ids })),
     capitalTypes: index.capital.list
       .map((c) => ({ id: c.id, label: c.name, navLabel: c.showInNav ? c.navLabel : null, showInNav: c.showInNav === true, order: c.displayOrder, description: c.description || null }))
       .sort((x, y) => x.order - y.order),

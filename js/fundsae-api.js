@@ -134,7 +134,8 @@
   var valid = {
     story: function (s) {
       return !!s && str(s.id) && str(s.headline) && str(s.url) && str(s.source) &&
-        (s.category === 'uae' || s.category === 'world') && Array.isArray(s.topics) && optStr(s.topicLabel);
+        (s.category === 'uae' || s.category === 'world') && Array.isArray(s.topics) && optStr(s.topicLabel) &&
+        (s.pillar === undefined || optStr(s.pillar));
     },
     job: function (j) {
       return !!j && str(j.id) && str(j.title) && str(j.company) && str(j.url) && str(j.employerId) && optStr(j.location);

@@ -1,0 +1,448 @@
+{
+  "apiVersion": 1,
+  "mode": "demo",
+  "generatedAt": "2026-11-29T01:19:08.534Z",
+  "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
+  "section": "institutional-investors",
+  "label": "Institutional Investors",
+  "count": 7,
+  "items": [
+    {
+      "id": "s_5dbd32a8d22e9c",
+      "headline": "Abu Dhabi's Falcon Ridge Capital closes $750m second private credit fund",
+      "summary": "The ADGM-registered manager said the fund drew commitments from regional pension funds and family offices, and will lend to mid-sized companies across the GCC.",
+      "url": "https://example.com/gulf-wire/falcon-ridge-private-credit-fund-ii",
+      "source": "Demo Gulf Wire",
+      "sourceId": "demo-gulf-wire",
+      "publishedAt": "2026-11-28T16:19:08.000Z",
+      "updatedAt": "2026-11-28T20:19:08.534Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "private-credit",
+      "topicLabel": "Private credit",
+      "topics": [
+        "private-credit",
+        "institutional-investors",
+        "pension-funds"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": "https://example.com/images/falcon-ridge.jpg",
+      "imageCredit": null,
+      "sourceCount": 3,
+      "sources": [
+        {
+          "articleId": "a_f571fc8bf3c58049",
+          "source": "Demo Gulf Wire",
+          "sourceId": "demo-gulf-wire",
+          "title": "Abu Dhabi's Falcon Ridge Capital closes $750m second private credit fund",
+          "url": "https://example.com/gulf-wire/falcon-ridge-private-credit-fund-ii",
+          "publishedAt": "2026-11-28T16:19:08.000Z"
+        },
+        {
+          "articleId": "a_0767f4e44124c67e",
+          "source": "Demo Emirates Markets",
+          "sourceId": "demo-emirates-markets",
+          "title": "Falcon Ridge Capital raises $750 million for private credit strategy",
+          "url": "https://example.com/emirates-markets/falcon-ridge-750-million",
+          "publishedAt": "2026-11-28T18:19:08.000Z"
+        },
+        {
+          "articleId": "a_7ce855c52942d109",
+          "source": "Demo Private Capital Daily",
+          "sourceId": "demo-private-capital-daily",
+          "title": "Abu Dhabi manager Falcon Ridge wraps up $750m private credit fundraise",
+          "url": "https://example.com/private-capital-daily/falcon-ridge-wraps-up",
+          "publishedAt": "2026-11-28T20:19:08.534Z"
+        }
+      ],
+      "slug": "abu-dhabi-s-falcon-ridge-capital-closes-750m-second-private-credit-fund-f571",
+      "capitalTypes": [
+        {
+          "id": "private-credit",
+          "label": "Private Credit & Debt Funds"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        }
+      ],
+      "transactionType": {
+        "id": "fund-close",
+        "label": "Fund close"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_1ec502cf2475e3",
+      "headline": "Gulf sovereign investors join $1bn round for London AI infrastructure firm Northlight",
+      "summary": "Investors from Abu Dhabi and Riyadh took part alongside US pension funds, people familiar with the matter said.",
+      "url": "https://example.com/private-capital-daily/northlight-1bn-round",
+      "source": "Demo Private Capital Daily",
+      "sourceId": "demo-private-capital-daily",
+      "publishedAt": "2026-11-28T05:19:08.534Z",
+      "updatedAt": "2026-11-28T05:19:08.534Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "institutional-investors",
+      "topicLabel": "Sovereign and institutional investors",
+      "topics": [
+        "institutional-investors",
+        "sovereign-wealth",
+        "pension-funds"
+      ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_845e42dfd074172f",
+          "source": "Demo Private Capital Daily",
+          "sourceId": "demo-private-capital-daily",
+          "title": "Gulf sovereign investors join $1bn round for London AI infrastructure firm Northlight",
+          "url": "https://example.com/private-capital-daily/northlight-1bn-round",
+          "publishedAt": "2026-11-28T05:19:08.534Z"
+        }
+      ],
+      "slug": "gulf-sovereign-investors-join-1bn-round-for-london-ai-infrastructure-firm-845e",
+      "capitalTypes": [
+        {
+          "id": "sovereign-wealth",
+          "label": "Sovereign Wealth Funds"
+        }
+      ],
+      "assetClasses": [
+        {
+          "id": "data-centres",
+          "label": "Data Centres"
+        }
+      ],
+      "geography": [
+        {
+          "id": "uk",
+          "label": "United Kingdom"
+        },
+        {
+          "id": "gcc",
+          "label": "Other GCC"
+        }
+      ],
+      "transactionType": {
+        "id": "capital-raising",
+        "label": "Capital raising"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_a42cf20de9d2eb",
+      "headline": "Brindlecourt Infrastructure closes €1.2bn infrastructure fund for European data centres",
+      "summary": "The final close drew commitments from pension funds and insurers in Europe and Asia.",
+      "url": "https://example.com/property-sme-wire/brindlecourt-data-centre-fund",
+      "source": "Demo Property and SME Wire",
+      "sourceId": "demo-property-sme-wire",
+      "publishedAt": "2026-11-27T16:19:08.000Z",
+      "updatedAt": "2026-11-27T16:19:08.000Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "infrastructure",
+      "topicLabel": "Infrastructure",
+      "topics": [
+        "infrastructure",
+        "ai-technology",
+        "pension-funds"
+      ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_58ca14532f4deae7",
+          "source": "Demo Property and SME Wire",
+          "sourceId": "demo-property-sme-wire",
+          "title": "Brindlecourt Infrastructure closes €1.2bn infrastructure fund for European data centres",
+          "url": "https://example.com/property-sme-wire/brindlecourt-data-centre-fund",
+          "publishedAt": "2026-11-27T16:19:08.000Z"
+        }
+      ],
+      "slug": "brindlecourt-infrastructure-closes-1-2bn-infrastructure-fund-for-european-data-58ca",
+      "capitalTypes": [
+        {
+          "id": "pension-funds",
+          "label": "Pension Funds"
+        },
+        {
+          "id": "infrastructure-funds",
+          "label": "Infrastructure Funds"
+        }
+      ],
+      "assetClasses": [
+        {
+          "id": "data-centres",
+          "label": "Data Centres"
+        }
+      ],
+      "geography": [
+        {
+          "id": "europe",
+          "label": "Europe"
+        }
+      ],
+      "transactionType": {
+        "id": "fund-close",
+        "label": "Fund close"
+      },
+      "featured": true,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_20a6669eae460f",
+      "headline": "Sharjah family office launches $200m venture fund for climate start-ups",
+      "summary": "The fund will write cheques of $2 million to $10 million into seed and Series A companies.",
+      "url": "https://example.com/emirates-markets/sharjah-family-office-climate-fund",
+      "source": "Demo Emirates Markets",
+      "sourceId": "demo-emirates-markets",
+      "publishedAt": "2026-11-27T15:19:08.000Z",
+      "updatedAt": "2026-11-27T15:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "venture-capital",
+      "topicLabel": "Venture capital",
+      "topics": [
+        "venture-capital",
+        "institutional-investors",
+        "family-offices"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_6e87c828112f76ec",
+          "source": "Demo Emirates Markets",
+          "sourceId": "demo-emirates-markets",
+          "title": "Sharjah family office launches $200m venture fund for climate start-ups",
+          "url": "https://example.com/emirates-markets/sharjah-family-office-climate-fund",
+          "publishedAt": "2026-11-27T15:19:08.000Z"
+        }
+      ],
+      "slug": "sharjah-family-office-launches-200m-venture-fund-for-climate-start-ups-6e87",
+      "capitalTypes": [
+        {
+          "id": "family-offices",
+          "label": "Family Offices"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        }
+      ],
+      "transactionType": {
+        "id": "fund-launch",
+        "label": "Fund launch"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_89280b2a65569b",
+      "headline": "Abu Dhabi logistics group Harbourline agrees $1.2bn takeover of Omani port operator",
+      "summary": "The tender offer is backed by a consortium of regional institutional investors.",
+      "url": "https://example.com/emirates-markets/harbourline-takeover",
+      "source": "Demo Emirates Markets",
+      "sourceId": "demo-emirates-markets",
+      "publishedAt": "2026-11-27T00:19:08.000Z",
+      "updatedAt": "2026-11-27T00:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "mergers-acquisitions",
+      "topicLabel": "M&A",
+      "topics": [
+        "mergers-acquisitions",
+        "institutional-investors"
+      ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_a615b76c9f9d631c",
+          "source": "Demo Emirates Markets",
+          "sourceId": "demo-emirates-markets",
+          "title": "Abu Dhabi logistics group Harbourline agrees $1.2bn takeover of Omani port operator",
+          "url": "https://example.com/emirates-markets/harbourline-takeover",
+          "publishedAt": "2026-11-27T00:19:08.000Z"
+        }
+      ],
+      "slug": "abu-dhabi-logistics-group-harbourline-agrees-1-2bn-takeover-of-omani-port-a615",
+      "capitalTypes": [
+        {
+          "id": "developers-operators",
+          "label": "Developers & Owner-Operators"
+        }
+      ],
+      "assetClasses": [
+        {
+          "id": "industrial-logistics",
+          "label": "Industrial & Logistics"
+        }
+      ],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        },
+        {
+          "id": "gcc",
+          "label": "Other GCC"
+        }
+      ],
+      "transactionType": {
+        "id": "merger-acquisition",
+        "label": "Merger or corporate M&A"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_062e5f384d5c3e",
+      "headline": "DIFC fund managers pass 500 as hedge funds and family offices keep arriving",
+      "summary": "The financial centre said 38 hedge funds registered in the first half, with assets under management at resident firms up 21 per cent.",
+      "url": "https://example.com/gulf-wire/difc-fund-managers-500",
+      "source": "Demo Gulf Wire",
+      "sourceId": "demo-gulf-wire",
+      "publishedAt": "2026-11-26T21:19:08.000Z",
+      "updatedAt": "2026-11-26T21:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "hedge-funds-alternatives",
+      "topicLabel": "Hedge funds and alternatives",
+      "topics": [
+        "hedge-funds-alternatives",
+        "institutional-investors",
+        "family-offices"
+      ],
+      "pillar": "funds",
+      "pillarLabel": "Funds and Asset Management",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_8ed8f6435a1746d4",
+          "source": "Demo Gulf Wire",
+          "sourceId": "demo-gulf-wire",
+          "title": "DIFC fund managers pass 500 as hedge funds and family offices keep arriving",
+          "url": "https://example.com/gulf-wire/difc-fund-managers-500",
+          "publishedAt": "2026-11-26T21:19:08.000Z"
+        }
+      ],
+      "slug": "difc-fund-managers-pass-500-as-hedge-funds-and-family-offices-keep-arriving-8ed8",
+      "capitalTypes": [
+        {
+          "id": "family-offices",
+          "label": "Family Offices"
+        },
+        {
+          "id": "asset-managers",
+          "label": "Asset Managers"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        }
+      ],
+      "transactionType": null,
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_f6a599b474b486",
+      "headline": "Pension funds lift allocations to infrastructure debt",
+      "summary": "A survey of 140 institutional investors found most plan to raise private credit exposure over the next year.",
+      "url": "https://example.com/private-capital-daily/pensions-infrastructure-debt",
+      "source": "Demo Private Capital Daily",
+      "sourceId": "demo-private-capital-daily",
+      "publishedAt": "2026-11-26T01:19:08.534Z",
+      "updatedAt": "2026-11-26T01:19:08.534Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "institutional-investors",
+      "topicLabel": "Sovereign and institutional investors",
+      "topics": [
+        "institutional-investors",
+        "pension-funds",
+        "private-credit"
+      ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_abbfc331682f3f55",
+          "source": "Demo Private Capital Daily",
+          "sourceId": "demo-private-capital-daily",
+          "title": "Pension funds lift allocations to infrastructure debt",
+          "url": "https://example.com/private-capital-daily/pensions-infrastructure-debt",
+          "publishedAt": "2026-11-26T01:19:08.534Z"
+        }
+      ],
+      "slug": "pension-funds-lift-allocations-to-infrastructure-debt-abbf",
+      "capitalTypes": [
+        {
+          "id": "pension-funds",
+          "label": "Pension Funds"
+        },
+        {
+          "id": "private-credit",
+          "label": "Private Credit & Debt Funds"
+        }
+      ],
+      "assetClasses": [
+        {
+          "id": "infrastructure-energy",
+          "label": "Infrastructure & Energy"
+        }
+      ],
+      "geography": [
+        {
+          "id": "global",
+          "label": "Global"
+        }
+      ],
+      "transactionType": {
+        "id": "institutional-allocation",
+        "label": "Institutional allocation"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    }
+  ]
+}

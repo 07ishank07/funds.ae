@@ -65,6 +65,18 @@ export const NEWS_HOME_SECTION_LABELS = {
   'special-alternative-real-estate': 'Alternative Real Estate News (Special & Alternative)'
 };
 
+/** The six news pillars, in display order (Real Estate is the flagship and wins ties). taxonomy.json "pillars" maps
+ *  topics and page sections to them; a story's optional "pillar" field overrides the automatic choice. */
+export const NEWS_PILLARS = ['real-estate', 'funds', 'private-capital', 'business-funding', 'wealth', 'markets'];
+export const NEWS_PILLAR_LABELS = {
+  'real-estate': 'Real Estate and Property',
+  funds: 'Funds and Asset Management',
+  'private-capital': 'Private Capital and Investments',
+  'business-funding': 'Business Funding and Finance',
+  wealth: 'Wealth Management',
+  markets: 'Markets and Economy'
+};
+
 /** Text lengths [min, max] and list sizes. Summaries and excerpts stay <= 280 characters (CLAUDE.md legal rules). */
 export const NEWS_LIMITS = {
   headline: [12, 160],

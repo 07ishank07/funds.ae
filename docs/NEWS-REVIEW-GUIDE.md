@@ -189,6 +189,7 @@ Open the Studio (`https://fundsae.sanity.studio`, or the address in `studio/.env
    - **Headline:** 12-160 characters. Rewrite clickbait; keep it factual.
    - **Summary:** 20-280 characters, in our own words, using only facts in the headline and excerpt. Never paste more than a few words from the article. The publisher's excerpt can stand as the summary only while the source allows excerpts.
    - **Capital Types** (who provides the money) and **Asset Classes** (what is bought or built): choose every one that clearly applies, and none if you are unsure. A story whose Asset Class belongs to a home real estate box appears in that box and in its column on the Real Estate News page.
+   - **Pillar:** the one news pillar the story belongs to (Real Estate and Property, Funds and Asset Management, Private Capital and Investments, Business Funding and Finance, Wealth Management, Markets and Economy). Leave it empty to use the automatic choice from its topics and Asset Classes (Real Estate wins ties); set it only when the automatic choice is wrong. Changing it after approval needs approval again.
    - **Image:** leave it empty unless the source allows images, or you upload one and tick **I confirm we have the rights to use this image**.
 4. Press **Save changes** (bottom right) to keep your edits. Nothing goes on the site yet.
 5. Then choose an action from the same menu:

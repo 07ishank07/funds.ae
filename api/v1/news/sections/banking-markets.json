@@ -1,0 +1,63 @@
+{
+  "apiVersion": 1,
+  "mode": "demo",
+  "generatedAt": "2026-11-29T01:19:08.534Z",
+  "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
+  "section": "banking-markets",
+  "label": "Banking and Capital Markets",
+  "count": 1,
+  "items": [
+    {
+      "id": "s_06453dd1915e5e",
+      "headline": "Kestrel Credit Partners hires bank veteran to lead European direct lending",
+      "summary": "The private credit manager is expanding its mid-market lending team in Frankfurt and Paris.",
+      "url": "https://example.com/private-capital-daily/kestrel-direct-lending-hire",
+      "source": "Demo Private Capital Daily",
+      "sourceId": "demo-private-capital-daily",
+      "publishedAt": "2026-11-25T17:19:08.534Z",
+      "updatedAt": "2026-11-25T17:19:08.534Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "private-credit",
+      "topicLabel": "Private credit",
+      "topics": [
+        "private-credit",
+        "people",
+        "banks"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_10cc7d475fd91f3c",
+          "source": "Demo Private Capital Daily",
+          "sourceId": "demo-private-capital-daily",
+          "title": "Kestrel Credit Partners hires bank veteran to lead European direct lending",
+          "url": "https://example.com/private-capital-daily/kestrel-direct-lending-hire",
+          "publishedAt": "2026-11-25T17:19:08.534Z"
+        }
+      ],
+      "slug": "kestrel-credit-partners-hires-bank-veteran-to-lead-european-direct-lending-10cc",
+      "capitalTypes": [
+        {
+          "id": "private-credit",
+          "label": "Private Credit & Debt Funds"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "europe",
+          "label": "Europe"
+        }
+      ],
+      "transactionType": null,
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    }
+  ]
+}

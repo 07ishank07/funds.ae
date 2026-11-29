@@ -1,0 +1,198 @@
+{
+  "apiVersion": 1,
+  "mode": "demo",
+  "generatedAt": "2026-11-29T01:19:08.534Z",
+  "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
+  "section": "private-credit",
+  "label": "Private Credit",
+  "count": 3,
+  "items": [
+    {
+      "id": "s_5dbd32a8d22e9c",
+      "headline": "Abu Dhabi's Falcon Ridge Capital closes $750m second private credit fund",
+      "summary": "The ADGM-registered manager said the fund drew commitments from regional pension funds and family offices, and will lend to mid-sized companies across the GCC.",
+      "url": "https://example.com/gulf-wire/falcon-ridge-private-credit-fund-ii",
+      "source": "Demo Gulf Wire",
+      "sourceId": "demo-gulf-wire",
+      "publishedAt": "2026-11-28T16:19:08.000Z",
+      "updatedAt": "2026-11-28T20:19:08.534Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "private-credit",
+      "topicLabel": "Private credit",
+      "topics": [
+        "private-credit",
+        "institutional-investors",
+        "pension-funds"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": "https://example.com/images/falcon-ridge.jpg",
+      "imageCredit": null,
+      "sourceCount": 3,
+      "sources": [
+        {
+          "articleId": "a_f571fc8bf3c58049",
+          "source": "Demo Gulf Wire",
+          "sourceId": "demo-gulf-wire",
+          "title": "Abu Dhabi's Falcon Ridge Capital closes $750m second private credit fund",
+          "url": "https://example.com/gulf-wire/falcon-ridge-private-credit-fund-ii",
+          "publishedAt": "2026-11-28T16:19:08.000Z"
+        },
+        {
+          "articleId": "a_0767f4e44124c67e",
+          "source": "Demo Emirates Markets",
+          "sourceId": "demo-emirates-markets",
+          "title": "Falcon Ridge Capital raises $750 million for private credit strategy",
+          "url": "https://example.com/emirates-markets/falcon-ridge-750-million",
+          "publishedAt": "2026-11-28T18:19:08.000Z"
+        },
+        {
+          "articleId": "a_7ce855c52942d109",
+          "source": "Demo Private Capital Daily",
+          "sourceId": "demo-private-capital-daily",
+          "title": "Abu Dhabi manager Falcon Ridge wraps up $750m private credit fundraise",
+          "url": "https://example.com/private-capital-daily/falcon-ridge-wraps-up",
+          "publishedAt": "2026-11-28T20:19:08.534Z"
+        }
+      ],
+      "slug": "abu-dhabi-s-falcon-ridge-capital-closes-750m-second-private-credit-fund-f571",
+      "capitalTypes": [
+        {
+          "id": "private-credit",
+          "label": "Private Credit & Debt Funds"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        }
+      ],
+      "transactionType": {
+        "id": "fund-close",
+        "label": "Fund close"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_f6a599b474b486",
+      "headline": "Pension funds lift allocations to infrastructure debt",
+      "summary": "A survey of 140 institutional investors found most plan to raise private credit exposure over the next year.",
+      "url": "https://example.com/private-capital-daily/pensions-infrastructure-debt",
+      "source": "Demo Private Capital Daily",
+      "sourceId": "demo-private-capital-daily",
+      "publishedAt": "2026-11-26T01:19:08.534Z",
+      "updatedAt": "2026-11-26T01:19:08.534Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "institutional-investors",
+      "topicLabel": "Sovereign and institutional investors",
+      "topics": [
+        "institutional-investors",
+        "pension-funds",
+        "private-credit"
+      ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_abbfc331682f3f55",
+          "source": "Demo Private Capital Daily",
+          "sourceId": "demo-private-capital-daily",
+          "title": "Pension funds lift allocations to infrastructure debt",
+          "url": "https://example.com/private-capital-daily/pensions-infrastructure-debt",
+          "publishedAt": "2026-11-26T01:19:08.534Z"
+        }
+      ],
+      "slug": "pension-funds-lift-allocations-to-infrastructure-debt-abbf",
+      "capitalTypes": [
+        {
+          "id": "pension-funds",
+          "label": "Pension Funds"
+        },
+        {
+          "id": "private-credit",
+          "label": "Private Credit & Debt Funds"
+        }
+      ],
+      "assetClasses": [
+        {
+          "id": "infrastructure-energy",
+          "label": "Infrastructure & Energy"
+        }
+      ],
+      "geography": [
+        {
+          "id": "global",
+          "label": "Global"
+        }
+      ],
+      "transactionType": {
+        "id": "institutional-allocation",
+        "label": "Institutional allocation"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_06453dd1915e5e",
+      "headline": "Kestrel Credit Partners hires bank veteran to lead European direct lending",
+      "summary": "The private credit manager is expanding its mid-market lending team in Frankfurt and Paris.",
+      "url": "https://example.com/private-capital-daily/kestrel-direct-lending-hire",
+      "source": "Demo Private Capital Daily",
+      "sourceId": "demo-private-capital-daily",
+      "publishedAt": "2026-11-25T17:19:08.534Z",
+      "updatedAt": "2026-11-25T17:19:08.534Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "private-credit",
+      "topicLabel": "Private credit",
+      "topics": [
+        "private-credit",
+        "people",
+        "banks"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_10cc7d475fd91f3c",
+          "source": "Demo Private Capital Daily",
+          "sourceId": "demo-private-capital-daily",
+          "title": "Kestrel Credit Partners hires bank veteran to lead European direct lending",
+          "url": "https://example.com/private-capital-daily/kestrel-direct-lending-hire",
+          "publishedAt": "2026-11-25T17:19:08.534Z"
+        }
+      ],
+      "slug": "kestrel-credit-partners-hires-bank-veteran-to-lead-european-direct-lending-10cc",
+      "capitalTypes": [
+        {
+          "id": "private-credit",
+          "label": "Private Credit & Debt Funds"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "europe",
+          "label": "Europe"
+        }
+      ],
+      "transactionType": null,
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    }
+  ]
+}

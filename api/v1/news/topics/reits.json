@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-28T23:49:05.159Z",
+  "generatedAt": "2026-11-29T01:19:08.534Z",
   "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
   "topic": "reits",
   "label": "REITs",
@@ -14,8 +14,8 @@
       "url": "https://example.com/property-sme-wire/tidewell-reit-logistics",
       "source": "Demo Property and SME Wire",
       "sourceId": "demo-property-sme-wire",
-      "publishedAt": "2026-11-27T15:27:28.000Z",
-      "updatedAt": "2026-11-27T15:27:28.000Z",
+      "publishedAt": "2026-11-28T05:19:08.000Z",
+      "updatedAt": "2026-11-28T05:19:08.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -26,6 +26,8 @@
         "commercial-real-estate",
         "real-estate"
       ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
       "imageUrl": null,
       "imageCredit": null,
       "sourceCount": 1,
@@ -36,7 +38,7 @@
           "sourceId": "demo-property-sme-wire",
           "title": "Tidewell REIT raises AED 300m to buy logistics warehouses in Abu Dhabi",
           "url": "https://example.com/property-sme-wire/tidewell-reit-logistics",
-          "publishedAt": "2026-11-27T15:27:28.000Z"
+          "publishedAt": "2026-11-28T05:19:08.000Z"
         }
       ],
       "slug": "tidewell-reit-raises-aed-300m-to-buy-logistics-warehouses-in-abu-dhabi-28b8",
@@ -63,7 +65,7 @@
         "label": "Capital raising"
       },
       "featured": true,
-      "liveAt": "2026-11-28T11:27:28.782Z"
+      "liveAt": "2026-11-29T01:19:08.534Z"
     }
   ]
 }

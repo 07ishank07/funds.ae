@@ -10,6 +10,8 @@ import {
   NEWS_GEOGRAPHIES,
   NEWS_GEOGRAPHY_LABELS,
   NEWS_LIMITS,
+  NEWS_PILLAR_LABELS,
+  NEWS_PILLARS,
   NEWS_SLUG_PATTERN,
   NEWS_STATUS_LABELS,
   NEWS_STATUSES,
@@ -135,6 +137,16 @@ export const newsArticle = defineType({
         ),
     }),
     defineField({name: 'featured', title: 'Featured story', type: 'boolean', group: 'editorial', initialValue: false, description: 'Shown first on the Real Estate Capital News page.'}),
+    defineField({
+      name: 'pillar',
+      title: 'Pillar',
+      type: 'string',
+      group: 'editorial',
+      description:
+        'The one news pillar this story belongs to. Leave empty to use the automatic choice (from its topics and Asset Classes; Real Estate wins ties). Changing it after approval needs approval again.',
+      options: {list: NEWS_PILLARS.map((value) => ({value, title: NEWS_PILLAR_LABELS[value]})), layout: 'radio'},
+      validation: (rule) => rule.custom((value) => (!value || NEWS_PILLARS.includes(value) ? true : 'Choose one of the listed pillars.')),
+    }),
     defineField({
       name: 'image',
       title: 'Image (optional, rights-cleared only)',

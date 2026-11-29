@@ -297,7 +297,7 @@ export const DB_MODELS = {
       'sourcePublishedAt', 'dateEstimated', 'importedAt', 'lastSeenAt', 'excerpt', 'sourceImageUrl', 'topic', 'topics',
       'category', 'uaeScore', 'relevanceScore', 'isPressRelease', 'classification', 'priority', 'dedupeKey', 'otherSources',
       'headline', 'slug', 'summary', 'summarySource', 'capitalTypes', 'assetClasses', 'geography', 'transactionType',
-      'featured', 'image', 'duplicateOf', 'seo', 'editorNotes',
+      'featured', 'pillar', 'image', 'duplicateOf', 'seo', 'editorNotes',
       'status', 'approval', 'publishedAt', 'publishedById', 'firstPublishedAt', 'scheduledAt', 'rejectionReason',
       'statusChangedAt', 'statusChangedById'
     ],
@@ -380,7 +380,7 @@ export const DTO_FIELDS = {
   // publishedAt = the publisher's date (lists sort by it); liveAt = when an approver put it on the site.
   story: [
     'id', 'headline', 'summary', 'url', 'source', 'sourceId', 'publishedAt', 'updatedAt', 'category',
-    'categoryLabel', 'uiLabel', 'topic', 'topicLabel', 'topics', 'imageUrl', 'imageCredit', 'sourceCount', 'sources',
+    'categoryLabel', 'uiLabel', 'topic', 'topicLabel', 'topics', 'pillar', 'pillarLabel', 'imageUrl', 'imageCredit', 'sourceCount', 'sources',
     'slug', 'capitalTypes', 'assetClasses', 'geography', 'transactionType', 'featured', 'liveAt'
   ],
   storySource: ['articleId', 'source', 'sourceId', 'title', 'url', 'publishedAt'],

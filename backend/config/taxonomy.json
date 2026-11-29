@@ -566,6 +566,45 @@
         "vision 2030": 2,
         "economic diversification": 3
       }
+    },
+    {
+      "id": "wealth-management",
+      "label": "Wealth management",
+      "keywords": {
+        "wealth management": 3,
+        "wealth manager": 3,
+        "private bank": 3,
+        "private banking": 3,
+        "high-net-worth": 3,
+        "hnwi": 3,
+        "ultra-high-net-worth": 3,
+        "wealth preservation": 3,
+        "succession planning": 2,
+        "estate planning": 2,
+        "retirement planning": 2,
+        "wealth advisory": 3,
+        "wealth platform": 2
+      }
+    },
+    {
+      "id": "business-finance",
+      "label": "Business finance",
+      "keywords": {
+        "sme loan": 3,
+        "sme lending": 3,
+        "sme financing": 3,
+        "sme finance": 3,
+        "business loan": 3,
+        "trade finance": 3,
+        "project finance": 3,
+        "venture debt": 3,
+        "working capital": 2,
+        "invoice financing": 3,
+        "supply chain finance": 3,
+        "alternative lending": 3,
+        "credit guarantee": 2,
+        "export credit": 2
+      }
     }
   ],
   "_sectionsHelp": "Sections are areas of the page (the tile grids on the home page). Each gets api/v1/news/sections/<id>.json. A section either groups topics (\"topics\"), or, with \"homeSection\": true, takes the stories whose Asset Classes point at it (homeSection in news-taxonomy.json, set by editors). \"category\" (optional) limits a section to uae or world stories.",
@@ -610,6 +649,158 @@
       "label": "GCC Economy",
       "topics": [
         "gcc-economy"
+      ]
+    },
+    {
+      "id": "asset-managers",
+      "label": "Asset Managers and Funds",
+      "topics": [
+        "fundraising",
+        "hedge-funds-alternatives",
+        "secondaries",
+        "service-providers"
+      ]
+    },
+    {
+      "id": "institutional-investors",
+      "label": "Institutional Investors",
+      "topics": [
+        "institutional-investors",
+        "sovereign-wealth",
+        "pension-funds",
+        "endowments"
+      ]
+    },
+    {
+      "id": "private-equity-ma",
+      "label": "Private Equity and M&A",
+      "topics": [
+        "private-equity",
+        "mergers-acquisitions"
+      ]
+    },
+    {
+      "id": "venture-capital",
+      "label": "Venture Capital",
+      "topics": [
+        "venture-capital"
+      ]
+    },
+    {
+      "id": "private-credit",
+      "label": "Private Credit",
+      "topics": [
+        "private-credit"
+      ]
+    },
+    {
+      "id": "business-finance",
+      "label": "Business Finance",
+      "topics": [
+        "business-finance"
+      ]
+    },
+    {
+      "id": "wealth-family-offices",
+      "label": "Wealth and Family Offices",
+      "topics": [
+        "wealth-management",
+        "family-offices"
+      ]
+    },
+    {
+      "id": "banking-markets",
+      "label": "Banking and Capital Markets",
+      "topics": [
+        "banks",
+        "ipo-capital-markets",
+        "regulation"
+      ]
+    }
+  ],
+  "_pillarsHelp": "The six news pillars (src/news/rules.js NEWS_PILLARS, in that order). Each story gets one pillar: the editor's choice in Sanity; otherwise the first pillar whose sections take one of its Asset Classes (so Real Estate wins ties); otherwise the pillar listing its main topic, then its other topics. \"sections\" are the pillar's page columns and home tiles. A topic belongs to one pillar at most.",
+  "pillars": [
+    {
+      "id": "real-estate",
+      "topics": [
+        "real-estate",
+        "residential-real-estate",
+        "commercial-real-estate",
+        "reits",
+        "infrastructure"
+      ],
+      "sections": [
+        "residential-real-estate",
+        "commercial-real-estate",
+        "infrastructure",
+        "special-alternative-real-estate"
+      ]
+    },
+    {
+      "id": "funds",
+      "topics": [
+        "fundraising",
+        "hedge-funds-alternatives",
+        "secondaries",
+        "service-providers",
+        "institutional-investors",
+        "sovereign-wealth",
+        "pension-funds",
+        "endowments"
+      ],
+      "sections": [
+        "asset-managers",
+        "institutional-investors"
+      ]
+    },
+    {
+      "id": "private-capital",
+      "topics": [
+        "private-equity",
+        "venture-capital",
+        "private-credit",
+        "mergers-acquisitions",
+        "ai-technology"
+      ],
+      "sections": [
+        "private-equity-ma",
+        "venture-capital",
+        "private-credit"
+      ]
+    },
+    {
+      "id": "business-funding",
+      "topics": [
+        "grants-funding",
+        "business-finance"
+      ],
+      "sections": [
+        "grants-funding",
+        "business-finance"
+      ]
+    },
+    {
+      "id": "wealth",
+      "topics": [
+        "wealth-management",
+        "family-offices"
+      ],
+      "sections": [
+        "wealth-family-offices"
+      ]
+    },
+    {
+      "id": "markets",
+      "topics": [
+        "gcc-economy",
+        "banks",
+        "ipo-capital-markets",
+        "regulation",
+        "government"
+      ],
+      "sections": [
+        "gcc-economy",
+        "banking-markets"
       ]
     }
   ],

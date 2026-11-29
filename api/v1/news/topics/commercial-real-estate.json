@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-28T23:49:05.159Z",
+  "generatedAt": "2026-11-29T01:19:08.534Z",
   "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
   "topic": "commercial-real-estate",
   "label": "Commercial real estate",
@@ -14,8 +14,8 @@
       "url": "https://example.com/property-sme-wire/tidewell-reit-logistics",
       "source": "Demo Property and SME Wire",
       "sourceId": "demo-property-sme-wire",
-      "publishedAt": "2026-11-27T15:27:28.000Z",
-      "updatedAt": "2026-11-27T15:27:28.000Z",
+      "publishedAt": "2026-11-28T05:19:08.000Z",
+      "updatedAt": "2026-11-28T05:19:08.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -26,6 +26,8 @@
         "commercial-real-estate",
         "real-estate"
       ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
       "imageUrl": null,
       "imageCredit": null,
       "sourceCount": 1,
@@ -36,7 +38,7 @@
           "sourceId": "demo-property-sme-wire",
           "title": "Tidewell REIT raises AED 300m to buy logistics warehouses in Abu Dhabi",
           "url": "https://example.com/property-sme-wire/tidewell-reit-logistics",
-          "publishedAt": "2026-11-27T15:27:28.000Z"
+          "publishedAt": "2026-11-28T05:19:08.000Z"
         }
       ],
       "slug": "tidewell-reit-raises-aed-300m-to-buy-logistics-warehouses-in-abu-dhabi-28b8",
@@ -63,7 +65,7 @@
         "label": "Capital raising"
       },
       "featured": true,
-      "liveAt": "2026-11-28T11:27:28.782Z"
+      "liveAt": "2026-11-29T01:19:08.534Z"
     },
     {
       "id": "s_7f39d1f83e5cfa",
@@ -72,8 +74,8 @@
       "url": "https://example.com/gulf-wire/qirsh-series-b",
       "source": "Demo Gulf Wire",
       "sourceId": "demo-gulf-wire",
-      "publishedAt": "2026-11-27T05:27:28.000Z",
-      "updatedAt": "2026-11-27T15:27:28.000Z",
+      "publishedAt": "2026-11-27T19:19:08.000Z",
+      "updatedAt": "2026-11-28T05:19:08.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -84,6 +86,8 @@
         "ai-technology",
         "commercial-real-estate"
       ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
       "imageUrl": "https://example.com/images/qirsh.jpg",
       "imageCredit": null,
       "sourceCount": 3,
@@ -94,7 +98,7 @@
           "sourceId": "demo-gulf-wire",
           "title": "Dubai-based fintech Qirsh raises $45 million Series B led by Sandline Ventures",
           "url": "https://example.com/gulf-wire/qirsh-series-b",
-          "publishedAt": "2026-11-27T05:27:28.000Z"
+          "publishedAt": "2026-11-27T19:19:08.000Z"
         },
         {
           "articleId": "a_d0a9ae63a58b381b",
@@ -102,7 +106,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "Qirsh secures $45m in Series B round as Dubai payments start-up expands to Riyadh",
           "url": "https://example.com/emirates-markets/qirsh-45m-series-b-riyadh",
-          "publishedAt": "2026-11-27T09:27:28.000Z"
+          "publishedAt": "2026-11-27T23:19:08.000Z"
         },
         {
           "articleId": "a_e72c6985fb047deb",
@@ -110,7 +114,7 @@
           "sourceId": "demo-venture-ledger",
           "title": "Qirsh lands $45 million to take buy-now-pay-later across the Gulf",
           "url": "https://example.com/venture-ledger/qirsh-45-million",
-          "publishedAt": "2026-11-27T15:27:28.000Z"
+          "publishedAt": "2026-11-28T05:19:08.000Z"
         }
       ],
       "slug": "dubai-based-fintech-qirsh-raises-45-million-series-b-led-by-sandline-ventures-47f6",
@@ -127,7 +131,7 @@
         "label": "Capital raising"
       },
       "featured": false,
-      "liveAt": "2026-11-28T11:27:28.782Z"
+      "liveAt": "2026-11-29T01:19:08.534Z"
     }
   ]
 }

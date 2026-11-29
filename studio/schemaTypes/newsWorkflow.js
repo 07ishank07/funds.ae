@@ -51,7 +51,11 @@ export function approvalFingerprint(doc = {}) {
     duplicateOf: () => doc.duplicateOf?._ref || null,
     publishedAt: () => isoOrNull(doc.publishedAt),
   }
-  return Object.fromEntries(NEWS_APPROVAL_HASH_FIELDS.map((field) => [field, normalise[field]()]))
+  const print = Object.fromEntries(NEWS_APPROVAL_HASH_FIELDS.map((field) => [field, normalise[field]()]))
+  // Added only when set, after the original fields: stories approved before pillars existed keep their fingerprint.
+  const pillar = text(doc.pillar)
+  if (pillar) print.pillar = pillar
+  return print
 }
 
 export function approvalHash(doc) {

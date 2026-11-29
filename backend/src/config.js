@@ -7,7 +7,7 @@ import path from 'node:path';
 import { EMAIL_RE } from './validation/validate.js';
 import { AI_DEFAULTS, AI_EFFORTS } from './ai/enrich.js';
 import {
-  AI_SUMMARY_LICENSE_STATUSES, NEWS_GEOGRAPHIES, NEWS_HOME_SECTIONS, NEWS_LICENSE_STATUSES, NEWS_LIMITS, NEWS_SOURCE_FOCUSES, NEWS_SOURCE_REGIONS,
+  AI_SUMMARY_LICENSE_STATUSES, NEWS_GEOGRAPHIES, NEWS_HOME_SECTIONS, NEWS_LICENSE_STATUSES, NEWS_LIMITS, NEWS_PILLARS, NEWS_SOURCE_FOCUSES, NEWS_SOURCE_REGIONS,
   NEWS_SOURCE_TIERS, NEWS_SOURCE_TYPES, NEWS_TRANSACTION_TYPES
 } from './news/rules.js';
 import { ECONOMY_COUNTRIES } from './contracts/models.js';
@@ -198,7 +198,7 @@ export function validateSources(list, kind, { demo }) {
   return errors;
 }
 
-function validateTaxonomy(taxonomy) {
+export function validateTaxonomy(taxonomy) {
   const errors = [];
   if (!taxonomy.categories?.length || !taxonomy.topics?.length) {
     errors.push('taxonomy.json: needs "categories" and "topics".');
@@ -223,6 +223,23 @@ function validateTaxonomy(taxonomy) {
     }
     if (s.category && !categoryIds.has(s.category)) errors.push(`${where}: unknown category "${s.category}".`);
   });
+  // The six news pillars: in NEWS_PILLARS order, known topics and sections, each topic in one pillar at most.
+  const pillars = taxonomy.pillars || [];
+  if (pillars.map((p) => p.id).join() !== NEWS_PILLARS.join()) errors.push(`taxonomy.json "pillars": list ${NEWS_PILLARS.join(', ')} once each, in that order.`);
+  const owner = new Map();
+  for (const p of pillars) {
+    const where = `taxonomy.json pillar "${p.id}"`;
+    if (!Array.isArray(p.topics) || !Array.isArray(p.sections) || !p.sections.length) {
+      errors.push(`${where}: needs "topics" and at least one of "sections".`);
+      continue;
+    }
+    for (const t of p.topics) {
+      if (!topicIds.has(t)) errors.push(`${where}: unknown topic "${t}".`);
+      if (owner.has(t)) errors.push(`${where}: topic "${t}" is already in pillar "${owner.get(t)}".`);
+      owner.set(t, p.id);
+    }
+    for (const s of p.sections) if (!seen.has(s)) errors.push(`${where}: unknown section "${s}".`);
+  }
   return errors;
 }
 

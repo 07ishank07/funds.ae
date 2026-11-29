@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-28T23:49:05.159Z",
+  "generatedAt": "2026-11-29T01:19:08.534Z",
   "notice": "Funds.ae public data API.",
   "categories": [
     {
@@ -121,6 +121,18 @@
       "label": "Grants and funding"
     },
     {
+      "id": "gcc-economy",
+      "label": "GCC economy"
+    },
+    {
+      "id": "wealth-management",
+      "label": "Wealth management"
+    },
+    {
+      "id": "business-finance",
+      "label": "Business finance"
+    },
+    {
       "id": "general-investment",
       "label": "Investment"
     }
@@ -187,6 +199,149 @@
       ],
       "assetClasses": [],
       "category": "uae"
+    },
+    {
+      "id": "gcc-economy",
+      "label": "GCC Economy",
+      "topics": [
+        "gcc-economy"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "asset-managers",
+      "label": "Asset Managers and Funds",
+      "topics": [
+        "fundraising",
+        "hedge-funds-alternatives",
+        "secondaries",
+        "service-providers"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "institutional-investors",
+      "label": "Institutional Investors",
+      "topics": [
+        "institutional-investors",
+        "sovereign-wealth",
+        "pension-funds",
+        "endowments"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "private-equity-ma",
+      "label": "Private Equity and M&A",
+      "topics": [
+        "private-equity",
+        "mergers-acquisitions"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "venture-capital",
+      "label": "Venture Capital",
+      "topics": [
+        "venture-capital"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "private-credit",
+      "label": "Private Credit",
+      "topics": [
+        "private-credit"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "business-finance",
+      "label": "Business Finance",
+      "topics": [
+        "business-finance"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "wealth-family-offices",
+      "label": "Wealth and Family Offices",
+      "topics": [
+        "wealth-management",
+        "family-offices"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "banking-markets",
+      "label": "Banking and Capital Markets",
+      "topics": [
+        "banks",
+        "ipo-capital-markets",
+        "regulation"
+      ],
+      "assetClasses": [],
+      "category": null
+    }
+  ],
+  "pillars": [
+    {
+      "id": "real-estate",
+      "label": "Real Estate and Property",
+      "sections": [
+        "residential-real-estate",
+        "commercial-real-estate",
+        "infrastructure",
+        "special-alternative-real-estate"
+      ]
+    },
+    {
+      "id": "funds",
+      "label": "Funds and Asset Management",
+      "sections": [
+        "asset-managers",
+        "institutional-investors"
+      ]
+    },
+    {
+      "id": "private-capital",
+      "label": "Private Capital and Investments",
+      "sections": [
+        "private-equity-ma",
+        "venture-capital",
+        "private-credit"
+      ]
+    },
+    {
+      "id": "business-funding",
+      "label": "Business Funding and Finance",
+      "sections": [
+        "grants-funding",
+        "business-finance"
+      ]
+    },
+    {
+      "id": "wealth",
+      "label": "Wealth Management",
+      "sections": [
+        "wealth-family-offices"
+      ]
+    },
+    {
+      "id": "markets",
+      "label": "Markets and Economy",
+      "sections": [
+        "gcc-economy",
+        "banking-markets"
+      ]
     }
   ],
   "capitalTypes": [

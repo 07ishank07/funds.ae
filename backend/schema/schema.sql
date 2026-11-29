@@ -91,6 +91,7 @@ CREATE TABLE IF NOT EXISTS news_review_items (
     geography             TEXT[] NOT NULL DEFAULT '{}',
     transaction_type      TEXT,
     featured              BOOLEAN NOT NULL DEFAULT FALSE,
+    pillar                TEXT CHECK (pillar IS NULL OR pillar IN ('real-estate', 'funds', 'private-capital', 'business-funding', 'wealth', 'markets')),
     image                 JSONB,
     duplicate_of          JSONB,
     seo                   JSONB,

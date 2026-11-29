@@ -1,0 +1,386 @@
+{
+  "apiVersion": 1,
+  "mode": "demo",
+  "generatedAt": "2026-11-29T01:19:08.534Z",
+  "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
+  "section": "venture-capital",
+  "label": "Venture Capital",
+  "count": 7,
+  "items": [
+    {
+      "id": "s_0f1c5b82ce1c1e",
+      "headline": "Berlin climate start-up Voltwerk raises $60m Series B",
+      "summary": "The grid-storage company will use the funding to open factories in Poland and Spain.",
+      "url": "https://example.com/venture-ledger/voltwerk-series-b",
+      "source": "Demo Venture Ledger",
+      "sourceId": "demo-venture-ledger",
+      "publishedAt": "2026-11-27T23:19:08.000Z",
+      "updatedAt": "2026-11-27T23:19:08.000Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "venture-capital",
+      "topicLabel": "Venture capital",
+      "topics": [
+        "venture-capital"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": "https://example.com/images/voltwerk.jpg",
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_bc86c61f9f1706ee",
+          "source": "Demo Venture Ledger",
+          "sourceId": "demo-venture-ledger",
+          "title": "Berlin climate start-up Voltwerk raises $60m Series B",
+          "url": "https://example.com/venture-ledger/voltwerk-series-b",
+          "publishedAt": "2026-11-27T23:19:08.000Z"
+        }
+      ],
+      "slug": "berlin-climate-start-up-voltwerk-raises-60m-series-b-bc86",
+      "capitalTypes": [],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "europe",
+          "label": "Europe"
+        }
+      ],
+      "transactionType": {
+        "id": "capital-raising",
+        "label": "Capital raising"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_7f39d1f83e5cfa",
+      "headline": "Dubai-based fintech Qirsh raises $45 million Series B led by Sandline Ventures",
+      "summary": "The buy-now-pay-later provider will use the capital to expand into Saudi Arabia and hire 120 staff in its DIFC office.",
+      "url": "https://example.com/gulf-wire/qirsh-series-b",
+      "source": "Demo Gulf Wire",
+      "sourceId": "demo-gulf-wire",
+      "publishedAt": "2026-11-27T19:19:08.000Z",
+      "updatedAt": "2026-11-28T05:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "venture-capital",
+      "topicLabel": "Venture capital",
+      "topics": [
+        "venture-capital",
+        "ai-technology",
+        "commercial-real-estate"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": "https://example.com/images/qirsh.jpg",
+      "imageCredit": null,
+      "sourceCount": 3,
+      "sources": [
+        {
+          "articleId": "a_47f6735e591cea65",
+          "source": "Demo Gulf Wire",
+          "sourceId": "demo-gulf-wire",
+          "title": "Dubai-based fintech Qirsh raises $45 million Series B led by Sandline Ventures",
+          "url": "https://example.com/gulf-wire/qirsh-series-b",
+          "publishedAt": "2026-11-27T19:19:08.000Z"
+        },
+        {
+          "articleId": "a_d0a9ae63a58b381b",
+          "source": "Demo Emirates Markets",
+          "sourceId": "demo-emirates-markets",
+          "title": "Qirsh secures $45m in Series B round as Dubai payments start-up expands to Riyadh",
+          "url": "https://example.com/emirates-markets/qirsh-45m-series-b-riyadh",
+          "publishedAt": "2026-11-27T23:19:08.000Z"
+        },
+        {
+          "articleId": "a_e72c6985fb047deb",
+          "source": "Demo Venture Ledger",
+          "sourceId": "demo-venture-ledger",
+          "title": "Qirsh lands $45 million to take buy-now-pay-later across the Gulf",
+          "url": "https://example.com/venture-ledger/qirsh-45-million",
+          "publishedAt": "2026-11-28T05:19:08.000Z"
+        }
+      ],
+      "slug": "dubai-based-fintech-qirsh-raises-45-million-series-b-led-by-sandline-ventures-47f6",
+      "capitalTypes": [],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        }
+      ],
+      "transactionType": {
+        "id": "capital-raising",
+        "label": "Capital raising"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_20a6669eae460f",
+      "headline": "Sharjah family office launches $200m venture fund for climate start-ups",
+      "summary": "The fund will write cheques of $2 million to $10 million into seed and Series A companies.",
+      "url": "https://example.com/emirates-markets/sharjah-family-office-climate-fund",
+      "source": "Demo Emirates Markets",
+      "sourceId": "demo-emirates-markets",
+      "publishedAt": "2026-11-27T15:19:08.000Z",
+      "updatedAt": "2026-11-27T15:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "venture-capital",
+      "topicLabel": "Venture capital",
+      "topics": [
+        "venture-capital",
+        "institutional-investors",
+        "family-offices"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_6e87c828112f76ec",
+          "source": "Demo Emirates Markets",
+          "sourceId": "demo-emirates-markets",
+          "title": "Sharjah family office launches $200m venture fund for climate start-ups",
+          "url": "https://example.com/emirates-markets/sharjah-family-office-climate-fund",
+          "publishedAt": "2026-11-27T15:19:08.000Z"
+        }
+      ],
+      "slug": "sharjah-family-office-launches-200m-venture-fund-for-climate-start-ups-6e87",
+      "capitalTypes": [
+        {
+          "id": "family-offices",
+          "label": "Family Offices"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        }
+      ],
+      "transactionType": {
+        "id": "fund-launch",
+        "label": "Fund launch"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_ca2a801ab5ba25",
+      "headline": "Singapore's Lumen Health raises $30 million led by Tidewater Ventures",
+      "summary": "The digital clinic operator plans to enter Indonesia and Vietnam next year.",
+      "url": "https://example.com/venture-ledger/lumen-health-30m",
+      "source": "Demo Venture Ledger",
+      "sourceId": "demo-venture-ledger",
+      "publishedAt": "2026-11-26T19:19:08.000Z",
+      "updatedAt": "2026-11-26T19:19:08.000Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "venture-capital",
+      "topicLabel": "Venture capital",
+      "topics": [
+        "venture-capital"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": "https://example.com/images/lumen.png",
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_f91af6d016fe297c",
+          "source": "Demo Venture Ledger",
+          "sourceId": "demo-venture-ledger",
+          "title": "Singapore's Lumen Health raises $30 million led by Tidewater Ventures",
+          "url": "https://example.com/venture-ledger/lumen-health-30m",
+          "publishedAt": "2026-11-26T19:19:08.000Z"
+        }
+      ],
+      "slug": "singapore-s-lumen-health-raises-30-million-led-by-tidewater-ventures-f91a",
+      "capitalTypes": [],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "asia-pacific",
+          "label": "Asia-Pacific"
+        }
+      ],
+      "transactionType": {
+        "id": "capital-raising",
+        "label": "Capital raising"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_b5381e51ce15cb",
+      "headline": "Abu Dhabi innovation fund awards startup grants to 40 climate-tech founders",
+      "summary": "Each founder receives a grant and access to pilot sites operated by local utilities.",
+      "url": "https://example.com/property-sme-wire/abu-dhabi-innovation-fund-grants",
+      "source": "Demo Property and SME Wire",
+      "sourceId": "demo-property-sme-wire",
+      "publishedAt": "2026-11-26T00:19:08.000Z",
+      "updatedAt": "2026-11-26T00:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "grants-funding",
+      "topicLabel": "Grants and funding",
+      "topics": [
+        "grants-funding",
+        "venture-capital",
+        "energy"
+      ],
+      "pillar": "business-funding",
+      "pillarLabel": "Business Funding and Finance",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_9e5455e0d359fef7",
+          "source": "Demo Property and SME Wire",
+          "sourceId": "demo-property-sme-wire",
+          "title": "Abu Dhabi innovation fund awards startup grants to 40 climate-tech founders",
+          "url": "https://example.com/property-sme-wire/abu-dhabi-innovation-fund-grants",
+          "publishedAt": "2026-11-26T00:19:08.000Z"
+        }
+      ],
+      "slug": "abu-dhabi-innovation-fund-awards-startup-grants-to-40-climate-tech-founders-9e54",
+      "capitalTypes": [
+        {
+          "id": "government",
+          "label": "Government"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        }
+      ],
+      "transactionType": null,
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_3569b3929adea8",
+      "headline": "VC funding to MENA start-ups rose 18% in the third quarter",
+      "summary": "Fintech and logistics companies took the largest share of capital, a data provider said.",
+      "url": "https://example.com/venture-ledger/mena-vc-q3",
+      "source": "Demo Venture Ledger",
+      "sourceId": "demo-venture-ledger",
+      "publishedAt": "2026-11-25T20:19:08.000Z",
+      "updatedAt": "2026-11-25T20:19:08.000Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "venture-capital",
+      "topicLabel": "Venture capital",
+      "topics": [
+        "venture-capital",
+        "ai-technology"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_eebd3c65455ed78a",
+          "source": "Demo Venture Ledger",
+          "sourceId": "demo-venture-ledger",
+          "title": "VC funding to MENA start-ups rose 18% in the third quarter",
+          "url": "https://example.com/venture-ledger/mena-vc-q3",
+          "publishedAt": "2026-11-25T20:19:08.000Z"
+        }
+      ],
+      "slug": "vc-funding-to-mena-start-ups-rose-18-in-the-third-quarter-eebd",
+      "capitalTypes": [],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "mena",
+          "label": "Middle East and Africa"
+        }
+      ],
+      "transactionType": null,
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_c8d19186907ab1",
+      "headline": "London property fund Wexmoor raises £400m for student housing",
+      "summary": "The real estate fund will target purpose-built student accommodation in university cities.",
+      "url": "https://example.com/property-sme-wire/wexmoor-student-housing",
+      "source": "Demo Property and SME Wire",
+      "sourceId": "demo-property-sme-wire",
+      "publishedAt": "2026-11-24T19:19:08.000Z",
+      "updatedAt": "2026-11-24T19:19:08.000Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "real-estate",
+      "topicLabel": "Real estate",
+      "topics": [
+        "real-estate",
+        "residential-real-estate",
+        "venture-capital"
+      ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_1cf9b64666a0727d",
+          "source": "Demo Property and SME Wire",
+          "sourceId": "demo-property-sme-wire",
+          "title": "London property fund Wexmoor raises £400m for student housing",
+          "url": "https://example.com/property-sme-wire/wexmoor-student-housing",
+          "publishedAt": "2026-11-24T19:19:08.000Z"
+        }
+      ],
+      "slug": "london-property-fund-wexmoor-raises-400m-for-student-housing-1cf9",
+      "capitalTypes": [
+        {
+          "id": "asset-managers",
+          "label": "Asset Managers"
+        }
+      ],
+      "assetClasses": [
+        {
+          "id": "student-accommodation",
+          "label": "Student Accommodation"
+        }
+      ],
+      "geography": [
+        {
+          "id": "uk",
+          "label": "United Kingdom"
+        }
+      ],
+      "transactionType": {
+        "id": "capital-raising",
+        "label": "Capital raising"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    }
+  ]
+}

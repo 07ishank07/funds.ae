@@ -1,0 +1,240 @@
+{
+  "apiVersion": 1,
+  "mode": "demo",
+  "generatedAt": "2026-11-29T01:19:08.534Z",
+  "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
+  "section": "private-equity-ma",
+  "label": "Private Equity and M&A",
+  "count": 4,
+  "items": [
+    {
+      "id": "s_576aaea4077729",
+      "headline": "Harbourview Partners closes €4.2bn buyout fund above target",
+      "summary": "The London-based private equity firm said its seventh flagship fund hit its hard cap after nine months in market.",
+      "url": "https://example.com/private-capital-daily/harbourview-fund-vii",
+      "source": "Demo Private Capital Daily",
+      "sourceId": "demo-private-capital-daily",
+      "publishedAt": "2026-11-27T19:19:08.534Z",
+      "updatedAt": "2026-11-27T19:19:08.534Z",
+      "category": "world",
+      "categoryLabel": "Rest of the World",
+      "uiLabel": "Global News",
+      "topic": "private-equity",
+      "topicLabel": "Private equity",
+      "topics": [
+        "private-equity",
+        "fundraising",
+        "people"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": "https://example.com/images/harbourview.jpg",
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_a53bf2c46f8c3e01",
+          "source": "Demo Private Capital Daily",
+          "sourceId": "demo-private-capital-daily",
+          "title": "Harbourview Partners closes €4.2bn buyout fund above target",
+          "url": "https://example.com/private-capital-daily/harbourview-fund-vii",
+          "publishedAt": "2026-11-27T19:19:08.534Z"
+        }
+      ],
+      "slug": "harbourview-partners-closes-4-2bn-buyout-fund-above-target-a53b",
+      "capitalTypes": [
+        {
+          "id": "private-equity",
+          "label": "Private Equity"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "europe",
+          "label": "Europe"
+        }
+      ],
+      "transactionType": {
+        "id": "fund-close",
+        "label": "Fund close"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_89280b2a65569b",
+      "headline": "Abu Dhabi logistics group Harbourline agrees $1.2bn takeover of Omani port operator",
+      "summary": "The tender offer is backed by a consortium of regional institutional investors.",
+      "url": "https://example.com/emirates-markets/harbourline-takeover",
+      "source": "Demo Emirates Markets",
+      "sourceId": "demo-emirates-markets",
+      "publishedAt": "2026-11-27T00:19:08.000Z",
+      "updatedAt": "2026-11-27T00:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "mergers-acquisitions",
+      "topicLabel": "M&A",
+      "topics": [
+        "mergers-acquisitions",
+        "institutional-investors"
+      ],
+      "pillar": "real-estate",
+      "pillarLabel": "Real Estate and Property",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_a615b76c9f9d631c",
+          "source": "Demo Emirates Markets",
+          "sourceId": "demo-emirates-markets",
+          "title": "Abu Dhabi logistics group Harbourline agrees $1.2bn takeover of Omani port operator",
+          "url": "https://example.com/emirates-markets/harbourline-takeover",
+          "publishedAt": "2026-11-27T00:19:08.000Z"
+        }
+      ],
+      "slug": "abu-dhabi-logistics-group-harbourline-agrees-1-2bn-takeover-of-omani-port-a615",
+      "capitalTypes": [
+        {
+          "id": "developers-operators",
+          "label": "Developers & Owner-Operators"
+        }
+      ],
+      "assetClasses": [
+        {
+          "id": "industrial-logistics",
+          "label": "Industrial & Logistics"
+        }
+      ],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        },
+        {
+          "id": "gcc",
+          "label": "Other GCC"
+        }
+      ],
+      "transactionType": {
+        "id": "merger-acquisition",
+        "label": "Merger or corporate M&A"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_d5c44978d20304",
+      "headline": "Abu Dhabi's Sandstone Holdings takes majority stake in Egyptian dairy group",
+      "summary": "The acquisition values the Cairo-based company at about $310 million, according to people familiar with the deal.",
+      "url": "https://example.com/gulf-wire/sandstone-majority-stake-dairy",
+      "source": "Demo Gulf Wire",
+      "sourceId": "demo-gulf-wire",
+      "publishedAt": "2026-11-25T23:19:08.000Z",
+      "updatedAt": "2026-11-25T23:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "mergers-acquisitions",
+      "topicLabel": "M&A",
+      "topics": [
+        "mergers-acquisitions"
+      ],
+      "pillar": "private-capital",
+      "pillarLabel": "Private Capital and Investments",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_47d29ce7539f1e7f",
+          "source": "Demo Gulf Wire",
+          "sourceId": "demo-gulf-wire",
+          "title": "Abu Dhabi's Sandstone Holdings takes majority stake in Egyptian dairy group",
+          "url": "https://example.com/gulf-wire/sandstone-majority-stake-dairy",
+          "publishedAt": "2026-11-25T23:19:08.000Z"
+        }
+      ],
+      "slug": "abu-dhabi-s-sandstone-holdings-takes-majority-stake-in-egyptian-dairy-group-47d2",
+      "capitalTypes": [],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        },
+        {
+          "id": "mena",
+          "label": "Middle East and Africa"
+        }
+      ],
+      "transactionType": {
+        "id": "acquisition",
+        "label": "Acquisition"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    },
+    {
+      "id": "s_5a385db0c12008",
+      "headline": "ADGM-registered Crescent Peak announces first close of GCC secondaries fund",
+      "summary": "The vehicle will buy LP stakes and back GP-led continuation vehicles in the region.",
+      "url": "https://example.com/emirates-markets/crescent-peak-secondaries-first-close",
+      "source": "Demo Emirates Markets",
+      "sourceId": "demo-emirates-markets",
+      "publishedAt": "2026-11-24T22:19:08.000Z",
+      "updatedAt": "2026-11-24T22:19:08.000Z",
+      "category": "uae",
+      "categoryLabel": "UAE",
+      "uiLabel": "UAE News",
+      "topic": "secondaries",
+      "topicLabel": "Secondaries",
+      "topics": [
+        "secondaries",
+        "fundraising",
+        "private-equity"
+      ],
+      "pillar": "funds",
+      "pillarLabel": "Funds and Asset Management",
+      "imageUrl": null,
+      "imageCredit": null,
+      "sourceCount": 1,
+      "sources": [
+        {
+          "articleId": "a_fed27b364d038ad9",
+          "source": "Demo Emirates Markets",
+          "sourceId": "demo-emirates-markets",
+          "title": "ADGM-registered Crescent Peak announces first close of GCC secondaries fund",
+          "url": "https://example.com/emirates-markets/crescent-peak-secondaries-first-close",
+          "publishedAt": "2026-11-24T22:19:08.000Z"
+        }
+      ],
+      "slug": "adgm-registered-crescent-peak-announces-first-close-of-gcc-secondaries-fund-fed2",
+      "capitalTypes": [
+        {
+          "id": "private-equity",
+          "label": "Private Equity"
+        }
+      ],
+      "assetClasses": [],
+      "geography": [
+        {
+          "id": "uae",
+          "label": "UAE"
+        },
+        {
+          "id": "gcc",
+          "label": "Other GCC"
+        }
+      ],
+      "transactionType": {
+        "id": "fund-close",
+        "label": "Fund close"
+      },
+      "featured": false,
+      "liveAt": "2026-11-29T01:19:08.534Z"
+    }
+  ]
+}

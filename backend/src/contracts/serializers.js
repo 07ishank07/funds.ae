@@ -6,7 +6,7 @@
 // values are null, never "".
 
 import { ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, BANNER_TARGETS } from './models.js';
-import {
+import { NEWS_PILLAR_LABELS,
   NEWS_GEOGRAPHIES, NEWS_GEOGRAPHY_LABELS, NEWS_TRANSACTION_LABELS, NEWS_TRANSACTION_TYPES, PUBLISHABLE_LICENSE_STATUSES
 } from '../news/rules.js';
 import { entriesFor } from '../news/reviewDocs.js';
@@ -47,7 +47,7 @@ export function storyCategory(doc) {
  *          licenseOf:(sourceId:string)=>string|undefined, index:ReturnType<import('../news/reviewDocs.js').buildTaxonomyIndex>,
  *          imageOf:(doc:object)=>string|null}} ctx
  */
-export function toStoryDto(doc, { topicLabels, categories, allowsImages, licenseOf, index, imageOf }) {
+export function toStoryDto(doc, { topicLabels, categories, allowsImages, licenseOf, index, imageOf, pillarOf }) {
   if (!doc?.storyId || !doc.originalUrl || !doc.sourceName) return null;
   const approvedAt = doc.approval?.approvedAt ? new Date(doc.approval.approvedAt).getTime() : 0;
   const lead = {
@@ -69,6 +69,8 @@ export function toStoryDto(doc, { topicLabels, categories, allowsImages, license
   const topic = doc.topic || 'general-investment';
   const tag = (e) => ({ id: e.id, label: e.name });
   const editorImage = doc.image?.rightsConfirmed === true ? imageOf(doc) : null;
+  const assetTags = entriesFor(index.asset, doc.assetClasses).map(tag);
+  const pillar = pillarOf ? pillarOf({ pillar: doc.pillar, topic, topics: doc.topics || [], assetClasses: assetTags.map((a) => a.id) }) : null;
   return {
     id: doc.storyId,
     headline: String(doc.headline).trim(),
@@ -84,6 +86,8 @@ export function toStoryDto(doc, { topicLabels, categories, allowsImages, license
     topic,
     topicLabel: topicLabels[topic] || topic,
     topics: doc.topics || [],
+    pillar: pillar || null,
+    pillarLabel: pillar ? NEWS_PILLAR_LABELS[pillar] || null : null,
     // Publisher images are hot-linked only while the source allows it (checked at publish time).
     imageUrl: editorImage || (allowsImages(doc.sourceId) ? nullable(doc.sourceImageUrl) : null),
     imageCredit: editorImage ? nullable(doc.image.credit) : null,
@@ -91,7 +95,7 @@ export function toStoryDto(doc, { topicLabels, categories, allowsImages, license
     sources,
     slug: nullable(doc.slug?.current),
     capitalTypes: entriesFor(index.capital, doc.capitalTypes).map(tag),
-    assetClasses: entriesFor(index.asset, doc.assetClasses).map(tag),
+    assetClasses: assetTags,
     geography: (doc.geography || []).filter((g) => NEWS_GEOGRAPHIES.includes(g)).map((id) => ({ id, label: NEWS_GEOGRAPHY_LABELS[id] })),
     transactionType: NEWS_TRANSACTION_TYPES.includes(doc.transactionType)
       ? { id: doc.transactionType, label: NEWS_TRANSACTION_LABELS[doc.transactionType] }
