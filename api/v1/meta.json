@@ -1,9 +1,9 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-29T04:29:58.241Z",
+  "generatedAt": "2026-11-29T04:30:50.178Z",
   "notice": "Funds.ae public data API.",
-  "buildId": "20261129042958241",
+  "buildId": "20261129043050178",
   "counts": {
     "stories": 22,
     "uae": 13,
