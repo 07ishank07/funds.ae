@@ -207,9 +207,9 @@ test('home page: the Gulf Economy box sits directly above Spotlight and is fille
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
   assert.ok(home.includes("economyBox.setAttribute('aria-labelledby', 'gulf-economy-title');"), 'home builds the Gulf Economy box');
   assert.ok(home.includes('careersColumn.insertBefore(economyBox, platinumSection);'), 'Gulf Economy goes right before Spotlight');
-  // No empty band above Top Tweets or the funding tiles: a taller column 3 gives its extra height to the last row (row 3).
-  assert.ok(home.includes('main.wrap { grid-template-rows: auto auto 1fr !important; }') &&
-    home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 3; align-self: start;'), 'funding tiles sit right under Top Tweets, across columns 1 and 2');
+  // No empty band above the funding tiles: a taller column 3 gives its extra height to row 2, not row 1.
+  assert.ok(home.includes('main.wrap { grid-template-rows: auto 1fr !important; }') &&
+    home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 2; align-self: start;'), 'funding tiles sit right under columns 1 and 2');
   // View All under the funding tiles opens the Grants & Funding page.
   assert.ok(home.includes("fundViewAll.href = 'GrantsFunding.dc.html';") && home.includes("fundViewAll.textContent = 'View All';") &&
     home.includes('fundZone.appendChild(fundViewAll);'), 'funding tiles have a View All link to Grants & Funding');
@@ -228,10 +228,9 @@ test('home page: the Gulf Economy box sits directly above Spotlight and is fille
   const topJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const topFn = topJs.slice(topJs.indexOf('function renderTopUae('), topJs.indexOf('function renderNews('));
   assert.ok(topFn.includes('regionOf(s) === region') && topFn.includes('s.featured') && topFn.includes("region === 'News' && siteSettings.topUaeStoryId") && !/innerHTML/.test(topFn), 'connector picks each tab\'s featured (else newest) story, the UAE pin first, with textContent');
-  // Top Tweets spans columns 1 and 2 under the news and Thought Leaders, above Business Grants & Funding Resources.
-  assert.ok(home.includes("const newsForTweets = document.querySelector('main.wrap > .news');") && home.includes('newsForTweets.after(tweetsBox);') &&
-    home.includes('main.wrap > .fx-tweets { grid-column: 1 / 3; grid-row: 2; align-self: start; }') &&
-    home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 3;') && home.includes('main.wrap > :last-child:not(.fx-fundzone) { grid-column: 3; grid-row: 1 / span 3; }'), 'Top Tweets across columns 1 and 2');
+  // Top Tweets sits directly under the Finance Careers banner, across columns 1 and 2.
+  assert.ok(home.includes("const careersForTweets = document.querySelector('main.wrap > .fx-fundzone > .fx-careers-banner');") && home.includes('careersForTweets.after(tweetsBox);') &&
+    !home.includes('newsForTweets') && home.includes('main.wrap > :last-child:not(.fx-fundzone) { grid-column: 3; grid-row: 1 / span 2; }'), 'Top Tweets under the Finance Careers banner');
   assert.ok(home.includes('.fx-tweets > div { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));') && home.includes('.fx-tweets > div > a:nth-child(n+7) { display: none !important; }'), 'six tweet cards across');
   // UAE Thought Leaders and Influencers shows seven people.
   assert.ok(home.includes('.fx-voices > a:nth-child(n+8) { display: none !important; }'), 'seven Thought Leaders show');
@@ -464,7 +463,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.equal(pageTypes.length, 12, 'twelve types on the Grants & Funding page');
   assert.deepEqual(homeTypes, pageTypes, 'home funding tiles match the Grants & Funding page types and counts');
   assert.ok(home.includes("tile.href = 'GrantsFunding.dc.html?category=' + id;") && !home.includes('otherFundingBox') && !home.includes("'Startup Visa Guide'"), 'tiles link to the filtered page; old links gone');
-  assert.ok(home.includes('news.after(fundZone);') && home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 3;') && home.includes('.fx-fundtypes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));'), 'the funding tiles span columns 1 and 2, four across');
+  assert.ok(home.includes('news.after(fundZone);') && home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 2;') && home.includes('.fx-fundtypes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));'), 'the funding tiles span columns 1 and 2, four across');
   assert.ok(readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8').includes("['Funding Opportunities', 'GrantsFunding.dc.html']"), 'mobile menu links to Funding Opportunities');
   for (const tpl of ['story.html', 'job.html']) {
     assert.ok(readFileSync(path.join(backend, 'templates', tpl), 'utf8').includes('<a href="../GrantsFunding.dc.html">Funding Opportunities</a>'), `${tpl} header links to Funding Opportunities`);
