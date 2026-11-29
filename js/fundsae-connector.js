@@ -27,9 +27,10 @@
   var ROLES_DEMO_TOTAL = 120; // Careers page, demo mode: live roles are topped up with dummy roles to this many (6 pages of PER_PAGE = 20 in Careers.dc.html)
   var TILES_SHOWN = 9; // Residential, Commercial and Alternative Real Estate boxes (three rows of three)
   // The six news pillars (backend/config/taxonomy.json "pillars"): short labels for the headline chips and source lines,
-  // and the page sections behind each tab of the home "Across the Pillars" box (Real Estate has its own three boxes).
-  var PILLAR_ORDER = ['real-estate', 'funds', 'private-capital', 'business-funding', 'wealth', 'markets'];
-  var PILLAR_SHORT = { 'real-estate': 'Real Estate', funds: 'Funds', 'private-capital': 'Private Capital', 'business-funding': 'Business Funding', wealth: 'Wealth', markets: 'Markets' };
+  // and the page sections behind each tab of the home "Beyond Real Estate" box (Real Estate has its own three boxes).
+  // Chips run Real Estate first, then as the home "Beyond Real Estate" tabs: Private Capital, Funds, Markets, Wealth, SME Funding.
+  var PILLAR_ORDER = ['real-estate', 'private-capital', 'funds', 'markets', 'wealth', 'business-funding'];
+  var PILLAR_SHORT = { 'real-estate': 'Real Estate', funds: 'Funds', 'private-capital': 'Private Capital', 'business-funding': 'SME Funding', wealth: 'Wealth', markets: 'Markets' };
   var PILLAR_SECTIONS = {
     funds: ['asset-managers', 'institutional-investors'],
     'private-capital': ['private-equity-ma', 'venture-capital', 'private-credit'],
@@ -498,7 +499,7 @@
   }
 
   /**
-   * Home "Across the Pillars" (slot "pillar-tiles"): each tab's tiles from its pillar's sections, newest first, only
+   * Home "Beyond Real Estate" (slot "pillar-tiles"): each tab's tiles from its pillar's sections, newest first, only
    * stories whose pillar is that tab's. Live mode hides an empty tab (and the box when all are empty) and opens the
    * first tab that has stories.
    */
@@ -1839,7 +1840,7 @@
         guard('Real estate news column', Promise.all(sections.map(function (id) { return load('news/sections/' + id + '.json', 'news'); }))
           .then(function (docs) { renderNewsColumn(box, docs); }));
       });
-      if (hasSlot('pillar-tiles')) slots('pillar-tiles').forEach(function (box) { guard('Across the Pillars', renderPillarTiles(box)); });
+      if (hasSlot('pillar-tiles')) slots('pillar-tiles').forEach(function (box) { guard('Beyond Real Estate', renderPillarTiles(box)); });
       if (hasSlot('gcc-economy')) guard('GCC economy news', load('news/sections/gcc-economy.json', 'news').then(renderGccEconomy));
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));

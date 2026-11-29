@@ -334,23 +334,25 @@ test('the website scripts and pages agree on data slots', () => {
 const PILLAR_PAGES = { 'FundsNews.dc.html': 'funds', 'PrivateCapitalNews.dc.html': 'private-capital', 'WealthNews.dc.html': 'wealth', 'MarketsNews.dc.html': 'markets' };
 const NO_BANNER_PAGES = ['Careers.dc.html', 'Events.dc.html', 'GrantsFunding.dc.html', 'PartnerWithUs.dc.html', 'PodcastEpisode.dc.html', 'RealEstateNews.dc.html', 'Videos.dc.html', ...Object.keys(PILLAR_PAGES)];
 
-test('home: nine-tile Real Estate boxes, Across the Pillars, pillar chips and labels on the headlines', () => {
+test('home: nine-tile Real Estate boxes, Beyond Real Estate, pillar chips and labels on the headlines', () => {
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
   const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
   // Real Estate boxes: nine tiles each, built-in and live.
   assert.ok(js.includes('var TILES_SHOWN = 9;') && home.includes('.news > section[aria-label="Residential Estate News"] > article:nth-child(n+10)'), 'nine tiles per Real Estate box');
-  // Across the Pillars: a tab per other pillar, six demo tiles each, after the Real Estate boxes, slot "pillar-tiles".
-  assert.ok(home.includes("pillarsTitle.textContent = 'Across the Pillars';") && home.includes("tag(document.querySelector('.fx-pillars'), 'pillar-tiles');"), 'box and slot');
+  // Beyond Real Estate: a tab per other pillar (most active first), six demo tiles each, after the Real Estate boxes, slot "pillar-tiles".
+  assert.ok(home.includes("pillarsTitle.textContent = 'Beyond Real Estate';") && !home.includes('Across the Pillars') && home.includes("tag(document.querySelector('.fx-pillars'), 'pillar-tiles');"), 'box and slot');
   const tabs = [...home.matchAll(/^ {10}\['([a-z-]+)', '([^']+)', '([A-Za-z]+\.dc\.html(?:#[a-z-]+)?)', \[/gm)].map((m) => [m[1], m[3]]);
-  assert.deepEqual(tabs, [['funds', 'FundsNews.dc.html'], ['private-capital', 'PrivateCapitalNews.dc.html'], ['business-funding', 'GrantsFunding.dc.html#funding-news'], ['wealth', 'WealthNews.dc.html'], ['markets', 'MarketsNews.dc.html']], 'one tab per other pillar, each with its page');
+  assert.deepEqual(tabs, [['private-capital', 'PrivateCapitalNews.dc.html'], ['funds', 'FundsNews.dc.html'], ['markets', 'MarketsNews.dc.html'], ['wealth', 'WealthNews.dc.html'], ['business-funding', 'GrantsFunding.dc.html#funding-news']], 'one tab per other pillar, most active first, each with its page');
+  assert.deepEqual([...home.matchAll(/^ {10}\['[a-z-]+', '([^']+)', '[A-Za-z]+\.dc\.html/gm)].map((m) => m[1]), ['Private Capital', 'Funds', 'Markets', 'Wealth', 'SME Funding'], 'tab names');
+  assert.ok(js.includes("var PILLAR_ORDER = ['real-estate', 'private-capital', 'funds', 'markets', 'wealth', 'business-funding'];") && js.includes("'business-funding': 'SME Funding'"), 'chips use the same names and order');
   assert.ok(home.indexOf("const RE_PHOTOS = {") > home.indexOf("newsForPillars.appendChild(pillarsBox);"), 'built after the Real Estate boxes');
   // The connector's pillar sections equal taxonomy.json's (Real Estate has its own boxes).
   for (const p of taxonomy.pillars.filter((x) => x.id !== 'real-estate')) {
     const key = p.id.includes('-') ? `'${p.id}'` : p.id;
     assert.ok(js.includes(`${key}: [${p.sections.map((s) => `'${s}'`).join(', ')}]`), `connector sections for ${p.id}`);
   }
-  assert.ok(js.includes("if (hasSlot('pillar-tiles')) slots('pillar-tiles').forEach(function (box) { guard('Across the Pillars', renderPillarTiles(box)); });") &&
+  assert.ok(js.includes("if (hasSlot('pillar-tiles')) slots('pillar-tiles').forEach(function (box) { guard('Beyond Real Estate', renderPillarTiles(box)); });") &&
     js.includes(".filter(function (s) { return !s.pillar || s.pillar === id; }).slice(0, PILLAR_TILES);") && js.includes("var empty = !stories.length && state.mode === 'live';"), 'tabs filled by pillar; empty tabs hidden in live mode');
   // Shown and hidden with inline display: the page runtime drops the hidden attribute.
   assert.ok(home.includes("panel.style.display = index === 0 ? '' : 'none';") && !/(panel|row|tab|box)\.hidden = /.test(js.slice(js.indexOf('function renderPillarChips'), js.indexOf('function fillTiles'))), 'display-based hiding');

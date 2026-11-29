@@ -1385,22 +1385,14 @@ document.addEventListener('DOMContentLoaded', async function() {
       });
     }
 
-    // Across the Pillars: under the Real Estate boxes, one box with a tab for each other pillar (Funds, Private Capital,
-    // Business Funding, Wealth, Markets), six tiles each, and a View All link to that pillar's page. js/fundsae-connector.js
+    // Beyond Real Estate: under the Real Estate boxes, one box with a tab for each other pillar (Private Capital, Funds,
+    // Markets, Wealth, SME Funding), six tiles each, and a View All link to that pillar's page. js/fundsae-connector.js
     // (slot "pillar-tiles") fills each tab from its pillar's sections; in live mode it hides a tab with no stories, and the
     // whole box when every tab is empty. Until then these demo tiles show. Tabs switch by one listener on the document.
     {
       const newsForPillars = document.querySelector('main.wrap > .news');
       if (newsForPillars && !document.querySelector('.fx-pillars')) {
         const PILLAR_TABS = [
-          ['funds', 'Funds', 'FundsNews.dc.html', ['#0E3A43', '#31556D', '#356A78', '#1F6A6E', '#2F4E6D', '#416C56'], [
-            ['Boutique hedge fund opens in Abu Dhabi', 'Gulf Property Wire'],
-            ['Abu Dhabi manager closes its second private markets fund', 'Khaleej Capital Report'],
-            ['Gulf sovereign fund lifts its allocation to private credit', 'UAE Markets Today'],
-            ['Dubai asset manager lists its first active ETF', 'The National Ledger'],
-            ['Kuwait pension fund commits to global infrastructure managers', 'Dirham Daily'],
-            ['Secondaries buyer opens an ADGM office', 'Gulf Property Wire']
-          ]],
           ['private-capital', 'Private Capital', 'PrivateCapitalNews.dc.html', ['#5B4675', '#874E4B', '#3F5A3A', '#7A5C3E', '#31556D', '#8A6330'], [
             ['Dubai fintech raises $45m Series B to expand across the Gulf', 'Khaleej Capital Report'],
             ['Abu Dhabi buyout firm agrees a $1.2bn ports takeover', 'UAE Markets Today'],
@@ -1409,13 +1401,21 @@ document.addEventListener('DOMContentLoaded', async function() {
             ['Sharjah family office launches $200m venture fund', 'Gulf Property Wire'],
             ['Regional buyout fund closes above target', 'Khaleej Capital Report']
           ]],
-          ['business-funding', 'Business Funding', 'GrantsFunding.dc.html#funding-news', ['#8A6330', '#0E3A43', '#607A5A', '#875F4A', '#356A78', '#4E7A5C'], [
-            ['Ajman launches a grant scheme for food manufacturers', 'UAE Markets Today'],
-            ['UAE banks report steady growth in SME lending', 'The National Ledger'],
-            ['Umm Al Quwain programme offers grants to fishing firms', 'Dirham Daily'],
-            ['Trade finance platform signs up 500 UAE exporters', 'Gulf Property Wire'],
-            ['Fujairah fund backs tourism start-ups with seed grants', 'Khaleej Capital Report'],
-            ['Project finance closes for an Abu Dhabi solar park', 'UAE Markets Today']
+          ['funds', 'Funds', 'FundsNews.dc.html', ['#0E3A43', '#31556D', '#356A78', '#1F6A6E', '#2F4E6D', '#416C56'], [
+            ['Boutique hedge fund opens in Abu Dhabi', 'Gulf Property Wire'],
+            ['Abu Dhabi manager closes its second private markets fund', 'Khaleej Capital Report'],
+            ['Gulf sovereign fund lifts its allocation to private credit', 'UAE Markets Today'],
+            ['Dubai asset manager lists its first active ETF', 'The National Ledger'],
+            ['Kuwait pension fund commits to global infrastructure managers', 'Dirham Daily'],
+            ['Secondaries buyer opens an ADGM office', 'Gulf Property Wire']
+          ]],
+          ['markets', 'Markets', 'MarketsNews.dc.html', ['#31556D', '#0E3A43', '#2F4E6D', '#356A78', '#607A5A', '#1F6A6E'], [
+            ['UAE non-oil PMI holds near its highest level in years', 'Dirham Daily'],
+            ['UAE central bank holds its base rate steady', 'Gulf Property Wire'],
+            ['Saudi exchange sees record listings from mid-sized firms', 'Khaleej Capital Report'],
+            ['Qatar posts a budget surplus on strong LNG revenue', 'UAE Markets Today'],
+            ['Abu Dhabi bank prices a green bond', 'The National Ledger'],
+            ['IMF lifts its GDP forecast for the UAE', 'Dirham Daily']
           ]],
           ['wealth', 'Wealth', 'WealthNews.dc.html', ['#5B4675', '#0E3A43', '#8A6330', '#31556D', '#874E4B', '#416C56'], [
             ['Swiss private bank adds 30 relationship managers in Dubai', 'The National Ledger'],
@@ -1425,13 +1425,13 @@ document.addEventListener('DOMContentLoaded', async function() {
             ['Succession planning demand rises among Gulf families', 'UAE Markets Today'],
             ['Abu Dhabi bank launches a digital wealth platform', 'The National Ledger']
           ]],
-          ['markets', 'Markets', 'MarketsNews.dc.html', ['#31556D', '#0E3A43', '#2F4E6D', '#356A78', '#607A5A', '#1F6A6E'], [
-            ['UAE non-oil PMI holds near its highest level in years', 'Dirham Daily'],
-            ['UAE central bank holds its base rate steady', 'Gulf Property Wire'],
-            ['Saudi exchange sees record listings from mid-sized firms', 'Khaleej Capital Report'],
-            ['Qatar posts a budget surplus on strong LNG revenue', 'UAE Markets Today'],
-            ['Abu Dhabi bank prices a green bond', 'The National Ledger'],
-            ['IMF lifts its GDP forecast for the UAE', 'Dirham Daily']
+          ['business-funding', 'SME Funding', 'GrantsFunding.dc.html#funding-news', ['#8A6330', '#0E3A43', '#607A5A', '#875F4A', '#356A78', '#4E7A5C'], [
+            ['Ajman launches a grant scheme for food manufacturers', 'UAE Markets Today'],
+            ['UAE banks report steady growth in SME lending', 'The National Ledger'],
+            ['Umm Al Quwain programme offers grants to fishing firms', 'Dirham Daily'],
+            ['Trade finance platform signs up 500 UAE exporters', 'Gulf Property Wire'],
+            ['Fujairah fund backs tourism start-ups with seed grants', 'Khaleej Capital Report'],
+            ['Project finance closes for an Abu Dhabi solar park', 'UAE Markets Today']
           ]]
         ];
         const pillarsBox = document.createElement('section');
@@ -1439,7 +1439,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         pillarsBox.setAttribute('aria-labelledby', 'pillars-title');
         const pillarsTitle = document.createElement('h2');
         pillarsTitle.id = 'pillars-title';
-        pillarsTitle.textContent = 'Across the Pillars';
+        pillarsTitle.textContent = 'Beyond Real Estate';
         const tabList = document.createElement('div');
         tabList.className = 'fx-pillar-tabs';
         tabList.setAttribute('role', 'tablist');
@@ -1959,9 +1959,9 @@ document.addEventListener('DOMContentLoaded', async function() {
         .news > section[aria-label] [role="img"][style*="height: 116px"], .news > section[aria-label] [role="img"][style*="height:116px"], .news > section[aria-label] [data-fundsae-tag][style*="height: 116px"], .news > section[aria-label] [data-fundsae-tag][style*="height:116px"] { box-sizing: border-box; width: 100% !important; max-width: none !important; height: 68px !important; padding: 6px 8px !important; font-family: var(--fx-mono); font-size: 9px !important; letter-spacing: 0.06em !important; line-height: 1.2; }
         .news > section[aria-label] article > a { margin-top: 8px !important; font-size: 13px !important; line-height: 1.3 !important; }
         @media (max-width: 480px) { .news > section[aria-label="Residential Estate News"], .news > section[aria-label="Commercial Real Estate News"], .news > section[aria-label="Alternative Real Estate News"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-        /* Real Estate boxes: nine tiles each (three rows), so the Across the Pillars box fits below without lengthening the column. */
+        /* Real Estate boxes: nine tiles each (three rows), so the Beyond Real Estate box fits below without lengthening the column. */
         .news > section[aria-label="Residential Estate News"] > article:nth-child(n+10), .news > section[aria-label="Commercial Real Estate News"] > article:nth-child(n+10), .news > section[aria-label="Alternative Real Estate News"] > article:nth-child(n+10) { display: none !important; }
-        /* Across the Pillars: tabs for the other five pillars, six tiles each (same tile format as the Real Estate boxes). */
+        /* Beyond Real Estate: tabs for the other five pillars, six tiles each (same tile format as the Real Estate boxes). */
         .fx-pillar-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
         .fx-pillar-tab { padding: 6px 12px; border: 1px solid var(--fx-line-2); border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--fx-ink-2); cursor: pointer; }
         .fx-pillar-tab:hover { border-color: var(--fx-accent); color: var(--fx-ink); }
