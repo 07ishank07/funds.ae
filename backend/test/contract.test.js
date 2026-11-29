@@ -377,6 +377,19 @@ test('Business Funding news sits on the Grants & Funding page; the old page forw
   assert.ok(hdr.includes("['Business Funding and Finance', 'GrantsFunding.dc.html#funding-news']"), 'phone menu');
 });
 
+test('pillar columns show licensed photos, each used, credited and under 150 KB', () => {
+  const dir = path.join(repo, 'frontend_demo', 'img', 'pillars');
+  const photos = readdirSync(dir).filter((f) => f.endsWith('.jpg'));
+  assert.equal(photos.length, 9, 'nine pillar photos');
+  const pages = ['FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews', 'GrantsFunding'].map((p) => readFileSync(path.join(repo, 'frontend_demo', p + '.dc.html'), 'utf8')).join('\n');
+  const credits = readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8');
+  for (const f of photos) {
+    assert.ok(pages.includes(`url('img/pillars/${f}') center / cover no-repeat;`), `${f} is used`);
+    assert.ok(credits.includes(`| \`pillars/${f}\` |`) && credits.includes('https://unsplash.com/license'), `${f} is credited`);
+    assert.ok(statSync(path.join(dir, f)).size < 150 * 1024, `${f} under 150 KB`);
+  }
+});
+
 test('each pillar has a page like Real Estate News, filled from its own sections', () => {
   const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
   for (const [file, pillarId] of Object.entries(PILLAR_PAGES)) {
