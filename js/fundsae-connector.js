@@ -467,8 +467,9 @@
     return days < 14 ? days + 'd' : Math.floor(days / 7) + 'w';
   }
 
-  /** Home, column 3: GCC Economy, the 10 newest UAE and GCC stories of news/sections/gcc-economy.json, each headline
-   *  linking to its publisher with the source and age underneath (textContent only). */
+  /** Home, column 3: GCC Economy News, the 10 newest UAE and GCC stories of news/sections/gcc-economy.json, each headline
+   *  linking to its publisher, with "Source: <publisher>" underneath (the name links to the original story) and the
+   *  story's age (textContent only). */
   function renderGccEconomy(doc) {
     var stories = api.items(doc.items, api.valid.story, 'stories').filter(function (s) {
       var region = regionOf(s);
@@ -480,8 +481,16 @@
         a.textContent = truncate(story.headline, LIMITS.headline);
         a.title = story.headline;
         api.setLink(a, story.url);
-        var meta = li.querySelector('.fx-gccecon-meta');
-        if (meta) meta.textContent = [story.source, newsAge(story.publishedAt)].filter(Boolean).join(' · ');
+        var src = li.querySelector('.fx-gccecon-src');
+        if (src) {
+          src.textContent = story.source;
+          api.setLink(src, story.url);
+        }
+        var age = li.querySelector('.fx-gccecon-age');
+        if (age) {
+          var when = newsAge(story.publishedAt);
+          age.textContent = when ? ' · ' + when : '';
+        }
       });
     });
   }

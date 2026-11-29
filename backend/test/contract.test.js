@@ -431,8 +431,11 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   {
     const econAt = home.indexOf("careersColumn.insertBefore(economyBox, platinumSection);");
     assert.ok(econAt > 0 && home.indexOf("careersColumn.insertBefore(gccEconomyBox, platinumSection);") > econAt, 'GCC Economy sits under Gulf Economy at a Glance');
-    assert.ok(home.includes('<h2 id="gcc-economy-title">GCC Economy</h2>') && home.includes("tag(inBox('gcc-economy-title', 'ol'), 'gcc-economy');"), 'heading and slot');
+    assert.ok(home.includes('<h2 id="gcc-economy-title">GCC Economy News</h2>') && home.includes("tag(inBox('gcc-economy-title', 'ol'), 'gcc-economy');"), 'heading and slot');
     assert.equal((home.match(/<li><a href="#" class="fx-gccecon-link">/g) || []).length, 10, 'ten demo headlines');
+    assert.equal(home.split('<span class="fx-gccecon-meta">Source: <a href="#" class="fx-gccecon-src">').length - 1, 10, 'each headline has Source: with a link to the original site');
+    const gccJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
+    assert.ok(gccJs.includes('src.textContent = story.source;') && gccJs.includes('api.setLink(src, story.url);'), 'source name links to the original story');
     const econJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
     assert.ok(econJs.includes("load('news/sections/gcc-economy.json', 'news').then(renderGccEconomy)") && econJs.includes("return region === 'News' || region === 'GCC';") && econJs.includes('}).slice(0, 10);'), 'connector: UAE and GCC stories, ten at most');
     const tx = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
