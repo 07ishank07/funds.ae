@@ -401,7 +401,7 @@ test('wording names the pillars; pages load Jost only', () => {
 test('pillar columns show licensed photos, each used, credited and under 150 KB', () => {
   const dir = path.join(repo, 'frontend_demo', 'img', 'pillars');
   const photos = readdirSync(dir).filter((f) => f.endsWith('.jpg'));
-  assert.equal(photos.length, 9, 'nine pillar photos');
+  assert.equal(photos.length, 11, 'eleven pillar photos: every pillar column has one');
   const pages = ['FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews', 'GrantsFunding'].map((p) => readFileSync(path.join(repo, 'frontend_demo', p + '.dc.html'), 'utf8')).join('\n');
   const credits = readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8');
   for (const f of photos) {
