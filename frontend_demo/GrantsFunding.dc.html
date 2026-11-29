@@ -76,6 +76,11 @@
   .gf-disclaimer { margin-top: 22px; font-size: 12px; color: var(--ghost); max-width: 860px; }
 
   /* Business funding news: two parallel columns (same format as Real Estate News), each lead story on a brand colour. */
+  /* Jump link at the top of the page, to the funding finder (the sticky header is allowed for when it scrolls). */
+  .gf-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 28px; padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: var(--surface); font-size: 15px; color: var(--muted); }
+  .gf-jump a { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .gf-jump a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #funding-programmes { scroll-margin-top: 84px; }
   .gf-news { margin-bottom: 48px; padding-bottom: 36px; border-bottom: 1px solid var(--line); scroll-margin-top: 84px; }
   .gf-news > h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
   .gf-news > h2::after { content: ""; display: block; width: 34px; height: 2px; margin-top: 12px; background: var(--gold); }
@@ -178,6 +183,8 @@
   </div>
 </section>
 <main class="gf">
+  <!-- The page's main job is the funding finder below the news: this link takes readers straight to it. -->
+  <p class="gf-jump"><span>Looking for funding?</span> <a href="#funding-programmes">Jump to funding programmes <span aria-hidden="true">&darr;</span></a></p>
   <!-- Business funding news (the Business Funding and Finance pillar, backend/config/taxonomy.json "pillars"): two
        columns that js/fundsae-connector.js (slot "news-column") fills from the grants-funding and business-finance
        sections, laid out as on Real Estate News, at the top of the page (above the funding finder). The built-in headlines (data-ren-demo) are demo content, shown in demo
@@ -227,7 +234,7 @@
   </section>
 
   <!-- Browse by type of funding: each tile filters the opportunities below (and can be linked: ?category=<id>). -->
-  <section class="gf-types" aria-labelledby="gf-types-title">
+  <section class="gf-types" id="funding-programmes" aria-labelledby="gf-types-title">
     <h2 id="gf-types-title" class="gf-sr">Browse by type of funding</h2>
     <div class="gf-type-grid" data-fundsae-slot="grants-types">
       <button type="button" class="gf-type" data-gf-cat="sme-grants" aria-pressed="false">

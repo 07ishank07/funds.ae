@@ -370,6 +370,7 @@ test('Business Funding news sits on the Grants & Funding page; the old page forw
   assert.ok(news.includes('<h2 id="gf-news-title">Business funding news</h2>') && news.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') &&
     news.includes('data-fundsae-news-more-status') && news.includes('Dummy summary for the demo.'), 'heading, Load more and demo rows');
   assert.ok(grants.includes('.gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'), 'two columns');
+  assert.ok(grants.indexOf('<p class="gf-jump">') < grants.indexOf('id="funding-news"') && grants.includes('<a href="#funding-programmes">Jump to funding programmes') && grants.includes('<section class="gf-types" id="funding-programmes"'), 'jump link at the top to the funding finder');
   const stub = readFileSync(path.join(repo, 'frontend_demo', 'BusinessFundingNews.dc.html'), 'utf8');
   assert.ok(stub.includes("location.replace('GrantsFunding.dc.html#funding-news');") && stub.includes('<meta name="robots" content="noindex">'), 'old page forwards');
   const hdr = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
