@@ -427,6 +427,18 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
     assert.ok(careersCss.includes('width: 30px; height: 3px; border-radius: 2px; background: #C9A961; transform: none;') && careersCss.includes('.top-hiring h2::before { content: ""; position: absolute; left: 0; bottom: 0; width: 30px; height: 3px; border-radius: 2px; background: #C9A961; }') &&
       careersCss.includes('.role-accent { position: relative; display: block; width: 30px; height: 3px; margin: 13px 0 14px; border-radius: 2px; background: #2F8A8C; }'), 'Careers box headings gold, job cards teal');
   }
+  // GCC Economy: under Gulf Economy at a Glance, the top 10 UAE and GCC economy stories from the reviewed news.
+  {
+    const econAt = home.indexOf("careersColumn.insertBefore(economyBox, platinumSection);");
+    assert.ok(econAt > 0 && home.indexOf("careersColumn.insertBefore(gccEconomyBox, platinumSection);") > econAt, 'GCC Economy sits under Gulf Economy at a Glance');
+    assert.ok(home.includes('<h2 id="gcc-economy-title">GCC Economy</h2>') && home.includes("tag(inBox('gcc-economy-title', 'ol'), 'gcc-economy');"), 'heading and slot');
+    assert.equal((home.match(/<li><a href="#" class="fx-gccecon-link">/g) || []).length, 10, 'ten demo headlines');
+    const econJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
+    assert.ok(econJs.includes("load('news/sections/gcc-economy.json', 'news').then(renderGccEconomy)") && econJs.includes("return region === 'News' || region === 'GCC';") && econJs.includes('}).slice(0, 10);'), 'connector: UAE and GCC stories, ten at most');
+    const tx = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
+    assert.ok(tx.topics.some((x) => x.id === 'gcc-economy' && x.keywords['central bank'] && x.keywords.gdp) && tx.sections.some((s) => s.id === 'gcc-economy' && s.topics.includes('gcc-economy')), 'GCC economy topic and section');
+    assert.ok(existsSync(path.join(apiDir, 'news', 'sections', 'gcc-economy.json')), 'section file exists');
+  }
   // Home box labels carry the short gold rule shared with the Partner with us and Industry Events pages.
   assert.ok(home.includes('content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: #C9A961;'), 'gold rule under home box labels');
   // One bar in the header: Property News | Watch & Learn, Funding Opportunities, Finance Careers, Industry Events.

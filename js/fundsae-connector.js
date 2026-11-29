@@ -457,6 +457,35 @@
 
   /* ------------------------------------ jobs ----------------------------------- */
 
+  /** "2h", "3d", "2w" from an ISO date (news lists). */
+  function newsAge(iso) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    var hours = Math.max(0, Math.floor((Date.now() - t) / 3600000));
+    if (hours < 24) return hours < 1 ? 'now' : hours + 'h';
+    var days = Math.floor(hours / 24);
+    return days < 14 ? days + 'd' : Math.floor(days / 7) + 'w';
+  }
+
+  /** Home, column 3: GCC Economy, the 10 newest UAE and GCC stories of news/sections/gcc-economy.json, each headline
+   *  linking to its publisher with the source and age underneath (textContent only). */
+  function renderGccEconomy(doc) {
+    var stories = api.items(doc.items, api.valid.story, 'stories').filter(function (s) {
+      var region = regionOf(s);
+      return region === 'News' || region === 'GCC';
+    }).slice(0, 10);
+    slots('gcc-economy').forEach(function (list) {
+      fillList(list, ':scope > li', stories, function (li, story) {
+        var a = li.querySelector('a');
+        a.textContent = truncate(story.headline, LIMITS.headline);
+        a.title = story.headline;
+        api.setLink(a, story.url);
+        var meta = li.querySelector('.fx-gccecon-meta');
+        if (meta) meta.textContent = [story.source, newsAge(story.publishedAt)].filter(Boolean).join(' · ');
+      });
+    });
+  }
+
   /** "Today", "3 days ago", "2 weeks ago", "1 month ago" from an ISO date. */
   function postedAgo(iso) {
     var t = Date.parse(iso);
@@ -1669,6 +1698,7 @@
         guard('Real estate news column', Promise.all(sections.map(function (id) { return load('news/sections/' + id + '.json', 'news'); }))
           .then(function (docs) { renderNewsColumn(box, docs); }));
       });
+      if (hasSlot('gcc-economy')) guard('GCC economy news', load('news/sections/gcc-economy.json', 'news').then(renderGccEconomy));
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
