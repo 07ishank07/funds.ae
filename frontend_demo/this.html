@@ -1564,12 +1564,22 @@ document.addEventListener('DOMContentLoaded', async function() {
     {
       const mainColumns = document.querySelector('main.wrap');
       if (mainColumns && !document.querySelector('.fx-catbar')) {
-        // Groups, split by thin rules: [label, filter ids] filters the news; [label, { href }] is a plain link.
-        // No investor-type links: the bar is Real Estate Stories, then the site's own pages.
+        // Groups, split by thin rules: [label, filter ids] filters the news; [label, { href }] is a plain link;
+        // [label, 'menu'] is the News menu of the six pillars (the same markup as every other page's header).
+        // No investor-type links: the bar is the News menu, then the site's own pages.
         const CATEGORY_GROUPS = [
-          [['Property News', null]],
+          [['News', 'menu']],
           [['Watch & Learn', { href: 'Videos.dc.html' }], ['Funding Opportunities', { href: 'GrantsFunding.dc.html' }], ['Finance Careers', { href: 'Careers.dc.html' }], ['Industry Events', { href: 'Events.dc.html' }]]
         ];
+        // Fixed markup only (no data): the six pillar pages, Real Estate first as the flagship.
+        const NEWS_MENU_HTML = '<summary>News</summary><div class="fx-news-panel">' +
+          '<a href="RealEstateNews.dc.html">Real Estate and Property<span class="fx-news-flag">Flagship</span></a>' +
+          '<a href="FundsNews.dc.html">Funds and Asset Management</a>' +
+          '<a href="PrivateCapitalNews.dc.html">Private Capital and Investments</a>' +
+          '<a href="BusinessFundingNews.dc.html">Business Funding and Finance</a>' +
+          '<a href="WealthNews.dc.html">Wealth Management</a>' +
+          '<a href="MarketsNews.dc.html">Markets and Economy</a>' +
+          '<a class="fx-news-all" href="this.html">All news</a></div>';
         const bar = document.createElement('nav');
         bar.className = 'fx-catbar';
         bar.setAttribute('aria-label', 'News categories');
@@ -1593,6 +1603,13 @@ document.addEventListener('DOMContentLoaded', async function() {
             row.appendChild(rule);
           }
           group.forEach(([label, target]) => {
+            if (target === 'menu') {
+              const newsMenu = document.createElement('details');
+              newsMenu.className = 'fx-news-menu is-current';
+              newsMenu.innerHTML = NEWS_MENU_HTML;
+              row.appendChild(newsMenu);
+              return;
+            }
             const link = document.createElement('a');
             link.textContent = label;
             if (target && target.href) {

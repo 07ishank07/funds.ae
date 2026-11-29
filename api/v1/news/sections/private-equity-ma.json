@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-29T01:19:08.534Z",
+  "generatedAt": "2026-11-29T03:49:49.089Z",
   "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
   "section": "private-equity-ma",
   "label": "Private Equity and M&A",
@@ -14,8 +14,8 @@
       "url": "https://example.com/private-capital-daily/harbourview-fund-vii",
       "source": "Demo Private Capital Daily",
       "sourceId": "demo-private-capital-daily",
-      "publishedAt": "2026-11-27T19:19:08.534Z",
-      "updatedAt": "2026-11-27T19:19:08.534Z",
+      "publishedAt": "2026-11-27T21:49:49.089Z",
+      "updatedAt": "2026-11-27T21:49:49.089Z",
       "category": "world",
       "categoryLabel": "Rest of the World",
       "uiLabel": "Global News",
@@ -38,7 +38,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Harbourview Partners closes €4.2bn buyout fund above target",
           "url": "https://example.com/private-capital-daily/harbourview-fund-vii",
-          "publishedAt": "2026-11-27T19:19:08.534Z"
+          "publishedAt": "2026-11-27T21:49:49.089Z"
         }
       ],
       "slug": "harbourview-partners-closes-4-2bn-buyout-fund-above-target-a53b",
@@ -60,7 +60,7 @@
         "label": "Fund close"
       },
       "featured": false,
-      "liveAt": "2026-11-29T01:19:08.534Z"
+      "liveAt": "2026-11-29T03:49:49.089Z"
     },
     {
       "id": "s_89280b2a65569b",
@@ -69,8 +69,8 @@
       "url": "https://example.com/emirates-markets/harbourline-takeover",
       "source": "Demo Emirates Markets",
       "sourceId": "demo-emirates-markets",
-      "publishedAt": "2026-11-27T00:19:08.000Z",
-      "updatedAt": "2026-11-27T00:19:08.000Z",
+      "publishedAt": "2026-11-27T02:49:49.000Z",
+      "updatedAt": "2026-11-27T02:49:49.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -92,7 +92,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "Abu Dhabi logistics group Harbourline agrees $1.2bn takeover of Omani port operator",
           "url": "https://example.com/emirates-markets/harbourline-takeover",
-          "publishedAt": "2026-11-27T00:19:08.000Z"
+          "publishedAt": "2026-11-27T02:49:49.000Z"
         }
       ],
       "slug": "abu-dhabi-logistics-group-harbourline-agrees-1-2bn-takeover-of-omani-port-a615",
@@ -123,7 +123,7 @@
         "label": "Merger or corporate M&A"
       },
       "featured": false,
-      "liveAt": "2026-11-29T01:19:08.534Z"
+      "liveAt": "2026-11-29T03:49:49.089Z"
     },
     {
       "id": "s_d5c44978d20304",
@@ -132,8 +132,8 @@
       "url": "https://example.com/gulf-wire/sandstone-majority-stake-dairy",
       "source": "Demo Gulf Wire",
       "sourceId": "demo-gulf-wire",
-      "publishedAt": "2026-11-25T23:19:08.000Z",
-      "updatedAt": "2026-11-25T23:19:08.000Z",
+      "publishedAt": "2026-11-26T01:49:49.000Z",
+      "updatedAt": "2026-11-26T01:49:49.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -154,7 +154,7 @@
           "sourceId": "demo-gulf-wire",
           "title": "Abu Dhabi's Sandstone Holdings takes majority stake in Egyptian dairy group",
           "url": "https://example.com/gulf-wire/sandstone-majority-stake-dairy",
-          "publishedAt": "2026-11-25T23:19:08.000Z"
+          "publishedAt": "2026-11-26T01:49:49.000Z"
         }
       ],
       "slug": "abu-dhabi-s-sandstone-holdings-takes-majority-stake-in-egyptian-dairy-group-47d2",
@@ -175,7 +175,7 @@
         "label": "Acquisition"
       },
       "featured": false,
-      "liveAt": "2026-11-29T01:19:08.534Z"
+      "liveAt": "2026-11-29T03:49:49.089Z"
     },
     {
       "id": "s_5a385db0c12008",
@@ -184,8 +184,8 @@
       "url": "https://example.com/emirates-markets/crescent-peak-secondaries-first-close",
       "source": "Demo Emirates Markets",
       "sourceId": "demo-emirates-markets",
-      "publishedAt": "2026-11-24T22:19:08.000Z",
-      "updatedAt": "2026-11-24T22:19:08.000Z",
+      "publishedAt": "2026-11-25T00:49:49.000Z",
+      "updatedAt": "2026-11-25T00:49:49.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -208,7 +208,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "ADGM-registered Crescent Peak announces first close of GCC secondaries fund",
           "url": "https://example.com/emirates-markets/crescent-peak-secondaries-first-close",
-          "publishedAt": "2026-11-24T22:19:08.000Z"
+          "publishedAt": "2026-11-25T00:49:49.000Z"
         }
       ],
       "slug": "adgm-registered-crescent-peak-announces-first-close-of-gcc-secondaries-fund-fed2",
@@ -234,7 +234,7 @@
         "label": "Fund close"
       },
       "featured": false,
-      "liveAt": "2026-11-29T01:19:08.534Z"
+      "liveAt": "2026-11-29T03:49:49.089Z"
     }
   ]
 }

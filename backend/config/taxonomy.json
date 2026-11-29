@@ -701,10 +701,16 @@
       ]
     },
     {
-      "id": "wealth-family-offices",
-      "label": "Wealth and Family Offices",
+      "id": "wealth-management",
+      "label": "Wealth Management and Private Banking",
       "topics": [
-        "wealth-management",
+        "wealth-management"
+      ]
+    },
+    {
+      "id": "family-offices",
+      "label": "Family Offices",
+      "topics": [
         "family-offices"
       ]
     },
@@ -786,7 +792,8 @@
         "family-offices"
       ],
       "sections": [
-        "wealth-family-offices"
+        "wealth-management",
+        "family-offices"
       ]
     },
     {

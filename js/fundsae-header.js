@@ -11,7 +11,9 @@
 (function () {
   'use strict';
 
-  var MENU = [['Property News', 'this.html'], ['Watch & Learn', 'Videos.dc.html'], ['Funding Opportunities', 'GrantsFunding.dc.html'],
+  var MENU = [['Real Estate and Property', 'RealEstateNews.dc.html'], ['Funds and Asset Management', 'FundsNews.dc.html'],
+    ['Private Capital and Investments', 'PrivateCapitalNews.dc.html'], ['Business Funding and Finance', 'BusinessFundingNews.dc.html'],
+    ['Wealth Management', 'WealthNews.dc.html'], ['Markets and Economy', 'MarketsNews.dc.html'], ['Watch & Learn', 'Videos.dc.html'], ['Funding Opportunities', 'GrantsFunding.dc.html'],
     ['Finance Careers', 'Careers.dc.html'], ['Industry Events', 'Events.dc.html'], ['Partner with us', 'PartnerWithUs.dc.html'],
     ['About', 'About.dc.html'], ['Contact us', 'PartnerWithUs.dc.html#contact']];
   var tr = function (s) { return (window.__fundsTr || function (x) { return x; })(s); };
@@ -62,8 +64,16 @@
   }
 
   // One listener on the document (capture phase): the home page builds its header after load.
+  /** Closes every open News menu except the one given. */
+  function closeNewsMenus(except) {
+    Array.prototype.forEach.call(document.querySelectorAll('details.fx-news-menu[open]'), function (menu) {
+      if (menu !== except) menu.removeAttribute('open');
+    });
+  }
+
   function onClick(event) {
     var target = event.target.closest ? event.target : event.target.parentElement;
+    closeNewsMenus(target && target.closest('details.fx-news-menu'));
     var button = target && target.closest('header.fxb button[aria-label="Open menu"]');
     if (!button) return;
     event.preventDefault();
@@ -100,6 +110,14 @@
 
   function start() {
     document.addEventListener('click', onClick, true);
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var open = document.querySelector('details.fx-news-menu[open]');
+      if (!open) return;
+      open.removeAttribute('open');
+      var summary = open.querySelector('summary');
+      if (summary) summary.focus();
+    });
     applyQuery();
   }
 

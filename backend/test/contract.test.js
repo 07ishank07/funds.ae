@@ -266,7 +266,7 @@ test('Real Estate News: one landing page with three parallel columns, opened by 
   // Load more news adds stories on this page (no link to another page); the old feed page is gone.
   assert.ok(page.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>'), 'Load more news button');
   assert.ok(page.includes('role="status" aria-live="polite" data-fundsae-news-more-status'), 'Load more announces its result');
-  assert.ok(!page.includes('News.dc.html') && !page.includes('View all real estate news'), 'no View all link to the old feed');
+  assert.ok(!/href="News\.dc\.html/.test(page) && !page.includes('View all real estate news'), 'no View all link to the old feed');
   assert.ok(page.includes('src="../js/fundsae-connector.js"'), 'page loads the connector');
   // Each column has its own banner photo behind the lead story: licensed, credited and light enough for the web.
   for (const [col, file] of [['residential', 're-residential.jpg'], ['commercial', 're-commercial.jpg'], ['alternative', 're-alternative.jpg']]) {
@@ -329,7 +329,24 @@ test('the website scripts and pages agree on data slots', () => {
 });
 
 // Pages with neither the hero banner nor the Elite Founding Sponsor banner (Careers has its own sponsor box).
-const NO_BANNER_PAGES = ['Careers.dc.html', 'Events.dc.html', 'GrantsFunding.dc.html', 'PartnerWithUs.dc.html', 'PodcastEpisode.dc.html', 'RealEstateNews.dc.html', 'Videos.dc.html'];
+// The five pillar pages are built like Real Estate News (the flagship pillar's page).
+const PILLAR_PAGES = { 'FundsNews.dc.html': 'funds', 'PrivateCapitalNews.dc.html': 'private-capital', 'BusinessFundingNews.dc.html': 'business-funding', 'WealthNews.dc.html': 'wealth', 'MarketsNews.dc.html': 'markets' };
+const NO_BANNER_PAGES = ['Careers.dc.html', 'Events.dc.html', 'GrantsFunding.dc.html', 'PartnerWithUs.dc.html', 'PodcastEpisode.dc.html', 'RealEstateNews.dc.html', 'Videos.dc.html', ...Object.keys(PILLAR_PAGES)];
+
+test('each pillar has a page like Real Estate News, filled from its own sections', () => {
+  const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
+  for (const [file, pillarId] of Object.entries(PILLAR_PAGES)) {
+    const html = readFileSync(path.join(repo, 'frontend_demo', file), 'utf8');
+    const pillar = taxonomy.pillars.find((p) => p.id === pillarId);
+    const cols = [...html.matchAll(/data-fundsae-slot="news-column" data-fundsae-sections="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(cols, pillar.sections, `${file}: one column per section of the ${pillarId} pillar`);
+    for (const id of pillar.sections) assert.ok(existsSync(path.join(apiDir, 'news', 'sections', `${id}.json`)), `${file}: ${id} has a file`);
+    assert.ok(html.includes(`<a href="${file}" aria-current="page">`) && html.includes('<details class="fx-news-menu is-current">'), `${file}: News is current and its pillar is marked in the menu`);
+    assert.ok((html.match(/aria-current="page"/g) || []).length === 1, `${file}: one current link`);
+    assert.ok(html.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') && html.includes('src="../js/fundsae-connector.js"'), `${file}: Load more and the connector`);
+    assert.ok(html.includes('Dummy summary for the demo.') && !html.includes('img/re-'), `${file}: demo rows, no real estate photos`);
+  }
+});
 
 test('every page but the home page and Careers shows the same Elite Founding Sponsor banner, and all link to the Events page', () => {
   const read = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
@@ -396,7 +413,8 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   }
   // The site menu is in the footer on every page, not in the header.
   assert.ok(home.includes(`nav.m-only[aria-label="Sections"]').forEach((nav) => nav.remove())`), 'home removes both header menus');
-  for (const page of ['About', 'PartnerWithUs', 'Careers', 'Events', 'GrantsFunding', 'PodcastEpisode', 'Privacy', 'RealEstateNews', 'Terms', 'Videos']) {
+  for (const page of ['About', 'PartnerWithUs', 'Careers', 'Events', 'GrantsFunding', 'PodcastEpisode', 'Privacy', 'RealEstateNews', 'Terms', 'Videos',
+    'FundsNews', 'PrivateCapitalNews', 'BusinessFundingNews', 'WealthNews', 'MarketsNews']) {
     const html = read(`${page}.dc.html`);
     assert.ok(!html.includes('aria-label="Sections"'), `${page} has no header menu`);
     const footNav = html.slice(html.indexOf('<nav class="foot-nav"'), html.indexOf('</nav>', html.indexOf('<nav class="foot-nav"')));
@@ -411,10 +429,16 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
     assert.ok(/<a class="fxb-cta" href="PartnerWithUs\.dc\.html"( aria-current="page")?>Partner with us<\/a>/.test(html), `${page} header has the Partner with us button`);
     assert.ok(!/class="fxh"|fxh-search|Search news, funds and firms|Share on social media|class="masthead"/.test(html), `${page} has no old masthead, search box or share icons`);
     const catbar = html.slice(html.indexOf('<nav class="fx-catbar'), html.indexOf('</nav>', html.indexOf('<nav class="fx-catbar')));
-    // No investor-type links: Property News, then the site's sections (Partner with us is the button).
+    // No investor-type links: the News menu of the six pillars, then the site's sections (Partner with us is the button).
     assert.ok(!catbar.includes('?category=') && !catbar.includes('?capital='), `${page} category bar has no investor-type links`);
-    const links = [...catbar.matchAll(/<a href="([^"]+)"[^>]*>([^<>]+)<\/a>/g)].map((m) => [m[1], m[2]]);
-    assert.deepEqual(links, [['this.html', 'Property News'], ['Videos.dc.html', 'Watch &amp; Learn'], ['GrantsFunding.dc.html', 'Funding Opportunities'], ['Careers.dc.html', 'Finance Careers'], ['Events.dc.html', 'Industry Events']], `${page} header sections and order`);
+    const newsMenu = catbar.slice(catbar.indexOf('<details class="fx-news-menu'), catbar.indexOf('</details>') + 10);
+    const pillarLinks = [...newsMenu.matchAll(/<a (?:class="[^"]+" )?href="([^"]+)"(?: aria-current="page")?>([^<]+)/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(pillarLinks, [['RealEstateNews.dc.html', 'Real Estate and Property'], ['FundsNews.dc.html', 'Funds and Asset Management'],
+      ['PrivateCapitalNews.dc.html', 'Private Capital and Investments'], ['BusinessFundingNews.dc.html', 'Business Funding and Finance'],
+      ['WealthNews.dc.html', 'Wealth Management'], ['MarketsNews.dc.html', 'Markets and Economy'], ['this.html', 'All news']], `${page} News menu`);
+    assert.ok(newsMenu.includes('<summary>News</summary>') && newsMenu.includes('<span class="fx-news-flag">Flagship</span>') && !catbar.includes('Property News'), `${page} News menu, Real Estate flagged`);
+    const links = [...catbar.replace(newsMenu, '').matchAll(/<a href="([^"]+)"[^>]*>([^<>]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(links, [['Videos.dc.html', 'Watch &amp; Learn'], ['GrantsFunding.dc.html', 'Funding Opportunities'], ['Careers.dc.html', 'Finance Careers'], ['Events.dc.html', 'Industry Events']], `${page} header sections and order`);
   }
   // The home page builds the same header (its own bar inside), hides the design's headers and their search box.
   assert.ok(home.includes("siteHeader.className = 'fxb';") && home.includes('<a class="fxb-cta" href="PartnerWithUs.dc.html">Partner with us</a>') && home.includes("headerCss.href = 'site-header.css?v=3';"), 'home builds the option B header');
@@ -447,8 +471,19 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   }
   // Home box labels carry the short gold rule shared with the Partner with us and Industry Events pages.
   assert.ok(home.includes('content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: #C9A961;'), 'gold rule under home box labels');
-  // One bar in the header: Property News | Watch & Learn, Funding Opportunities, Finance Careers, Industry Events.
-  assert.ok(home.includes("[['Property News', null]],"), 'category bar starts with Property News');
+  // One bar in the header: the News menu (six pillars) | Watch & Learn, Funding Opportunities, Finance Careers, Industry Events.
+  assert.ok(home.includes("[['News', 'menu']],") && home.includes("newsMenu.className = 'fx-news-menu is-current';") &&
+    home.includes('\'<a href="RealEstateNews.dc.html">Real Estate and Property<span class="fx-news-flag">Flagship</span></a>\' +'), 'category bar starts with the News menu');
+  {
+    const tpl = (name) => readFileSync(path.join(backend, 'templates', name), 'utf8');
+    for (const name of ['story.html', 'job.html']) {
+      assert.ok(tpl(name).includes('<a href="../FundsNews.dc.html">Funds and Asset Management</a>') && !tpl(name).includes('Property News'), `${name} has the News menu`);
+    }
+    const hdr = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
+    assert.ok(hdr.includes("['Real Estate and Property', 'RealEstateNews.dc.html']") && hdr.includes("['Markets and Economy', 'MarketsNews.dc.html']") && !hdr.includes("'Property News'"), 'phone menu lists the pillars');
+    const css = readFileSync(path.join(repo, 'frontend_demo', 'site-header.css'), 'utf8');
+    assert.ok(css.includes('.fx-news-panel {') && css.includes('@media (min-width: 981px) { .fx-catbar-row { overflow: visible; } }'), 'News menu styles');
+  }
   // No grants news box on the home page (its tiles, images and links are gone); the funding-type tiles sit under
   // "Business Grants & Funding Resources".
   const homeScript = home.split(/\r?\n/).filter((l) => l.length < 2000).join('\n'); // skip the bundled page template

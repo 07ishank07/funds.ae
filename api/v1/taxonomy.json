@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-29T01:19:08.534Z",
+  "generatedAt": "2026-11-29T03:49:49.089Z",
   "notice": "Funds.ae public data API.",
   "categories": [
     {
@@ -271,10 +271,18 @@
       "category": null
     },
     {
-      "id": "wealth-family-offices",
-      "label": "Wealth and Family Offices",
+      "id": "wealth-management",
+      "label": "Wealth Management and Private Banking",
       "topics": [
-        "wealth-management",
+        "wealth-management"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "family-offices",
+      "label": "Family Offices",
+      "topics": [
         "family-offices"
       ],
       "assetClasses": [],
@@ -332,7 +340,8 @@
       "id": "wealth",
       "label": "Wealth Management",
       "sections": [
-        "wealth-family-offices"
+        "wealth-management",
+        "family-offices"
       ]
     },
     {

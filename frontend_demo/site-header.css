@@ -45,6 +45,35 @@
 .fx-catbar a[aria-current] { color: var(--h-ink); font-weight: 600; }
 .fx-catbar a[aria-current]::after { content: ''; position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--h-ink); }
 .fx-catbar-rule { display: none; }
+/* News menu: the six pillar pages (Real Estate first, the flagship) and All news. A details element, so it opens by
+   click, Enter or Space without a script; js/fundsae-header.js closes it on an outside click or Escape. */
+.fx-news-menu { position: relative; flex-shrink: 0; }
+.fx-news-menu > summary {
+  position: relative; display: flex; align-items: center; gap: 6px; height: 64px; cursor: pointer; list-style: none; white-space: nowrap;
+  font-size: 14px; font-weight: 500; color: var(--h-ink-2); transition: color 0.15s;
+}
+.fx-news-menu > summary::-webkit-details-marker { display: none; }
+.fx-news-menu > summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.fx-news-menu[open] > summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.fx-news-menu > summary:hover, .fx-news-menu[open] > summary { color: var(--h-ink); }
+.fx-news-menu > summary:focus-visible { outline: 2px solid var(--h-accent); outline-offset: -2px; }
+.fx-news-menu.is-current > summary { color: var(--h-ink); font-weight: 600; }
+.fx-news-menu.is-current > summary::before { content: ''; position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--h-ink); }
+.fx-news-panel {
+  position: absolute; top: 100%; left: -16px; z-index: 70; width: 300px; padding: 6px 0; background: #FFFFFF;
+  border: 1px solid var(--h-line-2); border-top: 2px solid #C9A961; border-radius: 0 0 10px 10px; box-shadow: 0 18px 40px -18px rgba(14, 58, 67, 0.35);
+}
+.fx-catbar .fx-news-panel a {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; height: auto; padding: 10px 16px;
+  font-size: 14px; font-weight: 500; color: var(--h-ink); white-space: normal;
+}
+.fx-catbar .fx-news-panel a:hover { background: #F2F7F6; color: var(--h-accent); }
+.fx-catbar .fx-news-panel a[aria-current] { background: #F2F7F6; font-weight: 600; }
+.fx-catbar .fx-news-panel a[aria-current]::after { display: none; }
+.fx-catbar .fx-news-panel a.fx-news-all { margin-top: 4px; border-top: 1px solid var(--h-line-2); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-accent); }
+.fx-news-flag { flex-shrink: 0; padding: 2px 7px; border-radius: 4px; background: #C9A961; color: var(--h-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+html[dir="rtl"] .fx-news-panel { left: auto; right: -16px; }
+@media (min-width: 981px) { .fx-catbar-row { overflow: visible; } }
 html[lang="ar"] .fx-catbar a { font-family: inherit; }
 
 /* language switch, Partner with us, menu */
@@ -63,7 +92,7 @@ html[lang="ar"] .fx-catbar a { font-family: inherit; }
 @media (min-width: 981px) and (max-width: 1180px) {
   .fxb > .fxb-in { gap: 16px; }
   .fx-catbar-row { gap: 16px; }
-  .fx-catbar a { font-size: 13px; }
+  .fx-catbar a, .fx-news-menu > summary { font-size: 13px; }
 }
 
 /* ---- phones and tablets: logo and tools on the first line, the sections scroll on a second line ---- */
@@ -78,6 +107,8 @@ html[lang="ar"] .fx-catbar a { font-family: inherit; }
   .fx-catbar { order: 3; flex-basis: 100%; border-top: 1px solid var(--h-line-2); }
   .fx-catbar-row { justify-content: flex-start; gap: 20px; }
   .fx-catbar a { height: 42px; font-size: 13px; }
+  .fx-news-menu > summary { height: 42px; font-size: 13px; }
+  .fx-news-panel { position: fixed; top: auto; left: 12px; right: 12px; width: auto; margin-top: 0; }
   .fxb-cta { padding: 7px 11px; font-size: 12px; }
   .fxb-menu { display: flex; }
   html[dir="rtl"] .fxb-tools { margin-left: 0; margin-right: auto; }
