@@ -75,6 +75,33 @@
   .gf-cta a:hover { background: #D9BE7A; }
   .gf-disclaimer { margin-top: 22px; font-size: 12px; color: var(--ghost); max-width: 860px; }
 
+  /* Business funding news: two parallel columns (same format as Real Estate News), each lead story on a brand colour. */
+  .gf-news { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+  .gf-news > h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+  .gf-news > h2::after { content: ""; display: block; width: 34px; height: 2px; margin-top: 12px; background: var(--gold); }
+  .gf-news-lead { margin-top: 12px; max-width: 700px; font-size: 16px; color: var(--muted); }
+  .gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 26px; align-items: start; }
+  .gf-news .ren-col > h2 { padding-top: 10px; border-top: 2px solid var(--ink); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+  .gf-news .ren-stories { display: flex; flex-direction: column; margin-top: 14px; }
+  .gf-news .ren-visual { position: relative; display: flex; align-items: flex-end; aspect-ratio: 21 / 9; padding: 12px; border-radius: 3px; overflow: hidden; background: #0E3A43; text-decoration: none; }
+  .gf-news #business-finance .ren-visual { background: #8A6330; }
+  .gf-news .ren-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gf-news .ren-tag { position: relative; padding: 2px 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.92); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .gf-news .ren-lead { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .gf-news .ren-lead h3 { margin-top: 12px; font-size: 21px; font-weight: 600; line-height: 1.28; }
+  .gf-news .ren-sum { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: #33494E; }
+  .gf-news .ren-item { padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+  .gf-news .ren-item h3 { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+  .gf-news .ren-col h3 a { color: var(--ink); text-decoration: none; }
+  .gf-news .ren-col h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .gf-news .ren-meta { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
+  .gf-news .ren-empty { padding: 16px 0; font-size: 14px; color: var(--ghost); }
+  .gf-news .ren-more { display: flex; justify-content: center; margin-top: 32px; }
+  .gf-news .ren-more button { padding: 12px 26px; border: 0; border-radius: 3px; background: var(--ink); font: inherit; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; }
+  .gf-news .ren-more button:hover { background: var(--accent); }
+  .gf-news .ren-more button[hidden] { display: none; }
+  .gf-news .ren-stories > [data-ren-demo]:nth-child(n+9) { display: none; }
+  @media (max-width: 980px) { .gf-news .ren-cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
   @media (max-width: 1024px) { .gf-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-featured { grid-column: 1 / -1; } }
   @media (max-width: 720px) {
     .gf { padding: 28px 16px 56px; }
@@ -122,7 +149,7 @@
             <a href="RealEstateNews.dc.html">Real Estate and Property<span class="fx-news-flag">Flagship</span></a>
             <a href="FundsNews.dc.html">Funds and Asset Management</a>
             <a href="PrivateCapitalNews.dc.html">Private Capital and Investments</a>
-            <a href="BusinessFundingNews.dc.html">Business Funding and Finance</a>
+            <a href="GrantsFunding.dc.html#funding-news">Business Funding and Finance</a>
             <a href="WealthNews.dc.html">Wealth Management</a>
             <a href="MarketsNews.dc.html">Markets and Economy</a>
             <a class="fx-news-all" href="this.html">All news</a>
@@ -321,6 +348,54 @@
       </article>
   </section>
   <p class="gf-empty" data-gf-empty hidden>Nothing listed for this type of funding yet.</p>
+
+  <!-- Business funding news (the Business Funding and Finance pillar, backend/config/taxonomy.json "pillars"): two
+       columns that js/fundsae-connector.js (slot "news-column") fills from the grants-funding and business-finance
+       sections, laid out as on Real Estate News. The built-in headlines (data-ren-demo) are demo content, shown in demo
+       mode only. Eight stories per column show; "Load more news" adds eight more. The News menu's Business Funding
+       link opens here (#funding-news). -->
+  <section class="gf-news" id="funding-news" aria-labelledby="gf-news-title">
+    <h2 id="gf-news-title">Business funding news</h2>
+    <p class="gf-news-lead">Grants, SME loans, trade and project finance and alternative lending for UAE businesses. Every story is checked by an editor and links to the original publisher.</p>
+    <div class="ren-cols">
+        <section class="ren-col" id="grants-funding" aria-labelledby="ren-grants-funding-title" data-fundsae-slot="news-column" data-fundsae-sections="grants-funding">
+          <h2 id="ren-grants-funding-title">Grants and Funding Programmes</h2>
+          <div class="ren-stories">
+            <article class="ren-lead" data-ren-demo>
+              <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Grants</span></a>
+              <h3><a href="#">Ajman launches a grant scheme for food manufacturers</a></h3>
+              <p class="ren-sum">Manufacturers can apply for grants towards equipment, automation and export readiness. Dummy summary for the demo.</p>
+              <p class="ren-meta">Demo Gulf Wire</p>
+            </article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Fujairah fund backs tourism start-ups with seed grants</a></h3><p class="ren-meta">Demo Emirates Markets</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Umm Al Quwain programme offers grants to fishing businesses</a></h3><p class="ren-meta">Demo Private Capital Daily</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Federal scheme opens a new round for R&amp;D projects</a></h3><p class="ren-meta">Demo Property and SME Wire</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Sharjah programme backs women-led start-ups</a></h3><p class="ren-meta">Demo Gulf Wire</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Export support fund widens to service companies</a></h3><p class="ren-meta">Demo Emirates Markets</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Green grant round opens for solar installers</a></h3><p class="ren-meta">Demo Private Capital Daily</p></article>
+          </div>
+        </section>
+        <section class="ren-col" id="business-finance" aria-labelledby="ren-business-finance-title" data-fundsae-slot="news-column" data-fundsae-sections="business-finance">
+          <h2 id="ren-business-finance-title">Business Finance</h2>
+          <div class="ren-stories">
+            <article class="ren-lead" data-ren-demo>
+              <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">SME loans</span></a>
+              <h3><a href="#">UAE banks report steady growth in SME lending</a></h3>
+              <p class="ren-sum">Lending to small and medium firms rose for the fourth quarter in a row, led by trade and working capital loans. Dummy summary for the demo.</p>
+              <p class="ren-meta">Demo Emirates Markets</p>
+            </article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Trade finance platform signs up 500 UAE exporters</a></h3><p class="ren-meta">Demo Private Capital Daily</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Project finance closes for an Abu Dhabi solar park</a></h3><p class="ren-meta">Demo Property and SME Wire</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Invoice financing start-up raises a credit line</a></h3><p class="ren-meta">Demo Gulf Wire</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Credit guarantee scheme extended for SMEs</a></h3><p class="ren-meta">Demo Emirates Markets</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Supply chain finance launched for food importers</a></h3><p class="ren-meta">Demo Private Capital Daily</p></article>
+            <article class="ren-item" data-ren-demo><h3><a href="#">Alternative lender opens in Sharjah</a></h3><p class="ren-meta">Demo Property and SME Wire</p></article>
+          </div>
+        </section>
+    </div>
+    <div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>
+    <p class="gf-sr" role="status" aria-live="polite" data-fundsae-news-more-status></p>
+  </section>
 
   <section class="gf-cta" aria-labelledby="gf-cta-title">
     <div>

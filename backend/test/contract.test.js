@@ -21,7 +21,7 @@ const api = (file) => JSON.parse(readFileSync(path.join(apiDir, file), 'utf8'));
 const data = (file) => JSON.parse(readFileSync(path.join(tmp, 'data', 'demo', file), 'utf8'));
 const sameKeys = (obj, fields, where) => assert.deepEqual(Object.keys(obj).sort(), [...fields].sort(), where);
 // Old page addresses kept only to forward to the renamed page (no header, banner or connector).
-const MOVED_PAGES = { 'Advertise.dc.html': 'PartnerWithUs.dc.html', 'News.dc.html': 'RealEstateNews.dc.html', 'Contact.dc.html': 'PartnerWithUs.dc.html#contact' };
+const MOVED_PAGES = { 'Advertise.dc.html': 'PartnerWithUs.dc.html', 'News.dc.html': 'RealEstateNews.dc.html', 'Contact.dc.html': 'PartnerWithUs.dc.html#contact', 'BusinessFundingNews.dc.html': 'GrantsFunding.dc.html#funding-news' };
 const snake = (s) => s.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase());
 
 before(() => {
@@ -330,7 +330,8 @@ test('the website scripts and pages agree on data slots', () => {
 
 // Pages with neither the hero banner nor the Elite Founding Sponsor banner (Careers has its own sponsor box).
 // The five pillar pages are built like Real Estate News (the flagship pillar's page).
-const PILLAR_PAGES = { 'FundsNews.dc.html': 'funds', 'PrivateCapitalNews.dc.html': 'private-capital', 'BusinessFundingNews.dc.html': 'business-funding', 'WealthNews.dc.html': 'wealth', 'MarketsNews.dc.html': 'markets' };
+// (Business Funding's news sits on the Grants & Funding page, #funding-news: checked below.)
+const PILLAR_PAGES = { 'FundsNews.dc.html': 'funds', 'PrivateCapitalNews.dc.html': 'private-capital', 'WealthNews.dc.html': 'wealth', 'MarketsNews.dc.html': 'markets' };
 const NO_BANNER_PAGES = ['Careers.dc.html', 'Events.dc.html', 'GrantsFunding.dc.html', 'PartnerWithUs.dc.html', 'PodcastEpisode.dc.html', 'RealEstateNews.dc.html', 'Videos.dc.html', ...Object.keys(PILLAR_PAGES)];
 
 test('home: nine-tile Real Estate boxes, Across the Pillars, pillar chips and labels on the headlines', () => {
@@ -341,8 +342,8 @@ test('home: nine-tile Real Estate boxes, Across the Pillars, pillar chips and la
   assert.ok(js.includes('var TILES_SHOWN = 9;') && home.includes('.news > section[aria-label="Residential Estate News"] > article:nth-child(n+10)'), 'nine tiles per Real Estate box');
   // Across the Pillars: a tab per other pillar, six demo tiles each, after the Real Estate boxes, slot "pillar-tiles".
   assert.ok(home.includes("pillarsTitle.textContent = 'Across the Pillars';") && home.includes("tag(document.querySelector('.fx-pillars'), 'pillar-tiles');"), 'box and slot');
-  const tabs = [...home.matchAll(/^ {10}\['([a-z-]+)', '([^']+)', '([A-Za-z]+News\.dc\.html)', \[/gm)].map((m) => [m[1], m[3]]);
-  assert.deepEqual(tabs, [['funds', 'FundsNews.dc.html'], ['private-capital', 'PrivateCapitalNews.dc.html'], ['business-funding', 'BusinessFundingNews.dc.html'], ['wealth', 'WealthNews.dc.html'], ['markets', 'MarketsNews.dc.html']], 'one tab per other pillar, each with its page');
+  const tabs = [...home.matchAll(/^ {10}\['([a-z-]+)', '([^']+)', '([A-Za-z]+\.dc\.html(?:#[a-z-]+)?)', \[/gm)].map((m) => [m[1], m[3]]);
+  assert.deepEqual(tabs, [['funds', 'FundsNews.dc.html'], ['private-capital', 'PrivateCapitalNews.dc.html'], ['business-funding', 'GrantsFunding.dc.html#funding-news'], ['wealth', 'WealthNews.dc.html'], ['markets', 'MarketsNews.dc.html']], 'one tab per other pillar, each with its page');
   assert.ok(home.indexOf("const RE_PHOTOS = {") > home.indexOf("newsForPillars.appendChild(pillarsBox);"), 'built after the Real Estate boxes');
   // The connector's pillar sections equal taxonomy.json's (Real Estate has its own boxes).
   for (const p of taxonomy.pillars.filter((x) => x.id !== 'real-estate')) {
@@ -357,6 +358,22 @@ test('home: nine-tile Real Estate boxes, Across the Pillars, pillar chips and la
   assert.ok(js.includes("detail: id ? { topics: ['pillar:' + id], label: PILLAR_SHORT[id] } : null") && js.includes("row.style.display = chips.length < 3 ? 'none' : '';"), 'chips use the news filter; hidden with fewer than two pillars');
   assert.ok(js.includes("(PILLAR_SHORT[story.pillar] ? PILLAR_SHORT[story.pillar] + ' · ' : '') + 'Source: ' + story.source"), 'each headline names its pillar');
   assert.ok(!/innerHTML/.test(js.slice(js.indexOf('function renderPillarChips'), js.indexOf('function fillTiles'))), 'chips and tiles built with textContent');
+});
+
+test('Business Funding news sits on the Grants & Funding page; the old page forwards there', () => {
+  const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
+  const grants = readFileSync(path.join(repo, 'frontend_demo', 'GrantsFunding.dc.html'), 'utf8');
+  const news = grants.slice(grants.indexOf('<section class="gf-news" id="funding-news"'), grants.indexOf('<section class="gf-cta"'));
+  const cols = [...news.matchAll(/data-fundsae-slot="news-column" data-fundsae-sections="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(cols, taxonomy.pillars.find((p) => p.id === 'business-funding').sections, 'one column per Business Funding section');
+  assert.ok(grants.indexOf('data-fundsae-slot="grants-programmes"') < grants.indexOf('id="funding-news"'), 'news under the programme list');
+  assert.ok(news.includes('<h2 id="gf-news-title">Business funding news</h2>') && news.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') &&
+    news.includes('data-fundsae-news-more-status') && news.includes('Dummy summary for the demo.'), 'heading, Load more and demo rows');
+  assert.ok(grants.includes('.gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'), 'two columns');
+  const stub = readFileSync(path.join(repo, 'frontend_demo', 'BusinessFundingNews.dc.html'), 'utf8');
+  assert.ok(stub.includes("location.replace('GrantsFunding.dc.html#funding-news');") && stub.includes('<meta name="robots" content="noindex">'), 'old page forwards');
+  const hdr = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
+  assert.ok(hdr.includes("['Business Funding and Finance', 'GrantsFunding.dc.html#funding-news']"), 'phone menu');
 });
 
 test('each pillar has a page like Real Estate News, filled from its own sections', () => {
@@ -440,7 +457,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   // The site menu is in the footer on every page, not in the header.
   assert.ok(home.includes(`nav.m-only[aria-label="Sections"]').forEach((nav) => nav.remove())`), 'home removes both header menus');
   for (const page of ['About', 'PartnerWithUs', 'Careers', 'Events', 'GrantsFunding', 'PodcastEpisode', 'Privacy', 'RealEstateNews', 'Terms', 'Videos',
-    'FundsNews', 'PrivateCapitalNews', 'BusinessFundingNews', 'WealthNews', 'MarketsNews']) {
+    'FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews']) {
     const html = read(`${page}.dc.html`);
     assert.ok(!html.includes('aria-label="Sections"'), `${page} has no header menu`);
     const footNav = html.slice(html.indexOf('<nav class="foot-nav"'), html.indexOf('</nav>', html.indexOf('<nav class="foot-nav"')));
@@ -460,7 +477,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
     const newsMenu = catbar.slice(catbar.indexOf('<details class="fx-news-menu'), catbar.indexOf('</details>') + 10);
     const pillarLinks = [...newsMenu.matchAll(/<a (?:class="[^"]+" )?href="([^"]+)"(?: aria-current="page")?>([^<]+)/g)].map((m) => [m[1], m[2]]);
     assert.deepEqual(pillarLinks, [['RealEstateNews.dc.html', 'Real Estate and Property'], ['FundsNews.dc.html', 'Funds and Asset Management'],
-      ['PrivateCapitalNews.dc.html', 'Private Capital and Investments'], ['BusinessFundingNews.dc.html', 'Business Funding and Finance'],
+      ['PrivateCapitalNews.dc.html', 'Private Capital and Investments'], ['GrantsFunding.dc.html#funding-news', 'Business Funding and Finance'],
       ['WealthNews.dc.html', 'Wealth Management'], ['MarketsNews.dc.html', 'Markets and Economy'], ['this.html', 'All news']], `${page} News menu`);
     assert.ok(newsMenu.includes('<summary>News</summary>') && newsMenu.includes('<span class="fx-news-flag">Flagship</span>') && !catbar.includes('Property News'), `${page} News menu, Real Estate flagged`);
     const links = [...catbar.replace(newsMenu, '').matchAll(/<a href="([^"]+)"[^>]*>([^<>]+)<\/a>/g)].map((m) => [m[1], m[2]]);

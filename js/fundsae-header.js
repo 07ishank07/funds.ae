@@ -12,7 +12,7 @@
   'use strict';
 
   var MENU = [['Real Estate and Property', 'RealEstateNews.dc.html'], ['Funds and Asset Management', 'FundsNews.dc.html'],
-    ['Private Capital and Investments', 'PrivateCapitalNews.dc.html'], ['Business Funding and Finance', 'BusinessFundingNews.dc.html'],
+    ['Private Capital and Investments', 'PrivateCapitalNews.dc.html'], ['Business Funding and Finance', 'GrantsFunding.dc.html#funding-news'],
     ['Wealth Management', 'WealthNews.dc.html'], ['Markets and Economy', 'MarketsNews.dc.html'], ['Watch & Learn', 'Videos.dc.html'], ['Funding Opportunities', 'GrantsFunding.dc.html'],
     ['Finance Careers', 'Careers.dc.html'], ['Industry Events', 'Events.dc.html'], ['Partner with us', 'PartnerWithUs.dc.html'],
     ['About', 'About.dc.html'], ['Contact us', 'PartnerWithUs.dc.html#contact']];
