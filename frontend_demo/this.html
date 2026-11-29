@@ -1463,7 +1463,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         });
       }
       // UAE Thought Leaders and Influencers sits in the second column, directly under Sponsored Posts,
-      // with its View All link inside the card. Fifteen people are listed (the first ten show, see .fx-voices).
+      // with its View All link inside the card. Fifteen people are listed (the first seven show, see .fx-voices).
       const influencersBox = document.querySelector('#uae-influencers-title') && document.querySelector('#uae-influencers-title').closest('section');
       const sponsoredForVoices = document.querySelector('[aria-labelledby="sponsored-title"]');
       if (influencersBox) {
@@ -1505,16 +1505,17 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
         influencersBox.appendChild(makeViewAll());
       }
-      // Top Tweets closes the news column, in the space under the last Real Estate News box and above Business Grants &
-      // Funding Resources, with its View All link inside the card. Six tweets show as cards across the column (see
-      // .fx-tweets). Without the news column it stays in the second column, under Thought Leaders and Influencers.
+      // Top Tweets is its own block after the news column: on desktop it spans columns 1 and 2, under the news and
+      // Thought Leaders and above Business Grants & Funding Resources (column 3 runs down beside it); on phones it
+      // follows the news. Its View All link is inside the card; six tweets show as cards across (see .fx-tweets).
+      // Without the news column it stays in the second column, under Thought Leaders and Influencers.
       const tweetsBox = document.querySelector('#tweets-title') && document.querySelector('#tweets-title').closest('section');
       if (tweetsBox) {
         tweetsBox.classList.add('fx-tweets');
         const newsForTweets = document.querySelector('main.wrap > .news');
         if (newsForTweets) {
           tweetsBox.style.marginTop = '32px';
-          newsForTweets.appendChild(tweetsBox);
+          newsForTweets.after(tweetsBox);
         } else {
           tweetsBox.style.marginTop = '28px';
           const tweetsAnchor = influencersBox || sponsoredForVoices;
@@ -1824,11 +1825,12 @@ document.addEventListener('DOMContentLoaded', async function() {
         @media (min-width: 981px) {
           /* Row 1 fits columns 1 and 2 exactly; when column 3 (which spans both rows) is taller, the extra height goes
              to row 2, under the funding tiles, never as a gap above them. */
-          main.wrap { grid-template-rows: auto 1fr !important; }
+          main.wrap { grid-template-rows: auto auto 1fr !important; }
           main.wrap > .news { grid-column: 1; grid-row: 1; }
           main.wrap > aside { grid-column: 2; grid-row: 1; }
-          main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 2; align-self: start; padding-bottom: 8px; }
-          main.wrap > :last-child:not(.fx-fundzone) { grid-column: 3; grid-row: 1 / span 2; }
+          main.wrap > .fx-tweets { grid-column: 1 / 3; grid-row: 2; align-self: start; }
+          main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 3; align-self: start; padding-bottom: 8px; }
+          main.wrap > :last-child:not(.fx-fundzone) { grid-column: 3; grid-row: 1 / span 3; }
         }
         @media (min-width: 981px) and (max-width: 1180px) { .fx-fundtypes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (max-width: 980px) { .fx-fundtypes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1970,7 +1972,7 @@ document.addEventListener('DOMContentLoaded', async function() {
            Avatar, name and role per row with hairline dividers; the first ten show, View All opens the rest. */
         .fx-voices { gap: 0 !important; margin-top: 10px !important; }
         .fx-voices > a { padding: 11px 0; border-bottom: 1px solid var(--fx-line-2); }
-        .fx-voices > a:nth-child(n+11) { display: none !important; }
+        .fx-voices > a:nth-child(n+8) { display: none !important; }
         .fx-voices > a > span:last-of-type { min-width: 0; }
         .fx-voices > a > span:last-of-type > span:first-child { font-family: 'Newsreader', Georgia, serif; font-size: 16px !important; line-height: 1.25 !important; }
         .fx-voices > a:hover > span:last-of-type > span:first-child { color: var(--fx-accent); }
@@ -1981,9 +1983,9 @@ document.addEventListener('DOMContentLoaded', async function() {
         .fx-voices > a.fx-voice-lead:hover .fx-voice-img { filter: brightness(1.05); }
         main.wrap aside > section[aria-labelledby="uae-influencers-title"] > p { margin-top: 6px !important; }
 
-        /* Top Tweets (news column, bottom, above Business Grants & Funding Resources): tweet cards across the column, two
-           or three a row by width. Avatar, bold name and tweet text per card; the first six show, View All opens the rest. */
-        .fx-tweets > div { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 14px !important; margin-top: 12px !important; }
+        /* Top Tweets (across columns 1 and 2, above Business Grants & Funding Resources): tweet cards, three a row on a
+           wide screen, two on a narrower one. Avatar, bold name and tweet text per card; the first six show, View All opens the rest. */
+        .fx-tweets > div { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 14px !important; margin-top: 12px !important; }
         .fx-tweets > div > a { align-items: flex-start !important; gap: 12px !important; padding: 12px; border: 1px solid var(--fx-line-2); border-radius: 10px; background: #FBFDFC; }
         .fx-tweets > div > a:hover { border-color: rgba(31, 106, 110, 0.35); }
         .fx-tweets > div > a:nth-child(n+7) { display: none !important; }
