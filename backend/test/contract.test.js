@@ -363,10 +363,10 @@ test('home: nine-tile Real Estate boxes, Across the Pillars, pillar chips and la
 test('Business Funding news sits on the Grants & Funding page; the old page forwards there', () => {
   const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
   const grants = readFileSync(path.join(repo, 'frontend_demo', 'GrantsFunding.dc.html'), 'utf8');
-  const news = grants.slice(grants.indexOf('<section class="gf-news" id="funding-news"'), grants.indexOf('<section class="gf-cta"'));
+  const news = grants.slice(grants.indexOf('<section class="gf-news" id="funding-news"'), grants.indexOf('<section class="gf-types"'));
   const cols = [...news.matchAll(/data-fundsae-slot="news-column" data-fundsae-sections="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(cols, taxonomy.pillars.find((p) => p.id === 'business-funding').sections, 'one column per Business Funding section');
-  assert.ok(grants.indexOf('data-fundsae-slot="grants-programmes"') < grants.indexOf('id="funding-news"'), 'news under the programme list');
+  assert.ok(grants.indexOf('<main class="gf">') < grants.indexOf('id="funding-news"') && grants.indexOf('id="funding-news"') < grants.indexOf('<section class="gf-types"'), 'news at the top of the page, above the funding finder');
   assert.ok(news.includes('<h2 id="gf-news-title">Business funding news</h2>') && news.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') &&
     news.includes('data-fundsae-news-more-status') && news.includes('Dummy summary for the demo.'), 'heading, Load more and demo rows');
   assert.ok(grants.includes('.gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'), 'two columns');
