@@ -4,6 +4,7 @@
 
 import {defineField, defineType} from 'sanity'
 import {EVENT_LIMITS} from './rules.js'
+import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
 import {httpsRule, idRule, textRule} from './validators.js'
 
 const DAY = 86_400_000
@@ -98,6 +99,13 @@ export const event = defineType({
       title: 'Featured',
       type: 'boolean',
       initialValue: false,
+    }),
+    defineField({
+      name: 'pillar',
+      title: 'News pillar',
+      type: 'string',
+      description: 'Optional: the news pillar this event belongs to, shown as a small label (lets a pillar partner own its events too).',
+      options: {list: NEWS_PILLARS.map((value) => ({value, title: NEWS_PILLAR_LABELS[value]})), layout: 'radio'},
     }),
   ],
   orderings: [{title: 'Start date', name: 'startDate', by: [{field: 'startDate', direction: 'asc'}]}],

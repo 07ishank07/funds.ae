@@ -157,7 +157,8 @@ export function toEventDto(event) {
     venue: nullable(event.venue),
     url: nullable(event.url),
     organiser: nullable(event.organiser),
-    featured: Boolean(event.featured)
+    featured: Boolean(event.featured),
+    pillar: nullable(event.pillar)
   };
 }
 
@@ -186,6 +187,7 @@ export function toSponsorItemDto(item, { sponsored }) {
     colorFrom: nullable(item.colorFrom),
     colorTo: nullable(item.colorTo),
     resourceType: nullable(item.resourceType),
+    pillar: nullable(item.pillar),
     sponsored: Boolean(sponsored)
   };
 }

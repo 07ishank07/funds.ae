@@ -148,7 +148,7 @@
         DATE.test(e.startDate) && (e.endDate === null || DATE.test(e.endDate));
     },
     sponsorItem: function (i) {
-      return !!i && str(i.id) && optStr(i.title) && optStr(i.url) && typeof i.sponsored === 'boolean';
+      return !!i && str(i.id) && optStr(i.title) && optStr(i.url) && typeof i.sponsored === 'boolean' && (i.pillar === undefined || optStr(i.pillar));
     },
     socialHighlight: function (h) {
       return !!h && str(h.id) && str(h.accountName) && str(h.handle) && str(h.text) && str(h.url) && str(h.initials) && optStr(h.color);

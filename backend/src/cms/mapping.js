@@ -39,6 +39,7 @@ export function toSponsorsConfig(docs) {
     for (const field of Object.keys(rule.text)) item[field] = doc[field];
     for (const field of rule.colors) item[field] = doc[field];
     if (rule.kinds && doc.resourceType) item.resourceType = doc.resourceType;
+    if (rule.pillar && doc.pillar) item.pillar = doc.pillar;
     for (const field of rule.images) {
       const img = doc[field];
       if (!img?.url) continue;
@@ -62,7 +63,8 @@ export function toEventsList(docs) {
     venue: doc.venue,
     url: doc.url,
     organiser: doc.organiser,
-    featured: doc.featured === true
+    featured: doc.featured === true,
+    pillar: doc.pillar
   }));
 }
 

@@ -6,6 +6,7 @@ import {defineField, defineType} from 'sanity'
 import {SPONSOR_SLOTS} from './rules.js'
 import {hexRule, httpsRule, idRule, imageRule, maxPerGroup, textRule, websiteRule} from './validators.js'
 import {CAREER_RESOURCE_TYPES} from './jobRules.js'
+import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
 
 const LABELS = {
   title: 'Name or headline',
@@ -99,6 +100,22 @@ export const sponsorItem = defineType({
       description: 'Shown as a small label on the Careers page.',
       options: {list: CAREER_RESOURCE_TYPES.map((value) => ({value, title: value})), layout: 'radio'},
       hidden: ({document}) => document?.slot !== 'careerResources',
+    }),
+    defineField({
+      name: 'pillar',
+      title: 'News pillar',
+      type: 'string',
+      description:
+        'Pillar partner: the pillar this firm sponsors (one partner per pillar; Real Estate is the flagship). Sponsored Posts and Videos: optional, shown as a small label.',
+      options: {list: NEWS_PILLARS.map((value) => ({value, title: NEWS_PILLAR_LABELS[value]})), layout: 'radio'},
+      hidden: ({document}) => !rulesFor(document)?.pillar,
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const r = rulesFor(context.document)
+          if (!r?.pillar) return true
+          if (r.pillar === 'required' && !value) return 'Choose the pillar this partner sponsors.'
+          return !value || NEWS_PILLARS.includes(value) ? true : 'Choose one of the listed pillars.'
+        }),
     }),
     textField('blurb'),
     textField('label'),

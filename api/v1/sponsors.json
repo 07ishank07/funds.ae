@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-29T04:32:35.791Z",
+  "generatedAt": "2026-11-29T04:42:26.811Z",
   "notice": "Sponsored placements are marked and link with rel=\"sponsored\". Career resources are editorial.",
   "slots": {
     "founding": [],
@@ -18,6 +18,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -32,6 +33,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -46,6 +48,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -60,6 +63,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -74,6 +78,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       }
     ],
@@ -90,6 +95,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -104,6 +110,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -118,6 +125,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -132,6 +140,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -146,6 +155,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -160,6 +170,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -174,6 +185,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -188,6 +200,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -202,6 +215,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -216,6 +230,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       }
     ],
@@ -232,6 +247,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -246,6 +262,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -260,6 +277,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -274,6 +292,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -288,6 +307,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -302,6 +322,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -316,6 +337,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -330,6 +352,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -344,6 +367,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -358,6 +382,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -372,6 +397,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -386,6 +412,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -400,6 +427,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -414,6 +442,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -428,6 +457,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -442,6 +472,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -456,6 +487,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -470,6 +502,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -484,6 +517,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -498,6 +532,7 @@
         "colorFrom": "#1F6A6E",
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       }
     ],
@@ -514,6 +549,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -528,6 +564,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -542,6 +579,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -556,6 +594,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -570,6 +609,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -584,6 +624,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -598,6 +639,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -612,6 +654,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -626,6 +669,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -640,6 +684,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -654,6 +699,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -668,6 +714,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -682,6 +729,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -696,6 +744,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -710,6 +759,7 @@
         "colorFrom": null,
         "colorTo": null,
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       }
     ],
@@ -726,6 +776,7 @@
         "colorFrom": "#0E3A43",
         "colorTo": "#4FB3B8",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -740,6 +791,7 @@
         "colorFrom": "#B58B52",
         "colorTo": "#6B4E32",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -754,6 +806,7 @@
         "colorFrom": "#7F9A97",
         "colorTo": "#164B55",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -768,6 +821,7 @@
         "colorFrom": "#C9A9A0",
         "colorTo": "#874E4B",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -782,6 +836,7 @@
         "colorFrom": "#6F8E8D",
         "colorTo": "#2B6A74",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -796,6 +851,7 @@
         "colorFrom": "#4F8A8B",
         "colorTo": "#1C5965",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -810,6 +866,7 @@
         "colorFrom": "#31556D",
         "colorTo": "#8BA9C1",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -824,6 +881,7 @@
         "colorFrom": "#5B4675",
         "colorTo": "#B4A4C9",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -838,6 +896,7 @@
         "colorFrom": "#416C56",
         "colorTo": "#9EB9A5",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -852,6 +911,7 @@
         "colorFrom": "#8A6330",
         "colorTo": "#D3B46A",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -866,6 +926,7 @@
         "colorFrom": "#134A50",
         "colorTo": "#2F8A8C",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -880,6 +941,7 @@
         "colorFrom": "#874E4B",
         "colorTo": "#C6A59B",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -894,6 +956,7 @@
         "colorFrom": "#1F5560",
         "colorTo": "#4FB3B8",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -908,6 +971,7 @@
         "colorFrom": "#31556D",
         "colorTo": "#6F8E8D",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -922,6 +986,7 @@
         "colorFrom": "#8A6330",
         "colorTo": "#B58B52",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -936,6 +1001,7 @@
         "colorFrom": "#31556D",
         "colorTo": "#8BA9C1",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -950,6 +1016,7 @@
         "colorFrom": "#416C56",
         "colorTo": "#9EB9A5",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -964,6 +1031,7 @@
         "colorFrom": "#5B4675",
         "colorTo": "#B4A4C9",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -978,6 +1046,7 @@
         "colorFrom": "#8A6330",
         "colorTo": "#D3B46A",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       },
       {
@@ -992,6 +1061,7 @@
         "colorFrom": "#874E4B",
         "colorTo": "#C6A59B",
         "resourceType": null,
+        "pillar": null,
         "sponsored": true
       }
     ],
@@ -1009,6 +1079,7 @@
         "colorFrom": "#0E3A43",
         "colorTo": "#4FB3B8",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1023,6 +1094,7 @@
         "colorFrom": "#B58B52",
         "colorTo": "#6B4E32",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1037,6 +1109,7 @@
         "colorFrom": "#7F9A97",
         "colorTo": "#164B55",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1051,6 +1124,7 @@
         "colorFrom": "#C9A9A0",
         "colorTo": "#874E4B",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1065,6 +1139,7 @@
         "colorFrom": "#6F8E8D",
         "colorTo": "#2B6A74",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1079,6 +1154,7 @@
         "colorFrom": "#4F8A8B",
         "colorTo": "#1C5965",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1093,6 +1169,7 @@
         "colorFrom": "#D3B46A",
         "colorTo": "#8A6330",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1107,6 +1184,7 @@
         "colorFrom": "#9EB9A5",
         "colorTo": "#416C56",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1121,6 +1199,7 @@
         "colorFrom": "#B4A4C9",
         "colorTo": "#5B4675",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1135,6 +1214,7 @@
         "colorFrom": "#C6A59B",
         "colorTo": "#794C47",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       },
       {
@@ -1149,8 +1229,10 @@
         "colorFrom": "#8BA9C1",
         "colorTo": "#31556D",
         "resourceType": null,
+        "pillar": null,
         "sponsored": false
       }
-    ]
+    ],
+    "pillarPartners": []
   }
 }

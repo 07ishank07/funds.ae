@@ -11,8 +11,9 @@
 import { loadFixture } from '../lib/fixtures.js';
 import { rules, validate } from '../validation/validate.js';
 import { log } from '../lib/logger.js';
+import { NEWS_PILLARS } from '../news/rules.js';
 
-const { id, text, httpsUrl, isoDate, bool } = rules;
+const { id, text, httpsUrl, isoDate, bool, enumOf } = rules;
 
 // Wide date bounds: editors may keep past events for a while.
 const EVENT_SCHEMA = {
@@ -27,6 +28,7 @@ const EVENT_SCHEMA = {
     url: httpsUrl({ required: false }),
     organiser: text({ min: 2, max: 120, required: false }),
     featured: bool(),
+    pillar: enumOf(NEWS_PILLARS, { required: false }),
     demoOnly: bool()
   },
   check: (v) => (v.endDate && v.endDate < v.startDate ? { endDate: 'must be on or after startDate' } : null)

@@ -26,12 +26,12 @@ export const SPONSOR_SLOTS = {
   sponsoredPosts: {
     label: 'Sponsored Posts',
     where: 'Home page, "Sponsored Posts" box.',
-    maxItems: 20, sponsored: true, text: { title: 90, blurb: 160, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
+    maxItems: 20, sponsored: true, text: { title: 90, blurb: 160, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'], pillar: 'optional'
   },
   sponsoredMedia: {
     label: 'Videos and Podcasts',
     where: 'Home page, "Videos and Podcasts" box.',
-    maxItems: 15, sponsored: true, text: { label: 20, title: 90, blurb: 160 }, required: ['title'], images: ['image'], colors: []
+    maxItems: 15, sponsored: true, text: { label: 20, title: 90, blurb: 160 }, required: ['title'], images: ['image'], colors: [], pillar: 'optional'
   },
   professionalServices: {
     label: 'Featured Partners',
@@ -49,6 +49,11 @@ export const SPONSOR_SLOTS = {
     maxItems: 12, sponsored: false, text: { title: 70, logoText: 5 }, required: ['title'], images: [], colors: ['colorFrom', 'colorTo'],
     // The kind of resource shown as a label (equals CAREER_RESOURCE_TYPES in jobRules.js).
     kinds: ['Article', 'Guide', 'Career tip', 'External link']
+  },
+  pillarPartners: {
+    label: 'Pillar partner',
+    where: 'The "In partnership with" line at the top of one news pillar\'s page (Real Estate News, Funds, Private Capital, Wealth, Markets, and Business funding news on Grants & Funding). One partner per pillar; without one, the line invites firms to become the partner.',
+    maxItems: 6, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: [], pillar: 'required'
   }
 };
 

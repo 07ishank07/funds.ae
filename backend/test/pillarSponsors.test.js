@@ -1,0 +1,82 @@
+// Pillar sponsorship and pillar labels: one Pillar partner per pillar, an optional pillar on Sponsored Posts, Videos
+// and Podcasts and Events, carried from Sanity to the API and shown on the site.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const repo = path.join(here, '..', '..');
+const { validateSponsors } = await import('../src/pipeline/sponsors.js');
+const { validateEvents } = await import('../src/pipeline/events.js');
+const { toSponsorsConfig, toEventsList } = await import('../src/cms/mapping.js');
+const { CONTENT_QUERY } = await import('../src/cms/queries.js');
+
+const partner = (id, pillar, extra = {}) => ({ id, title: `Partner ${id}`, url: 'https://partner.example', ...(pillar ? { pillar } : {}), ...extra });
+
+test('Pillar partners: a pillar is required, must be known, and each pillar has one partner', () => {
+  const ok = validateSponsors({ pillarPartners: [partner('a', 'real-estate'), partner('b', 'funds')] });
+  assert.deepEqual(ok.errors, []);
+  assert.deepEqual(ok.slots.pillarPartners.map((p) => [p.id, p.pillar, p.sponsored]), [['a', 'real-estate', true], ['b', 'funds', true]]);
+  assert.ok(validateSponsors({ pillarPartners: [partner('a')] }).errors.some((e) => e.includes('"pillar" is required')));
+  assert.ok(validateSponsors({ pillarPartners: [partner('a', 'crypto')] }).errors.some((e) => e.includes('"pillar" must be one of')));
+  assert.ok(validateSponsors({ pillarPartners: [partner('a', 'wealth'), partner('b', 'wealth')] }).errors.some((e) => e.includes('already has a partner')));
+});
+
+test('Sponsored Posts and Videos take an optional pillar; other slots refuse it', () => {
+  const r = validateSponsors({
+    sponsoredPosts: [{ id: 'p1', title: 'Post', pillar: 'funds' }, { id: 'p2', title: 'Post two' }],
+    sponsoredMedia: [{ id: 'm1', title: 'Video', pillar: 'markets' }]
+  });
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.slots.sponsoredPosts.map((p) => p.pillar), ['funds', null]);
+  assert.equal(r.slots.sponsoredMedia[0].pillar, 'markets');
+  assert.equal(r.slots.platinum.length, 0);
+  assert.ok(validateSponsors({ platinum: [{ id: 'x', title: 'Spot', pillar: 'funds' }] }).errors.some((e) => e.includes('"pillar" is not used in this slot')));
+  assert.ok(validateSponsors({ sponsoredPosts: [{ id: 'p', title: 'Post', pillar: 'nope' }] }).errors.some((e) => e.includes('"pillar" must be one of')));
+});
+
+test('Events take an optional pillar from the list', () => {
+  const now = new Date('2026-11-01T00:00:00Z');
+  const base = { id: 'ev', title: 'Wealth forum', eventType: 'Forum', startDate: '2026-12-01', city: 'Dubai' };
+  assert.equal(validateEvents([{ ...base, pillar: 'wealth' }], { now, demo: false }).errors.length, 0);
+  assert.equal(validateEvents([base], { now, demo: false }).errors.length, 0);
+  assert.ok(validateEvents([{ ...base, pillar: 'crypto' }], { now, demo: false }).errors.length > 0);
+});
+
+test('Sanity mapping and query carry the pillar', () => {
+  const { config, errors } = toSponsorsConfig([
+    { id: 'rp', slot: 'pillarPartners', title: 'Partner', pillar: 'real-estate' },
+    { id: 'sp', slot: 'sponsoredPosts', title: 'Post', pillar: 'funds' },
+    { id: 'pl', slot: 'platinum', title: 'Spot', pillar: 'funds' }
+  ]);
+  assert.deepEqual(errors, []);
+  assert.equal(config.pillarPartners[0].pillar, 'real-estate');
+  assert.equal(config.sponsoredPosts[0].pillar, 'funds');
+  assert.equal(config.platinum[0].pillar, undefined, 'slots without pillars drop it');
+  assert.equal(toEventsList([{ id: 'e', title: 'T', eventType: 'Forum', startDate: '2026-12-01', city: 'Dubai', pillar: 'markets' }])[0].pillar, 'markets');
+  assert.ok(/resourceType, pillar,/.test(CONTENT_QUERY) && /organiser, featured, pillar/.test(CONTENT_QUERY));
+});
+
+test('the site shows the partner line on every pillar page and labels sponsored items and events', () => {
+  const page = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
+  const lines = {
+    'RealEstateNews.dc.html': 'real-estate', 'FundsNews.dc.html': 'funds', 'PrivateCapitalNews.dc.html': 'private-capital',
+    'WealthNews.dc.html': 'wealth', 'MarketsNews.dc.html': 'markets', 'GrantsFunding.dc.html': 'business-funding'
+  };
+  for (const [file, id] of Object.entries(lines)) {
+    assert.ok(page(file).includes(`<p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="${id}"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">`), `${file}: partner line`);
+  }
+  const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
+  const partnerCode = js.slice(js.indexOf("slots('pillar-partner')"), js.indexOf("slots('sponsor-companies')"));
+  assert.ok(partnerCode.includes("item.pillar === line.getAttribute('data-pillar')") && partnerCode.includes('sponsorLink(a, partner);') && !partnerCode.includes('innerHTML'), 'partner from the sponsor data, sponsored link, textContent only');
+  assert.ok(js.includes("'career-resources', 'pillar-partner'];"), 'pillar pages load the sponsor data');
+  assert.ok(js.includes('pillarTag(li, a, item.pillar);') && js.includes('pillarTag(a, spans[spans.length - 1], item.pillar);') && js.includes('pillarTag(li, name || type, ev.pillar);'), 'labels on posts, videos and events');
+  const partnerPage = page('PartnerWithUs.dc.html');
+  assert.ok(partnerPage.includes('<strong>Pillar partnership</strong><span class="detail">Your logo as the partner of one news pillar (Real Estate, the flagship, is priced highest)</span>'), 'Elite Partner offers it');
+  const content = JSON.parse(readFileSync(path.join(repo, 'backend', 'config', 'content.json'), 'utf8'));
+  assert.ok(content.advertiseTiers.find((t) => t.id === 'exclusive').features.some((f) => f.startsWith('Pillar partnership: ')));
+  const events = JSON.parse(readFileSync(path.join(repo, 'api', 'v1', 'events.json'), 'utf8'));
+  assert.ok(events.items.some((e) => e.pillar === 'wealth'), 'demo events carry pillars');
+});

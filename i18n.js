@@ -27,6 +27,8 @@
     'Events & Expos': 'الفعاليات والمعارض',
     'Property News': 'أخبار العقارات',
     'All news': 'كل الأخبار',
+    'In partnership with': 'بالشراكة مع',
+    'Pillar partner': 'شريك المحور',
     'Across the Pillars': 'عبر المحاور',
     'All': 'الكل',
     'Funds': 'الصناديق',

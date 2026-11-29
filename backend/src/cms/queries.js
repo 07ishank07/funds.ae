@@ -7,11 +7,11 @@ const published = '!(_id in path("drafts.**"))';
 
 export const CONTENT_QUERY = `{
   "sponsors": *[_type == "sponsorItem" && enabled != false && ${published}] | order(slot asc, position asc, title asc) {
-    "id": id.current, slot, title, blurb, label, logoText, website, url, colorFrom, colorTo, resourceType,
+    "id": id.current, slot, title, blurb, label, logoText, website, url, colorFrom, colorTo, resourceType, pillar,
     "image": image.asset->{url, mimeType, size}
   },
   "events": *[_type == "event" && ${published}] | order(startDate asc, title asc) {
-    "id": id.current, title, eventType, startDate, endDate, city, venue, url, organiser, featured
+    "id": id.current, title, eventType, startDate, endDate, city, venue, url, organiser, featured, pillar
   },
   "highlights": *[_type == "socialHighlight" && enabled != false && ${published}] | order(position asc, accountName asc) {
     "id": id.current, accountName, handle, text, url, initials, color

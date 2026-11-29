@@ -161,13 +161,14 @@ CREATE TABLE IF NOT EXISTS events (
     url         TEXT CHECK (url IS NULL OR url ~* '^https://'),
     organiser   TEXT,
     featured    BOOLEAN NOT NULL DEFAULT FALSE,
+    pillar      TEXT CHECK (pillar IS NULL OR pillar IN ('real-estate', 'funds', 'private-capital', 'business-funding', 'wealth', 'markets')),
     CONSTRAINT events_dates CHECK (end_date IS NULL OR end_date >= start_date)
 );
 CREATE INDEX IF NOT EXISTS events_start ON events (start_date);
 
 -- Editor-maintained in the Sanity Studio (written to config/sponsors.json by cms:pull).
 CREATE TABLE IF NOT EXISTS sponsor_items (
-    slot        TEXT NOT NULL CHECK (slot IN ('founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'eliteExclusive', 'careerResources')),
+    slot        TEXT NOT NULL CHECK (slot IN ('founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'eliteExclusive', 'careerResources', 'pillarPartners')),
     id          TEXT NOT NULL CHECK (id ~ '^[a-z0-9][a-z0-9-]{0,60}$'),
     position    INTEGER NOT NULL DEFAULT 0,
     enabled     BOOLEAN NOT NULL DEFAULT TRUE,
@@ -181,6 +182,7 @@ CREATE TABLE IF NOT EXISTS sponsor_items (
     color_from  TEXT CHECK (color_from IS NULL OR color_from ~* '^#[0-9a-f]{6}$'),
     color_to    TEXT CHECK (color_to IS NULL OR color_to ~* '^#[0-9a-f]{6}$'),
     resource_type TEXT CHECK (resource_type IS NULL OR resource_type IN ('Article', 'Guide', 'Career tip', 'External link')),  -- careerResources only
+    pillar      TEXT CHECK (pillar IS NULL OR pillar IN ('real-estate', 'funds', 'private-capital', 'business-funding', 'wealth', 'markets')),  -- sponsoredPosts, sponsoredMedia, pillarPartners
     PRIMARY KEY (slot, id)
 );
 

@@ -73,6 +73,17 @@
 .fx-catbar .fx-news-panel a.fx-news-all { margin-top: 4px; border-top: 1px solid var(--h-line-2); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-accent); }
 .fx-news-flag { flex-shrink: 0; padding: 2px 7px; border-radius: 4px; background: #C9A961; color: var(--h-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
 html[dir="rtl"] .fx-news-panel { left: auto; right: -16px; }
+/* Pillar label on Sponsored Posts, Videos and Podcasts, and Events (js/fundsae-connector.js pillarTag). */
+.fx-pillar-tag {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid #C9A961; border-radius: 3px; vertical-align: middle;
+  font-size: 10.5px; font-weight: 600; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: #0E3A43;
+}
+/* Pillar partner line at the top of a pillar's page: "In partnership with" and the partner, or an invitation to become one. */
+.fx-pillar-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; font-size: 14px; color: #587176; }
+.fx-pillar-partner > span { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A7240; }
+.fx-pillar-partner a { font-weight: 600; color: #1F6A6E; text-decoration: none; }
+.fx-pillar-partner a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fx-pillar-partner img { display: block; max-height: 30px; width: auto; }
 @media (min-width: 981px) { .fx-catbar-row { overflow: visible; } }
 html[lang="ar"] .fx-catbar a { font-family: inherit; }
 

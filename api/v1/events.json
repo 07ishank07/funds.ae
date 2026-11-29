@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-29T04:32:35.791Z",
+  "generatedAt": "2026-11-29T04:42:26.811Z",
   "notice": "Event details are supplied by organisers. Check with the organiser before you travel.",
   "count": 12,
   "items": [
@@ -15,7 +15,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": null
     },
     {
       "id": "demo-fund-managers-forum",
@@ -27,7 +28,8 @@
       "venue": "Demo Conference Hall",
       "url": null,
       "organiser": "Demo Events Co",
-      "featured": true
+      "featured": true,
+      "pillar": "funds"
     },
     {
       "id": "demo-fintech-summit",
@@ -39,7 +41,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": "private-capital"
     },
     {
       "id": "demo-capital-week",
@@ -51,7 +54,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": "markets"
     },
     {
       "id": "demo-technology-expo",
@@ -63,7 +67,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": "private-capital"
     },
     {
       "id": "demo-investor-networking",
@@ -75,7 +80,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": null
     },
     {
       "id": "demo-private-wealth",
@@ -87,7 +93,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": "wealth"
     },
     {
       "id": "demo-sustainable-finance",
@@ -99,7 +106,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": null
     },
     {
       "id": "demo-capital-roundtable",
@@ -111,7 +119,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": "markets"
     },
     {
       "id": "demo-family-office-summit",
@@ -123,7 +132,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": "wealth"
     },
     {
       "id": "demo-digital-assets",
@@ -135,7 +145,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": "private-capital"
     },
     {
       "id": "demo-demoonly-example",
@@ -147,7 +158,8 @@
       "venue": null,
       "url": null,
       "organiser": null,
-      "featured": false
+      "featured": false,
+      "pillar": null
     }
   ]
 }

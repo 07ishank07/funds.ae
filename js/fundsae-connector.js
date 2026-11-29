@@ -155,6 +155,20 @@
     else if (from) box.style.background = from;
   }
 
+  /** A small pillar label (Real Estate, Funds…) placed after an element; removed when the item has no pillar. */
+  function pillarTag(container, after, pillar) {
+    var label = PILLAR_SHORT[pillar] || '';
+    var tag = container.querySelector('.fx-pillar-tag');
+    if (!label) { if (tag) tag.remove(); return; }
+    if (!tag) {
+      tag = document.createElement('span');
+      tag.className = 'fx-pillar-tag';
+      if (after && after.parentNode) after.parentNode.insertBefore(tag, after.nextSibling);
+      else container.appendChild(tag);
+    }
+    tag.textContent = api.tr(label);
+  }
+
   function sponsorLink(a, item) {
     return api.setLink(a, item.url, { sponsored: item.sponsored, httpsOnly: true });
   }
@@ -931,6 +945,7 @@
           if (type.tagName === 'A') api.setLink(type, ev.url, { httpsOnly: true });
         }
         if (city) city.textContent = ev.city;
+        pillarTag(li, name || type, ev.pillar);
       });
     });
   }
@@ -1005,6 +1020,7 @@
         a.textContent = item.title;
         if (item.blurb) a.title = item.blurb; else a.removeAttribute('title');
         sponsorLink(a, item);
+        pillarTag(li, a, item.pillar);
       });
     });
 
@@ -1015,7 +1031,33 @@
         var hint = [item.label, item.blurb].filter(Boolean).join(': ');
         if (hint) a.title = hint; else a.removeAttribute('title');
         sponsorLink(a, item);
+        pillarTag(a, spans[spans.length - 1], item.pillar);
       });
+    });
+
+    // Pillar partner (slot "pillar-partner", data-pillar): "In partnership with" and the partner's logo or name, linked
+    // as a sponsored link. Without a partner for that pillar, the page's invitation to become one stays.
+    slots('pillar-partner').forEach(function (line) {
+      var partner = pick('pillarPartners').filter(function (item) { return item.pillar === line.getAttribute('data-pillar'); })[0];
+      if (!partner) return;
+      line.textContent = '';
+      var lead = document.createElement('span');
+      lead.textContent = api.tr('In partnership with');
+      var a = document.createElement('a');
+      a.className = 'fx-pillar-partner-name';
+      var image = api.imageUrl(partner.image);
+      if (image) {
+        var img = document.createElement('img');
+        img.src = image;
+        img.alt = partner.title;
+        a.appendChild(img);
+      } else {
+        a.textContent = partner.title;
+      }
+      sponsorLink(a, partner);
+      line.appendChild(lead);
+      line.appendChild(a);
+      line.setAttribute('data-fundsae-partner', partner.id);
     });
 
     slots('sponsor-companies').forEach(function (list) {
@@ -1802,7 +1844,7 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-media', 'sponsor-companies', 'career-resources'];
+      var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-media', 'sponsor-companies', 'career-resources', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(renderSponsors));
       if (hasSlot('social-highlights') || hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('grants-types-home') || hasSlot('banner-careers') || hasSlot('banner-grants') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));

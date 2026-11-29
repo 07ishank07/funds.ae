@@ -14,6 +14,7 @@ import { SPONSOR_SLOTS } from '../contracts/models.js';
 import { toSponsorItemDto } from '../contracts/serializers.js';
 import { cleanText } from '../validation/validate.js';
 import { CAREER_RESOURCE_TYPES } from '../jobs/rules.js';
+import { NEWS_PILLARS } from '../news/rules.js';
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const IMAGE_PATH = /^assets\/sponsors\/[a-z0-9][a-z0-9._-]{0,120}\.(png|jpe?g|webp)$/i;
@@ -24,13 +25,16 @@ export const SLOT_RULES = {
   founding: { maxItems: 1, sponsored: true, text: { title: 60, blurb: 140 }, required: ['title'], images: ['image'], colors: [] },
   platinum: { maxItems: 5, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
   gold: { maxItems: 10, sponsored: true, text: { title: 70, label: 20 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
-  sponsoredPosts: { maxItems: 20, sponsored: true, text: { title: 90, blurb: 160, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
-  sponsoredMedia: { maxItems: 15, sponsored: true, text: { label: 20, title: 90, blurb: 160 }, required: ['title'], images: ['image'], colors: [] },
+  // pillar: 'optional' (a small label naming the item's news pillar) or 'required' (one item per pillar).
+  sponsoredPosts: { maxItems: 20, sponsored: true, text: { title: 90, blurb: 160, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'], pillar: 'optional' },
+  sponsoredMedia: { maxItems: 15, sponsored: true, text: { label: 20, title: 90, blurb: 160 }, required: ['title'], images: ['image'], colors: [], pillar: 'optional' },
   professionalServices: { maxItems: 20, sponsored: true, text: { title: 70, website: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
   // Exclusive Elite Sponsor box at the top of the right column on Careers.
   // label: the button text; url: the button link.
   eliteExclusive: { maxItems: 1, sponsored: true, text: { title: 60, blurb: 140, label: 24 }, required: ['title'], images: ['image'], colors: [] },
-  careerResources: { maxItems: 12, sponsored: false, text: { title: 70, logoText: 5 }, required: ['title'], images: [], colors: ['colorFrom', 'colorTo'], kinds: CAREER_RESOURCE_TYPES }
+  careerResources: { maxItems: 12, sponsored: false, text: { title: 70, logoText: 5 }, required: ['title'], images: [], colors: ['colorFrom', 'colorTo'], kinds: CAREER_RESOURCE_TYPES },
+  // "In partnership with <logo>" at the top of one news pillar's page: one partner per pillar.
+  pillarPartners: { maxItems: 6, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: [], pillar: 'required' }
 };
 
 // Old field and group names, so a hand-edited file gets a helpful message.
@@ -73,8 +77,9 @@ export function validateSponsors(config) {
   for (const slot of SPONSOR_SLOTS) {
     const rule = SLOT_RULES[slot];
     const items = Array.isArray(config[slot]) ? config[slot] : [];
-    const allowed = new Set(['id', 'enabled', 'url', ...Object.keys(rule.text), ...rule.images, ...rule.colors, ...(rule.kinds ? ['resourceType'] : [])]);
+    const allowed = new Set(['id', 'enabled', 'url', ...Object.keys(rule.text), ...rule.images, ...rule.colors, ...(rule.kinds ? ['resourceType'] : []), ...(rule.pillar ? ['pillar'] : [])]);
     const ids = new Set();
+    const pillarsTaken = new Set();
     slots[slot] = [];
 
     items.forEach((item, i) => {
@@ -104,6 +109,17 @@ export function validateSponsors(config) {
         const kind = item.resourceType ?? null;
         if (kind !== null && !rule.kinds.includes(kind)) errors.push(`${where}: "resourceType" must be one of ${rule.kinds.join(', ')}.`);
         clean.resourceType = rule.kinds.includes(kind) ? kind : null;
+      }
+      // News pillar: a label on Sponsored Posts and Videos; the pillar a Pillar partner sponsors (one each).
+      if (rule.pillar) {
+        const pillar = item.pillar ?? null;
+        if (pillar !== null && !NEWS_PILLARS.includes(pillar)) errors.push(`${where}: "pillar" must be one of ${NEWS_PILLARS.join(', ')}.`);
+        if (rule.pillar === 'required' && pillar === null) errors.push(`${where}: "pillar" is required (which news pillar it sponsors).`);
+        if (rule.pillar === 'required' && NEWS_PILLARS.includes(pillar)) {
+          if (pillarsTaken.has(pillar)) errors.push(`${where}: the ${pillar} pillar already has a partner; each pillar has one.`);
+          pillarsTaken.add(pillar);
+        }
+        clean.pillar = NEWS_PILLARS.includes(pillar) ? pillar : null;
       }
 
       const url = checkUrl(item.url);
