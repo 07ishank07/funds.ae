@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-29T03:49:49.089Z",
+  "generatedAt": "2026-11-29T04:29:58.241Z",
   "notice": "Editorial content written by the Funds.ae team. Top Tweets items link to the original posts.",
   "slots": {
     "socialHighlights": [],
@@ -90,7 +90,7 @@
     "about": {
       "slug": "about",
       "title": "About Funds.ae",
-      "intro": "Dummy placeholder copy. Funds.ae is a fictional UAE finance news and resource hub covering markets, funds, careers and sponsorship — built for demonstration purposes only.",
+      "intro": "Funds.ae is a UAE news and resource hub for real estate and private capital: the deals, funds and investors shaping Dubai and the Gulf, with funding opportunities, events and careers.",
       "updatedAt": null,
       "blocks": [
         {
@@ -110,7 +110,7 @@
           "list": null,
           "spans": [
             {
-              "text": "Dummy text: Funds.ae exists to give UAE-based investors, founders and finance professionals a single place to track markets, discover funding, find talent, and connect with sponsors across the region.",
+              "text": "Funds.ae gives investors, founders and finance professionals in the UAE one place to follow the capital behind the region's property and businesses, find funding, and meet the firms and people who move it.",
               "bold": false,
               "italic": false,
               "href": null
@@ -134,7 +134,7 @@
           "list": null,
           "spans": [
             {
-              "text": "Dummy text: daily UAE and global finance news, a live markets ticker, fund and career resources, business grants and funding directories, sponsor and advertiser placements, and a curated events calendar for the region's finance community.",
+              "text": "Six news pillars, led by Real Estate and Property: Funds and Asset Management, Private Capital and Investments, Business Funding and Finance, Wealth Management, and Markets and Economy. Alongside them: business grants and funding programmes, industry events, videos and podcasts, and finance careers. Every story is checked by an editor and links to the original publisher.",
               "bold": false,
               "italic": false,
               "href": null

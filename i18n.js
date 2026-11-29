@@ -85,7 +85,7 @@
     'Offer funding to UAE businesses?': 'هل تقدّم تمويلاً للشركات في الإمارات؟',
     'List your programme': 'أدرج برنامجك',
     // Hero banner (built-in copy)
-    'Daily intelligence on the deals, funds and investors shaping Dubai and the Gulf.': 'معلومات يومية عن الصفقات والصناديق والمستثمرين الذين يشكّلون دبي والخليج.',
+    'Daily intelligence on real estate, funds, private capital, business funding, wealth and markets in Dubai and the Gulf.': 'معلومات يومية عن العقارات والصناديق ورأس المال الخاص وتمويل الأعمال والثروات والأسواق في دبي والخليج.',
     'Watch the videos': 'شاهد الفيديوهات',
     'The future of capital': 'مستقبل رأس المال',
     'Capital. Markets. Opportunity.': 'رأس المال. الأسواق. الفرص.',
@@ -102,6 +102,7 @@
     'Privacy Policy': 'سياسة الخصوصية',
     // News column
     'News': 'الأخبار',
+    'Real estate, funds and private capital intelligence': 'معلومات العقارات والصناديق ورأس المال الخاص',
     'UAE Stories': 'أخبار الإمارات',
     'Fundraising': 'جمع التمويل',
     'Global Stories': 'أخبار عالمية',

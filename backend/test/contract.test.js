@@ -377,6 +377,27 @@ test('Business Funding news sits on the Grants & Funding page; the old page forw
   assert.ok(hdr.includes("['Business Funding and Finance', 'GrantsFunding.dc.html#funding-news']"), 'phone menu');
 });
 
+test('wording names the pillars; pages load Jost only', () => {
+  const pages = [
+    ...readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !MOVED_PAGES[f]).map((f) => ['frontend_demo', f]),
+    ['backend', 'templates', 'story.html'], ['backend', 'templates', 'job.html']
+  ];
+  for (const parts of pages) {
+    const html = readFileSync(path.join(repo, ...parts), 'utf8');
+    const name = parts.join('/');
+    assert.ok(!html.includes('infrastructure and market intelligence') && !/Newsreader:wght|IBM\+Plex\+Mono/.test(html), `${name}: new tagline, no unused fonts`);
+    if (html.includes('fxb-tagline')) assert.ok(html.includes('Real estate, funds and private capital intelligence'), `${name}: tagline`);
+  }
+  const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
+  assert.ok(home.includes('<title>Funds.ae: UAE real estate, funds and private capital news</title>') && !home.includes('top news, events and careers'), 'home title leads with the pillars');
+  assert.ok(home.includes('Daily intelligence on real estate, funds, private capital, business funding, wealth and markets in Dubai and the Gulf.'), 'banner subtitle names the pillars');
+  const about = JSON.parse(readFileSync(path.join(backend, 'config', 'content.json'), 'utf8')).pages.find((p) => p.slug === 'about');
+  const aboutText = JSON.stringify(about);
+  for (const pillar of ['Real Estate and Property', 'Funds and Asset Management', 'Private Capital and Investments', 'Business Funding and Finance', 'Wealth Management', 'Markets and Economy']) {
+    assert.ok(aboutText.includes(pillar) && readFileSync(path.join(repo, 'frontend_demo', 'About.dc.html'), 'utf8').includes(pillar), `About names ${pillar}`);
+  }
+});
+
 test('pillar columns show licensed photos, each used, credited and under 150 KB', () => {
   const dir = path.join(repo, 'frontend_demo', 'img', 'pillars');
   const photos = readdirSync(dir).filter((f) => f.endsWith('.jpg'));
