@@ -673,6 +673,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(advertise.indexOf('id="packages"') < advertise.indexOf('<section class="section why why-contact" id="contact" aria-labelledby="why-title">'), 'banner with Contact us below the packages');
   assert.ok(why.includes('<dl class="why-contacts">') && why.includes('<div class="enquiry why-form">') && why.includes('<form method="post" data-fundsae-form="contact">'), 'contact details and form inside the banner');
   assert.equal(advertise.split('class="section why').length - 1, 1, 'one banner block');
+  assert.ok(why.includes('<div><dt>Enquiries</dt><dd>hello@funds-ae-dummy.com</dd></div>') && !/press@|partnerships@|555 0198/.test(why), 'contact details: Enquiries and Office only');
   assert.ok(!/Benefits of partnering|class="benefit|Gulf capital reads/.test(advertise), 'the old benefits grid and the cut text are gone');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'partner-banner.jpg')).size < 600 * 1024 && readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8').includes('partner-banner.jpg'), 'banner photo is light and credited');
   assert.ok(!advertise.includes('advertise-exclusive') && !connector.includes("'advertise-exclusive'"), 'no separate Elite Exclusive hero');
