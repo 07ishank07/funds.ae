@@ -19,6 +19,7 @@
     "economy": "node src/cli.js economy",
     "cms:pull": "node src/cli.js cms:pull",
     "cms:seed": "node scripts/cms-seed.mjs",
+    "seo": "node scripts/seo.mjs",
     "validate": "node src/cli.js validate",
     "reset-feed": "node src/cli.js reset-feed",
     "submissions:prune": "node src/cli.js submissions:prune",

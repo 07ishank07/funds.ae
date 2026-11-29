@@ -60,12 +60,16 @@ jobs:
         run: |
           if [ "${{ steps.settings.outputs.store }}" = "sanity" ]; then npm run ingest:jobs && npm run economy; else npm run ingest; fi
 
+      # Descriptions, share previews and canonical links on the pages, sitemap.xml (with the new story pages) and robots.txt.
+      - name: Update the sitemap
+        run: npm run seo
+
       - name: Save results to the repository
         working-directory: .
         run: |
           git config user.name "funds-ae-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backend/data api/v1 frontend_demo/news
+          git add backend/data api/v1 frontend_demo/news frontend_demo/*.html sitemap.xml robots.txt
           if [ -d frontend_demo/jobs ]; then git add frontend_demo/jobs; fi
           # Form submissions are personal data and git-ignored; refuse to commit them even if forced.
           if git diff --cached --name-only | grep -q "submissions/"; then

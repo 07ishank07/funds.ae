@@ -125,6 +125,11 @@ jobs:
           SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
         run: npm run ingest:jobs
 
+      # Descriptions, share previews and canonical links on the pages, sitemap.xml (with the new story pages) and robots.txt.
+      - name: Update the sitemap
+        if: steps.work.outputs.go == 'true'
+        run: npm run seo
+
       - name: Save to the repository
         if: steps.work.outputs.go == 'true'
         working-directory: .
@@ -133,7 +138,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add backend/config/sponsors.json backend/config/events.json backend/config/content.json \
                   backend/config/sources.news.json backend/config/news-taxonomy.json \
-                  api/v1 frontend_demo/news
+                  api/v1 frontend_demo/news frontend_demo/*.html sitemap.xml robots.txt
           # Jobs: the jobs database and the job pages (never form submissions, which are git-ignored).
           git add backend/data/jobs-db.json backend/data/feed-state.json 2>/dev/null || true
           if [ -d frontend_demo/jobs ]; then git add frontend_demo/jobs; fi

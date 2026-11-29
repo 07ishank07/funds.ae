@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /funds.ae/backend/
+Disallow: /funds.ae/studio/
+Disallow: /funds.ae/docs/
+Disallow: /funds.ae/api/
+Sitemap: https://07ishank07.github.io/funds.ae/sitemap.xml
