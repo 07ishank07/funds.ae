@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-11-30T13:06:36.976Z",
+  "generatedAt": "2026-12-01T20:36:58.703Z",
   "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
   "topic": "secondaries",
   "label": "Secondaries",
@@ -14,8 +14,8 @@
       "url": "https://example.com/emirates-markets/crescent-peak-secondaries-first-close",
       "source": "Demo Emirates Markets",
       "sourceId": "demo-emirates-markets",
-      "publishedAt": "2026-11-26T10:06:36.000Z",
-      "updatedAt": "2026-11-26T10:06:36.000Z",
+      "publishedAt": "2026-11-27T17:36:58.000Z",
+      "updatedAt": "2026-11-27T17:36:58.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -38,7 +38,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "ADGM-registered Crescent Peak announces first close of GCC secondaries fund",
           "url": "https://example.com/emirates-markets/crescent-peak-secondaries-first-close",
-          "publishedAt": "2026-11-26T10:06:36.000Z"
+          "publishedAt": "2026-11-27T17:36:58.000Z"
         }
       ],
       "slug": "adgm-registered-crescent-peak-announces-first-close-of-gcc-secondaries-fund-fed2",
@@ -64,7 +64,7 @@
         "label": "Fund close"
       },
       "featured": false,
-      "liveAt": "2026-11-30T13:06:36.976Z"
+      "liveAt": "2026-12-01T20:36:58.703Z"
     }
   ]
 }
