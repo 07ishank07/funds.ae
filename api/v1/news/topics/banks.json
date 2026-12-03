@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-01T20:36:58.703Z",
+  "generatedAt": "2026-12-03T01:47:07.622Z",
   "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
   "topic": "banks",
   "label": "Banks",
@@ -14,8 +14,8 @@
       "url": "https://example.com/private-capital-daily/kestrel-direct-lending-hire",
       "source": "Demo Private Capital Daily",
       "sourceId": "demo-private-capital-daily",
-      "publishedAt": "2026-11-28T12:36:58.703Z",
-      "updatedAt": "2026-11-28T12:36:58.703Z",
+      "publishedAt": "2026-11-29T17:47:07.622Z",
+      "updatedAt": "2026-11-29T17:47:07.622Z",
       "category": "world",
       "categoryLabel": "Rest of the World",
       "uiLabel": "Global News",
@@ -38,7 +38,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Kestrel Credit Partners hires bank veteran to lead European direct lending",
           "url": "https://example.com/private-capital-daily/kestrel-direct-lending-hire",
-          "publishedAt": "2026-11-28T12:36:58.703Z"
+          "publishedAt": "2026-11-29T17:47:07.622Z"
         }
       ],
       "slug": "kestrel-credit-partners-hires-bank-veteran-to-lead-european-direct-lending-10cc",
@@ -57,7 +57,7 @@
       ],
       "transactionType": null,
       "featured": false,
-      "liveAt": "2026-12-01T20:36:58.703Z"
+      "liveAt": "2026-12-03T01:47:07.622Z"
     }
   ]
 }
