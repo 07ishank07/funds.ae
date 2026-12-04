@@ -1,9 +1,9 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-03T01:47:07.622Z",
+  "generatedAt": "2026-12-04T03:58:58.052Z",
   "notice": "Funds.ae public data API.",
-  "buildId": "20261203014707622",
+  "buildId": "20261204035858052",
   "counts": {
     "stories": 22,
     "uae": 13,
@@ -14,17 +14,17 @@
     "economy": 6
   },
   "lastRun": {
-    "at": "2026-12-03T01:47:09.006Z",
+    "at": "2026-12-04T03:58:59.980Z",
     "status": "ok",
     "failedSources": 0,
     "skippedSources": 0,
     "totalSources": 9
   },
   "versions": {
-    "events": "e6041ff0b65d",
+    "events": "0fa6c0dedc88",
     "sponsors": "fca3143f5b59",
-    "news": "439c9ec652c8",
-    "jobs": "8659b1286315",
+    "news": "b0e0c3b082d0",
+    "jobs": "6ed00654fdfd",
     "employers": "a6561c0a69c0",
     "content": "e9924f326032",
     "careers": "73289200e8db",
