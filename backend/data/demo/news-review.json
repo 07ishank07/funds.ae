@@ -17,10 +17,10 @@
       },
       "sourceId": "demo-property-sme-wire",
       "sourceName": "Demo Property and SME Wire",
-      "sourcePublishedAt": "2026-12-02T05:31:21.000Z",
+      "sourcePublishedAt": "2026-12-03T06:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The real estate fund will target purpose-built student accommodation in university cities.",
       "topic": "real-estate",
       "topics": [
@@ -81,16 +81,16 @@
       ],
       "transactionType": "capital-raising",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "1dc0de2715db355a"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "50c2d66ddaf76d57"
       }
     },
     {
@@ -109,10 +109,10 @@
       },
       "sourceId": "demo-emirates-markets",
       "sourceName": "Demo Emirates Markets",
-      "sourcePublishedAt": "2026-12-02T08:31:21.000Z",
+      "sourcePublishedAt": "2026-12-03T09:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The vehicle will buy LP stakes and back GP-led continuation vehicles in the region.",
       "topic": "secondaries",
       "topics": [
@@ -168,16 +168,16 @@
       ],
       "transactionType": "fund-close",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "6167be2b7159a9d9"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "0eb1de311325f4d8"
       }
     },
     {
@@ -196,10 +196,10 @@
       },
       "sourceId": "demo-private-capital-daily",
       "sourceName": "Demo Private Capital Daily",
-      "sourcePublishedAt": "2026-12-03T03:31:21.648Z",
+      "sourcePublishedAt": "2026-12-04T04:50:56.699Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The private credit manager is expanding its mid-market lending team in Frankfurt and Paris.",
       "topic": "private-credit",
       "topics": [
@@ -251,17 +251,17 @@
         "europe"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": null,
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "d08a2cbb26538833"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "47f115161d33858a"
       }
     },
     {
@@ -280,10 +280,10 @@
       },
       "sourceId": "demo-venture-ledger",
       "sourceName": "Demo Venture Ledger",
-      "sourcePublishedAt": "2026-12-03T06:31:21.000Z",
+      "sourcePublishedAt": "2026-12-04T07:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "Fintech and logistics companies took the largest share of capital, a data provider said.",
       "topic": "venture-capital",
       "topics": [
@@ -325,17 +325,17 @@
         "mena"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": null,
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "fc73c5e7db208866"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "10f4b9a2d2203713"
       }
     },
     {
@@ -354,10 +354,10 @@
       },
       "sourceId": "demo-gulf-wire",
       "sourceName": "Demo Gulf Wire",
-      "sourcePublishedAt": "2026-12-03T09:31:21.000Z",
+      "sourcePublishedAt": "2026-12-04T10:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The acquisition values the Cairo-based company at about $310 million, according to people familiar with the deal.",
       "topic": "mergers-acquisitions",
       "topics": [
@@ -403,16 +403,16 @@
       ],
       "transactionType": "acquisition",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "6152ddfc127ec19e"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "71c92577f676ac3b"
       }
     },
     {
@@ -431,10 +431,10 @@
       },
       "sourceId": "demo-property-sme-wire",
       "sourceName": "Demo Property and SME Wire",
-      "sourcePublishedAt": "2026-12-03T10:31:21.000Z",
+      "sourcePublishedAt": "2026-12-04T11:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "Each founder receives a grant and access to pilot sites operated by local utilities.",
       "topic": "grants-funding",
       "topics": [
@@ -484,17 +484,17 @@
         "uae"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": null,
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "a15cf7434fa33332"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "6fc6d82a464a0cbf"
       }
     },
     {
@@ -513,10 +513,10 @@
       },
       "sourceId": "demo-private-capital-daily",
       "sourceName": "Demo Private Capital Daily",
-      "sourcePublishedAt": "2026-12-03T11:31:21.648Z",
+      "sourcePublishedAt": "2026-12-04T12:50:56.699Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "A survey of 140 institutional investors found most plan to raise private credit exposure over the next year.",
       "topic": "institutional-investors",
       "topics": [
@@ -582,16 +582,16 @@
       ],
       "transactionType": "institutional-allocation",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "b19ffe1e60a55ca5"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "d29678f296838574"
       }
     },
     {
@@ -610,10 +610,10 @@
       },
       "sourceId": "demo-venture-ledger",
       "sourceName": "Demo Venture Ledger",
-      "sourcePublishedAt": "2026-12-04T05:31:21.000Z",
+      "sourcePublishedAt": "2026-12-05T06:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The digital clinic operator plans to enter Indonesia and Vietnam next year.",
       "sourceImageUrl": "https://example.com/images/lumen.png",
       "topic": "venture-capital",
@@ -658,16 +658,16 @@
       ],
       "transactionType": "capital-raising",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "ed0d322368cea0d1"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "3170e9080abc1200"
       }
     },
     {
@@ -686,10 +686,10 @@
       },
       "sourceId": "demo-gulf-wire",
       "sourceName": "Demo Gulf Wire",
-      "sourcePublishedAt": "2026-12-04T07:31:21.000Z",
+      "sourcePublishedAt": "2026-12-05T08:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The financial centre said 38 hedge funds registered in the first half, with assets under management at resident firms up 21 per cent.",
       "topic": "hedge-funds-alternatives",
       "topics": [
@@ -747,17 +747,17 @@
         "uae"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": null,
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "040cba1f54d833cc"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "330abee08d893e89"
       }
     },
     {
@@ -776,10 +776,10 @@
       },
       "sourceId": "demo-property-sme-wire",
       "sourceName": "Demo Property and SME Wire",
-      "sourcePublishedAt": "2026-12-04T07:31:21.000Z",
+      "sourcePublishedAt": "2026-12-05T08:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The infrastructure investment programme will co-finance utility-scale solar plants and a desalination upgrade.",
       "topic": "infrastructure",
       "topics": [
@@ -838,16 +838,16 @@
       ],
       "transactionType": "investment",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "c659b134d23006f0"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "2429157a2f0eae5d"
       }
     },
     {
@@ -866,10 +866,10 @@
       },
       "sourceId": "demo-private-capital-daily",
       "sourceName": "Demo Private Capital Daily",
-      "sourcePublishedAt": "2026-12-04T09:31:21.648Z",
+      "sourcePublishedAt": "2026-12-05T10:50:56.699Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "GP-led continuation vehicles accounted for almost half of first-half deal value, a broker report found.",
       "topic": "secondaries",
       "topics": [
@@ -907,7 +907,7 @@
       "assetClasses": [],
       "geography": [],
       "status": "pending_review",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z"
+      "statusChangedAt": "2026-12-07T12:50:56.699Z"
     },
     {
       "_id": "queue.a_a615b76c9f9d631c",
@@ -925,10 +925,10 @@
       },
       "sourceId": "demo-emirates-markets",
       "sourceName": "Demo Emirates Markets",
-      "sourcePublishedAt": "2026-12-04T10:31:21.000Z",
+      "sourcePublishedAt": "2026-12-05T11:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The tender offer is backed by a consortium of regional institutional investors.",
       "topic": "mergers-acquisitions",
       "topics": [
@@ -988,16 +988,16 @@
       ],
       "transactionType": "merger-acquisition",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "ea3dc7fa57291862"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "051704e2dc2d436f"
       }
     },
     {
@@ -1016,10 +1016,10 @@
       },
       "sourceId": "demo-emirates-markets",
       "sourceName": "Demo Emirates Markets",
-      "sourcePublishedAt": "2026-12-05T01:31:21.000Z",
+      "sourcePublishedAt": "2026-12-06T02:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The fund will write cheques of $2 million to $10 million into seed and Series A companies.",
       "topic": "venture-capital",
       "topics": [
@@ -1070,17 +1070,17 @@
         "uae"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": "fund-launch",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "d5ca38d69469c9ef"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "f402b00476a06606"
       }
     },
     {
@@ -1099,10 +1099,10 @@
       },
       "sourceId": "demo-property-sme-wire",
       "sourceName": "Demo Property and SME Wire",
-      "sourcePublishedAt": "2026-12-05T02:31:21.000Z",
+      "sourcePublishedAt": "2026-12-06T03:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The final close drew commitments from pension funds and insurers in Europe and Asia.",
       "topic": "infrastructure",
       "topics": [
@@ -1169,17 +1169,17 @@
       ],
       "transactionType": "fund-close",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "featured": true,
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "3faade04e7fce7a1"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "a55489233e995b90"
       }
     },
     {
@@ -1198,10 +1198,10 @@
       },
       "sourceId": "demo-gulf-wire",
       "sourceName": "Demo Gulf Wire",
-      "sourcePublishedAt": "2026-12-05T05:31:21.000Z",
+      "sourcePublishedAt": "2026-12-06T06:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The buy-now-pay-later provider will use the capital to expand into Saudi Arabia and hire 120 staff in its DIFC office.",
       "sourceImageUrl": "https://example.com/images/qirsh.jpg",
       "topic": "venture-capital",
@@ -1244,8 +1244,8 @@
           "url": "https://example.com/emirates-markets/qirsh-45m-series-b-riyadh",
           "canonicalUrl": "https://example.com/emirates-markets/qirsh-45m-series-b-riyadh",
           "guid": "https://example.com/emirates-markets/qirsh-45m-series-b-riyadh",
-          "publishedAt": "2026-12-05T09:31:21.000Z",
-          "attachedAt": "2026-12-06T11:31:21.648Z"
+          "publishedAt": "2026-12-06T10:50:56.000Z",
+          "attachedAt": "2026-12-07T12:50:56.699Z"
         },
         {
           "_key": "a_e72c6985fb047deb",
@@ -1256,8 +1256,8 @@
           "url": "https://example.com/venture-ledger/qirsh-45-million",
           "canonicalUrl": "https://example.com/venture-ledger/qirsh-45-million",
           "guid": "https://example.com/venture-ledger/qirsh-45-million",
-          "publishedAt": "2026-12-05T15:31:21.000Z",
-          "attachedAt": "2026-12-06T11:31:21.648Z"
+          "publishedAt": "2026-12-06T16:50:56.000Z",
+          "attachedAt": "2026-12-07T12:50:56.699Z"
         }
       ],
       "headline": "Dubai-based fintech Qirsh raises $45 million Series B led by Sandline Ventures",
@@ -1274,16 +1274,16 @@
       ],
       "transactionType": "capital-raising",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "e3a3a27647eee804"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "6492d7c552b1d291"
       }
     },
     {
@@ -1302,10 +1302,10 @@
       },
       "sourceId": "demo-private-capital-daily",
       "sourceName": "Demo Private Capital Daily",
-      "sourcePublishedAt": "2026-12-05T05:31:21.648Z",
+      "sourcePublishedAt": "2026-12-06T06:50:56.699Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The London-based private equity firm said its seventh flagship fund hit its hard cap after nine months in market.",
       "sourceImageUrl": "https://example.com/images/harbourview.jpg",
       "topic": "private-equity",
@@ -1359,16 +1359,16 @@
       ],
       "transactionType": "fund-close",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "67aef08a9bddf911"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "aa296f8252e55e40"
       }
     },
     {
@@ -1387,10 +1387,10 @@
       },
       "sourceId": "demo-property-sme-wire",
       "sourceName": "Demo Property and SME Wire",
-      "sourcePublishedAt": "2026-12-05T09:31:21.000Z",
+      "sourcePublishedAt": "2026-12-06T10:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The SME support programme pairs interest-free soft loans with mentoring from established regional food brands.",
       "topic": "grants-funding",
       "topics": [
@@ -1441,16 +1441,16 @@
       ],
       "transactionType": "debt-financing",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "1e7072e82c2c672b"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "9532b415ca899352"
       }
     },
     {
@@ -1469,10 +1469,10 @@
       },
       "sourceId": "demo-venture-ledger",
       "sourceName": "Demo Venture Ledger",
-      "sourcePublishedAt": "2026-12-05T09:31:21.000Z",
+      "sourcePublishedAt": "2026-12-06T10:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The grid-storage company will use the funding to open factories in Poland and Spain.",
       "sourceImageUrl": "https://example.com/images/voltwerk.jpg",
       "topic": "venture-capital",
@@ -1517,16 +1517,16 @@
       ],
       "transactionType": "capital-raising",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "3fab7b68f7e05747"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "c04a3ce05f8b0f0e"
       }
     },
     {
@@ -1545,10 +1545,10 @@
       },
       "sourceId": "demo-property-sme-wire",
       "sourceName": "Demo Property and SME Wire",
-      "sourcePublishedAt": "2026-12-05T15:31:21.000Z",
+      "sourcePublishedAt": "2026-12-06T16:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The listed real estate investment trust said demand from e-commerce tenants remains strong across the emirate's industrial zones.",
       "topic": "reits",
       "topics": [
@@ -1608,17 +1608,17 @@
       ],
       "transactionType": "capital-raising",
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "featured": true,
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "d5d337922c38913f"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "acdb1d4e31854596"
       }
     },
     {
@@ -1637,10 +1637,10 @@
       },
       "sourceId": "demo-private-capital-daily",
       "sourceName": "Demo Private Capital Daily",
-      "sourcePublishedAt": "2026-12-05T15:31:21.648Z",
+      "sourcePublishedAt": "2026-12-06T16:50:56.699Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "Investors from Abu Dhabi and Riyadh took part alongside US pension funds, people familiar with the matter said.",
       "topic": "institutional-investors",
       "topics": [
@@ -1701,17 +1701,17 @@
         "gcc"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": "capital-raising",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "9015eaff94186885"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "960ffa27bfee7454"
       }
     },
     {
@@ -1730,10 +1730,10 @@
       },
       "sourceId": "demo-venture-ledger",
       "sourceName": "Demo Venture Ledger",
-      "sourcePublishedAt": "2026-12-05T20:31:21.000Z",
+      "sourcePublishedAt": "2026-12-06T21:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The company is licensed in the DIFC innovation sandbox.",
       "topic": "venture-capital",
       "topics": [
@@ -1777,7 +1777,7 @@
       ],
       "transactionType": "capital-raising",
       "status": "rejected",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "rejectionReason": "Seed round below the size we cover.",
       "statusChangedById": "demo-editor"
     },
@@ -1797,10 +1797,10 @@
       },
       "sourceId": "demo-gulf-wire",
       "sourceName": "Demo Gulf Wire",
-      "sourcePublishedAt": "2026-12-06T02:31:21.000Z",
+      "sourcePublishedAt": "2026-12-07T03:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The ADGM-registered manager said the fund drew commitments from regional pension funds and family offices, and will lend to mid-sized companies across the GCC.",
       "sourceImageUrl": "https://example.com/images/falcon-ridge.jpg",
       "topic": "private-credit",
@@ -1843,8 +1843,8 @@
           "url": "https://example.com/emirates-markets/falcon-ridge-750-million",
           "canonicalUrl": "https://example.com/emirates-markets/falcon-ridge-750-million",
           "guid": "https://example.com/emirates-markets/falcon-ridge-750-million",
-          "publishedAt": "2026-12-06T04:31:21.000Z",
-          "attachedAt": "2026-12-06T11:31:21.648Z"
+          "publishedAt": "2026-12-07T05:50:56.000Z",
+          "attachedAt": "2026-12-07T12:50:56.699Z"
         },
         {
           "_key": "a_7ce855c52942d109",
@@ -1855,8 +1855,8 @@
           "url": "https://example.com/private-capital-daily/falcon-ridge-wraps-up",
           "canonicalUrl": "https://example.com/private-capital-daily/falcon-ridge-wraps-up",
           "guid": "tag:example.com,2026:pcd-205",
-          "publishedAt": "2026-12-06T06:31:21.648Z",
-          "attachedAt": "2026-12-06T11:31:21.648Z"
+          "publishedAt": "2026-12-07T07:50:56.699Z",
+          "attachedAt": "2026-12-07T12:50:56.699Z"
         }
       ],
       "headline": "Abu Dhabi's Falcon Ridge Capital closes $750m second private credit fund",
@@ -1879,17 +1879,17 @@
         "uae"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": "fund-close",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "9426dc70700b7135"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "0c9a8c3e2e0f5f84"
       }
     },
     {
@@ -1908,10 +1908,10 @@
       },
       "sourceId": "demo-gulf-wire",
       "sourceName": "Demo Gulf Wire",
-      "sourcePublishedAt": "2026-12-06T03:31:21.000Z",
+      "sourcePublishedAt": "2026-12-07T04:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "Residential sales rose in the third quarter, brokers said.",
       "topic": "residential-real-estate",
       "topics": [
@@ -1960,7 +1960,7 @@
         "uae"
       ],
       "status": "pending_review",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z"
+      "statusChangedAt": "2026-12-07T12:50:56.699Z"
     },
     {
       "_id": "queue.a_0e2edf9e6e88aa44",
@@ -1978,10 +1978,10 @@
       },
       "sourceId": "demo-property-sme-wire",
       "sourceName": "Demo Property and SME Wire",
-      "sourcePublishedAt": "2026-12-06T03:31:21.000Z",
+      "sourcePublishedAt": "2026-12-07T04:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "Small manufacturers can apply for grants of up to AED 500,000 to modernise equipment and hire local staff.",
       "topic": "grants-funding",
       "topics": [
@@ -2029,17 +2029,17 @@
         "uae"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": null,
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "dee1ef62aca33bb0"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "e8178b99dc6a001d"
       }
     },
     {
@@ -2058,10 +2058,10 @@
       },
       "sourceId": "demo-property-sme-wire",
       "sourceName": "Demo Property and SME Wire",
-      "sourcePublishedAt": "2026-12-06T06:31:21.000Z",
+      "sourcePublishedAt": "2026-12-07T07:50:56.000Z",
       "dateEstimated": false,
-      "importedAt": "2026-12-06T11:31:21.648Z",
-      "lastSeenAt": "2026-12-06T11:31:21.648Z",
+      "importedAt": "2026-12-07T12:50:56.699Z",
+      "lastSeenAt": "2026-12-07T12:50:56.699Z",
       "excerpt": "The fund will buy completed apartment blocks in established Dubai communities and hold them for rental income.",
       "topic": "residential-real-estate",
       "topics": [
@@ -2118,17 +2118,17 @@
         "uae"
       ],
       "status": "published",
-      "statusChangedAt": "2026-12-06T11:31:21.648Z",
+      "statusChangedAt": "2026-12-07T12:50:56.699Z",
       "transactionType": "fund-launch",
-      "publishedAt": "2026-12-06T11:31:21.648Z",
+      "publishedAt": "2026-12-07T12:50:56.699Z",
       "publishedById": "demo-editor",
-      "firstPublishedAt": "2026-12-06T11:31:21.648Z",
+      "firstPublishedAt": "2026-12-07T12:50:56.699Z",
       "statusChangedById": "demo-editor",
       "approval": {
         "approvedById": "demo-editor",
         "approvedByName": "Demo editor",
-        "approvedAt": "2026-12-06T11:31:21.648Z",
-        "contentHash": "5a69247942d31cc4"
+        "approvedAt": "2026-12-07T12:50:56.699Z",
+        "contentHash": "dd4391b5387f7951"
       }
     }
   ],
