@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-08T14:00:27.445Z",
+  "generatedAt": "2026-12-09T16:04:35.192Z",
   "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
   "topic": "institutional-investors",
   "label": "Sovereign and institutional investors",
@@ -14,8 +14,8 @@
       "url": "https://example.com/gulf-wire/falcon-ridge-private-credit-fund-ii",
       "source": "Demo Gulf Wire",
       "sourceId": "demo-gulf-wire",
-      "publishedAt": "2026-12-08T05:00:27.000Z",
-      "updatedAt": "2026-12-08T09:00:27.445Z",
+      "publishedAt": "2026-12-09T07:04:35.000Z",
+      "updatedAt": "2026-12-09T11:04:35.192Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -38,7 +38,7 @@
           "sourceId": "demo-gulf-wire",
           "title": "Abu Dhabi's Falcon Ridge Capital closes $750m second private credit fund",
           "url": "https://example.com/gulf-wire/falcon-ridge-private-credit-fund-ii",
-          "publishedAt": "2026-12-08T05:00:27.000Z"
+          "publishedAt": "2026-12-09T07:04:35.000Z"
         },
         {
           "articleId": "a_0767f4e44124c67e",
@@ -46,7 +46,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "Falcon Ridge Capital raises $750 million for private credit strategy",
           "url": "https://example.com/emirates-markets/falcon-ridge-750-million",
-          "publishedAt": "2026-12-08T07:00:27.000Z"
+          "publishedAt": "2026-12-09T09:04:35.000Z"
         },
         {
           "articleId": "a_7ce855c52942d109",
@@ -54,7 +54,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Abu Dhabi manager Falcon Ridge wraps up $750m private credit fundraise",
           "url": "https://example.com/private-capital-daily/falcon-ridge-wraps-up",
-          "publishedAt": "2026-12-08T09:00:27.445Z"
+          "publishedAt": "2026-12-09T11:04:35.192Z"
         }
       ],
       "slug": "abu-dhabi-s-falcon-ridge-capital-closes-750m-second-private-credit-fund-f571",
@@ -76,7 +76,7 @@
         "label": "Fund close"
       },
       "featured": false,
-      "liveAt": "2026-12-08T14:00:27.445Z"
+      "liveAt": "2026-12-09T16:04:35.192Z"
     },
     {
       "id": "s_1ec502cf2475e3",
@@ -85,8 +85,8 @@
       "url": "https://example.com/private-capital-daily/northlight-1bn-round",
       "source": "Demo Private Capital Daily",
       "sourceId": "demo-private-capital-daily",
-      "publishedAt": "2026-12-07T18:00:27.445Z",
-      "updatedAt": "2026-12-07T18:00:27.445Z",
+      "publishedAt": "2026-12-08T20:04:35.192Z",
+      "updatedAt": "2026-12-08T20:04:35.192Z",
       "category": "world",
       "categoryLabel": "Rest of the World",
       "uiLabel": "Global News",
@@ -109,7 +109,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Gulf sovereign investors join $1bn round for London AI infrastructure firm Northlight",
           "url": "https://example.com/private-capital-daily/northlight-1bn-round",
-          "publishedAt": "2026-12-07T18:00:27.445Z"
+          "publishedAt": "2026-12-08T20:04:35.192Z"
         }
       ],
       "slug": "gulf-sovereign-investors-join-1bn-round-for-london-ai-infrastructure-firm-845e",
@@ -140,7 +140,7 @@
         "label": "Capital raising"
       },
       "featured": false,
-      "liveAt": "2026-12-08T14:00:27.445Z"
+      "liveAt": "2026-12-09T16:04:35.192Z"
     },
     {
       "id": "s_20a6669eae460f",
@@ -149,8 +149,8 @@
       "url": "https://example.com/emirates-markets/sharjah-family-office-climate-fund",
       "source": "Demo Emirates Markets",
       "sourceId": "demo-emirates-markets",
-      "publishedAt": "2026-12-07T04:00:27.000Z",
-      "updatedAt": "2026-12-07T04:00:27.000Z",
+      "publishedAt": "2026-12-08T06:04:35.000Z",
+      "updatedAt": "2026-12-08T06:04:35.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -173,7 +173,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "Sharjah family office launches $200m venture fund for climate start-ups",
           "url": "https://example.com/emirates-markets/sharjah-family-office-climate-fund",
-          "publishedAt": "2026-12-07T04:00:27.000Z"
+          "publishedAt": "2026-12-08T06:04:35.000Z"
         }
       ],
       "slug": "sharjah-family-office-launches-200m-venture-fund-for-climate-start-ups-6e87",
@@ -195,7 +195,7 @@
         "label": "Fund launch"
       },
       "featured": false,
-      "liveAt": "2026-12-08T14:00:27.445Z"
+      "liveAt": "2026-12-09T16:04:35.192Z"
     },
     {
       "id": "s_89280b2a65569b",
@@ -204,8 +204,8 @@
       "url": "https://example.com/emirates-markets/harbourline-takeover",
       "source": "Demo Emirates Markets",
       "sourceId": "demo-emirates-markets",
-      "publishedAt": "2026-12-06T13:00:27.000Z",
-      "updatedAt": "2026-12-06T13:00:27.000Z",
+      "publishedAt": "2026-12-07T15:04:35.000Z",
+      "updatedAt": "2026-12-07T15:04:35.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -227,7 +227,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "Abu Dhabi logistics group Harbourline agrees $1.2bn takeover of Omani port operator",
           "url": "https://example.com/emirates-markets/harbourline-takeover",
-          "publishedAt": "2026-12-06T13:00:27.000Z"
+          "publishedAt": "2026-12-07T15:04:35.000Z"
         }
       ],
       "slug": "abu-dhabi-logistics-group-harbourline-agrees-1-2bn-takeover-of-omani-port-a615",
@@ -258,7 +258,7 @@
         "label": "Merger or corporate M&A"
       },
       "featured": false,
-      "liveAt": "2026-12-08T14:00:27.445Z"
+      "liveAt": "2026-12-09T16:04:35.192Z"
     },
     {
       "id": "s_062e5f384d5c3e",
@@ -267,8 +267,8 @@
       "url": "https://example.com/gulf-wire/difc-fund-managers-500",
       "source": "Demo Gulf Wire",
       "sourceId": "demo-gulf-wire",
-      "publishedAt": "2026-12-06T10:00:27.000Z",
-      "updatedAt": "2026-12-06T10:00:27.000Z",
+      "publishedAt": "2026-12-07T12:04:35.000Z",
+      "updatedAt": "2026-12-07T12:04:35.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -291,7 +291,7 @@
           "sourceId": "demo-gulf-wire",
           "title": "DIFC fund managers pass 500 as hedge funds and family offices keep arriving",
           "url": "https://example.com/gulf-wire/difc-fund-managers-500",
-          "publishedAt": "2026-12-06T10:00:27.000Z"
+          "publishedAt": "2026-12-07T12:04:35.000Z"
         }
       ],
       "slug": "difc-fund-managers-pass-500-as-hedge-funds-and-family-offices-keep-arriving-8ed8",
@@ -314,7 +314,7 @@
       ],
       "transactionType": null,
       "featured": false,
-      "liveAt": "2026-12-08T14:00:27.445Z"
+      "liveAt": "2026-12-09T16:04:35.192Z"
     },
     {
       "id": "s_f6a599b474b486",
@@ -323,8 +323,8 @@
       "url": "https://example.com/private-capital-daily/pensions-infrastructure-debt",
       "source": "Demo Private Capital Daily",
       "sourceId": "demo-private-capital-daily",
-      "publishedAt": "2026-12-05T14:00:27.445Z",
-      "updatedAt": "2026-12-05T14:00:27.445Z",
+      "publishedAt": "2026-12-06T16:04:35.192Z",
+      "updatedAt": "2026-12-06T16:04:35.192Z",
       "category": "world",
       "categoryLabel": "Rest of the World",
       "uiLabel": "Global News",
@@ -347,7 +347,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Pension funds lift allocations to infrastructure debt",
           "url": "https://example.com/private-capital-daily/pensions-infrastructure-debt",
-          "publishedAt": "2026-12-05T14:00:27.445Z"
+          "publishedAt": "2026-12-06T16:04:35.192Z"
         }
       ],
       "slug": "pension-funds-lift-allocations-to-infrastructure-debt-abbf",
@@ -378,7 +378,7 @@
         "label": "Institutional allocation"
       },
       "featured": false,
-      "liveAt": "2026-12-08T14:00:27.445Z"
+      "liveAt": "2026-12-09T16:04:35.192Z"
     }
   ]
 }

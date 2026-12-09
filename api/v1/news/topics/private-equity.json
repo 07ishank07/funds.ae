@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-08T14:00:27.445Z",
+  "generatedAt": "2026-12-09T16:04:35.192Z",
   "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
   "topic": "private-equity",
   "label": "Private equity",
@@ -14,8 +14,8 @@
       "url": "https://example.com/private-capital-daily/harbourview-fund-vii",
       "source": "Demo Private Capital Daily",
       "sourceId": "demo-private-capital-daily",
-      "publishedAt": "2026-12-07T08:00:27.445Z",
-      "updatedAt": "2026-12-07T08:00:27.445Z",
+      "publishedAt": "2026-12-08T10:04:35.192Z",
+      "updatedAt": "2026-12-08T10:04:35.192Z",
       "category": "world",
       "categoryLabel": "Rest of the World",
       "uiLabel": "Global News",
@@ -38,7 +38,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Harbourview Partners closes €4.2bn buyout fund above target",
           "url": "https://example.com/private-capital-daily/harbourview-fund-vii",
-          "publishedAt": "2026-12-07T08:00:27.445Z"
+          "publishedAt": "2026-12-08T10:04:35.192Z"
         }
       ],
       "slug": "harbourview-partners-closes-4-2bn-buyout-fund-above-target-a53b",
@@ -60,7 +60,7 @@
         "label": "Fund close"
       },
       "featured": false,
-      "liveAt": "2026-12-08T14:00:27.445Z"
+      "liveAt": "2026-12-09T16:04:35.192Z"
     },
     {
       "id": "s_5a385db0c12008",
@@ -69,8 +69,8 @@
       "url": "https://example.com/emirates-markets/crescent-peak-secondaries-first-close",
       "source": "Demo Emirates Markets",
       "sourceId": "demo-emirates-markets",
-      "publishedAt": "2026-12-04T11:00:27.000Z",
-      "updatedAt": "2026-12-04T11:00:27.000Z",
+      "publishedAt": "2026-12-05T13:04:35.000Z",
+      "updatedAt": "2026-12-05T13:04:35.000Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -93,7 +93,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "ADGM-registered Crescent Peak announces first close of GCC secondaries fund",
           "url": "https://example.com/emirates-markets/crescent-peak-secondaries-first-close",
-          "publishedAt": "2026-12-04T11:00:27.000Z"
+          "publishedAt": "2026-12-05T13:04:35.000Z"
         }
       ],
       "slug": "adgm-registered-crescent-peak-announces-first-close-of-gcc-secondaries-fund-fed2",
@@ -119,7 +119,7 @@
         "label": "Fund close"
       },
       "featured": false,
-      "liveAt": "2026-12-08T14:00:27.445Z"
+      "liveAt": "2026-12-09T16:04:35.192Z"
     }
   ]
 }
