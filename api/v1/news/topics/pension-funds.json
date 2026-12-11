@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-10T17:50:48.978Z",
+  "generatedAt": "2026-12-11T19:08:06.212Z",
   "notice": "Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.",
   "topic": "pension-funds",
   "label": "Pension funds",
@@ -14,8 +14,8 @@
       "url": "https://example.com/gulf-wire/falcon-ridge-private-credit-fund-ii",
       "source": "Demo Gulf Wire",
       "sourceId": "demo-gulf-wire",
-      "publishedAt": "2026-12-10T08:50:48.000Z",
-      "updatedAt": "2026-12-10T12:50:48.978Z",
+      "publishedAt": "2026-12-11T10:08:06.000Z",
+      "updatedAt": "2026-12-11T14:08:06.212Z",
       "category": "uae",
       "categoryLabel": "UAE",
       "uiLabel": "UAE News",
@@ -38,7 +38,7 @@
           "sourceId": "demo-gulf-wire",
           "title": "Abu Dhabi's Falcon Ridge Capital closes $750m second private credit fund",
           "url": "https://example.com/gulf-wire/falcon-ridge-private-credit-fund-ii",
-          "publishedAt": "2026-12-10T08:50:48.000Z"
+          "publishedAt": "2026-12-11T10:08:06.000Z"
         },
         {
           "articleId": "a_0767f4e44124c67e",
@@ -46,7 +46,7 @@
           "sourceId": "demo-emirates-markets",
           "title": "Falcon Ridge Capital raises $750 million for private credit strategy",
           "url": "https://example.com/emirates-markets/falcon-ridge-750-million",
-          "publishedAt": "2026-12-10T10:50:48.000Z"
+          "publishedAt": "2026-12-11T12:08:06.000Z"
         },
         {
           "articleId": "a_7ce855c52942d109",
@@ -54,7 +54,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Abu Dhabi manager Falcon Ridge wraps up $750m private credit fundraise",
           "url": "https://example.com/private-capital-daily/falcon-ridge-wraps-up",
-          "publishedAt": "2026-12-10T12:50:48.978Z"
+          "publishedAt": "2026-12-11T14:08:06.212Z"
         }
       ],
       "slug": "abu-dhabi-s-falcon-ridge-capital-closes-750m-second-private-credit-fund-f571",
@@ -76,7 +76,7 @@
         "label": "Fund close"
       },
       "featured": false,
-      "liveAt": "2026-12-10T17:50:48.978Z"
+      "liveAt": "2026-12-11T19:08:06.212Z"
     },
     {
       "id": "s_1ec502cf2475e3",
@@ -85,8 +85,8 @@
       "url": "https://example.com/private-capital-daily/northlight-1bn-round",
       "source": "Demo Private Capital Daily",
       "sourceId": "demo-private-capital-daily",
-      "publishedAt": "2026-12-09T21:50:48.978Z",
-      "updatedAt": "2026-12-09T21:50:48.978Z",
+      "publishedAt": "2026-12-10T23:08:06.212Z",
+      "updatedAt": "2026-12-10T23:08:06.212Z",
       "category": "world",
       "categoryLabel": "Rest of the World",
       "uiLabel": "Global News",
@@ -109,7 +109,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Gulf sovereign investors join $1bn round for London AI infrastructure firm Northlight",
           "url": "https://example.com/private-capital-daily/northlight-1bn-round",
-          "publishedAt": "2026-12-09T21:50:48.978Z"
+          "publishedAt": "2026-12-10T23:08:06.212Z"
         }
       ],
       "slug": "gulf-sovereign-investors-join-1bn-round-for-london-ai-infrastructure-firm-845e",
@@ -140,7 +140,7 @@
         "label": "Capital raising"
       },
       "featured": false,
-      "liveAt": "2026-12-10T17:50:48.978Z"
+      "liveAt": "2026-12-11T19:08:06.212Z"
     },
     {
       "id": "s_a42cf20de9d2eb",
@@ -149,8 +149,8 @@
       "url": "https://example.com/property-sme-wire/brindlecourt-data-centre-fund",
       "source": "Demo Property and SME Wire",
       "sourceId": "demo-property-sme-wire",
-      "publishedAt": "2026-12-09T08:50:48.000Z",
-      "updatedAt": "2026-12-09T08:50:48.000Z",
+      "publishedAt": "2026-12-10T10:08:06.000Z",
+      "updatedAt": "2026-12-10T10:08:06.000Z",
       "category": "world",
       "categoryLabel": "Rest of the World",
       "uiLabel": "Global News",
@@ -173,7 +173,7 @@
           "sourceId": "demo-property-sme-wire",
           "title": "Brindlecourt Infrastructure closes €1.2bn infrastructure fund for European data centres",
           "url": "https://example.com/property-sme-wire/brindlecourt-data-centre-fund",
-          "publishedAt": "2026-12-09T08:50:48.000Z"
+          "publishedAt": "2026-12-10T10:08:06.000Z"
         }
       ],
       "slug": "brindlecourt-infrastructure-closes-1-2bn-infrastructure-fund-for-european-data-58ca",
@@ -204,7 +204,7 @@
         "label": "Fund close"
       },
       "featured": true,
-      "liveAt": "2026-12-10T17:50:48.978Z"
+      "liveAt": "2026-12-11T19:08:06.212Z"
     },
     {
       "id": "s_f6a599b474b486",
@@ -213,8 +213,8 @@
       "url": "https://example.com/private-capital-daily/pensions-infrastructure-debt",
       "source": "Demo Private Capital Daily",
       "sourceId": "demo-private-capital-daily",
-      "publishedAt": "2026-12-07T17:50:48.978Z",
-      "updatedAt": "2026-12-07T17:50:48.978Z",
+      "publishedAt": "2026-12-08T19:08:06.212Z",
+      "updatedAt": "2026-12-08T19:08:06.212Z",
       "category": "world",
       "categoryLabel": "Rest of the World",
       "uiLabel": "Global News",
@@ -237,7 +237,7 @@
           "sourceId": "demo-private-capital-daily",
           "title": "Pension funds lift allocations to infrastructure debt",
           "url": "https://example.com/private-capital-daily/pensions-infrastructure-debt",
-          "publishedAt": "2026-12-07T17:50:48.978Z"
+          "publishedAt": "2026-12-08T19:08:06.212Z"
         }
       ],
       "slug": "pension-funds-lift-allocations-to-infrastructure-debt-abbf",
@@ -268,7 +268,7 @@
         "label": "Institutional allocation"
       },
       "featured": false,
-      "liveAt": "2026-12-10T17:50:48.978Z"
+      "liveAt": "2026-12-11T19:08:06.212Z"
     }
   ]
 }
