@@ -1,6 +1,6 @@
 {
   "_generated": "Written by `npm run cms:pull` from Sanity. Edit the content in the Studio (studio/), not here: the next publish overwrites this file. See docs/SANITY-CMS-GUIDE.md.",
-  "_fingerprint": "58695602a50128d88f84fe2cd4320a4a39531aeb893f9a973db34cf4f7be78e7",
+  "_fingerprint": "e418f74a3db211f4675e9f7f4e0be204d45feda18a0a5344b4938f6ce7ddc5c1",
   "_help": [
     "Editorial content shown on the website: socialHighlights (home \"Top Tweets\"), advertiseTiers (Partner with us page packages), pages (About, Privacy, Terms body copy), hero (home banner), grants (Grants & Funding types and programmes) banners (Finance Careers banner, Grants & Funding card) and settings (pinned Top UAE Story, footer tagline).",
     "Normally written from Sanity by `npm run cms:pull`. While settings.json content.source is \"file\" you can edit it by hand; `npm run publish:content` validates and publishes it.",
@@ -991,5 +991,34 @@
   ],
   "settings": {
     "footerTagline": "Discover. Connect. Grow."
+  },
+  "partnerPage": {
+    "headline": "Put your firm in front of the region's capital, every day.",
+    "highlight": "region's capital",
+    "readers": [
+      "GPs and fund managers",
+      "LPs and allocators",
+      "Sovereign wealth funds",
+      "Pension funds",
+      "Family offices",
+      "Banks",
+      "Real estate and infrastructure investors",
+      "Fund service providers"
+    ],
+    "benefits": [
+      "Reach the decision-makers",
+      "A trusted setting",
+      "Seen every day",
+      "Focused on your market",
+      "Talent and events reach",
+      "Clear and accountable"
+    ],
+    "enquiriesEmail": "hello@funds-ae-dummy.com",
+    "officeName": "Funds.ae Media Ltd (dummy)",
+    "officeAddress": "Level 12, Gate Building, DIFC, Dubai, UAE",
+    "subjects": [
+      "Partnerships",
+      "General Enquiry"
+    ]
   }
 }
