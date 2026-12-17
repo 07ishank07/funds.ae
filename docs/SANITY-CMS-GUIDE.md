@@ -364,6 +364,7 @@ These follow from CLAUDE.md. Code review should check them on every CMS change.
 
 | Symptom | Where to look | Usual cause and fix |
 |---|---|---|
+| Studio: you can't type in any field; the menu only offers Unpublish | The switch at the top left of the Studio | It is set to **Published**, which shows every document read-only. Switch it to **Drafts**, edit, then press Publish. Don't press Unpublish: it takes the content off the site |
 | Published in Sanity, site unchanged after 5 min | Sanity → Webhooks → Attempts log | No attempt: the webhook filter or dataset is wrong. `401`: the GitHub token expired or lacks Contents write. `404`: wrong owner/repo in the URL |
 | Action ran, step "Pull published content" skipped | `backend/config/settings.json` | `content.source` is still `"file"` (Part 4.6) |
 | Action red: `cms.invalid …` lines | The failed step's log (also shown as annotations on the run page) | An item breaks a rule, e.g. "founding: 2 items are enabled but the page has room for 1". Fix it in the Studio and publish again. The site kept its previous content |
