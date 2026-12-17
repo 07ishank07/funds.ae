@@ -8,6 +8,9 @@
 //   grants            Grants & Funding: the funding types (tiles) and programmes (cards); none keeps the built-in page
 //   banners           reusable banners (Finance Careers banner, Grants & Funding card); none keeps the built-in ones
 //   settings          site settings: the pinned Top UAE Story and the footer tagline; none keeps today's behaviour
+//   thoughtLeaders    the home page "UAE Thought Leaders and Influencers" box (the first is the Top voice)
+//   media             the Watch & Learn library (Videos & Podcasts page and episode pages); items link out
+//   partnerPage       the Partner with us page copy (headline, readers, benefits, contact details, form subjects)
 // `npm run cms:pull` writes it from Sanity; it can also be edited by hand.
 //
 // Invalid content fails the step with a plain-language message and the
@@ -18,8 +21,9 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG_DIR, readJson } from '../config.js';
 import { log } from '../lib/logger.js';
-import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
-import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toPageDto, toSocialHighlightDto } from '../contracts/serializers.js';
+import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
+import { NEWS_PILLARS } from '../news/rules.js';
+import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto } from '../contracts/serializers.js';
 import { EMAIL_RE, cleanInline, cleanText, rules, validate } from '../validation/validate.js';
 import { isSafePublicUrl } from '../lib/http.js';
 
@@ -32,7 +36,10 @@ export const CONTENT_LIMITS = {
   hero: { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 },
   grants: { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 100, provider: [2, 70], description: [20, 200], types: [1, 3] },
   banners: { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
-  settings: { footerTagline: [2, 60] }
+  settings: { footerTagline: [2, 60] },
+  leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
+  media: { maxItems: 200, series: [2, 60], title: [8, 140], duration: [1, 20], label: [2, 60], summary: [0, 600], topics: 8, topic: [2, 120], thumbs: 7 },
+  partnerPage: { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] }
 };
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -310,6 +317,62 @@ function validateBanners(list, { now }) {
   return { errors: result.errors, banners };
 }
 
+// Thought Leaders: people who agreed to be listed. A photo needs its description (the consent is checked by cms:pull).
+const LEADER_SCHEMA = {
+  fields: {
+    id: id(),
+    enabled: enabledFlag(),
+    name: text({ min: L.leaders.name[0], max: L.leaders.name[1] }),
+    role: text({ min: L.leaders.role[0], max: L.leaders.role[1] }),
+    initials: pattern(text({ min: L.leaders.initials[0], max: L.leaders.initials[1], required: false }), /^[A-Z0-9]+$/, 'Use capital letters or numbers.'),
+    color: hexColor(),
+    url: httpsUrl({ required: false }),
+    photo: httpsUrl({ required: false }),
+    photoAlt: text({ min: 1, max: L.leaders.photoAlt[1], required: false }),
+    sponsored: bool(),
+    position: wholeNumber({ min: 0, max: 999, required: false })
+  }
+};
+
+// Videos & Podcasts: each item links out (https) to where it is hosted; no link shows "coming soon".
+const MEDIA_SCHEMA = {
+  fields: {
+    id: id(),
+    enabled: enabledFlag(),
+    kind: enumOf(MEDIA_KINDS),
+    series: text({ min: L.media.series[0], max: L.media.series[1] }),
+    title: text({ min: L.media.title[0], max: L.media.title[1] }),
+    date: isoDate({ minDays: -3650, maxDays: 365 }),
+    duration: text({ min: L.media.duration[0], max: L.media.duration[1] }),
+    label: text({ min: L.media.label[0], max: L.media.label[1], required: false }),
+    summary: text({ min: 1, max: L.media.summary[1], required: false, multiline: true }),
+    topics: optionalStringList({ min: 0, max: L.media.topics, itemMin: L.media.topic[0], itemMax: L.media.topic[1] }),
+    url: httpsUrl({ required: false }),
+    sponsored: bool(),
+    pillar: enumOf(NEWS_PILLARS, { required: false }),
+    thumb: wholeNumber({ min: 1, max: L.media.thumbs, required: false })
+  }
+};
+
+// Partner with us page copy: role mailbox and office only (the dataset is public).
+const PARTNER_PAGE_SCHEMA = {
+  fields: {
+    headline: text({ min: L.partnerPage.headline[0], max: L.partnerPage.headline[1] }),
+    highlight: text({ min: 1, max: L.partnerPage.highlight[1], required: false }),
+    readers: stringList({ min: L.partnerPage.readers[0], max: L.partnerPage.readers[1], itemMin: L.partnerPage.reader[0], itemMax: L.partnerPage.reader[1] }),
+    benefits: stringList({ min: L.partnerPage.benefits[0], max: L.partnerPage.benefits[1], itemMin: L.partnerPage.benefit[0], itemMax: L.partnerPage.benefit[1] }),
+    enquiriesEmail: rules.email(),
+    officeName: text({ min: L.partnerPage.officeName[0], max: L.partnerPage.officeName[1] }),
+    officeAddress: text({ min: L.partnerPage.officeAddress[0], max: L.partnerPage.officeAddress[1] }),
+    subjects: stringList({ min: L.partnerPage.subjects[0], max: L.partnerPage.subjects[1], itemMin: L.partnerPage.subject[0], itemMax: L.partnerPage.subject[1] })
+  },
+  check: (v) => {
+    if (v.highlight && !v.headline.includes(v.highlight)) return { highlight: 'must be words that appear in the headline.' };
+    if (new Set(v.subjects).size !== v.subjects.length) return { subjects: 'lists a subject twice.' };
+    return null;
+  }
+};
+
 /* ------------------------------- validation ------------------------------- */
 
 function validateList(list, schema, label, { now, maxItems, key = 'id' }) {
@@ -337,10 +400,13 @@ function validateList(list, schema, label, { now, maxItems, key = 'id' }) {
  * @param {object} config  config/content.json without its _help keys
  * @returns {{ errors: string[], content: { slots: object, pages: object } }}
  */
+// The groups content.json may hold (each optional).
+const CONTENT_GROUPS = ['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'settings', 'thoughtLeaders', 'media', 'partnerPage'];
+
 export function validateContent(config, { now = new Date() } = {}) {
   const errors = [];
   for (const key of Object.keys(config || {})) {
-    if (!['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'settings'].includes(key)) errors.push(`Unknown group "${key}". Use socialHighlights, advertiseTiers, pages, hero, grants, banners or settings.`);
+    if (!CONTENT_GROUPS.includes(key)) errors.push(`Unknown group "${key}". Use ${CONTENT_GROUPS.slice(0, -1).join(', ')} or ${CONTENT_GROUPS.at(-1)}.`);
   }
   const highlights = validateList(config?.socialHighlights, HIGHLIGHT_SCHEMA, 'socialHighlights', { now, maxItems: L.highlights.maxItems });
   // A retired package still enabled in Sanity is skipped rather than rejected, so it never blocks publishing.
@@ -368,6 +434,26 @@ export function validateContent(config, { now = new Date() } = {}) {
     if (result.ok) hero = toHeroDto(result.value);
     else for (const [field, message] of Object.entries(result.fields)) errors.push(`hero: "${field}" ${message}`);
   }
+  // Absent (nothing published in Sanity) is null: the website keeps its built-in content.
+  const order = (a, b) => (a.position ?? 999) - (b.position ?? 999);
+  let thoughtLeaders = null;
+  if (config?.thoughtLeaders !== undefined && config?.thoughtLeaders !== null) {
+    const result = validateList(config.thoughtLeaders, LEADER_SCHEMA, 'thoughtLeaders', { now, maxItems: L.leaders.maxItems });
+    errors.push(...result.errors);
+    thoughtLeaders = [...result.items].sort(order).map(toThoughtLeaderDto);
+  }
+  let media = null;
+  if (config?.media !== undefined && config?.media !== null) {
+    const result = validateList(config.media, MEDIA_SCHEMA, 'media', { now, maxItems: L.media.maxItems });
+    errors.push(...result.errors);
+    media = [...result.items].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)).map(toMediaItemDto);
+  }
+  let partnerPage = null;
+  if (config?.partnerPage !== undefined && config?.partnerPage !== null) {
+    const result = validate(PARTNER_PAGE_SCHEMA, config.partnerPage, { now });
+    if (result.ok) partnerPage = toPartnerPageDto(result.value);
+    else for (const [field, message] of Object.entries(result.fields)) errors.push(`partnerPage: "${field}" ${message}`);
+  }
   return {
     errors,
     content: {
@@ -379,7 +465,10 @@ export function validateContent(config, { now = new Date() } = {}) {
       hero,
       grants: grants.grants,
       banners: banners.banners,
-      settings
+      settings,
+      thoughtLeaders,
+      media,
+      partnerPage
     }
   };
 }
@@ -402,7 +491,9 @@ export function runContent(ctx, config = loadContentConfig()) {
     socialHighlights: content.slots.socialHighlights.length,
     advertiseTiers: content.slots.advertiseTiers.length,
     pages: Object.keys(content.pages).length,
-    fundingProgrammes: content.grants ? content.grants.programmes.length : 0
+    fundingProgrammes: content.grants ? content.grants.programmes.length : 0,
+    thoughtLeaders: content.thoughtLeaders ? content.thoughtLeaders.length : 0,
+    media: content.media ? content.media.length : 0
   });
   return { ok: true, content };
 }

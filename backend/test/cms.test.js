@@ -718,3 +718,118 @@ test('site settings hold public content only (privacy)', () => {
   assert.ok(query.includes('"topUaeStoryId": topUaeStory->storyId, footerTagline'), 'only the story id and the tagline are pulled (no story content)');
 });
 
+
+/* ------------------- Thought Leaders, Videos & Podcasts, Partner page ------------------- */
+
+const contentBase = { sponsors: [], events: [], highlights: [], tiers: [], pages: [], hero: null };
+const testDir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
+
+test('the Studio enforces the same Thought Leaders, media and Partner page limits as the backend', async () => {
+  const models = await import('../src/contracts/models.js');
+  assert.deepEqual(studio.LEADER_LIMITS, CONTENT_LIMITS.leaders);
+  assert.deepEqual(studio.MEDIA_LIMITS, CONTENT_LIMITS.media);
+  assert.deepEqual(studio.MEDIA_KINDS.map((k) => k.value), models.MEDIA_KINDS);
+  assert.deepEqual(studio.PARTNER_PAGE_LIMITS, CONTENT_LIMITS.partnerPage);
+});
+
+test('Thought Leaders from Sanity: ordered, the first is the Top voice, a photo only with consent', () => {
+  const photo = { url: 'https://cdn.sanity.io/images/p/d/dina.jpg', mimeType: 'image/jpeg', size: 90000 };
+  const docs = [
+    { id: 'rashid-k', name: 'Rashid Khoury', role: 'Private markets analyst', sponsored: true, position: 20 },
+    { id: 'dina-k', name: 'Dina Karam', role: 'Real estate funds analyst', url: 'https://www.linkedin.com/in/example', photo, photoAlt: 'Dina Karam on stage', photoConsent: true, position: 10 }
+  ];
+  const mapped = mapSanityContent({ ...contentBase, thoughtLeaders: docs });
+  assert.deepEqual(mapped.errors, []);
+  const { errors, content } = validateContent(mapped.content, { now: NOW });
+  assert.deepEqual(errors, []);
+  for (const p of content.thoughtLeaders) sameKeys(p, DTO_FIELDS.thoughtLeader, p.id);
+  assert.deepEqual(content.thoughtLeaders.map((p) => p.id), ['dina-k', 'rashid-k'], 'by order: the first is the Top voice');
+  assert.equal(content.thoughtLeaders[0].photo, photo.url);
+  assert.equal(content.thoughtLeaders[1].initials, 'RK', 'initials from the name when none are set');
+  assert.equal(content.thoughtLeaders[1].sponsored, true);
+  // No consent: the pull refuses the photo, so it never reaches the site.
+  const noConsent = mapSanityContent({ ...contentBase, thoughtLeaders: [{ ...docs[1], photoConsent: false }] });
+  assert.ok(noConsent.errors.some((e) => /agreed to be listed/.test(e)), 'consent is required for a photo');
+  assert.ok(mapSanityContent({ ...contentBase, thoughtLeaders: [{ ...docs[1], photo: { ...photo, mimeType: 'image/svg+xml' } }] }).errors.some((e) => /PNG, JPG or WebP/.test(e)), 'no SVG photos');
+  assert.ok(mapSanityContent({ ...contentBase, thoughtLeaders: [{ ...docs[1], photo: { ...photo, size: 900000 } }] }).errors.some((e) => /500 KB/.test(e)), 'photo size limit');
+  assert.equal(mapSanityContent(contentBase).content.thoughtLeaders, undefined, 'none published: no group, the site keeps its built-in box');
+  const refused = (p) => validateContent({ thoughtLeaders: [{ id: 'a-person', name: 'A Person', role: 'Analyst', ...p }] }, { now: NOW }).errors;
+  assert.deepEqual(refused({}), []);
+  assert.ok(refused({ url: 'http://insecure.example' }).some((e) => /url/.test(e)), 'https links only');
+  assert.ok(refused({ email: 'someone@gmail.com' }).some((e) => /email/.test(e)), 'no extra fields (such as personal details)');
+  const many = Array.from({ length: 16 }, (_, i) => ({ id: `p-${i}`, name: `Person ${i}`, role: 'Analyst' }));
+  assert.ok(validateContent({ thoughtLeaders: many }, { now: NOW }).errors.some((e) => /room for 15/.test(e)), 'at most 15');
+});
+
+test('Videos & Podcasts from Sanity: newest first, https links out, "coming soon" without a link', () => {
+  const docs = [
+    { id: 'ep-20', kind: 'podcast', series: 'The Funds.ae Podcast', title: 'Episode 20 · Private credit in 2027', date: '2026-12-10', duration: '41 min', summary: 'Who is lending and on what terms.', topics: ['Bank retreat', 'Pricing risk'], url: 'https://open.spotify.com/episode/abc', thumb: 5 },
+    { id: 'ceo-talk', kind: 'interview', series: 'CEO Conversations', title: 'Building a platform from DIFC', date: '2026-12-12', duration: '27:45', label: 'CEO', sponsored: true, pillar: 'real-estate', thumb: 2 },
+    { id: 'keynote', kind: 'event', series: 'On Stage', title: 'The next decade of Gulf capital', date: '2026-12-01', duration: '28:30' }
+  ];
+  const mapped = mapSanityContent({ ...contentBase, media: docs });
+  assert.deepEqual(mapped.errors, []);
+  const { errors, content } = validateContent(mapped.content, { now: NOW });
+  assert.deepEqual(errors, []);
+  for (const m of content.media) sameKeys(m, DTO_FIELDS.mediaItem, m.id);
+  assert.deepEqual(content.media.map((m) => m.id), ['ceo-talk', 'ep-20', 'keynote'], 'newest first');
+  assert.equal(content.media[2].url, null, 'no link: coming soon');
+  assert.equal(content.media[2].thumb, 1, 'default card colour');
+  assert.deepEqual(content.media[2].topics, []);
+  assert.equal(mapSanityContent(contentBase).content.media, undefined, 'none published: no group');
+  const refused = (m) => validateContent({ media: [{ ...docs[0], ...m }] }, { now: NOW }).errors;
+  assert.deepEqual(refused({}), []);
+  assert.ok(refused({ url: 'http://insecure.example/x' }).some((e) => /url/.test(e)), 'https links only');
+  assert.ok(refused({ url: 'javascript:alert(1)' }).some((e) => /url/.test(e)), 'no script links');
+  assert.ok(refused({ kind: 'livestream' }).some((e) => /kind/.test(e)), 'known kinds only');
+  assert.ok(refused({ thumb: 9 }).some((e) => /thumb/.test(e)), 'seven card colours');
+  assert.ok(refused({ topics: Array(9).fill('A topic line') }).some((e) => /topics/.test(e)), 'at most eight topics');
+  assert.ok(refused({ embed: '<iframe>' }).some((e) => /embed/.test(e)), 'no embeds or other extra fields');
+});
+
+test('Partner with us copy from Sanity: checked, a role mailbox, the highlight inside the headline', () => {
+  const doc = {
+    headline: 'Put your firm in front of the region\'s capital, every day.', highlight: 'region\'s capital',
+    readers: ['GPs and fund managers', 'Family offices'], benefits: ['Reach the decision-makers'],
+    enquiriesEmail: 'partners@funds.ae', officeName: 'Funds.ae Media Ltd', officeAddress: 'DIFC, Dubai, UAE', subjects: ['Partnerships', 'General Enquiry']
+  };
+  const mapped = mapSanityContent({ ...contentBase, partnerPage: doc });
+  assert.deepEqual(mapped.errors, []);
+  const { errors, content } = validateContent(mapped.content, { now: NOW });
+  assert.deepEqual(errors, []);
+  sameKeys(content.partnerPage, DTO_FIELDS.partnerPage, 'partnerPage');
+  assert.equal(mapSanityContent(contentBase).content.partnerPage, undefined, 'nothing published: built-in copy');
+  const refused = (p) => validateContent({ partnerPage: { ...doc, ...p } }, { now: NOW }).errors;
+  assert.ok(refused({ highlight: 'not in it' }).some((e) => /highlight/.test(e)), 'the highlight is part of the headline');
+  assert.ok(refused({ enquiriesEmail: 'not an email' }).some((e) => /enquiriesEmail/.test(e)), 'a real address');
+  assert.ok(refused({ subjects: [] }).some((e) => /subjects/.test(e)), 'at least one subject');
+  assert.ok(refused({ subjects: Array.from({ length: 7 }, (_, i) => `Subject ${i}`) }).some((e) => /subjects/.test(e)), 'at most six subjects');
+  assert.ok(refused({ subjects: ['Partnerships', 'Partnerships'] }).some((e) => /subjects/.test(e)), 'each subject once');
+  assert.ok(refused({ phone: '+971 50 000 0000' }).some((e) => /phone/.test(e)), 'no extra fields (such as personal details)');
+});
+
+test('the seed holds today\'s Partner with us copy, and it passes the backend checks', async () => {
+  const { buildSeed } = await import('../scripts/cms-seed.mjs');
+  const seeded = buildSeed().find((d) => d._id === 'partnerPage');
+  assert.equal(seeded._type, 'partnerPage');
+  const { _id, _type, ...doc } = seeded;
+  const { errors, content } = validateContent(mapSanityContent({ ...contentBase, partnerPage: doc }).content, { now: NOW });
+  assert.deepEqual(errors, []);
+  assert.deepEqual(content.partnerPage.subjects, ['Partnerships', 'General Enquiry'], 'the Subject menu as today');
+  assert.equal(content.partnerPage.highlight, 'region\'s capital');
+  assert.equal(content.partnerPage.readers.length, 8);
+});
+
+test('Thought Leaders, media and Partner page documents: public content, published only, consent before photos', () => {
+  const read = (...p) => readFileSync(path.join(testDir, '..', ...p), 'utf8');
+  for (const file of ['thoughtLeader.js', 'mediaItem.js', 'partnerPage.js']) {
+    const schema = read('..', 'studio', 'schemaTypes', file);
+    const fieldNames = [...schema.matchAll(/name: '([a-zA-Z]+)'/g)].map((m) => m[1]);
+    for (const personal of ['email', 'phone', 'mobile', 'contactName', 'firstName', 'lastName', 'whatsapp']) assert.ok(!fieldNames.includes(personal), `${file}: no ${personal} field`);
+    assert.ok(/readable by anyone/.test(schema), `${file}: editors are told the content is public`);
+  }
+  assert.ok(read('..', 'studio', 'schemaTypes', 'thoughtLeader.js').includes("context.document?.photoConsent !== true"), 'the Studio refuses a photo without consent');
+  assert.ok(read('..', 'studio', 'schemaTypes', 'partnerPage.js').includes('never a personal address'), 'a role mailbox');
+  const query = read('src', 'cms', 'queries.js');
+  assert.ok(/"thoughtLeader" && enabled != false && \$\{published\}/.test(query) && /"mediaItem" && enabled != false && \$\{published\}/.test(query) && query.includes('*[_id == "partnerPage"][0]'), 'only published, shown documents are pulled');
+});

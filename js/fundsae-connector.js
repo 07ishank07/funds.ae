@@ -1388,11 +1388,147 @@
     });
   }
 
+  /* ----------------------------- Thought Leaders ----------------------------- */
+  // Home page "UAE Thought Leaders and Influencers" (slot "thought-leaders", content.json thoughtLeaders, edited in
+  // Sanity). null: demo mode keeps the built-in dummy list, live mode hides the box. The first person is the Top voice
+  // and leads with a picture (their photo when one was published with their consent); the others show initials.
+  // Paid listings say "Sponsored". textContent only.
+
+  function sponsoredTag() {
+    var tag = document.createElement('span');
+    tag.className = 'fx-sponsored';
+    tag.textContent = 'Sponsored';
+    tag.style.cssText = 'margin-left: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6330';
+    return tag;
+  }
+
+  function renderThoughtLeaders(list) {
+    slots('thought-leaders').forEach(function (box) {
+      var section = box.closest('section');
+      if (list === null || list === undefined) {
+        if (state.mode === 'live' && section) section.hidden = true;
+        return;
+      }
+      var people = api.items(list, api.valid.thoughtLeader, 'Thought Leaders');
+      if (!people.length && state.mode === 'live' && section) { section.hidden = true; return; }
+      var intro = section && section.querySelector(':scope > p');
+      if (intro && people.length && /dummy/i.test(intro.textContent)) intro.textContent = 'The voices shaping UAE finance conversations.';
+      var rows = children(box, ':scope > a');
+      var template = box.__fundsTemplate ? null : (rows[1] || rows[0]);
+      if (template) {
+        template = template.cloneNode(true);
+        template.classList.remove('fx-voice-lead');
+        children(template, '.fx-voice-img').forEach(function (n) { n.remove(); });
+      }
+      fillList(box, ':scope > a', people, function (a, p, i) {
+        var avatar = a.querySelector(':scope > span:first-child');
+        if (avatar) {
+          avatar.textContent = p.initials || initials(p.name);
+          avatar.removeAttribute('role');
+          avatar.removeAttribute('aria-label');
+          avatar.setAttribute('aria-hidden', 'true');
+          var color = api.hex(p.color);
+          if (color) avatar.style.background = color;
+        }
+        var lines = children(a, ':scope > span:last-child > span');
+        if (lines[0]) lines[0].textContent = p.name;
+        if (lines[1]) {
+          lines[1].textContent = p.role;
+          if (p.sponsored) lines[1].appendChild(sponsoredTag());
+        }
+        a.setAttribute('aria-label', p.name + ', ' + p.role + (p.sponsored ? ' (sponsored)' : ''));
+        api.setLink(a, p.url, { httpsOnly: true, sponsored: p.sponsored });
+        a.classList.toggle('fx-voice-lead', i === 0);
+        if (i === 0) {
+          var picture = document.createElement('span');
+          picture.className = 'fx-voice-img';
+          var photo = api.imageUrl(p.photo);
+          if (photo) {
+            picture.style.backgroundImage = 'url("' + photo + '")';
+            picture.setAttribute('role', 'img');
+            picture.setAttribute('aria-label', p.photoAlt || p.name);
+          } else {
+            picture.setAttribute('aria-hidden', 'true');
+          }
+          var label = document.createElement('span');
+          label.className = 'fx-voice-tag';
+          label.textContent = 'Top voice';
+          picture.appendChild(label);
+          a.insertBefore(picture, a.firstChild);
+        }
+      }, { template: template });
+    });
+  }
+
+  /* --------------------------- Partner with us copy --------------------------- */
+  // PartnerWithUs.dc.html (content.json partnerPage, edited in Sanity): the headline (its highlight in the accent
+  // colour), "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu.
+  // null keeps the built-in copy. textContent only.
+
+  function fillLines(list, lines) {
+    list.textContent = '';
+    lines.forEach(function (line) {
+      var li = document.createElement('li');
+      li.textContent = line;
+      list.appendChild(li);
+    });
+  }
+
+  function renderPartnerPage(page) {
+    if (!page) return;
+    if (!api.valid.partnerPage(page)) { api.warn('The Partner with us copy did not match the API contract; keeping the built-in copy'); return; }
+    slots('partner-pitch').forEach(function (h1) {
+      h1.textContent = '';
+      var at = page.highlight ? page.headline.indexOf(page.highlight) : -1;
+      if (at === -1) { h1.textContent = page.headline; return; }
+      var em = document.createElement('em');
+      em.textContent = page.highlight;
+      h1.appendChild(document.createTextNode(page.headline.slice(0, at)));
+      h1.appendChild(em);
+      h1.appendChild(document.createTextNode(page.headline.slice(at + page.highlight.length)));
+    });
+    slots('partner-readers').forEach(function (ul) { fillLines(ul, page.readers); });
+    slots('partner-benefits').forEach(function (ul) { fillLines(ul, page.benefits); });
+    slots('partner-contacts').forEach(function (dl) {
+      dl.textContent = '';
+      var row = function (term, main, extra) {
+        var div = document.createElement('div');
+        var dt = document.createElement('dt');
+        dt.textContent = term;
+        var dd = document.createElement('dd');
+        dd.textContent = main;
+        if (extra) {
+          var span = document.createElement('span');
+          span.textContent = extra;
+          dd.appendChild(span);
+        }
+        div.appendChild(dt);
+        div.appendChild(dd);
+        dl.appendChild(div);
+      };
+      row('Enquiries', page.enquiriesEmail);
+      row('Office', page.officeName, page.officeAddress);
+    });
+    slots('partner-subjects').forEach(function (select) {
+      var chosen = select.value;
+      children(select, 'option:not([disabled])').forEach(function (o) { o.remove(); });
+      page.subjects.forEach(function (subject) {
+        var option = document.createElement('option');
+        option.value = subject;
+        option.textContent = subject;
+        select.appendChild(option);
+      });
+      if (chosen && page.subjects.indexOf(chosen) !== -1) select.value = chosen;
+    });
+  }
+
   function renderContent(doc) {
     renderHero(doc.hero);
     renderGrants(doc.grants);
     renderBanners(doc.banners);
     renderSettings(doc.settings);
+    renderThoughtLeaders(doc.thoughtLeaders);
+    renderPartnerPage(doc.partnerPage);
     var s = doc.slots || {};
     renderHighlights(api.items(s.socialHighlights, api.valid.socialHighlight, 'Top Tweets items'));
     renderTiers(api.items(s.advertiseTiers, api.valid.advertiseTier, 'Advertise packages'));
@@ -1847,7 +1983,7 @@
       }
       var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-media', 'sponsor-companies', 'career-resources', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(renderSponsors));
-      if (hasSlot('social-highlights') || hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('grants-types-home') || hasSlot('banner-careers') || hasSlot('banner-grants') || document.querySelector('footer')) {
+      if (hasSlot('social-highlights') || hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('grants-types-home') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('thought-leaders') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }
     }).catch(function (err) {

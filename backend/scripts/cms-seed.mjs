@@ -222,6 +222,34 @@ export function bannerDocs(banners, root = REPO_ROOT) {
   });
 }
 
+/**
+ * The Partner with us page copy as the page shows it today (frontend_demo/PartnerWithUs.dc.html): the headline and its
+ * highlighted words, "Our readers", the "Be seen." benefits, the contact details and the Subject menu.
+ */
+export function partnerPageDoc(html) {
+  const one = (re, what) => {
+    const m = re.exec(html);
+    if (!m) throw new Error(`PartnerWithUs.dc.html: cannot find the ${what}.`);
+    return m[1];
+  };
+  const items = (listHtml) => [...listHtml.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]));
+  const headlineHtml = one(/<h1 id="pitch-title"[^>]*>([\s\S]*?)<\/h1>/, 'headline');
+  const highlight = /<em>([\s\S]*?)<\/em>/.exec(headlineHtml);
+  const office = one(/<dt>Office<\/dt><dd>([\s\S]*?)<\/dd>/, 'office');
+  return compact({
+    _id: 'partnerPage',
+    _type: 'partnerPage',
+    headline: plain(headlineHtml),
+    highlight: highlight ? plain(highlight[1]) : undefined,
+    readers: items(one(/<aside class="audience"[\s\S]*?<ul[^>]*>([\s\S]*?)<\/ul>/, 'readers list')),
+    benefits: items(one(/<ul class="why-list"[^>]*>([\s\S]*?)<\/ul>/, 'benefits list')),
+    enquiriesEmail: plain(one(/<dt>Enquiries<\/dt><dd>([\s\S]*?)<\/dd>/, 'enquiries email')),
+    officeName: plain(office.replace(/<span>[\s\S]*$/, '')),
+    officeAddress: plain((/<span>([\s\S]*?)<\/span>/.exec(office) || [])[1] || ''),
+    subjects: [...one(/<select id="ct-subject"[^>]*>([\s\S]*?)<\/select>/, 'Subject menu').matchAll(/<option value="([^"]+)">/g)].map((m) => decode(m[1]))
+  });
+}
+
 export function buildSeed({ root = REPO_ROOT, siteUrl = 'https://funds.ae/frontend_demo/' } = {}) {
   keySeq = 0;
   const read = (rel) => readFileSync(path.join(root, rel), 'utf8');
@@ -235,6 +263,7 @@ export function buildSeed({ root = REPO_ROOT, siteUrl = 'https://funds.ae/fronte
     ...bannerDocs(JSON.parse(read('backend/config/content.json')).banners, root),
     // Site settings: the footer tagline (the Top UAE Story pin is chosen in the Studio, from published stories).
     compact({ _id: 'siteSettings', _type: 'siteSettings', footerTagline: JSON.parse(read('backend/config/content.json')).settings?.footerTagline }),
+    partnerPageDoc(read('frontend_demo/PartnerWithUs.dc.html')),
     ...[['about', 'About'], ['privacy', 'Privacy'], ['terms', 'Terms']].map(([slug, file]) => pageFromHtml(read(`frontend_demo/${file}.dc.html`), slug, siteUrl))
   ];
 }

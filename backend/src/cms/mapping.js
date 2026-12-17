@@ -184,6 +184,48 @@ export function toBanners(docs = [], errors = []) {
   });
 }
 
+/**
+ * Thought Leaders (Sanity "thoughtLeader"), or undefined when none is published. A photo is copied only when the
+ * person's consent is ticked; otherwise the pull fails, so a photo never reaches the site without it.
+ */
+export function toThoughtLeaders(docs = [], errors = []) {
+  if (!docs.length) return undefined;
+  return docs.map((doc) => {
+    const p = compact({
+      id: doc.id, name: doc.name, role: doc.role, initials: doc.initials, color: doc.color, url: doc.url,
+      sponsored: Boolean(doc.sponsored), position: doc.position
+    });
+    const img = doc.photo;
+    if (img?.url) {
+      const where = `Sanity thought leader "${doc.name || doc.id}"`;
+      if (doc.photoConsent !== true) errors.push(`${where}: tick "This person agreed to be listed and we may use this photo", or remove the photo.`);
+      else if (!IMAGE_TYPES.includes(img.mimeType)) errors.push(`${where}: the photo must be PNG, JPG or WebP (it is ${img.mimeType || 'unknown'}).`);
+      else if (img.size > IMAGE_MAX_BYTES) errors.push(`${where}: the photo is ${Math.round(img.size / 1024)} KB; the limit is 500 KB.`);
+      else Object.assign(p, compact({ photo: img.url, photoAlt: doc.photoAlt }));
+    }
+    return p;
+  });
+}
+
+/** Videos & Podcasts (Sanity "mediaItem"), or undefined when none is published. */
+export function toMedia(docs = []) {
+  if (!docs.length) return undefined;
+  return docs.map((doc) => compact({
+    id: doc.id, kind: doc.kind, series: doc.series, title: doc.title, date: doc.date, duration: doc.duration,
+    label: doc.label, summary: doc.summary, topics: Array.isArray(doc.topics) && doc.topics.length ? doc.topics : undefined,
+    url: doc.url, sponsored: Boolean(doc.sponsored), pillar: doc.pillar, thumb: doc.thumb
+  }));
+}
+
+/** The Partner with us page copy (Sanity singleton "partnerPage"), or undefined when none is published. */
+export function toPartnerPage(doc) {
+  if (!doc || !doc.headline) return undefined;
+  return compact({
+    headline: doc.headline, highlight: doc.highlight, readers: doc.readers, benefits: doc.benefits,
+    enquiriesEmail: doc.enquiriesEmail, officeName: doc.officeName, officeAddress: doc.officeAddress, subjects: doc.subjects
+  });
+}
+
 /** The home page hero (Sanity singleton "homeHero"), or undefined when none is published. Image: PNG, JPG or WebP up to 1.5 MB. */
 export function toHero(doc, errors = []) {
   if (!doc || !doc.title) return undefined;
@@ -213,10 +255,14 @@ export function mapSanityContent(result) {
   const grants = toGrants(r.fundingTypes || [], r.fundingProgrammes || []);
   const banners = toBanners(r.banners || [], errors);
   const siteSettings = toSettings(r.settings);
+  const thoughtLeaders = toThoughtLeaders(r.thoughtLeaders || [], errors);
+  const media = toMedia(r.media || []);
+  const partnerPage = toPartnerPage(r.partnerPage);
   return {
     sponsors: sponsors.config,
     events: toEventsList(r.events),
-    content: { socialHighlights: toHighlights(r.highlights), advertiseTiers: toTiers(r.tiers), pages: toPages(r.pages), ...(hero ? { hero } : {}), ...(grants ? { grants } : {}), ...(banners ? { banners } : {}), ...(siteSettings ? { settings: siteSettings } : {}) },
+    content: { socialHighlights: toHighlights(r.highlights), advertiseTiers: toTiers(r.tiers), pages: toPages(r.pages), ...(hero ? { hero } : {}), ...(grants ? { grants } : {}), ...(banners ? { banners } : {}), ...(siteSettings ? { settings: siteSettings } : {}),
+      ...(thoughtLeaders ? { thoughtLeaders } : {}), ...(media ? { media } : {}), ...(partnerPage ? { partnerPage } : {}) },
     errors
   };
 }

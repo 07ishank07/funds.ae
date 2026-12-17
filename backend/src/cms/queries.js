@@ -33,6 +33,16 @@ export const CONTENT_QUERY = `{
     placement, eyebrow, title, text, buttonLabel, buttonTarget, imageAlt, credit, startDate, endDate,
     "image": image.asset->{url, mimeType, size}
   },
+  "thoughtLeaders": *[_type == "thoughtLeader" && enabled != false && ${published}] | order(position asc, name asc) {
+    "id": id.current, name, role, initials, color, url, photoAlt, photoConsent, sponsored, position,
+    "photo": photo.asset->{url, mimeType, size}
+  },
+  "media": *[_type == "mediaItem" && enabled != false && ${published}] | order(date desc, title asc) {
+    "id": id.current, kind, series, title, date, duration, label, summary, topics, url, sponsored, pillar, thumb
+  },
+  "partnerPage": *[_id == "partnerPage"][0] {
+    headline, highlight, readers, benefits, enquiriesEmail, officeName, officeAddress, subjects
+  },
   "settings": *[_id == "siteSettings"][0] {
     "topUaeStoryId": topUaeStory->storyId, footerTagline
   },

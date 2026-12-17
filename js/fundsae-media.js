@@ -5,9 +5,12 @@
  *    shows each section's newest four with "See all"; a tab shows every item of its section.
  *  - PodcastEpisode.dc.html?ep=<id>: one podcast episode's own page.
  *
- * Demo items only (titles, durations and dates are placeholders; no audio or video yet). Interviews name roles,
- * never real people. Everything is drawn with textContent. When the library moves to Sanity, MEDIA becomes data
- * from api/v1 with the same fields.
+ * The library is edited in Sanity (Watch & Learn -> Videos & Podcasts) and published as api/v1/content.json "media".
+ * Until something is published (content.json media is null), demo mode shows the built-in demo items below (titles,
+ * durations and dates are placeholders; interviews name roles, never real people) and live mode says the library is
+ * coming soon. Items link out (https) to where they are hosted (YouTube, Spotify, Apple Podcasts); nothing is
+ * embedded. Any item with a summary or topics has its own page (PodcastEpisode.dc.html?ep=<id>). Paid items say
+ * "Sponsored". Everything is drawn with textContent.
  */
 (function () {
   'use strict';
@@ -57,7 +60,8 @@
     ['family-office-team', 'event', 'Private Wealth Congress', 'Building a family office team', '2026-11-13', '25:16', 6, 'Fireside chat'],
     ['webinar-islamic-funds', 'event', 'Funds.ae Webinars', 'Structuring a Sharia-compliant real estate fund', '2026-11-08', '47:35', 7, 'Webinar']
   ].map(function (m) {
-    return { id: m[0], kind: m[1], series: m[2], title: m[3], date: m[4], duration: m[5], thumb: m[6], label: m[7] || null };
+    return { id: m[0], kind: m[1], series: m[2], title: m[3], date: m[4], duration: m[5], thumb: m[6], label: m[7] || null,
+      summary: null, topics: [], url: null, sponsored: false, pillar: null, demo: true };
   });
 
   // Podcast episode pages: a short description and what is covered (demo text).
@@ -70,6 +74,12 @@
     'ep-9': ['Small and medium-sized companies need credit that banks often will not provide. Who is filling the gap in the UAE?', ['Government-backed SME schemes', 'Private credit and fintech lenders', 'What borrowers should compare']]
   };
 
+  // Demo episodes carry their page text like Sanity items do.
+  MEDIA.forEach(function (m) {
+    var detail = EPISODES[m.id];
+    if (detail) { m.summary = detail[0]; m.topics = detail[1]; }
+  });
+
   var dateFmt = typeof Intl !== 'undefined' ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : null;
   function dateText(iso) { return dateFmt ? dateFmt.format(new Date(iso + 'T00:00:00Z')) : iso; }
   function el(tag, cls, text) {
@@ -79,8 +89,36 @@
     return node;
   }
   function newestFirst(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }
-  function ofKind(kind) { return MEDIA.filter(function (m) { return m.kind === kind; }).sort(newestFirst); }
+  var library = MEDIA; // replaced by the published library (start())
+  var demoLibrary = true;
+  function ofKind(kind) { return library.filter(function (m) { return m.kind === kind; }).sort(newestFirst); }
+  function hasPage(item) { return !!item.summary || item.topics.length > 0; }
   function episodeHref(item) { return 'PodcastEpisode.dc.html?ep=' + encodeURIComponent(item.id); }
+
+  /** An https link, or null. */
+  function safeUrl(value) {
+    if (typeof value !== 'string') return null;
+    try {
+      var u = new URL(value);
+      return u.protocol === 'https:' && !u.username && !u.password ? u.href : null;
+    } catch (e) { return null; }
+  }
+
+  /** The button text for where an item is hosted. */
+  function ctaText(item) {
+    var host = '';
+    try { host = new URL(item.url).hostname.replace(/^www\./, ''); } catch (e) { /* no host */ }
+    if (host === 'youtube.com' || host === 'youtu.be' || host === 'm.youtube.com') return 'Watch on YouTube';
+    if (host === 'open.spotify.com' || host === 'spotify.com') return 'Listen on Spotify';
+    if (host === 'podcasts.apple.com') return 'Listen on Apple Podcasts';
+    return item.kind === 'podcast' ? 'Listen now' : 'Watch now';
+  }
+
+  function openOutside(a, url, sponsored) {
+    a.href = url;
+    a.target = '_blank';
+    a.rel = (sponsored ? 'sponsored ' : '') + 'noopener noreferrer';
+  }
 
   /** A CSS-only thumbnail: the series name, a play mark and the duration (no images). */
   function thumb(item, big) {
@@ -92,15 +130,24 @@
     return box;
   }
 
-  /** One card. Podcast episodes link to their episode page; the rest say "coming soon" until the media is live. */
+  /**
+   * One card. An item with its own page links there (the page has the watch or listen button); otherwise a card with
+   * a link opens where the item is hosted, and one without says "coming soon". Demo videos stay plain cards.
+   */
   function card(item) {
-    var isEpisode = item.kind === 'podcast';
-    var node = el(isEpisode ? 'a' : 'article', 'vp-card');
-    if (isEpisode) node.href = episodeHref(item);
+    var url = safeUrl(item.url);
+    var page = hasPage(item);
+    var node = el(page || url ? 'a' : 'article', 'vp-card');
+    if (page) node.href = episodeHref(item);
+    else if (url) openOutside(node, url, item.sponsored);
     node.appendChild(thumb(item));
-    node.appendChild(el('p', 'vp-kind', KIND_LABEL[item.kind] + (item.label ? ' · ' + item.label : '')));
+    var kind = el('p', 'vp-kind', KIND_LABEL[item.kind] + (item.label ? ' · ' + item.label : ''));
+    if (item.sponsored) kind.appendChild(el('span', 'vp-sponsored', '· Sponsored'));
+    node.appendChild(kind);
     node.appendChild(el('h3', 'vp-title', item.title));
     node.appendChild(el('p', 'vp-meta', item.series + ' · ' + dateText(item.date) + ' · ' + item.duration));
+    if (!page && url) node.appendChild(el('span', 'vp-cta', ctaText(item) + ' ↗'));
+    else if (!page && !item.demo) node.appendChild(el('span', 'vp-cta vp-soon', 'Coming soon'));
     return node;
   }
 
@@ -111,9 +158,14 @@
     var current = 'all';
     function draw() {
       root.textContent = '';
+      if (!library.length) {
+        root.appendChild(el('p', 'vp-empty', 'New videos and podcasts are coming soon.'));
+        return;
+      }
       SECTIONS.forEach(function (s) {
         if (current !== 'all' && current !== s.id) return;
         var items = ofKind(s.kind);
+        if (!items.length && current === 'all') return;
         var section = el('section', 'vp-section');
         section.setAttribute('aria-labelledby', 'vp-' + s.id + '-title');
         var head = el('div', 'vp-head');
@@ -153,8 +205,7 @@
 
   function renderEpisode(root) {
     var id = new URLSearchParams(window.location.search).get('ep');
-    var episodes = ofKind('podcast');
-    var item = episodes.filter(function (e) { return e.id === id; })[0];
+    var item = library.filter(function (e) { return e.id === id && hasPage(e); })[0];
     root.textContent = '';
     if (!item) {
       root.appendChild(el('h1', 'ep-title', 'Episode not found'));
@@ -166,27 +217,35 @@
       return;
     }
     document.title = item.title + ' · Funds.ae';
-    var detail = EPISODES[item.id] || ['', []];
-    root.appendChild(el('p', 'vp-kind', 'Podcast · ' + item.series));
+    var kind = el('p', 'vp-kind', KIND_LABEL[item.kind] + ' · ' + item.series);
+    if (item.sponsored) kind.appendChild(el('span', 'vp-sponsored', '· Sponsored'));
+    root.appendChild(kind);
     root.appendChild(el('h1', 'ep-title', item.title));
-    root.appendChild(el('p', 'vp-meta', dateText(item.date) + ' · ' + item.duration));
+    root.appendChild(el('p', 'vp-meta', dateText(item.date) + ' · ' + item.duration + (item.label ? ' · ' + item.label : '')));
     var player = el('div', 'ep-player');
     player.appendChild(thumb(item, true));
-    player.appendChild(el('p', 'ep-soon', 'Audio coming soon (demo episode).'));
+    var url = safeUrl(item.url);
+    if (url) {
+      var cta = el('a', 'ep-cta', ctaText(item) + ' ↗');
+      openOutside(cta, url, item.sponsored);
+      player.appendChild(cta);
+    } else {
+      player.appendChild(el('p', 'ep-soon', item.demo ? 'Audio coming soon (demo episode).' : 'Coming soon.'));
+    }
     root.appendChild(player);
-    if (detail[0]) root.appendChild(el('p', 'ep-blurb', detail[0]));
-    if (detail[1].length) {
-      root.appendChild(el('h2', 'ep-sub', 'In this episode'));
+    if (item.summary) root.appendChild(el('p', 'ep-blurb', item.summary));
+    if (item.topics.length) {
+      root.appendChild(el('h2', 'ep-sub', item.kind === 'podcast' ? 'In this episode' : 'What it covers'));
       var list = el('ul', 'ep-topics');
-      detail[1].forEach(function (t) { list.appendChild(el('li', null, t)); });
+      item.topics.forEach(function (t) { list.appendChild(el('li', null, t)); });
       root.appendChild(list);
     }
-    var others = episodes.filter(function (e) { return e.id !== item.id; });
+    var others = ofKind(item.kind).filter(function (e) { return e.id !== item.id; });
     if (others.length) {
       var more = el('section', 'vp-section');
       more.setAttribute('aria-labelledby', 'ep-more-title');
       var head = el('div', 'vp-head');
-      var h2 = el('h2', null, 'More episodes');
+      var h2 = el('h2', null, item.kind === 'podcast' ? 'More episodes' : 'More ' + SECTIONS.filter(function (s) { return s.kind === item.kind; })[0].title.toLowerCase());
       h2.id = 'ep-more-title';
       head.appendChild(h2);
       more.appendChild(head);
@@ -197,13 +256,34 @@
     }
   }
 
-  function start() {
-    var library = document.querySelector('[data-vp-library]');
-    if (library) renderLibrary(library);
+  function draw() {
+    var box = document.querySelector('[data-vp-library]');
+    if (box) renderLibrary(box);
     var episode = document.querySelector('[data-vp-episode]');
     if (episode) renderEpisode(episode);
   }
-  window.FundsAeMedia = Object.freeze({ sections: SECTIONS, items: MEDIA });
+
+  /**
+   * The published library from api/v1/content.json: null (nothing published) keeps the demo library in demo mode and
+   * shows "coming soon" in live mode. If the API cannot be reached the page keeps the demo library.
+   */
+  function start() {
+    var api = window.FundsAeApi;
+    if (!api || !document.querySelector('[data-vp-library], [data-vp-episode]')) { draw(); return; }
+    Promise.all([api.meta(), api.get('content.json', 'content')]).then(function (res) {
+      var media = res[1] && res[1].media;
+      if (Array.isArray(media)) {
+        library = api.items(media, api.valid.mediaItem, 'Videos & Podcasts items');
+        demoLibrary = false;
+      } else if (res[0] && res[0].mode === 'live') {
+        library = [];
+        demoLibrary = false;
+      }
+    }).catch(function (err) {
+      if (api.warn) api.warn('The Videos & Podcasts library could not be loaded; showing the demo library', err);
+    }).then(draw);
+  }
+  window.FundsAeMedia = Object.freeze({ sections: SECTIONS, items: MEDIA, isDemo: function () { return demoLibrary; } });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

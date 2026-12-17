@@ -40,12 +40,15 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 | **Top Tweets (home)** | Home "Top Tweets" box (5 shown) | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
+| **Thought Leaders** | Home "UAE Thought Leaders and Influencers" (up to 15; seven show; the first is the Top voice) | `thoughtLeader` | … `thoughtLeaders` |
+| **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
+| **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
 
 | Not in Sanity | Why |
 |---|---|
 | Jobs from job feeds | Ingested from job boards (`config/sources.jobs.json`). Posted jobs and employers are in Sanity (Part 10) once `jobs.source` is `"sanity"`; until then `config/jobs.manual.json` |
 | Topic keywords, UAE terms, quality filters (`config/taxonomy.json`) | Classifier configuration with validation. Capital Types, Asset Classes and the news source registry are in Sanity ([NEWS-REVIEW-GUIDE.md](NEWS-REVIEW-GUIDE.md)) |
-| Thought Leaders box, navigation, page layout | Not in this first pass. Add them with the checklist in Part 6 when needed |
+| Navigation, page layout | Part of the site's code. Add them with the checklist in Part 6 when needed |
 
 ## 2. How it fits together
 
@@ -203,7 +206,7 @@ The news importer needs one more secret, a write token called `SANITY_WRITE_TOKE
    | URL | `https://api.github.com/repos/<owner>/<repo>/dispatches` |
    | Dataset | `production` |
    | Trigger on | Create, Update, Delete |
-   | Filter | `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings"]` |
+   | Filter | `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "thoughtLeader", "mediaItem", "partnerPage"]` |
    | Projection | `{"event_type": select(_type == "newsAggregator" => "news-fetch", "cms-publish")}` |
    | HTTP method | POST |
    | HTTP headers | `Authorization: Bearer <the GitHub token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28` |
@@ -376,7 +379,7 @@ These follow from CLAUDE.md. Code review should check them on every CMS change.
 
 - **Open the Studio** at `https://fundsae.sanity.studio` and sign in with the account you were invited with.
 - **Change something:**
-  1. Pick an area on the left: Sponsors → (area), Home page hero banner, Events, Top Tweets, Partner with us packages, or Pages.
+  1. Pick an area on the left: Sponsors → (area), Home page hero banner, Events, Top Tweets, Thought Leaders, Videos & Podcasts, Partner with us packages and Page copy, or Pages.
   2. Edit, then press **Publish**.
   3. The site updates within about 2 minutes.
   4. Drafts, meaning unpublished changes, are never shown.
@@ -458,7 +461,7 @@ Editors can also add jobs themselves with **Careers → Add a job**; they follow
 3. **Approvers:** the same list as for news (NEWS-REVIEW-GUIDE.md, Part 4). With no approvers, nothing is published.
 4. **Deploy the Studio** (step 4.3), and import the seed with `--missing` to add the empty Top lists document.
 5. **Update the webhook filter** (step 4.5) so employer and Top list changes republish too:
-   `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings"]`.
+   `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "thoughtLeader", "mediaItem", "partnerPage"]`.
    Job decisions already republish through `newsPublishSignal`; `jobPosting` is deliberately left out of the filter.
 6. **Test it:**
    1. Send a test job from the Post a Job page and check it appears in **Jobs: pending review**.
@@ -498,12 +501,13 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 | Menu group | What you edit there |
 |---|---|
-| **Home page** | Hero banner, UAE Top Story (pin), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), Featured Partners, Top Tweets |
+| **Home page** | Hero banner, UAE Top Story (pin), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), Featured Partners, Top Tweets, Thought Leaders |
 | **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each pillar page |
 | **Grants & Funding** | Programmes (the opportunity cards) and Types of funding (the twelve tiles, also on the home page) |
+| **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
 | **Events** | Events and Expos |
 | **Finance Careers** | Jobs, employers, Top Employers and Top Jobs, Career Resources |
-| **Partner with us** | The packages |
+| **Partner with us** | The packages and the Page copy (headline, readers, benefits, contact details, form subjects) |
 | **Banners** | The Finance Careers banner (home, Careers, Events) and the Grants & Funding card (home, Careers) |
 | **Site-wide** | Site settings (Top UAE Story pin, footer tagline); the Elite Founding Sponsor banner; About, Privacy and Terms; sponsor areas not shown on the site |
 
@@ -525,11 +529,29 @@ The Studio's menu is organised like the website. Open the page you want to chang
 - **Footer tagline:** the short line beside the logo in every page's footer ("Discover. Connect. Grow." today).
 - The site does not show a contact email, so none is kept here: nothing personal is stored in site settings.
 
-### 12.4 Privacy
+### 12.4 Thought Leaders
 
-The dataset is public on the Free plan, so everything in these page groups can be read by anyone. Describe organisations and programmes only: never enter a person's name, phone number or personal email. Private material (the news queue under `queue.*`, posted jobs and the job filer's details under `jobs.*`) stays in private documents, as before. The site only pulls published documents and only the fields it shows.
+- One document per person (Home page → Thought Leaders): name, role or topic, an optional https link to their public profile, initials and avatar colour, the order (lowest first: the first is the **Top voice** and leads with a picture), and *Sponsored* for paid listings (the site labels them).
+- List only people who agreed to be listed. A **photo** (PNG, JPG or WebP up to 500 KB, with a description) is published only when *This person agreed to be listed and we may use this photo* is ticked: the Studio and the publisher both refuse it otherwise. Keep their written agreement on file. Only the Top voice shows the photo; the others show initials.
+- Up to 15 people; seven show. With nobody published, demo mode keeps the built-in dummy list and live mode hides the box.
 
-### 12.5 After an update to the Studio
+### 12.5 Videos & Podcasts
+
+- One document per item (Watch & Learn → Videos & Podcasts): kind (Video, Podcast, Interview or Event: the tab it appears in), title, series, date (newest first), length, an optional guest role or format, the https **link** where it is hosted, the card colour and, optionally, a news pillar and *Sponsored* (labelled on the site; for example an Elite executive interview).
+- The site links out: the button says *Watch on YouTube*, *Listen on Spotify*, *Listen on Apple Podcasts* or *Watch now* / *Listen now*. Nothing is embedded. Without a link the card says *Coming soon*.
+- Add a **summary** or **In this episode** lines to give the item its own page (PodcastEpisode.dc.html?ep=<id>). Keep the id once published: it is part of that page's address.
+- With nothing published, demo mode keeps the built-in demo library and live mode says new videos and podcasts are coming soon.
+
+### 12.6 Partner with us page copy
+
+- One document (Partner with us → Page copy): the headline and the words in it to show in the accent colour, the *Our readers* chips, the *Be seen.* benefit lines, the enquiries email (a role mailbox such as partners@…, never a person's address), the office name and address, and the contact form's Subject choices (one to six). A package's *Get started* button chooses the **first** subject, so keep the partnerships subject first.
+- Unpublished, the page keeps its built-in copy. The seed holds today's copy (including the dummy email and office): replace them with the real ones before going live.
+
+### 12.7 Privacy
+
+The dataset is public on the Free plan, so everything in these page groups can be read by anyone. Describe organisations and programmes only: never enter a person's phone number or personal email, and name people only in Thought Leaders, with their agreement. Private material (the news queue under `queue.*`, posted jobs and the job filer's details under `jobs.*`) stays in private documents, as before. The site only pulls published documents and only the fields it shows.
+
+### 12.8 After an update to the Studio
 
 1. Load the starting content into a test dataset: `cd backend && npm run cms:seed`, then `cd ../studio && npx sanity datasets import seed/fundsae-seed.ndjson development --replace`.
 2. Deploy the Studio: `cd studio && npm run deploy`. Import into `production` once you are happy (use `--missing` to add only what is not there yet).

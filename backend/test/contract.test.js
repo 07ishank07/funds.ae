@@ -122,6 +122,23 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
   const settingsFn = settingsJs.slice(settingsJs.indexOf('function renderSettings('), settingsJs.indexOf('function renderBanners('));
   assert.ok(settingsFn.includes('el.textContent = tagline') && !/innerHTML/.test(settingsFn), 'footer tagline set with textContent');
   assert.ok(settingsJs.includes("var pinned = region === 'News' && siteSettings.topUaeStoryId && inTab.filter("), 'the pin only takes a live UAE story');
+  // Thought Leaders, Videos & Podcasts and the Partner with us copy (edited in Sanity): null keeps the built-in content.
+  for (const [group, dto] of [['thoughtLeaders', 'thoughtLeader'], ['media', 'mediaItem']]) {
+    assert.ok(group in doc, `content.json carries ${group}`);
+    if (doc[group] !== null) for (const item of doc[group]) sameKeys(item, DTO_FIELDS[dto], `${group} ${item.id}`);
+  }
+  assert.ok('partnerPage' in doc, 'content.json carries partnerPage');
+  if (doc.partnerPage !== null) sameKeys(doc.partnerPage, DTO_FIELDS.partnerPage, 'partnerPage');
+  const cmsJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
+  const cmsFn = cmsJs.slice(cmsJs.indexOf('function sponsoredTag('), cmsJs.indexOf('function renderContent('));
+  assert.ok(cmsFn.includes('textContent') && !/innerHTML/.test(cmsFn) && cmsFn.includes('api.imageUrl(p.photo)') && cmsFn.includes("{ httpsOnly: true, sponsored: p.sponsored }"), 'Thought Leaders and Partner copy: textContent, https links and photos');
+  assert.ok(cmsFn.includes("if (state.mode === 'live' && section) section.hidden = true;"), 'live mode hides the box until people are published');
+  const mediaJs = readFileSync(path.join(repo, 'js', 'fundsae-media.js'), 'utf8');
+  assert.ok(mediaJs.includes("api.get('content.json', 'content')") && mediaJs.includes('api.valid.mediaItem') && mediaJs.includes("'New videos and podcasts are coming soon.'") &&
+    mediaJs.includes("u.protocol === 'https:'") && !/<iframe|innerHTML/.test(mediaJs), 'media: Sanity library, https links out, no embeds');
+  for (const slot of ['partner-pitch', 'partner-readers', 'partner-benefits', 'partner-contacts', 'partner-subjects']) {
+    assert.ok(readFileSync(path.join(repo, 'frontend_demo', 'PartnerWithUs.dc.html'), 'utf8').includes(`data-fundsae-slot="${slot}"`), `Partner page tags ${slot}`);
+  }
   // The home page tags its hero as the slot the connector fills.
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
   assert.ok(home.includes("hero.setAttribute('data-fundsae-slot', 'home-hero')"), 'home hero slot');
@@ -805,7 +822,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   }
   // The banner and Contact us are one block below the packages: benefits and contact details on the photo, the form beside them.
   assert.ok(advertise.indexOf('id="packages"') < advertise.indexOf('<section class="section why why-contact" id="contact" aria-labelledby="why-title">'), 'banner with Contact us below the packages');
-  assert.ok(why.includes('<dl class="why-contacts">') && why.includes('<div class="enquiry why-form">') && why.includes('<form method="post" data-fundsae-form="contact">'), 'contact details and form inside the banner');
+  assert.ok(why.includes('<dl class="why-contacts" data-fundsae-slot="partner-contacts">') && why.includes('<div class="enquiry why-form">') && why.includes('<form method="post" data-fundsae-form="contact">'), 'contact details and form inside the banner');
   assert.equal(advertise.split('class="section why').length - 1, 1, 'one banner block');
   assert.ok(why.includes('<div><dt>Enquiries</dt><dd>hello@funds-ae-dummy.com</dd></div>') && !/press@|partnerships@|555 0198/.test(why), 'contact details: Enquiries and Office only');
   assert.ok(!/Benefits of partnering|class="benefit|Gulf capital reads/.test(advertise), 'the old benefits grid and the cut text are gone');
@@ -985,8 +1002,10 @@ test('Contact us is part of Partner with us: the footer opens it, and the old pa
   assert.equal([...partner.matchAll(/href="#contact" data-fundsae-tier="/g)].length, 2, 'each package button opens Contact us');
   assert.ok(partner.indexOf('id="packages"') < partner.indexOf('id="contact"'), 'Contact us follows the packages');
   const forms = read('js', 'fundsae-forms.js');
-  // Subject is a menu: Partnerships or General Enquiry; a package button chooses Partnerships.
-  assert.ok(partner.includes('<select id="ct-subject" name="subject" required>') && partner.includes('<option value="Partnerships">Partnerships</option>') && partner.includes('<option value="General Enquiry">General Enquiry</option>') && forms.includes("if (!subject.value) subject.value = 'Partnerships';"), 'Subject menu');
+  // Subject is a menu (Partnerships or General Enquiry until editors set their own in Sanity); a package button
+  // chooses the first subject.
+  assert.ok(partner.includes('<select id="ct-subject" name="subject" required data-fundsae-slot="partner-subjects">') && partner.includes('<option value="Partnerships">Partnerships</option>') && partner.includes('<option value="General Enquiry">General Enquiry</option>') &&
+    forms.includes("var firstSubject = subject.querySelector('option:not([disabled])');") && forms.includes('if (!subject.value && firstSubject) subject.value = firstSubject.value;'), 'Subject menu');
   assert.ok(forms.includes(`document.querySelector('[data-fundsae-form="contact"]')`) && forms.includes("filled = (heading.textContent.trim() + ' enquiry').slice(0, 120);"), 'a package button fills the subject');
   const ids = [...partner.replace(/<!--[\s\S]*?-->/g, '').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, 'no repeated ids on the page (two forms)');

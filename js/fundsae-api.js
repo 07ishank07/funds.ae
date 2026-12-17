@@ -165,6 +165,21 @@
       return !!e && /^[A-Z]{3}$/.test(e.id) && str(e.country) && /^[A-Z]{2}$/.test(e.code) && pct(e.gdpGrowth) && pct(e.inflation) &&
         typeof e.year === 'number' && e.year > 1999 && e.year < 2101;
     },
+    thoughtLeader: function (p) {
+      return !!p && str(p.id) && str(p.name) && str(p.role) && optStr(p.initials) && optStr(p.color) && optStr(p.url) &&
+        optStr(p.photo) && optStr(p.photoAlt) && typeof p.sponsored === 'boolean';
+    },
+    mediaItem: function (m) {
+      return !!m && /^[a-z0-9][a-z0-9-]{1,60}$/.test(m.id) && /^(video|podcast|interview|event)$/.test(m.kind) && str(m.series) &&
+        str(m.title) && DATE.test(m.date) && str(m.duration) && optStr(m.label) && optStr(m.summary) &&
+        Array.isArray(m.topics) && m.topics.every(str) && (m.url === null || /^https:\/\//.test(m.url)) &&
+        typeof m.sponsored === 'boolean' && optStr(m.pillar) && typeof m.thumb === 'number' && m.thumb >= 1 && m.thumb <= 7;
+    },
+    partnerPage: function (p) {
+      var lines = function (l) { return Array.isArray(l) && l.length > 0 && l.every(str); };
+      return !!p && str(p.headline) && optStr(p.highlight) && lines(p.readers) && lines(p.benefits) &&
+        str(p.enquiriesEmail) && str(p.officeName) && str(p.officeAddress) && lines(p.subjects);
+    },
     page: function (p) {
       return !!p && str(p.slug) && str(p.title) && optStr(p.intro) && (p.updatedAt === null || DATE.test(p.updatedAt)) &&
         Array.isArray(p.blocks) && p.blocks.length > 0 && p.blocks.every(pageBlock);

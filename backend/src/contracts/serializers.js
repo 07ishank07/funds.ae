@@ -246,6 +246,55 @@ export function toFundingProgrammeDto(p) {
   };
 }
 
+/** One Thought Leader; initials fall back to the name's first letters. A photo comes with its description. */
+export function toThoughtLeaderDto(p) {
+  const initials = p.initials || p.name.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || null;
+  return {
+    id: p.id,
+    name: p.name,
+    role: p.role,
+    initials,
+    color: nullable(p.color),
+    url: nullable(p.url),
+    photo: nullable(p.photo),
+    photoAlt: p.photo ? nullable(p.photoAlt) : null,
+    sponsored: Boolean(p.sponsored)
+  };
+}
+
+/** One Videos & Podcasts item; no link means "coming soon"; thumb is the card colour (1 by default). */
+export function toMediaItemDto(m) {
+  return {
+    id: m.id,
+    kind: m.kind,
+    series: m.series,
+    title: m.title,
+    date: m.date,
+    duration: m.duration,
+    label: nullable(m.label),
+    summary: nullable(m.summary),
+    topics: [...(m.topics || [])],
+    url: nullable(m.url),
+    sponsored: Boolean(m.sponsored),
+    pillar: nullable(m.pillar),
+    thumb: m.thumb || 1
+  };
+}
+
+/** The Partner with us page copy. */
+export function toPartnerPageDto(p) {
+  return {
+    headline: p.headline,
+    highlight: nullable(p.highlight),
+    readers: [...p.readers],
+    benefits: [...p.benefits],
+    enquiriesEmail: p.enquiriesEmail,
+    officeName: p.officeName,
+    officeAddress: p.officeAddress,
+    subjects: [...p.subjects]
+  };
+}
+
 /** Site settings: the pinned Top UAE Story (a story id) and the footer tagline. */
 export function toSiteSettingsDto(s) {
   return { topUaeStoryId: nullable(s.topUaeStoryId), footerTagline: nullable(s.footerTagline) };

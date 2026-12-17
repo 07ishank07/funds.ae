@@ -1,5 +1,5 @@
 // The Studio's left-hand menu, organised like the website: one group per page (Home, News (the six pillars),
-// Grants & Funding, Events, Finance Careers, Partner with us), then Site-wide items. Every sponsor area appears exactly once.
+// Grants & Funding, Watch & Learn, Events, Finance Careers, Partner with us), then Site-wide items. Every sponsor area appears exactly once.
 
 import {PAGE_TITLES} from './schemaTypes/page.js'
 import {PAGE_SLUGS, SPONSOR_SLOTS} from './schemaTypes/rules.js'
@@ -158,6 +158,8 @@ export const structure = (S, context) =>
         sponsorArea(S, 'sponsoredMedia'),
         sponsorArea(S, 'professionalServices'),
         S.listItem().id('top-tweets').title('Top Tweets').child(S.documentTypeList('socialHighlight').title('Top Tweets').defaultOrdering(byPosition)),
+        // UAE Thought Leaders and Influencers: the first by order is the Top voice.
+        S.listItem().id('thought-leaders').title('Thought Leaders').child(S.documentTypeList('thoughtLeader').title('Thought Leaders').defaultOrdering(byPosition)),
       ]),
       // News: the review queue and its settings, and each pillar page's partner ("In partnership with").
       pageGroup(S, 'page-news', 'News (six pillars)', [newsQueue(S), newsSettings(S), sponsorArea(S, 'pillarPartners')]),
@@ -165,12 +167,18 @@ export const structure = (S, context) =>
         S.listItem().id('funding-programmes').title('Programmes').child(S.documentTypeList('fundingProgramme').title('Funding programmes').defaultOrdering(byPosition)),
         S.listItem().id('funding-types').title('Types of funding (tiles)').child(S.documentTypeList('fundingType').title('Types of funding').defaultOrdering(byPosition)),
       ]),
+      // Watch & Learn: the Videos & Podcasts library (newest first) and its episode pages.
+      pageGroup(S, 'page-media', 'Watch & Learn', [
+        S.listItem().id('media').title('Videos & Podcasts').child(S.documentTypeList('mediaItem').title('Videos & Podcasts').defaultOrdering([{field: 'date', direction: 'desc'}])),
+      ]),
       pageGroup(S, 'page-events', 'Events', [
         S.listItem().id('events').title('Events').child(S.documentTypeList('event').title('Events').defaultOrdering([{field: 'startDate', direction: 'desc'}])),
       ]),
       pageGroup(S, 'page-careers', 'Finance Careers', [careers(S, context), sponsorArea(S, 'careerResources')]),
       pageGroup(S, 'page-partner', 'Partner with us', [
         S.listItem().id('packages').title('Packages').child(S.documentTypeList('advertiseTier').title('Partner with us packages').defaultOrdering(byPosition)),
+        // One fixed document: the headline, readers, benefits, contact details and form subjects around the packages.
+        S.listItem().id('partner-page').title('Page copy').child(S.document().schemaType('partnerPage').documentId('partnerPage')),
       ]),
       S.divider(),
       pageGroup(S, 'banners', 'Banners', [

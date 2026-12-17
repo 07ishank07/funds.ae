@@ -295,6 +295,52 @@ CREATE TABLE IF NOT EXISTS site_settings (
     footer_tagline   TEXT CHECK (footer_tagline IS NULL OR char_length(footer_tagline) BETWEEN 2 AND 60)
 );
 
+-- Thought Leaders (edited in Sanity: thoughtLeader). Public; people who agreed to be listed, a photo only with consent.
+CREATE TABLE IF NOT EXISTS thought_leaders (
+    id        TEXT PRIMARY KEY CHECK (id ~ '^[a-z0-9][a-z0-9-]{1,60}$'),
+    name      TEXT NOT NULL CHECK (char_length(name) BETWEEN 2 AND 60),
+    role      TEXT NOT NULL CHECK (char_length(role) BETWEEN 2 AND 80),
+    initials  TEXT CHECK (initials IS NULL OR initials ~ '^[A-Z0-9]{1,3}$'),
+    color     TEXT CHECK (color IS NULL OR color ~ '^#[0-9A-F]{6}$'),
+    url       TEXT CHECK (url IS NULL OR url ~ '^https://'),
+    photo     TEXT CHECK (photo IS NULL OR photo ~ '^https://'),
+    photo_alt TEXT CHECK (photo_alt IS NULL OR char_length(photo_alt) <= 140),
+    sponsored BOOLEAN NOT NULL DEFAULT FALSE,
+    position  INTEGER NOT NULL DEFAULT 10,
+    enabled   BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+-- Videos & Podcasts (edited in Sanity: mediaItem). Public; each item links out to where it is hosted.
+CREATE TABLE IF NOT EXISTS media_items (
+    id        TEXT PRIMARY KEY CHECK (id ~ '^[a-z0-9][a-z0-9-]{1,60}$'),
+    kind      TEXT NOT NULL CHECK (kind IN ('video', 'podcast', 'interview', 'event')),
+    series    TEXT NOT NULL CHECK (char_length(series) BETWEEN 2 AND 60),
+    title     TEXT NOT NULL CHECK (char_length(title) BETWEEN 8 AND 140),
+    date      DATE NOT NULL,
+    duration  TEXT NOT NULL CHECK (char_length(duration) BETWEEN 1 AND 20),
+    label     TEXT CHECK (label IS NULL OR char_length(label) BETWEEN 2 AND 60),
+    summary   TEXT CHECK (summary IS NULL OR char_length(summary) <= 600),
+    topics    TEXT[] NOT NULL DEFAULT '{}' CHECK (cardinality(topics) <= 8),
+    url       TEXT CHECK (url IS NULL OR url ~ '^https://'),
+    sponsored BOOLEAN NOT NULL DEFAULT FALSE,
+    pillar    TEXT,
+    thumb     SMALLINT NOT NULL DEFAULT 1 CHECK (thumb BETWEEN 1 AND 7),
+    enabled   BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+-- Partner with us page copy (edited in Sanity: singleton partnerPage). Public; a role mailbox, never a person's address.
+CREATE TABLE IF NOT EXISTS partner_page (
+    id              BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (id),
+    headline        TEXT NOT NULL CHECK (char_length(headline) BETWEEN 8 AND 90),
+    highlight       TEXT CHECK (highlight IS NULL OR char_length(highlight) <= 40),
+    readers         TEXT[] NOT NULL CHECK (cardinality(readers) BETWEEN 1 AND 12),
+    benefits        TEXT[] NOT NULL CHECK (cardinality(benefits) BETWEEN 1 AND 8),
+    enquiries_email TEXT NOT NULL,
+    office_name     TEXT NOT NULL CHECK (char_length(office_name) BETWEEN 2 AND 80),
+    office_address  TEXT NOT NULL CHECK (char_length(office_address) BETWEEN 2 AND 160),
+    subjects        TEXT[] NOT NULL CHECK (cardinality(subjects) BETWEEN 1 AND 6)
+);
+
 CREATE TABLE IF NOT EXISTS economy_figures (
     id          TEXT PRIMARY KEY CHECK (id ~ '^[A-Z]{3}$'),      -- IMF country code, e.g. ARE
     country     TEXT NOT NULL CHECK (char_length(country) BETWEEN 2 AND 40),

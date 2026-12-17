@@ -66,6 +66,8 @@ export const FUNDING_KIND_LABELS = { grant: 'Grant', loan: 'Loan', equity: 'Equi
 export const FUNDING_PLACES = ['uae', 'abu-dhabi', 'dubai', 'sharjah', 'northern'];
 export const FUNDING_PLACE_LABELS = { uae: 'UAE-wide', 'abu-dhabi': 'Abu Dhabi', dubai: 'Dubai', sharjah: 'Sharjah', northern: 'Northern Emirates' };
 export const PAGE_SLUGS = ['about', 'privacy', 'terms'];
+// Watch & Learn (content.json "media", Sanity "mediaItem"): the tab an item appears in. Equal to studio/schemaTypes/rules.js.
+export const MEDIA_KINDS = ['video', 'podcast', 'interview', 'event'];
 export const PAGE_BLOCK_TYPES = ['p', 'h2', 'h3', 'li'];
 export const PAGE_LIST_TYPES = ['bullet', 'number'];
 // News review queue enumerations, shared with the Sanity Studio (src/news/rules.js).
@@ -229,6 +231,51 @@ export { NEWS_STATUSES, NEWS_GEOGRAPHIES, NEWS_TRANSACTION_TYPES, NEWS_HOME_SECT
  */
 
 /**
+ * @typedef {Object} ThoughtLeaderRecord  (config/content.json "thoughtLeaders"; home "UAE Thought Leaders and Influencers")
+ * @property {string} id
+ * @property {boolean} [enabled]
+ * @property {string} name          as publicly known; only people who agreed to be listed
+ * @property {string} role
+ * @property {string|null} initials avatar text, 1-3 capitals (null: the site uses the name's first letters)
+ * @property {string|null} color    avatar #RRGGBB
+ * @property {string|null} url      https public profile
+ * @property {string|null} photo    https image url, only with the person's consent (checked by cms:pull)
+ * @property {string|null} photoAlt
+ * @property {boolean} sponsored    part of a paid package: labelled "Sponsored"
+ * @property {number|null} position the lowest is the Top voice
+ */
+
+/**
+ * @typedef {Object} MediaItemRecord  (config/content.json "media"; Videos & Podcasts page and episode pages)
+ * @property {string} id
+ * @property {boolean} [enabled]
+ * @property {'video'|'podcast'|'interview'|'event'} kind
+ * @property {string} series
+ * @property {string} title
+ * @property {string} date          YYYY-MM-DD
+ * @property {string} duration      display text, e.g. "14:32"
+ * @property {string|null} label    guest role or event format
+ * @property {string|null} summary  our own words
+ * @property {string[]} topics
+ * @property {string|null} url      https page where it is hosted (null: "coming soon")
+ * @property {boolean} sponsored
+ * @property {string|null} pillar
+ * @property {number|null} thumb    card colour 1-7
+ */
+
+/**
+ * @typedef {Object} PartnerPageRecord  (config/content.json "partnerPage"; Partner with us page copy)
+ * @property {string} headline
+ * @property {string|null} highlight  words of the headline shown in the accent colour
+ * @property {string[]} readers
+ * @property {string[]} benefits
+ * @property {string} enquiriesEmail  a role mailbox, never a person's address
+ * @property {string} officeName
+ * @property {string} officeAddress
+ * @property {string[]} subjects      the contact form's Subject menu; the first is chosen by a package's button
+ */
+
+/**
  * @typedef {Object} AdvertiseTierRecord  (config/content.json "advertiseTiers"; Partner with us page cards)
  * @property {string} id            package id, lowercase letters, numbers and dashes (the value the enquiry form sends)
  * @property {boolean} [enabled]
@@ -358,6 +405,21 @@ export const DB_MODELS = {
     table: 'site_settings',
     fields: ['topUaeStoryId', 'footerTagline']
   },
+  // Thought Leaders (Sanity "thoughtLeader"): public, people who agreed to be listed; a photo only with consent.
+  thoughtLeaders: {
+    table: 'thought_leaders',
+    fields: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored', 'position', 'enabled']
+  },
+  // Videos & Podcasts (Sanity "mediaItem"): public; items link out to where they are hosted.
+  mediaItems: {
+    table: 'media_items',
+    fields: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'thumb', 'enabled']
+  },
+  // Partner with us page copy (Sanity singleton "partnerPage"): public, a role mailbox only.
+  partnerPage: {
+    table: 'partner_page',
+    fields: ['headline', 'highlight', 'readers', 'benefits', 'enquiriesEmail', 'officeName', 'officeAddress', 'subjects']
+  },
   economyFigures: {
     table: 'economy_figures',
     fields: ['id', 'country', 'code', 'gdpGrowth', 'inflation', 'year', 'dataset', 'fetchedAt']
@@ -401,6 +463,12 @@ export const DTO_FIELDS = {
   // content.json banners.<placement> (null: the built-in banner shows). Dates are checked by the website on the day.
   // content.json settings (null: today's defaults: featured or newest UAE story, built-in footer tagline).
   siteSettings: ['topUaeStoryId', 'footerTagline'],
+  // content.json thoughtLeaders (null: built-in demo list, or the box hidden in live mode); the first is the Top voice.
+  thoughtLeader: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored'],
+  // content.json media (null: built-in demo library, or "coming soon" in live mode), newest first; url null = coming soon.
+  mediaItem: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'thumb'],
+  // content.json partnerPage (null: the page keeps its built-in copy).
+  partnerPage: ['headline', 'highlight', 'readers', 'benefits', 'enquiriesEmail', 'officeName', 'officeAddress', 'subjects'],
   banner: ['placement', 'eyebrow', 'title', 'text', 'buttonLabel', 'buttonHref', 'image', 'imageAlt', 'credit', 'startDate', 'endDate'],
   advertisePlacement: ['type', 'label', 'detail'],
   page: ['slug', 'title', 'intro', 'updatedAt', 'blocks'],

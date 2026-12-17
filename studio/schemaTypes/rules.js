@@ -146,6 +146,24 @@ export const BANNER_TARGETS = {
   grants: {page: 'GrantsFunding.dc.html', title: 'Grants & Funding'},
 };
 
+/** Home page "UAE Thought Leaders and Influencers" (equal to CONTENT_LIMITS.leaders in the backend). The first by order
+ *  is the Top voice; seven show, the rest wait for View All. A photo needs the person's consent (photoConsent). */
+export const LEADER_LIMITS = { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] };
+
+/** Watch & Learn: the Videos & Podcasts library and its episode pages (equal to CONTENT_LIMITS.media and MEDIA_KINDS
+ *  in the backend). Items link out to where they are hosted (YouTube, Spotify, Apple Podcasts); nothing is embedded. */
+export const MEDIA_KINDS = [
+  {value: 'video', title: 'Video'},
+  {value: 'podcast', title: 'Podcast'},
+  {value: 'interview', title: 'Interview'},
+  {value: 'event', title: 'Event'},
+];
+export const MEDIA_LIMITS = { maxItems: 200, series: [2, 60], title: [8, 140], duration: [1, 20], label: [2, 60], summary: [0, 600], topics: 8, topic: [2, 120], thumbs: 7 };
+
+/** Partner with us page copy (equal to CONTENT_LIMITS.partnerPage in the backend). The highlight must appear in the
+ *  headline. The first subject is the one a package's "Get started" button chooses. */
+export const PARTNER_PAGE_LIMITS = { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] };
+
 /** Site settings (equal to CONTENT_LIMITS.settings in the backend). */
 export const SETTINGS_LIMITS = { footerTagline: [2, 60] };
 
