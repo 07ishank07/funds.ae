@@ -22,7 +22,7 @@
 
 import path from 'node:path';
 import { rmSync } from 'node:fs';
-import { loadAll, loadSponsorsConfig, DATA_DIR } from './config.js';
+import { loadAll, loadSponsorsConfig, DATA_DIR, CONFIG_DIR } from './config.js';
 import { JsonStore } from './store/jsonStore.js';
 import { createRepositories, createSubmissionsRepository, DEMO_RESETTABLE } from './repositories/index.js';
 import { createNewsReviewRepository } from './repositories/newsReview.js';
@@ -38,6 +38,7 @@ import { runEvents } from './pipeline/events.js';
 import { publishableSponsors } from './pipeline/sponsors.js';
 import { runContent } from './pipeline/content.js';
 import { pullFromSanity, pullRegistryFromSanity } from './cms/pull.js';
+import { checkPulledFiles } from './cms/fingerprint.js';
 import { loadCareersFromSanity } from './cms/jobs.js';
 import { publishApprovedNews, publishJobs, publishEvents, publishSponsors, publishContent, publishSources, publishMeta, publishEconomy } from './pipeline/publish.js';
 import { runEconomy } from './pipeline/economy.js';
@@ -153,7 +154,10 @@ async function main() {
     const sponsors = publishableSponsors(loadSponsorsConfig());
     const events = runEvents(ctx);
     const content = runContent(ctx);
-    if (!sponsors.ok || !events.ok || !content.ok) { process.exitCode = 1; return; }
+    // Files Sanity owns must not be edited by hand: the next publish from Sanity would overwrite the edit.
+    const drift = checkPulledFiles({ settings: cfg.settings, configDir: CONFIG_DIR });
+    for (const detail of drift) log.error('cms.drift', { detail });
+    if (!sponsors.ok || !events.ok || !content.ok || drift.length) { process.exitCode = 1; return; }
     log.info('config.valid', { mode: cfg.settings.mode, newsSources: cfg.newsSources.length, jobSources: cfg.jobSources.length, events: events.events.length });
     return;
   }

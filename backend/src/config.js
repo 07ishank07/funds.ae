@@ -31,7 +31,8 @@ export const ASSETS_DIR = path.join(REPO_ROOT, 'assets');
 
 export class ConfigError extends Error {}
 
-function stripDocs(value) {
+/** A config value without its notes for people: every key that starts with "_", at any depth. */
+export function stripDocs(value) {
   if (Array.isArray(value)) return value.map(stripDocs);
   if (value && typeof value === 'object') {
     const out = {};

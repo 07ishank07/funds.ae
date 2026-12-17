@@ -1,4 +1,4 @@
-// The Studio's left-hand menu, organised like the website: one group per page (Home, Real Estate News,
+// The Studio's left-hand menu, organised like the website: one group per page (Home, News (the six pillars),
 // Grants & Funding, Events, Finance Careers, Partner with us), then Site-wide items. Every sponsor area appears exactly once.
 
 import {PAGE_TITLES} from './schemaTypes/page.js'
@@ -159,7 +159,8 @@ export const structure = (S, context) =>
         sponsorArea(S, 'professionalServices'),
         S.listItem().id('top-tweets').title('Top Tweets').child(S.documentTypeList('socialHighlight').title('Top Tweets').defaultOrdering(byPosition)),
       ]),
-      pageGroup(S, 'page-news', 'Real Estate News', [newsQueue(S), newsSettings(S)]),
+      // News: the review queue and its settings, and each pillar page's partner ("In partnership with").
+      pageGroup(S, 'page-news', 'News (six pillars)', [newsQueue(S), newsSettings(S), sponsorArea(S, 'pillarPartners')]),
       pageGroup(S, 'page-grants', 'Grants & Funding', [
         S.listItem().id('funding-programmes').title('Programmes').child(S.documentTypeList('fundingProgramme').title('Funding programmes').defaultOrdering(byPosition)),
         S.listItem().id('funding-types').title('Types of funding (tiles)').child(S.documentTypeList('fundingType').title('Types of funding').defaultOrdering(byPosition)),

@@ -14,6 +14,7 @@ process.env.FUNDSAE_API_DIR = path.join(tmp, 'api');
 process.env.LOG_LEVEL = 'debug'; // so a leaked token would show up even in debug lines
 
 const { pullFromSanity, GENERATED_NOTE } = await import('../src/cms/pull.js');
+const { fingerprint } = await import('../src/cms/fingerprint.js');
 const { mapSanityContent, portableTextToBlocks, toSponsorsConfig } = await import('../src/cms/mapping.js');
 const { sanityConfigFromEnv, queryUrl, DEFAULT_API_VERSION } = await import('../src/cms/sanity.js');
 const { CONTENT_LIMITS, safeHref, validateContent } = await import('../src/pipeline/content.js');
@@ -296,6 +297,7 @@ test('cms:pull writes all three config files from published Sanity content', asy
   assert.equal(content.pages[0].slug, 'privacy');
   assert.equal(content.pages[0].blocks.length, 4);
   assert.deepEqual(result.counts.pages, ['privacy']);
+  for (const f of ['sponsors.json', 'events.json', 'content.json']) assert.equal(read(f)._fingerprint, fingerprint(read(f)), `${f} is stamped with its fingerprint`);
 });
 
 test('cms:pull writes nothing when any item is invalid, so the site keeps its last good content', async () => {

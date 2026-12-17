@@ -1,5 +1,6 @@
 {
   "_generated": "Written by `npm run cms:pull` from Sanity. Edit the content in the Studio (studio/), not here: the next publish overwrites this file. See docs/SANITY-CMS-GUIDE.md.",
+  "_fingerprint": "be3ff2b2c96ec52f3e9d314f660ae3eceff714b1f351be58ccab4a01c43886a9",
   "founding": [],
   "platinum": [
     {
@@ -611,5 +612,6 @@
       "colorFrom": "#8BA9C1",
       "colorTo": "#31556D"
     }
-  ]
+  ],
+  "pillarPartners": []
 }

@@ -56,7 +56,9 @@ Items marked "(Phase N)" below do not exist yet.
   sources, Capital Types, Asset Classes) and the Careers section (posted jobs, submissions under private
   `jobs.*` ids, employers, the Top Employers/Top Jobs lists). Never jobs from job feeds. The dataset is
   public (Free plan): any document without a dot in its id is readable by anyone. Sanity data enters ONLY through src/cms/mapping.js and
-  is validated by the existing pipeline validators before any file is written. Studio limits live in
+  is validated by the existing pipeline validators before any file is written. Never hand-edit the config
+  files Sanity owns (content.source / news.registry.source "sanity"): cms:pull stamps them with _fingerprint
+  and npm run validate / npm test fail on drift (src/cms/fingerprint.js). Change the content in the Studio. Studio limits live in
   studio/schemaTypes/rules.js and must equal the backend's (test/cms.test.js enforces this).
 - Website scripts insert data with textContent only; pages expose data-fundsae-slot hooks and
   forms use data-fundsae-form with field names equal to the API's.

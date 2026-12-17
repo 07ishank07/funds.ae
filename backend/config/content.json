@@ -1,9 +1,10 @@
 {
   "_generated": "Written by `npm run cms:pull` from Sanity. Edit the content in the Studio (studio/), not here: the next publish overwrites this file. See docs/SANITY-CMS-GUIDE.md.",
+  "_fingerprint": "58695602a50128d88f84fe2cd4320a4a39531aeb893f9a973db34cf4f7be78e7",
   "_help": [
-    "Editorial content shown on the website: socialHighlights (home \"Top Tweets\"), advertiseTiers (Advertise page packages) and pages (About, Privacy, Terms body copy).",
+    "Editorial content shown on the website: socialHighlights (home \"Top Tweets\"), advertiseTiers (Partner with us page packages), pages (About, Privacy, Terms body copy), hero (home banner), grants (Grants & Funding types and programmes) banners (Finance Careers banner, Grants & Funding card) and settings (pinned Top UAE Story, footer tagline).",
     "Normally written from Sanity by `npm run cms:pull`. While settings.json content.source is \"file\" you can edit it by hand; `npm run publish:content` validates and publishes it.",
-    "An empty list keeps the page's built-in content (Advertise packages, page copy) or, in live mode, shows a short \"nothing yet\" note (Top Tweets)."
+    "An empty list keeps the page's built-in content (Partner with us packages, page copy) or, in live mode, shows a short \"nothing yet\" note (Top Tweets)."
   ],
   "socialHighlights": [],
   "advertiseTiers": [
@@ -785,7 +786,6 @@
           "export"
         ],
         "description": "Grants of up to AED 500,000, covering half the cost of growth and export projects for established SMEs.",
-        "url": null,
         "featured": true,
         "position": 10
       },
@@ -799,7 +799,6 @@
           "manufacturing"
         ],
         "description": "Grants of AED 100k to 1m towards new equipment for manufacturers automating or cutting energy use.",
-        "url": null,
         "featured": false,
         "position": 20
       },
@@ -814,7 +813,6 @@
           "rd"
         ],
         "description": "Pilot grants of up to AED 250,000 for early-stage climate and water start-ups.",
-        "url": null,
         "featured": false,
         "position": 30
       },
@@ -828,7 +826,6 @@
           "free-zone"
         ],
         "description": "R&D vouchers of AED 50k to 300k for companies working with a UAE university or lab.",
-        "url": null,
         "featured": false,
         "position": 40
       },
@@ -841,7 +838,6 @@
           "sme-loans"
         ],
         "description": "Working capital lines of AED 250k to 5m for SMEs with two years of audited accounts.",
-        "url": null,
         "featured": false,
         "position": 50
       },
@@ -855,7 +851,6 @@
           "sme-loans"
         ],
         "description": "Sharia-compliant Murabaha finance of AED 100k to 3m for business equipment.",
-        "url": null,
         "featured": false,
         "position": 60
       },
@@ -870,7 +865,6 @@
           "sme-loans"
         ],
         "description": "Low-rate soft loans of AED 50k to 1m for Emirati founders, with a 12-month grace period.",
-        "url": null,
         "featured": false,
         "position": 70
       },
@@ -884,7 +878,6 @@
           "technology"
         ],
         "description": "Revenue-based finance of AED 75k to 750k, repaid as a share of monthly sales.",
-        "url": null,
         "featured": false,
         "position": 80
       },
@@ -898,7 +891,6 @@
           "startup"
         ],
         "description": "Pre-seed and seed investment of AED 200k to 2m for founder-led start-ups with first customers.",
-        "url": null,
         "featured": false,
         "position": 90
       },
@@ -912,7 +904,6 @@
           "technology"
         ],
         "description": "Series A investment of AED 5m to 25m for B2B scale-ups across the GCC.",
-        "url": null,
         "featured": false,
         "position": 100
       },
@@ -926,7 +917,6 @@
           "green"
         ],
         "description": "Growth equity of AED 10m to 50m for profitable SMEs in renewables, water, food and education.",
-        "url": null,
         "featured": false,
         "position": 110
       },
@@ -939,7 +929,6 @@
           "venture"
         ],
         "description": "Equity crowdfunding campaigns raising AED 500k to 5m from a brand’s own customers and community.",
-        "url": null,
         "featured": false,
         "position": 120
       },
@@ -952,7 +941,6 @@
           "export"
         ],
         "description": "Invoice discounting that advances up to 90% of what your business customers owe you.",
-        "url": null,
         "featured": false,
         "position": 130
       },
@@ -966,7 +954,6 @@
           "manufacturing"
         ],
         "description": "Export credit insurance and guarantees of up to AED 20m for UAE goods sold abroad.",
-        "url": null,
         "featured": false,
         "position": 140
       },
@@ -980,7 +967,6 @@
           "free-zone"
         ],
         "description": "Supply chain finance of AED 250k to 15m for free zone importers and their suppliers.",
-        "url": null,
         "featured": false,
         "position": 150
       }

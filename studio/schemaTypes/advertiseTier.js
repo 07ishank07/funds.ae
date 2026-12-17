@@ -7,7 +7,8 @@ import {ID_PATTERN, PLACEMENT_LABELS, PLACEMENT_TYPES, TIER_LIMITS} from './rule
 import {httpsRule, maxPerGroup, textRule} from './validators.js'
 
 // Names for the default packages and the retired one, used when a card has no title yet.
-const TIER_TITLES = {silver: 'Featured Partner', gold: 'Gold Partner', platinum: 'Elite Partner (retired: delete this)', exclusive: 'Elite Exclusive Partner'}
+// The site shows two: silver is the Gold Partner card, exclusive the dark Elite Partner card. gold and platinum were retired.
+const TIER_TITLES = {silver: 'Gold Partner', exclusive: 'Elite Partner', gold: 'Old package (retired: delete this)', platinum: 'Old package (retired: delete this)'}
 
 export const advertiseTier = defineType({
   name: 'advertiseTier',
@@ -25,7 +26,7 @@ export const advertiseTier = defineType({
       title: 'Package id',
       type: 'string',
       description:
-        'A short id such as "gold" or "silver-plus" (lowercase letters, numbers and dashes). The enquiry form records it, so keep it once the package is live. The built-in packages are silver (Featured Partner), gold (Gold Partner) and exclusive (Elite Exclusive Partner, the dark card the founding banner links to).',
+        'A short id such as "silver-plus" (lowercase letters, numbers and dashes). The enquiry form records it, so keep it once the package is live, even if the card title changes. Today\'s packages: silver is the Gold Partner card; exclusive is the dark Elite Partner card that the founding banner links to.',
       validation: (rule) =>
         rule.required().custom((value) => (!value || ID_PATTERN.test(value) ? true : 'Use lowercase letters, numbers and dashes (2 to 61 characters).')),
     }),
@@ -112,7 +113,8 @@ export const advertiseTier = defineType({
       name: 'features',
       title: 'Other inclusions',
       type: 'array',
-      description: 'Anything else the package includes, one line each.',
+      description:
+        'Anything else the package includes, one line each. Write "Heading: detail" to show a bold heading with the detail under it (for example "Job posts: 10 job posts a month"). A line ending in ":" at the top of the list becomes the gold lead-in above the placements (for example "Gold Partners invited to unlock additional opportunities:").',
       of: [defineArrayMember({type: 'string', validation: (rule) => textRule(rule, TIER_LIMITS.feature)})],
       validation: (rule) =>
         rule.max(TIER_LIMITS.features).custom((features, context) => {
@@ -126,7 +128,7 @@ export const advertiseTier = defineType({
       name: 'ctaLabel',
       title: 'Button text',
       type: 'string',
-      description: 'Optional. Leave empty for "Get started" ("Enquire" on the Elite Exclusive card).',
+      description: 'Optional. Leave empty for "Get started" ("Enquire" on the dark Elite Partner card, id exclusive).',
       validation: (rule) => textRule(rule, TIER_LIMITS.ctaLabel, {required: false}),
     }),
     defineField({

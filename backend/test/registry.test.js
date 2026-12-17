@@ -12,6 +12,7 @@ process.env.FUNDSAE_ALLOW_PRIVATE_URLS = '1';
 const { buildNewsSeed } = await import('../scripts/cms-seed.mjs');
 const { toSourcesConfig, toNewsTaxonomy } = await import('../src/cms/mapping.js');
 const { pullRegistryFromSanity, REGISTRY_NOTE } = await import('../src/cms/pull.js');
+const { fingerprint } = await import('../src/cms/fingerprint.js');
 const { CONFIG_DIR, readJson, validateSources, validateNewsTaxonomy } = await import('../src/config.js');
 const { buildTaxonomyIndex, refsFor } = await import('../src/news/reviewDocs.js');
 
@@ -82,6 +83,8 @@ test('cms:pull writes both files from Sanity, keeping demo sources and the help 
     const taxonomy = JSON.parse(readFileSync(path.join(dir, 'news-taxonomy.json'), 'utf8'));
     assert.equal(taxonomy._generated, REGISTRY_NOTE);
     assert.deepEqual(validateNewsTaxonomy(strip(taxonomy), readJson(path.join(dir, 'taxonomy.json'))), []);
+    assert.equal(written._fingerprint, fingerprint(written), 'sources.news.json is stamped');
+    assert.equal(taxonomy._fingerprint, fingerprint(taxonomy), 'news-taxonomy.json is stamped');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

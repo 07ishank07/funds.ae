@@ -34,11 +34,11 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
-| **Sponsors**, grouped by area | Elite Founding Sponsor banner, Spotlight (home page), Gold Sponsors (not shown), Sponsored Posts, Videos and Podcasts, Featured Partners, the Exclusive Elite Sponsor box (Careers), Career Resources | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Sponsors**, grouped by area | Elite Founding Sponsor banner, Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (and the Partners logo strip), Career Resources, each news pillar's partner. Gold Sponsors and Exclusive Elite Sponsor are kept but not shown | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page hero banner** | The banner under the header bar on the home page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Events and Expos", Events page | `event` | `config/events.json` → `api/v1/events.json` |
 | **Top Tweets (home)** | Home "Top Tweets" box (5 shown) | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
-| **Partner with us packages** | Partner with us page package cards (Featured Partner, Gold Partner, Elite Exclusive Partner, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
+| **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
 
 | Not in Sanity | Why |
@@ -203,7 +203,7 @@ The news importer needs one more secret, a write token called `SANITY_WRITE_TOKE
    | URL | `https://api.github.com/repos/<owner>/<repo>/dispatches` |
    | Dataset | `production` |
    | Trigger on | Create, Update, Delete |
-   | Filter | `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero"]` |
+   | Filter | `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings"]` |
    | Projection | `{"event_type": select(_type == "newsAggregator" => "news-fetch", "cms-publish")}` |
    | HTTP method | POST |
    | HTTP headers | `Authorization: Bearer <the GitHub token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28` |
@@ -275,6 +275,15 @@ git checkout -- config ../api
 | `SANITY_READ_TOKEN` | `cms:pull` | Viewer token. Required for private datasets. Sent as a header, never logged |
 | `FUNDSAE_CONTENT_SOURCE` | backend | Overrides `settings.json` `content.source` for one run |
 | `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET`, `SANITY_STUDIO_HOST` | Studio | In `studio/.env`. Not secret: they are built into the Studio bundle |
+
+### Keeping the files and Sanity in step
+
+While `content.source` is `"sanity"`, `config/sponsors.json`, `events.json` and `content.json` belong to Sanity (and, once `news.registry.source` is `"sanity"`, `sources.news.json` and `news-taxonomy.json` too). Every publish from the Studio overwrites them with what Sanity holds.
+
+- **Change content in the Studio, never in these files.** A hand edit lasts only until the next publish. Between 18 October and 17 December 2026 the Partner with us packages, the About copy, Grants & Funding and the banners were changed in the files only, and the next publish would have put the October versions back. They were copied into Sanity on 17 December.
+- `npm run cms:pull` stamps each file with `_fingerprint`, a hash of its data. `npm run validate` and `npm test` (`test/cmsDrift.test.js`) fail with `cms.drift` when a file no longer matches its stamp, which means it was edited by hand.
+- **To fix a `cms.drift` failure:** undo the edit (`git checkout -- backend/config/<file>`), make the change in the Studio and publish. If the file is right and Sanity is behind, put the change into Sanity first (Studio, or an import built with `npm run cms:seed`), then run `npm run cms:pull` and commit what it writes. Never type a new `_fingerprint` by hand.
+- **New fields:** follow Part 6. The Studio is deployed after the backend is merged, and the content comes in through the Studio and the next pull.
 
 ### Tests
 
@@ -377,12 +386,13 @@ These follow from CLAUDE.md. Code review should check them on every CMS change.
 - **Top Tweets:** write one line in your own words about the post, then paste the link to the post. Don't paste the post's text.
 - **Partner with us packages** (Partner with us packages in the Studio menu). Each document is one card on the Partner with us page and one choice in its enquiry form:
   - **Add** a package: create a document, give it a **Package id** (for example `silver-plus`; lowercase letters, numbers and dashes; keep it once the package is live, because enquiries record it), a title and a price. The page has room for 4 packages.
-  - **Edit** the title, badge, price and price note, **Show the price on the card**, **Duration** (for example "Minimum term: 3 months"), **Other inclusions** (free lines), **Highlight this card**, **Button text** and **Button link** (empty = the enquiry form opens with this package selected; otherwise an `https://` link).
+  - **Edit** the title, badge, price and price note, **Show the price on the card**, **Duration** (for example "Minimum term: 3 months"), **Other inclusions** (one line each: `Heading: detail` shows a bold heading with the detail under it; a line ending in `:` at the top becomes the gold lead-in, as on the Elite Partner card), **Highlight this card**, **Button text** and **Button link** (empty = the enquiry form opens with this package selected; otherwise an `https://` link).
   - **Home page placements:** add Sponsored Posts, Videos and Podcasts, Events and Expos, Thought Leaders and Influencers or Top Tweets (X posts) once each, switch each on or off for this package, and describe what the partner gets ("One slot, rotating weekly"). Only placements that are switched on appear on the card. A package needs at least one placement switched on or one other inclusion.
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
-  - The package with id `exclusive` is the dark Elite Exclusive card that the Elite Founding Sponsor banner links to.
+  - The package with id `exclusive` is the dark Elite Partner card that the Elite Founding Sponsor banner links to. The id `silver` is the Gold Partner card: ids stay fixed when titles change.
 - **Home page hero banner** (in the Studio menu; it shows on the home page only): choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB, landscape, at least 1920 px wide for Photo) with a description. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo, credited in frontend_demo/img/CREDITS.md).
-- **Exclusive Elite Sponsor** (Sponsors → Exclusive Elite Sponsor (Careers)): one sponsor, shown in the box at the top of the right column on the Careers page. Fill in the name, one line, a 16:9 image (up to 500 KB), **Label** (the button text, such as "See open roles") and **Link** (where the button goes). Switch off **Show on the site** or delete it to show the "Space available" advert instead.
+- **Pillar partner** (News (six pillars) → Pillar partner): one partner per news pillar, shown as the "In partnership with" line at the top of that pillar's page. Choose the pillar, fill in the name, an image and the link. Without one, the line invites firms to become the partner.
+- **Exclusive Elite Sponsor** and **Gold Sponsors** are not shown on the site at present; their documents are kept in case the boxes return.
 - **Links:** they must start with `https://`. On pages, `mailto:` also works.
 - **If the site doesn't update:** tell the developer. The GitHub Action log says exactly which item broke which rule, and the site keeps the last good version in the meantime.
 
@@ -448,7 +458,7 @@ Editors can also add jobs themselves with **Careers → Add a job**; they follow
 3. **Approvers:** the same list as for news (NEWS-REVIEW-GUIDE.md, Part 4). With no approvers, nothing is published.
 4. **Deploy the Studio** (step 4.3), and import the seed with `--missing` to add the empty Top lists document.
 5. **Update the webhook filter** (step 4.5) so employer and Top list changes republish too:
-   `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero"]`.
+   `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings"]`.
    Job decisions already republish through `newsPublishSignal`; `jobPosting` is deliberately left out of the filter.
 6. **Test it:**
    1. Send a test job from the Post a Job page and check it appears in **Jobs: pending review**.
@@ -489,7 +499,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 | Menu group | What you edit there |
 |---|---|
 | **Home page** | Hero banner, UAE Top Story (pin), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), Featured Partners, Top Tweets |
-| **Real Estate News** | The News Review Queue; news sources, Capital Types and Asset Classes |
+| **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each pillar page |
 | **Grants & Funding** | Programmes (the opportunity cards) and Types of funding (the twelve tiles, also on the home page) |
 | **Events** | Events and Expos |
 | **Finance Careers** | Jobs, employers, Top Employers and Top Jobs, Career Resources |

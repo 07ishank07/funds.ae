@@ -16,6 +16,7 @@ import { validateContent } from '../pipeline/content.js';
 import { CONTENT_QUERY, REGISTRY_QUERY } from './queries.js';
 import { mapSanityContent, toNewsTaxonomy, toSourcesConfig } from './mapping.js';
 import { querySanity, sanityConfigFromEnv } from './sanity.js';
+import { stamp } from './fingerprint.js';
 
 export const GENERATED_NOTE = 'Written by `npm run cms:pull` from Sanity. Edit the content in the Studio (studio/), not here: the next publish overwrites this file. See docs/SANITY-CMS-GUIDE.md.';
 
@@ -55,15 +56,15 @@ export async function pullFromSanity({ settings, now = new Date(), env = process
     content: path.join(configDir, 'content.json')
   };
   const previousEvents = readIfExists(files.events);
-  writeJsonAtomic(files.sponsors, { _generated: GENERATED_NOTE, ...mapped.sponsors });
+  writeJsonAtomic(files.sponsors, stamp({ _generated: GENERATED_NOTE, ...mapped.sponsors }));
   // demoFixture and its notes stay: demo mode keeps using the fictional events.
-  writeJsonAtomic(files.events, {
+  writeJsonAtomic(files.events, stamp({
     _generated: GENERATED_NOTE,
     ...(previousEvents._help ? { _help: previousEvents._help } : {}),
     ...(previousEvents.demoFixture ? { demoFixture: previousEvents.demoFixture } : {}),
     events: mapped.events
-  });
-  writeJsonAtomic(files.content, { _generated: GENERATED_NOTE, _help: CONTENT_HELP, ...mapped.content });
+  }));
+  writeJsonAtomic(files.content, stamp({ _generated: GENERATED_NOTE, _help: CONTENT_HELP, ...mapped.content }));
 
   return {
     ok: true,
@@ -107,18 +108,18 @@ export async function pullRegistryFromSanity({ settings, env = process.env, conf
   const files = { sources: path.join(configDir, 'sources.news.json'), taxonomy: path.join(configDir, 'news-taxonomy.json') };
   const previousSources = readIfExists(files.sources);
   const previousTaxonomy = readIfExists(files.taxonomy);
-  writeJsonAtomic(files.sources, {
+  writeJsonAtomic(files.sources, stamp({
     _generated: REGISTRY_NOTE,
     ...(previousSources._help ? { _help: previousSources._help } : {}),
     sources,
     // Demo mode keeps its fictional, fixture-backed sources.
     demoSources: previousSources.demoSources || []
-  });
-  writeJsonAtomic(files.taxonomy, {
+  }));
+  writeJsonAtomic(files.taxonomy, stamp({
     _generated: REGISTRY_NOTE,
     ...(previousTaxonomy._help ? { _help: previousTaxonomy._help } : {}),
     ...newsTaxonomy
-  });
+  }));
   return {
     ok: true,
     counts: {

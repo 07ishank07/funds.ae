@@ -1,5 +1,6 @@
 {
   "_generated": "Written by `npm run cms:pull` from Sanity. Edit the content in the Studio (studio/), not here: the next publish overwrites this file. See docs/SANITY-CMS-GUIDE.md.",
+  "_fingerprint": "7b1101eac557e6f476b62625bea35f743e3612d1df16317ec372b14967f593e9",
   "_help": [
     "Events shown in 'Events and Expos' on the home page and the events list on the Careers page.",
     "Required: id (lowercase, dashes), title, eventType (short label such as Roundtable), startDate (YYYY-MM-DD), city.",
