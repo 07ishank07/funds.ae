@@ -1,0 +1,75 @@
+# Nightly backup of the Sanity production dataset: every document, drafts and private queue.* / jobs.* documents
+# included. The export holds private data and this repository (and its artifacts) is public, so the file is
+# gzipped and encrypted with SANITY_BACKUP_PASSPHRASE before it is uploaded; nothing is committed. Each backup is
+# kept 30 days under the run's Artifacts. A failed run opens an alert issue (alerts.yml).
+# Restore: docs/SANITY-CMS-GUIDE.md, "Backups and alerts".
+
+name: Sanity backup
+
+on:
+  schedule:
+    - cron: "0 2 * * *"   # 02:00 UTC, before the 03:00 daily update. GitHub may start it a few minutes late.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Check the secrets are set
+        env:
+          SANITY_BACKUP_PASSPHRASE: ${{ secrets.SANITY_BACKUP_PASSPHRASE }}
+          SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
+        run: |
+          if [ -z "$SANITY_BACKUP_PASSPHRASE" ]; then
+            echo "::error::Add the SANITY_BACKUP_PASSPHRASE secret (Settings > Secrets and variables > Actions). Backups are never stored unencrypted."
+            exit 1
+          fi
+          if [ -z "$SANITY_READ_TOKEN" ]; then
+            echo "::error::Add the SANITY_READ_TOKEN secret (a Viewer token) so drafts and private documents are backed up."
+            exit 1
+          fi
+
+      - name: Export the dataset
+        id: export
+        env:
+          SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
+          SANITY_DATASET: ${{ secrets.SANITY_DATASET }}
+          SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
+        run: |
+          name="fundsae-${SANITY_DATASET:-production}-$(date -u +%Y-%m-%d)"
+          mkdir -p "$RUNNER_TEMP/backup"
+          node scripts/sanity-backup.mjs "$RUNNER_TEMP/backup/$name.ndjson"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Compress and encrypt
+        env:
+          SANITY_BACKUP_PASSPHRASE: ${{ secrets.SANITY_BACKUP_PASSPHRASE }}
+        run: |
+          cd "$RUNNER_TEMP/backup"
+          name="${{ steps.export.outputs.name }}"
+          gzip -9 "$name.ndjson"
+          printf '%s' "$SANITY_BACKUP_PASSPHRASE" > passphrase
+          gpg --batch --yes --pinentry-mode loopback --symmetric --cipher-algo AES256 --passphrase-file passphrase \
+            --output "$name.ndjson.gz.gpg" "$name.ndjson.gz"
+          shred -u passphrase "$name.ndjson.gz"
+          ls -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.export.outputs.name }}
+          path: ${{ runner.temp }}/backup/*.gpg
+          retention-days: 30
+          if-no-files-found: error

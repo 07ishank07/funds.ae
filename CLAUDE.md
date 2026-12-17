@@ -30,6 +30,8 @@ Items marked "(Phase N)" below do not exist yet.
 - npm run cms:pull         copy published Sanity content into config/ (needs content.source "sanity" + SANITY_* env)
 - npm run cms:seed         build studio/seed/fundsae-seed.ndjson from today's content (for sanity dataset import)
 - (from studio/) npm run dev | build | deploy | schema:validate   Sanity Studio (docs/SANITY-CMS-GUIDE.md)
+- (GitHub) Sanity backup: nightly encrypted export of the dataset (secret SANITY_BACKUP_PASSPHRASE); failed
+  unattended runs open a "site-alert" issue (alerts.yml). Restore: docs/SANITY-CMS-GUIDE.md, "Backups and alerts"
 - npm run migrate up       apply database migrations, local/staging only (Phase 2)
 - npm run dev:web / dev:worker   run web and worker processes locally (Phases 3 and 5)
 

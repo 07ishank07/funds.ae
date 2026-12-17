@@ -360,10 +360,41 @@ These follow from CLAUDE.md. Code review should check them on every CMS change.
   - Rotate both yearly, and immediately if someone with access leaves.
 - **Accounts.** Invite only, with 2FA through Google or GitHub (Part 4.7).
 
+### Backups and alerts
+
+**Failure alerts** (`.github/workflows/alerts.yml`). When *Publish content*, *Daily news and jobs update*, *News ingest*
+or *Sanity backup* fails, GitHub opens an issue titled "Alert: <workflow> failed" with the label `site-alert` and a link
+to the failed run, and emails the repository owner (keep email on for this repository under GitHub → Settings →
+Notifications). Another failure adds a comment to the same issue; the workflow's next successful run closes it. The site
+keeps its last good content while a run is failing. Add a new unattended workflow to the list in `alerts.yml`
+(`test/workflows.test.js` fails until you do).
+
+**Nightly backup** (`.github/workflows/sanity-backup.yml`, 02:00 UTC, or *Run workflow* by hand).
+- It exports every document in the dataset (published, drafts and the private `queue.*` / `jobs.*` documents) with
+  `SANITY_READ_TOKEN`, through `backend/scripts/sanity-backup.mjs`. The run log lists only a count per document type.
+- The repository and its artifacts are public, and the export holds private data, so the file is gzipped and encrypted
+  (AES-256, `gpg`) with the secret **`SANITY_BACKUP_PASSPHRASE`** before upload. Nothing is committed. Each backup is
+  kept 30 days under the run's **Artifacts**.
+- One-time setup: add `SANITY_BACKUP_PASSPHRASE` under GitHub → Settings → Secrets and variables → Actions. Use a long
+  random phrase and keep it in your password manager: **without it the backups cannot be opened**. Without the secret
+  the backup run fails and raises an alert.
+- Image files are not in the export (their records and Sanity links are). Restoring brings back every document; an
+  image file deleted from Sanity would have to be uploaded again.
+
+**Restoring.**
+1. Open the backup run on GitHub → Artifacts, download it and unzip it to get `fundsae-production-<date>.ndjson.gz.gpg`.
+2. Decrypt it (enter the passphrase when asked): `gpg -d fundsae-production-<date>.ndjson.gz.gpg | gunzip > backup.ndjson`.
+3. Check it in a spare dataset first: `cd studio && npx sanity dataset create restore-check`, then
+   `npx sanity datasets import ../backup.ndjson restore-check`, and look at it in the Studio.
+4. Restore only what you need. One document: copy its line into a file of its own and import that with `--replace`.
+   Everything: `npx sanity datasets import ../backup.ndjson production --replace` (this overwrites newer edits of the
+   same documents). Then run **Publish content**. Delete `backup.ndjson` when done: it holds private data.
+
 ## 8. Troubleshooting
 
 | Symptom | Where to look | Usual cause and fix |
 |---|---|---|
+| GitHub issue "Alert: <workflow> failed" | The run linked in the issue | Click the red step and read its last lines; the rows below cover the usual causes. Backup: a missing `SANITY_BACKUP_PASSPHRASE` or `SANITY_READ_TOKEN` secret. The issue closes itself after the next good run |
 | Studio: you can't type in any field; the menu only offers Unpublish | The switch at the top left of the Studio | It is set to **Published**, which shows every document read-only. Switch it to **Drafts**, edit, then press Publish. Don't press Unpublish: it takes the content off the site |
 | Published in Sanity, site unchanged after 5 min | Sanity → Webhooks → Attempts log | No attempt: the webhook filter or dataset is wrong. `401`: the GitHub token expired or lacks Contents write. `404`: wrong owner/repo in the URL |
 | Action ran, step "Pull published content" skipped | `backend/config/settings.json` | `content.source` is still `"file"` (Part 4.6) |

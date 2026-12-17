@@ -1,0 +1,57 @@
+# Failure alerts. When one of the unattended workflows fails, open a GitHub issue labelled "site-alert" (GitHub
+# emails the repository owner); a repeat failure adds a comment to the same issue instead of opening another, and
+# the workflow's next successful run closes it. Cancelled and skipped runs are ignored.
+# Keep the list below equal to those workflows' `name:` (test/workflows.test.js checks it).
+
+name: Failure alerts
+
+on:
+  workflow_run:
+    workflows: ["Publish content", "Daily news and jobs update", "News ingest", "Sanity backup"]
+    types: [completed]
+
+permissions:
+  issues: write
+  actions: read
+
+jobs:
+  alert:
+    if: contains(fromJSON('["failure", "timed_out", "success"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      WORKFLOW: ${{ github.event.workflow_run.name }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      EVENT: ${{ github.event.workflow_run.event }}
+      STARTED: ${{ github.event.workflow_run.run_started_at }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - name: Open, update or close the alert issue
+        run: |
+          title="Alert: $WORKFLOW failed"
+          gh label create site-alert --color D93F0B --description "An unattended workflow failed" 2>/dev/null || true
+          open=$(gh issue list --label site-alert --state open --limit 100 --json number,title \
+            | TITLE="$title" jq -r '.[] | select(.title == env.TITLE) | .number' | head -n 1)
+          if [ "$CONCLUSION" = "success" ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --comment "Recovered: $WORKFLOW ran successfully in $RUN_URL"
+            fi
+            exit 0
+          fi
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Failed again ($CONCLUSION, started $STARTED by $EVENT): $RUN_URL"
+            exit 0
+          fi
+          body=$(printf '%s\n' \
+            "@$OWNER the **$WORKFLOW** workflow did not finish ($CONCLUSION)." \
+            "" \
+            "- Run: $RUN_URL" \
+            "- Started: $STARTED (trigger: $EVENT)" \
+            "" \
+            "Open the run, click the red step and read its last lines. Common causes and fixes are in docs/SANITY-CMS-GUIDE.md, Part 8 (Troubleshooting). The site keeps its last good content until a run succeeds." \
+            "" \
+            "This issue closes itself when $WORKFLOW next succeeds.")
+          gh issue create --title "$title" --label site-alert --body "$body"
