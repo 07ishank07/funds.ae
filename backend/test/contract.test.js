@@ -383,7 +383,7 @@ test('home: nine-tile Real Estate boxes, Beyond Real Estate, pillar chips and la
     assert.ok(js.includes(`${key}: [${p.sections.map((s) => `'${s}'`).join(', ')}]`), `connector sections for ${p.id}`);
   }
   assert.ok(js.includes("if (hasSlot('pillar-tiles')) slots('pillar-tiles').forEach(function (box) { guard('Beyond Real Estate', renderPillarTiles(box)); });") &&
-    js.includes(".filter(function (s) { return !s.pillar || s.pillar === id; }).slice(0, PILLAR_TILES);") && js.includes("var empty = !stories.length && state.mode === 'live';"), 'tabs filled by pillar; empty tabs hidden in live mode');
+    js.includes(".filter(function (s) { return !s.pillar || s.pillar === id; }).slice(0, PILLAR_TILES);") && js.includes("var empty = !stories.length && state.newsLive;"), 'tabs filled by pillar; empty tabs hidden once news is live');
   // Shown and hidden with inline display: the page runtime drops the hidden attribute.
   assert.ok(home.includes("panel.style.display = index === 0 ? '' : 'none';") && !/(panel|row|tab|box)\.hidden = /.test(js.slice(js.indexOf('function renderPillarChips'), js.indexOf('function fillTiles'))), 'display-based hiding');
   // Chips and labels.

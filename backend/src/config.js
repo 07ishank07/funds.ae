@@ -467,12 +467,18 @@ function configWarnings({ settings, demo, newsSources }) {
       'the SEC may block requests. Set "contactEmail" in settings.json or FUNDSAE_CONTACT_EMAIL.'
     );
   }
+  if (!demo && settings.news.review.store === 'sanity' && !settings.news.review.approverIds.length) {
+    warnings.push('news.review.store is "sanity" but news.review.approverIds is empty: nobody can publish news. Name the approvers (docs/NEWS-REVIEW-GUIDE.md Part 4).');
+  }
   return warnings;
 }
 
 export function loadAll() {
   const settings = loadSettings();
   const demo = settings.mode === 'demo';
+  // News can go live on its own: with the Sanity review queue (news.review.store "sanity") news uses the real sources,
+  // the real queue and only the named approvers, even while the rest of the site stays in demo mode.
+  const newsDemo = demo && settings.news.review.store !== 'sanity';
 
   const newsCfg = loadConfig('sources.news.json');
   const jobsCfg = loadConfig('sources.jobs.json');
@@ -481,13 +487,13 @@ export function loadAll() {
   const manualJobs = loadConfig('jobs.manual.json');
   const eventsConfig = loadConfig('events.json');
 
-  const rawNewsSources = (demo ? newsCfg.demoSources : newsCfg.sources) || [];
+  const rawNewsSources = (newsDemo ? newsCfg.demoSources : newsCfg.sources) || [];
   const jobSources = (demo ? jobsCfg.demoSources : jobsCfg.sources) || [];
 
   // Validate what the file says, then fill defaults: a live source that omits a required
   // licensing field must fail here, not silently inherit a default.
   const errors = [
-    ...validateSources(rawNewsSources, 'news', { demo }),
+    ...validateSources(rawNewsSources, 'news', { demo: newsDemo }),
     ...validateSources(jobSources, 'jobs', { demo }),
     ...validateTaxonomy(taxonomy),
     ...validateNewsTaxonomy(newsTaxonomy, taxonomy)
@@ -498,7 +504,8 @@ export function loadAll() {
   return {
     settings,
     demo,
-    warnings: configWarnings({ settings, demo, newsSources }),
+    newsDemo,
+    warnings: configWarnings({ settings, demo: newsDemo, newsSources }),
     newsSources: newsSources.filter((s) => s.enabled !== false),
     allNewsSources: newsSources,
     jobSources: jobSources.filter((s) => s.enabled !== false),

@@ -263,15 +263,27 @@ Do these in order. Until step 7, the site keeps its demo stories and nothing rea
 
    Leave everything else as it is (Create, Update, Delete; drafts off). Do **not** add `newsArticle`: stories never trigger the site directly. The workflow actions touch `newsPublishSignal` instead, and the projection carries no story content.
 6. **Read sources and categories from Sanity.** In `backend/config/settings.json`, set `"news": { "registry": { "source": "sanity" } }`. Commit and push, then run **Actions → Publish content → Run workflow**. The run copies the registry into `config/sources.news.json` and `config/news-taxonomy.json`. It refuses an empty registry.
-7. **Switch the queue on.** In `settings.json` set `"news": { "review": { "store": "sanity" } }` and `"mode": "live"`, then commit and push. From then on:
-   - **News ingest** fills the queue once a day at 09:00 Sydney time (check **Actions → News ingest → Run workflow** once by hand).
-   - **Publish content** publishes what approvers publish.
+7. **Switch the queue on (news only).** In `settings.json` set `"news": { "review": { "store": "sanity" } }`, then commit
+   and push. Leave `"mode"` as it is: news goes live on its own. The rest of the site, including jobs, the Videos library
+   and the other boxes, keeps its demo content until `"mode"` is `"live"`. From then on:
+   - **News ingest** fills the queue once a day at 09:00 Sydney time. Check it once by hand:
+     **Actions → News ingest → Run workflow**.
+   - After each fetch, News ingest clears out stale queue stories (`npm run news:prune`):
+     - Pending stories that no feed has listed for `pendingTtlDays` (30);
+     - Rejected stories `rejectedTtlDays` (45) after rejection.
+
+     Approved, published and archived stories are never touched. This keeps the dataset under the Free plan's
+     10,000-document limit.
+   - **Publish content** publishes what approvers publish. `meta.json` then says `"newsLive": true`, and the
+     website stops padding its news boxes with demo stories. An empty box says so, or hides, instead.
    - The daily workflow keeps running jobs only.
+   - With `store` "sanity", news always uses the real sources (`sources`, not `demoSources`), real fetching and only
+     the named approvers, whatever `mode` says.
 8. **Clear the demo stories once.** The demo stories are not in the queue, so the safety stop refuses the first live publish. Approve and publish a few real stories first, then run **Actions → Publish content → Run workflow** with **Let the number of live stories fall sharply** ticked. Only this run may drop stories in bulk.
-9. **Clear licences as terms are confirmed** (Part 7.3). Today 25 of the 100 sources are cleared (15 public sector, 10 wire); stories from the other 75 can be reviewed but not published.
+9. **Clear licences as terms are confirmed** (Part 7.3). On 2026-12-19, production had 22 enabled sources cleared (12 public sector, 10 wire). 66 enabled sources were still "pending review": their stories can be reviewed but not published.
 10. **Optional: AI suggestions** (Part 10).
 
-To undo the switch, set `store` back to `"file"` and `mode` to `"demo"`. The queue stays in Sanity untouched.
+To undo the switch, set `store` back to `"file"` (and `mode` to `"demo"` if you changed it). The queue stays in Sanity untouched.
 
 ## 9. Settings and environment
 

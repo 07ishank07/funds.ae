@@ -340,6 +340,9 @@ export function publishMeta(ctx, { versions = {}, counts = {}, lastRun } = {}) {
     buildId: ctx.now.toISOString().replace(/[-:.TZ]/g, ''),
     counts: { ...(previous.counts || {}), ...counts },
     lastRun: lastRun || previous.lastRun || null,
+    // News can go live on its own (settings news.review.store "sanity") while mode stays "demo" for the rest of
+    // the site: the website then shows only real, approved stories in its news boxes (js/fundsae-connector.js).
+    newsLive: ctx.settings.mode === 'live' || ctx.settings.news?.review?.store === 'sanity',
     versions: { ...(previous.versions || {}), ...versions },
     // A site hosted without the server (GitHub Pages) can still send forms to the funds.ae server named in
     // settings submissions.endpoint; js/fundsae-api.js asks that server whether it accepts them.

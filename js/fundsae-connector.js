@@ -61,7 +61,9 @@
   }
   var EMPTY_TEXT = 'Nothing to show yet. Check back soon.';
   var NAV_ID = /^[a-z0-9][a-z0-9-]{0,60}$/; // a Capital Type id, as used in "capital:<id>" news topics
-  var state = { mode: null };
+  // mode: the whole site (demo or live). newsLive: real, approved news only (meta.json newsLive), which can be on while
+  // the rest of the site stays in demo mode: news boxes then never fall back to, or pad with, the built-in demo stories.
+  var state = { mode: null, newsLive: false };
   var loads = {};
 
   /* ---------------------------------- helpers --------------------------------- */
@@ -115,7 +117,8 @@
    */
   function fillList(container, rowSelector, list, fill, opts) {
     opts = opts || {};
-    if (!list.length && state.mode !== 'live') return false;
+    var live = opts.live !== undefined ? opts.live : state.mode === 'live';
+    if (!list.length && !live) return false;
     var rows = children(container, rowSelector).filter(function (r) { return !r.hasAttribute('data-fundsae-placeholder'); });
     var template = container.__fundsTemplate || opts.template || rows[0];
     if (!template) return false;
@@ -283,7 +286,7 @@
       var inTab = stories.filter(function (s) { return regionOf(s) === region; });
       var pinned = region === 'News' && siteSettings.topUaeStoryId && inTab.filter(function (s) { return s.id === siteSettings.topUaeStoryId; })[0];
       var story = pinned || inTab.filter(function (s) { return s.featured; })[0] || inTab[0];
-      if (!story) { if (state.mode === 'live') box.hidden = true; return; }
+      if (!story) { if (state.newsLive) box.hidden = true; return; }
       var page = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story.slug || '') ? 'news/' + story.slug + '.html' : null;
       var link = function (a) { if (page) a.href = page; else api.setLink(a, story.url); };
       var title = box.querySelector('.fx-top-uae-title a');
@@ -311,7 +314,7 @@
     var news = slots('news')[0];
     if (!news) return;
     var stories = api.items(doc.items, api.valid.story, 'stories');
-    if (!stories.length && state.mode !== 'live') return;
+    if (!stories.length && !state.newsLive) return;
 
     var placeholders = children(news, ':scope > article');
     // Template: a placeholder row built by the page script (headline + "Source:" line).
@@ -514,7 +517,7 @@
         var stories = api.items(mergeStoryDocs(docs).items, api.valid.story, 'stories')
           .filter(function (s) { return !s.pillar || s.pillar === id; }).slice(0, PILLAR_TILES);
         fillTiles(panel, stories, PILLAR_TILES);
-        var empty = !stories.length && state.mode === 'live';
+        var empty = !stories.length && state.newsLive;
         var tab = box.querySelector('[data-pillar-tab="' + id + '"]');
         // Hidden with display (the page runtime does not keep the hidden attribute).
         if (tab) {
@@ -554,8 +557,8 @@
         // Real estate boxes carry a small source line under the headline (see frontend_demo/this.html).
         var source = art.querySelector('.fx-tile-source');
         if (source) source.textContent = 'Source: ' + story.source;
-      });
-      if (padTo && state.mode === 'demo' && stories.length) {
+      }, { live: state.newsLive });
+      if (padTo && !state.newsLive && stories.length) {
         dummies.slice(stories.length, padTo).forEach(function (tile) { box.appendChild(tile); });
       }
     })();
@@ -597,7 +600,7 @@
           var when = newsAge(story.publishedAt);
           age.textContent = when ? ' · ' + when : '';
         }
-      });
+      }, { live: state.newsLive });
     });
   }
 
@@ -1676,7 +1679,7 @@
     });
     stories.sort(function (a, b) { return (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0); });
     var entries = stories.map(columnEntry);
-    if (state.mode !== 'live') {
+    if (!state.newsLive) {
       var demo = columnDemoEntries(box);
       entries = entries.concat(demo).slice(0, Math.max(entries.length, demo.length));
     }
@@ -1946,6 +1949,7 @@
   function run() {
     api.meta().then(function (meta) {
       state.mode = meta.mode === 'live' ? 'live' : 'demo';
+      state.newsLive = state.mode === 'live' || meta.newsLive === true;
       document.documentElement.setAttribute('data-fundsae-connected', state.mode);
       renderDate();
       renderBadge();

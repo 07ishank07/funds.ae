@@ -47,6 +47,7 @@ const COMMANDS = ['all', 'news', 'jobs', 'sponsors', 'events', 'content', 'econo
 
 /** News part of a publish: approved stories only. Empty counts and versions when the safety stop refused. */
 async function newsStep(ctx, options) {
+  ctx = { ...ctx, demo: ctx.newsDemo ?? ctx.demo }; // news follows the news switch, not the site's mode
   const news = await publishApprovedNews(ctx, options);
   if (news.refused) return { refused: true, counts: {}, versions: {} };
   return { refused: false, counts: { stories: news.stories, ...news.byCategory }, versions: { news: news.version } };
@@ -138,7 +139,7 @@ async function main() {
   const repos = createRepositories(store);
   let review;
   try {
-    review = createNewsReviewRepository(cfg, store);
+    review = createNewsReviewRepository({ ...cfg, demo: cfg.newsDemo }, store);
   } catch (err) {
     log.error('config.invalid', { detail: err.message });
     process.exitCode = 1;
@@ -269,7 +270,7 @@ async function main() {
           log.warn('news.ai.unavailable', { detail: String(err?.message || err).slice(0, 200) });
         }
       }
-      const r = await runNews(ctx);
+      const r = await runNews({ ...ctx, demo: cfg.newsDemo });
       run.steps.news = r.stats;
       if (newsHealth.flush) {
         const { fetched, queue, attached, duplicates } = r.stats;
@@ -282,7 +283,7 @@ async function main() {
           documents: { count: queue.documents, ...cfg.settings.news.review.documentBudget }
         });
       }
-      if (cfg.demo) run.steps.demoDecisions = await applyDemoDecisions(ctx);
+      if (cfg.newsDemo) run.steps.demoDecisions = await applyDemoDecisions(ctx);
       totalSources += r.totalSources;
       failedSources += r.failedSources;
       skippedSources += r.skippedSources;

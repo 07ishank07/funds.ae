@@ -2,9 +2,12 @@
 # an editor presses "Fetch News Now" in the Studio (the Sanity webhook sends repository_dispatch
 # "news-fetch"; setup in docs/NEWS-REVIEW-GUIDE.md). You can also run it from the Actions tab.
 #
-# It runs only in live mode with settings.json news.review.store "sanity". New stories enter the
-# queue as Pending review; nothing is published and nothing is committed here. Stories reach the
-# site only after an approver publishes them, through the "Publish content" workflow.
+# It runs only when settings.json news.review.store is "sanity" (news is live; the rest of the site may still be in
+# demo mode). New stories enter the queue as Pending review; nothing is published and nothing is committed here.
+# Stories reach the site only after an approver publishes them, through the "Publish content" workflow. After the
+# fetch it clears out stale queue stories (npm run news:prune: Pending ones no feed has listed for
+# news.review.pendingTtlDays, Rejected ones after rejectedTtlDays; approved, published and archived stories are
+# never touched), which keeps the dataset under the Sanity Free plan's document limit.
 # This is the only workflow that holds SANITY_WRITE_TOKEN.
 name: News ingest
 
@@ -68,15 +71,14 @@ jobs:
         if: steps.when.outputs.go == 'true'
         id: settings
         run: |
-          echo "mode=$(node -p "require('./config/settings.json').mode")" >> "$GITHUB_OUTPUT"
           echo "store=$(node -p "require('./config/settings.json').news?.review?.store || 'file'")" >> "$GITHUB_OUTPUT"
 
-      - name: Nothing to do outside live mode with the Sanity queue
-        if: steps.when.outputs.go == 'true' && (steps.settings.outputs.mode != 'live' || steps.settings.outputs.store != 'sanity')
-        run: echo "News ingest runs in live mode with news.review.store \"sanity\". Demo mode is handled by the daily workflow."
+      - name: Nothing to do while the news queue is not in Sanity
+        if: steps.when.outputs.go == 'true' && steps.settings.outputs.store != 'sanity'
+        run: echo "News ingest runs when news.review.store is \"sanity\". Until then the daily workflow handles the demo news."
 
       - name: Fetch news into the review queue
-        if: steps.when.outputs.go == 'true' && steps.settings.outputs.mode == 'live' && steps.settings.outputs.store == 'sanity'
+        if: steps.when.outputs.go == 'true' && steps.settings.outputs.store == 'sanity'
         env:
           SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
           SANITY_DATASET: ${{ secrets.SANITY_DATASET }}
@@ -84,3 +86,11 @@ jobs:
           # Optional: AI suggestions run only with settings news.ai.enabled and sources that allow them.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: npm run ingest:news
+
+      - name: Clear stale stories out of the review queue
+        if: steps.when.outputs.go == 'true' && steps.settings.outputs.store == 'sanity'
+        env:
+          SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
+          SANITY_DATASET: ${{ secrets.SANITY_DATASET }}
+          SANITY_WRITE_TOKEN: ${{ secrets.SANITY_WRITE_TOKEN }}
+        run: npm run news:prune
