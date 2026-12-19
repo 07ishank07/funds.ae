@@ -256,11 +256,93 @@
     }
   }
 
+  /* --------------------------- Home page strip (this.html) --------------------------- */
+
+  var STRIP_ITEMS = 12; // library items in the home strip, newest first
+  var STRIP_SPONSORED = 4; // paid "Videos and Podcasts" placements (sponsors.json sponsoredMedia) shown first
+  var sponsoredMedia = []; // set by start() from sponsors.json
+
+  /** Where a strip card goes: its own page, where it is hosted, or (demo items) its section of the Videos page. */
+  function stripLink(a, item) {
+    var url = safeUrl(item.url);
+    if (hasPage(item)) a.href = episodeHref(item);
+    else if (url) openOutside(a, url, item.sponsored);
+    else {
+      var section = SECTIONS.filter(function (s) { return s.kind === item.kind; })[0];
+      a.href = 'Videos.dc.html' + (section ? '?section=' + section.id : '');
+    }
+  }
+
+  function stripCard(item) {
+    var node = el('a', 'fx-vs-card');
+    stripLink(node, item);
+    node.appendChild(thumb(item));
+    var meta = el('p', 'fx-vs-meta', item.series + ' · ' + dateText(item.date));
+    if (item.sponsored) meta.appendChild(el('span', 'vp-sponsored', ' · Sponsored'));
+    node.appendChild(meta);
+    node.appendChild(el('h3', 'fx-vs-title', item.title));
+    return node;
+  }
+
+  /** A paid placement: its label (VIDEO, PODCAST) on the thumbnail, linked to the sponsor's https URL if it has one. */
+  function sponsoredCard(item, i) {
+    var api = window.FundsAeApi;
+    var linked = el('a', 'fx-vs-card');
+    var node = api && api.setLink(linked, item.url, { sponsored: true, httpsOnly: true }) ? linked : el('article', 'fx-vs-card');
+    var box = el('div', 'vp-thumb vp-t' + ((i % 7) + 1));
+    box.setAttribute('aria-hidden', 'true');
+    box.appendChild(el('span', 'vp-mark', item.label || 'Featured'));
+    box.appendChild(el('span', 'vp-play'));
+    node.appendChild(box);
+    var meta = el('p', 'fx-vs-meta', item.label ? item.label.charAt(0) + item.label.slice(1).toLowerCase() : 'Featured');
+    meta.appendChild(el('span', 'vp-sponsored', ' · Sponsored'));
+    node.appendChild(meta);
+    node.appendChild(el('h3', 'fx-vs-title', item.title));
+    if (item.blurb) node.title = item.blurb;
+    return node;
+  }
+
+  /**
+   * The home page strip ([data-vp-strip]): one row across the page's three columns, scrolled sideways with the arrow
+   * buttons (or swipe). Paid placements first, then the newest library items. Hidden when there is nothing to show.
+   */
+  function renderStrip(root) {
+    var row = root.querySelector('[data-vp-strip-row]');
+    if (!row) return;
+    row.textContent = '';
+    var sponsored = sponsoredMedia.filter(function (m) { return !!m.title; }).slice(0, STRIP_SPONSORED);
+    var latest = library.slice().sort(newestFirst).slice(0, STRIP_ITEMS);
+    sponsored.forEach(function (item, i) { row.appendChild(sponsoredCard(item, i)); });
+    latest.forEach(function (item) { row.appendChild(stripCard(item)); });
+    root.hidden = !row.children.length;
+    var prev = root.querySelector('[data-vp-strip-prev]');
+    var next = root.querySelector('[data-vp-strip-next]');
+    function arrows() {
+      var max = row.scrollWidth - row.clientWidth - 2;
+      if (prev) prev.hidden = row.scrollLeft <= 2;
+      if (next) next.hidden = row.scrollLeft >= max;
+    }
+    function page(dir) {
+      row.scrollBy({ left: dir * Math.max(200, row.clientWidth - 80), behavior: 'smooth' });
+    }
+    if (!root.__vpStrip) {
+      root.__vpStrip = true;
+      if (prev) prev.addEventListener('click', function () { page(-1); });
+      if (next) next.addEventListener('click', function () { page(1); });
+      row.addEventListener('scroll', arrows, { passive: true });
+      window.addEventListener('resize', arrows);
+    }
+    row.scrollLeft = 0;
+    arrows();
+  }
+
   function draw() {
     var box = document.querySelector('[data-vp-library]');
     if (box) renderLibrary(box);
     var episode = document.querySelector('[data-vp-episode]');
     if (episode) renderEpisode(episode);
+    var strip = document.querySelector('[data-vp-strip]');
+    if (strip) renderStrip(strip);
   }
 
   /**
@@ -269,8 +351,13 @@
    */
   function start() {
     var api = window.FundsAeApi;
-    if (!api || !document.querySelector('[data-vp-library], [data-vp-episode]')) { draw(); return; }
-    Promise.all([api.meta(), api.get('content.json', 'content')]).then(function (res) {
+    if (!api || !document.querySelector('[data-vp-library], [data-vp-episode], [data-vp-strip]')) { draw(); return; }
+    var sponsors = document.querySelector('[data-vp-strip]')
+      ? api.get('sponsors.json', 'sponsors').then(function (doc) {
+        sponsoredMedia = api.items(doc && doc.slots && doc.slots.sponsoredMedia, api.valid.sponsorItem, 'sponsoredMedia items');
+      }).catch(function (err) { if (api.warn) api.warn('Sponsored videos could not be loaded', err); })
+      : null;
+    Promise.all([api.meta(), api.get('content.json', 'content'), sponsors]).then(function (res) {
       var media = res[1] && res[1].media;
       if (Array.isArray(media)) {
         library = api.items(media, api.valid.mediaItem, 'Videos & Podcasts items');

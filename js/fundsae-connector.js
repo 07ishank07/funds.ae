@@ -1025,16 +1025,8 @@
       });
     });
 
-    slots('sponsor-media').forEach(function (list) {
-      fillList(list, ':scope > a', pick('sponsoredMedia'), function (a, item) {
-        var spans = a.querySelectorAll(':scope > span');
-        spans[spans.length - 1].textContent = item.title;
-        var hint = [item.label, item.blurb].filter(Boolean).join(': ');
-        if (hint) a.title = hint; else a.removeAttribute('title');
-        sponsorLink(a, item);
-        pillarTag(a, spans[spans.length - 1], item.pillar);
-      });
-    });
+    // Paid "Videos and Podcasts" placements (sponsoredMedia) are drawn by js/fundsae-media.js in the home page's
+    // Videos & Podcasts strip, ahead of the library items.
 
     // Pillar partner (slot "pillar-partner", data-pillar): "In partnership with" and the partner's logo or name, linked
     // as a sponsored link. Without a partner for that pillar, the page's invitation to become one stays.
@@ -1981,7 +1973,7 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-media', 'sponsor-companies', 'career-resources', 'pillar-partner'];
+      var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(renderSponsors));
       if (hasSlot('social-highlights') || hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('grants-types-home') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('thought-leaders') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));

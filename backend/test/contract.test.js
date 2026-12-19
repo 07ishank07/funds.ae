@@ -224,9 +224,9 @@ test('home page: the Gulf Economy box sits directly above Spotlight and is fille
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
   assert.ok(home.includes("economyBox.setAttribute('aria-labelledby', 'gulf-economy-title');"), 'home builds the Gulf Economy box');
   assert.ok(home.includes('careersColumn.insertBefore(economyBox, platinumSection);'), 'Gulf Economy goes right before Spotlight');
-  // No empty band above the funding tiles: a taller column 3 gives its extra height to row 2, not row 1.
-  assert.ok(home.includes('main.wrap { grid-template-rows: auto 1fr !important; }') &&
-    home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 2; align-self: start;'), 'funding tiles sit right under columns 1 and 2');
+  // Rows: the columns, the video strip, then the funding tiles (any spare height goes to the last row, never above it).
+  assert.ok(home.includes('main.wrap { grid-template-rows: auto auto 1fr !important; }') &&
+    home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 3; align-self: start;'), 'funding tiles sit under the video strip, columns 1 and 2');
   // View All under the funding tiles opens the Grants & Funding page.
   assert.ok(home.includes("fundViewAll.href = 'GrantsFunding.dc.html';") && home.includes("fundViewAll.textContent = 'View All';") &&
     home.includes('fundZone.appendChild(fundViewAll);'), 'funding tiles have a View All link to Grants & Funding');
@@ -245,9 +245,22 @@ test('home page: the Gulf Economy box sits directly above Spotlight and is fille
   const topJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const topFn = topJs.slice(topJs.indexOf('function renderTopUae('), topJs.indexOf('function renderNews('));
   assert.ok(topFn.includes('regionOf(s) === region') && topFn.includes('s.featured') && topFn.includes("region === 'News' && siteSettings.topUaeStoryId") && !/innerHTML/.test(topFn), 'connector picks each tab\'s featured (else newest) story, the UAE pin first, with textContent');
-  // Top Tweets sits directly under the Finance Careers banner, across columns 1 and 2.
-  assert.ok(home.includes("const careersForTweets = document.querySelector('main.wrap > .fx-fundzone > .fx-careers-banner');") && home.includes('careersForTweets.after(tweetsBox);') &&
-    !home.includes('newsForTweets') && home.includes('main.wrap > :last-child:not(.fx-fundzone) { grid-column: 3; grid-row: 1 / span 2; }'), 'Top Tweets under the Finance Careers banner');
+  // Grid: row 1 = the three columns, row 2 = the Videos & Podcasts strip across all three, row 3 = Business Grants &
+  // Funding (columns 1-2) beside Top Tweets (column 3).
+  assert.ok(home.includes("main.wrap > aside[aria-label=\"Careers\"] { grid-column: 3; grid-row: 1; }") && home.includes('main.wrap > .fx-vstrip { grid-column: 1 / -1; grid-row: 2; }') &&
+    home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 3;') && home.includes('main.wrap > aside.fx-bottom-col { grid-column: 3; grid-row: 3;') &&
+    !home.includes(':last-child:not(.fx-fundzone)'), 'home grid: columns, then the video strip, then funding beside Top Tweets');
+  assert.ok(home.includes("const bottomColumn = document.querySelector('main.wrap > aside.fx-bottom-col');") && home.includes('bottomColumn.appendChild(tweetsBox);') &&
+    !home.includes('newsForTweets') && !home.includes('careersForTweets'), 'Top Tweets in column 3 of the bottom row');
+  // The Videos & Podcasts strip: fixed markup with hooks; js/fundsae-media.js fills it from the library and the paid
+  // placements with textContent only, and the page loads that script.
+  const mediaJs = readFileSync(path.join(repo, 'js', 'fundsae-media.js'), 'utf8');
+  const stripJs = mediaJs.slice(mediaJs.indexOf('Home page strip'), mediaJs.indexOf('function start()'));
+  assert.ok(home.includes("videoStrip.setAttribute('data-vp-strip', '')") && home.includes('data-vp-strip-row') && home.includes('data-vp-strip-next') &&
+    home.includes("'../js/fundsae-api.js', '../js/fundsae-media.js'"), 'home has the video strip and loads the media script after the API');
+  assert.ok(stripJs.includes('function renderStrip(root)') && !/innerHTML|insertAdjacentHTML/.test(stripJs) && stripJs.includes("httpsOnly: true") &&
+    mediaJs.includes("api.get('sponsors.json', 'sponsors')") && mediaJs.includes('[data-vp-strip]'), 'strip drawn with textContent, paid placements via https sponsored links');
+  assert.ok(!home.includes('sponsored-podcasts-title') && !home.includes('class="fx-vid"'), 'the old column-2 Videos and Podcasts list is gone');
   assert.ok(home.includes('.fx-tweets > div { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));') && home.includes('.fx-tweets > div > a:nth-child(n+7) { display: none !important; }'), 'six tweet cards across');
   // UAE Thought Leaders and Influencers shows seven people.
   assert.ok(home.includes('.fx-voices > a:nth-child(n+8) { display: none !important; }'), 'seven Thought Leaders show');
@@ -595,7 +608,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.equal(pageTypes.length, 12, 'twelve types on the Grants & Funding page');
   assert.deepEqual(homeTypes, pageTypes, 'home funding tiles match the Grants & Funding page types and counts');
   assert.ok(home.includes("tile.href = 'GrantsFunding.dc.html?category=' + id;") && !home.includes('otherFundingBox') && !home.includes("'Startup Visa Guide'"), 'tiles link to the filtered page; old links gone');
-  assert.ok(home.includes('news.after(fundZone);') && home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 2;') && home.includes('.fx-fundtypes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));'), 'the funding tiles span columns 1 and 2, four across');
+  assert.ok(home.includes('news.after(fundZone);') && home.includes('main.wrap > .fx-fundzone { grid-column: 1 / 3; grid-row: 3;') && home.includes('.fx-fundtypes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));'), 'the funding tiles span columns 1 and 2, four across');
   assert.ok(readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8').includes("['Funding Opportunities', 'GrantsFunding.dc.html']"), 'mobile menu links to Funding Opportunities');
   for (const tpl of ['story.html', 'job.html']) {
     assert.ok(readFileSync(path.join(backend, 'templates', tpl), 'utf8').includes('<a href="../GrantsFunding.dc.html">Funding Opportunities</a>'), `${tpl} header links to Funding Opportunities`);
@@ -616,15 +629,15 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(!home.includes('Tech and Data Centre News') && !connector.includes('tiles-ai-technology'), 'home has no Tech and Data Centre box');
   assert.ok(home.includes('if (careersBox) careersBox.remove();') && !home.includes("'home-jobs'"), 'home has no UAE Careers box');
   assert.ok(home.includes('careersColumn.insertBefore(newsletterBox, careersColumn.firstChild)'), 'Subscribe to stay ahead leads column 3');
-  assert.ok(home.includes('sidebar.insertBefore(videosPodcastsBox, sidebar.firstElementChild)'), 'Videos and Podcasts leads column 2');
-  // Events and Expos leads into Featured Partners in column 3, with a highlighted event card (dummy picture).
-  assert.ok(home.includes('featuredPartnersBox.after(eventsPanel)'), 'Events and Expos sits under Featured Partners in column 3');
+  assert.ok(home.includes('sidebar.insertBefore(sponsoredPostsBox, sidebar.firstElementChild)'), 'Sponsored Posts leads column 2');
+  // Events and Expos close column 2, with a highlighted event card (dummy picture).
+  assert.ok(home.includes('middleColumn.appendChild(eventsPanel)') && !home.includes('featuredPartnersBox.after(eventsPanel)'), 'Events and Expos close column 2');
   assert.ok(home.includes(`tag(document.querySelector('.fx-event-feature'), 'events-feature')`) && connector.includes("slots('events-feature')"), 'highlighted event card');
   assert.ok(existsSync(path.join(repo, 'frontend_demo', 'img', 'events', 'featured-event.png')), 'dummy event picture');
   assert.ok(home.includes('>Featured Partners</h2>') && !home.includes('>Featured Companies<'), 'Featured Companies is now Featured Partners');
   assert.ok(home.includes('sponsoredForVoices.after(influencersBox)'), 'Influencers follow Sponsored Posts in column 2');
   assert.ok(home.includes("leadVoice.classList.add('fx-voice-lead')") && existsSync(path.join(repo, 'frontend_demo', 'img', 'influencers', 'top-voice.png')), 'top influencer leads with a dummy picture');
-  assert.ok(home.includes('videosPodcastsBox.after(sponsoredPostsBox)') && !home.includes('careersColumn.insertBefore(sponsoredPostsBox'), 'Sponsored Posts sits in column 2 under Videos and Podcasts');
+  assert.ok(!home.includes('videosPodcastsBox') && !home.includes('careersColumn.insertBefore(sponsoredPostsBox'), 'Sponsored Posts sits in column 2');
   assert.ok(connector.includes("var NEWS_REGIONS = ['News', 'GCC', 'Global'];") && connector.includes("var REGIONS = { uae: 'News', world: 'Global' };") && connector.includes('stories.forEach(function (s) { addTo(regionOf(s), s); });'), 'connector tabs match');
   // (Business Funding was once a news tab; it is now a pillar, so only the old tab markup is checked.)
   assert.ok(!/'(UAE News|Global News)'/.test(home + connector) && !/data-news-region="Business Funding"|\['Business Funding', /.test(home), 'old tab names are gone');
@@ -865,7 +878,7 @@ test('Videos & Podcasts: a header link on every page and a video hub page of dum
     assert.ok(read(...f).includes('<a href="../Videos.dc.html">Watch &amp; Learn</a>'), `${f.join('/')} header links to Watch & Learn`);
   }
   assert.ok(read('js', 'fundsae-header.js').includes("['Watch & Learn', 'Videos.dc.html']"), 'mobile menu links to Watch & Learn');
-  assert.ok(read('frontend_demo', 'this.html').includes('<a href="Videos.dc.html" style="display: inline-block; margin-top: 16px'), 'home box View All opens the page');
+  assert.ok(read('frontend_demo', 'this.html').includes('<a class="fx-vstrip-all" href="Videos.dc.html">See all</a>'), 'home strip See all opens the page');
   assert.ok(page.includes('<title>Videos &amp; Podcasts · Funds.ae</title>') && page.includes('<a href="Videos.dc.html" aria-current="page">'), 'title and current link');
   // Tabs: All, Videos, Podcasts, Interviews, Events; js/fundsae-media.js draws the compact sections (no big banner).
   const tabs = [...page.matchAll(/<button type="button" data-vp-tab="([a-z]+)" aria-pressed="(?:true|false)">([^<]+)<\/button>/g)].map((m) => [m[1], m[2]]);
