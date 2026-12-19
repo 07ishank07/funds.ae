@@ -11,13 +11,13 @@ import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
 const LABELS = {
   title: 'Name or headline',
   blurb: 'One-line message',
-  label: 'Small label',
+  label: 'Small label or sponsor name',
   logoText: 'Logo text (initials)',
   website: 'Website (shown as text)',
 }
 const HINTS = {
   blurb: 'Hidden on phones.',
-  label: 'For example "Sponsored" or "Podcast".',
+  label: 'Sponsored Posts: the sponsor\'s name, shown above the headline (for example Zoho). Other slots: for example "Sponsored" or "Podcast".',
   logoText: 'Shown on the coloured tile when there is no logo image.',
   website: 'For example www.example.ae. Shown as text only; the link below is what people click.',
 }

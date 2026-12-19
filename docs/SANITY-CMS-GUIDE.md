@@ -426,6 +426,10 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
   - The package with id `exclusive` is the dark Elite Partner card that the Elite Founding Sponsor banner links to. The id `silver` is the Gold Partner card: ids stay fixed when titles change.
 - **Home page hero banner** (in the Studio menu; it shows on the home page only): choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB, landscape, at least 1920 px wide for Photo) with a description. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo, credited in frontend_demo/img/CREDITS.md).
+- **Sponsored Posts** (Sponsors → Sponsored Posts; home page, column 2): each post shows **Small label or sponsor name**
+  as "Zoho:" above the headline (up to 40 characters; left empty, the line is hidden), the logo image (or the
+  **Logo text** initials on the tile colour) on the right, and **Name or headline** followed by " — **One-line message**".
+  The first 8 by **Order** show; the rest wait their turn.
 - **Pillar partner** (News (six pillars) → Pillar partner): one partner per news pillar, shown as the "In partnership with" line at the top of that pillar's page. Choose the pillar, fill in the name, an image and the link. Without one, the line invites firms to become the partner.
 - **Exclusive Elite Sponsor** and **Gold Sponsors** are not shown on the site at present; their documents are kept in case the boxes return.
 - **Links:** they must start with `https://`. On pages, `mailto:` also works.

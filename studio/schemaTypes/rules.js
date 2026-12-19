@@ -26,7 +26,7 @@ export const SPONSOR_SLOTS = {
   sponsoredPosts: {
     label: 'Sponsored Posts',
     where: 'Home page, "Sponsored Posts" box.',
-    maxItems: 20, sponsored: true, text: { title: 90, blurb: 160, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'], pillar: 'optional'
+    maxItems: 20, sponsored: true, text: { label: 40, title: 90, blurb: 160, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'], pillar: 'optional'
   },
   sponsoredMedia: {
     label: 'Videos and Podcasts',

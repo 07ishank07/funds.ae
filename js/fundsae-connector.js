@@ -31,6 +31,7 @@
   // Chips run Real Estate first, then as the home "Beyond Real Estate" tabs: Private Capital, Funds, Markets, Wealth, SME Funding.
   var PILLAR_ORDER = ['real-estate', 'private-capital', 'funds', 'markets', 'wealth', 'business-funding'];
   var PILLAR_SHORT = { 'real-estate': 'Real Estate', funds: 'Funds', 'private-capital': 'Private Capital', 'business-funding': 'SME Funding', wealth: 'Wealth', markets: 'Markets' };
+  var SPONSORED_POSTS_SHOWN = 8; // home Sponsored Posts box (the page CSS hides any ninth row as well)
   var PILLAR_SECTIONS = {
     funds: ['asset-managers', 'institutional-investors'],
     'private-capital': ['private-equity-ma', 'venture-capital', 'private-credit'],
@@ -1014,12 +1015,24 @@
       });
     });
 
+    // Sponsored Posts (home): the sponsor's name ("Zoho:", the item's label), the logo (or initials tile), the
+    // headline and " — message". The first eight show; the rest stay published for when earlier ones end.
     slots('sponsor-posts').forEach(function (list) {
-      fillList(list, ':scope > li', pick('sponsoredPosts'), function (li, item) {
-        logoBox(li.querySelector(':scope > span'), item, false);
-        var a = li.querySelector('a');
+      fillList(list, ':scope > li', pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN), function (li, item) {
+        var sponsor = li.querySelector('.fx-sp-sponsor');
+        if (sponsor) {
+          sponsor.textContent = item.label ? item.label + ':' : '';
+          sponsor.hidden = !item.label;
+        }
+        logoBox(li.querySelector('.fx-sp-logo'), item, false);
+        var a = li.querySelector('.fx-sp-title') || li.querySelector('a');
         a.textContent = item.title;
-        if (item.blurb) a.title = item.blurb; else a.removeAttribute('title');
+        a.removeAttribute('title');
+        var blurb = li.querySelector('.fx-sp-blurb');
+        if (blurb) {
+          blurb.textContent = item.blurb ? ' \u2014 ' + item.blurb : '';
+          blurb.hidden = !item.blurb;
+        }
         sponsorLink(a, item);
         pillarTag(li, a, item.pillar);
       });

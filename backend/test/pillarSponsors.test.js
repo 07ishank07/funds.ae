@@ -80,3 +80,19 @@ test('the site shows the partner line on every pillar page and labels sponsored 
   const events = JSON.parse(readFileSync(path.join(repo, 'api', 'v1', 'events.json'), 'utf8'));
   assert.ok(events.items.some((e) => e.pillar === 'wealth'), 'demo events carry pillars');
 });
+
+test('Sponsored Posts: the sponsor name (label) is kept, up to 40 characters, and drawn above the headline', () => {
+  const r = validateSponsors({ sponsoredPosts: [{ id: 'p1', label: 'Zoho', title: 'App Spotlight', blurb: 'Two-way SMS in your CRM.' }, { id: 'p2', title: 'No name' }] });
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.slots.sponsoredPosts.map((p) => p.label), ['Zoho', null]);
+  assert.ok(validateSponsors({ sponsoredPosts: [{ id: 'p', label: 'x'.repeat(41), title: 'Post' }] }).errors.length > 0, 'a name over 40 characters is refused');
+  const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
+  const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
+  const fill = js.slice(js.indexOf("slots('sponsor-posts')"), js.indexOf("slots('pillar-partner')"));
+  assert.ok(home.includes('<li class="fx-sp"><p class="fx-sp-sponsor">') && home.includes('<span class="fx-sp-logo" aria-hidden="true">') &&
+    home.includes('<a class="fx-sp-title" href="#">') && home.includes('<span class="fx-sp-blurb"> \u2014 '), 'each post: sponsor name, logo, headline, " — message"');
+  assert.ok(home.includes('li.fx-sp:nth-child(n+9) { display: none !important; }') && js.includes('var SPONSORED_POSTS_SHOWN = 8;') &&
+    fill.includes("pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN)"), 'eight posts show');
+  assert.ok(fill.includes("sponsor.textContent = item.label ? item.label + ':' : '';") && fill.includes('sponsor.hidden = !item.label;') &&
+    fill.includes("blurb.hidden = !item.blurb;") && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent, sponsored links, empty parts hidden');
+});
