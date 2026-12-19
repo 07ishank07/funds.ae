@@ -118,7 +118,7 @@ export const NEWS_SOURCE_TIERS = ['L1', 'L2', 'L3', 'L4', 'L5'];
  * Empty means nobody can publish (fail closed). On the Sanity Free plan every member is an Administrator,
  * so this list, not a role, decides who approves. Find an id: docs/NEWS-REVIEW-GUIDE.md "Approvers".
  */
-export const NEWS_APPROVER_IDS = [];
+export const NEWS_APPROVER_IDS = ['pwJH9nZmx'];
 
 /**
  * Workflow actions: the statuses each one starts from, the status it sets, and whether only an approver may run it.
