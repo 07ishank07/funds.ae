@@ -27,7 +27,7 @@ async function start(env, name) {
 }
 
 before(async () => {
-  const env = { ...process.env, FUNDSAE_MODE: 'demo', FUNDSAE_ECONOMY_LIVE: '0', FUNDSAE_DATA_DIR: path.join(tmp, 'data'), FUNDSAE_API_DIR: apiDir, GITHUB_ACTIONS: '' };
+  const env = { ...process.env, FUNDSAE_MODE: 'demo', FUNDSAE_NEWS_STORE: 'file', FUNDSAE_ECONOMY_LIVE: '0', FUNDSAE_DATA_DIR: path.join(tmp, 'data'), FUNDSAE_API_DIR: apiDir, GITHUB_ACTIONS: '' };
   execFileSync(process.execPath, ['src/cli.js', 'all'], { cwd: backend, env, encoding: 'utf8' });
   const main = await start({ ALLOWED_ORIGINS: 'https://funds.example', ADMIN_API_TOKEN: ADMIN, WRITE_RATE_LIMIT_PER_MIN: '1000', WRITE_RATE_LIMIT_PER_HOUR: '1000' }, 'main');
   base = main.url;

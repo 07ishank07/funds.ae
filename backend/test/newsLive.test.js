@@ -87,3 +87,12 @@ test('News ingest runs on the queue setting alone and clears stale stories after
   assert.ok(prune && prune.includes('SANITY_WRITE_TOKEN: ${{ secrets.SANITY_WRITE_TOKEN }}') && prune.includes('run: npm run news:prune'), 'prune step with the write token');
   assert.ok(yml.indexOf('run: npm run ingest:news') < yml.indexOf('run: npm run news:prune'), 'prune runs after the fetch');
 });
+
+test('a refused news publish never blocks saving the rest of the content, and still turns the run red', () => {
+  const yml = read('.github', 'workflows', 'publish-content.yml').replace(/\r\n/g, '\n');
+  const news = yml.split('- name: Publish approved news')[1].split('- name:')[0];
+  assert.ok(news.includes('id: news') && news.includes('continue-on-error: true'), 'news failure does not stop the job');
+  assert.ok(yml.indexOf('- name: Publish approved news') < yml.indexOf('- name: Save to the repository'), 'content is saved after the news step');
+  const report = yml.split('- name: Report refused news')[1];
+  assert.ok(report && report.includes("if: steps.news.outcome == 'failure'") && report.includes('exit 1'), 'the run still fails, so an alert opens');
+});

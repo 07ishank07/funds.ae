@@ -279,7 +279,7 @@ Do these in order. Until step 7, the site keeps its demo stories and nothing rea
    - The daily workflow keeps running jobs only.
    - With `store` "sanity", news always uses the real sources (`sources`, not `demoSources`), real fetching and only
      the named approvers, whatever `mode` says.
-8. **Clear the demo stories once.** The demo stories are not in the queue, so the safety stop refuses the first live publish. Approve and publish a few real stories first, then run **Actions → Publish content → Run workflow** with **Let the number of live stories fall sharply** ticked. Only this run may drop stories in bulk.
+8. **Clear the demo stories once.** The demo stories are not in the queue, so the safety stop refuses the first live publish. Approve and publish a few real stories first, then run **Actions → Publish content → Run workflow** with **Let the number of live stories fall sharply** ticked. Only this run may drop stories in bulk. Until that run, every Publish content run goes red at its news step (an alert opens), but it still saves the sponsors, events and page content: the site keeps the demo news meanwhile.
 9. **Clear licences as terms are confirmed** (Part 7.3). On 2026-12-19, production had 22 enabled sources cleared (12 public sector, 10 wire). 66 enabled sources were still "pending review": their stories can be reviewed but not published.
 10. **Optional: AI suggestions** (Part 10).
 

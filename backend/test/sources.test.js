@@ -149,9 +149,10 @@ test('live mode warns when SEC sources are enabled without a contact email', () 
   const live = (email) => withEnv({ FUNDSAE_MODE: 'live', FUNDSAE_CONTACT_EMAIL: email }, () => loadAll());
   const warned = live('');
   assert.equal(warned.warnings.length, 1);
-  assert.match(warned.warnings[0], /sec-press-releases, sec-edgar-form-d/);
+  assert.match(warned.warnings[0], /sec-press-releases/);
+  assert.match(warned.warnings[0], /sec-edgar-form-d/);
   assert.deepEqual(live('news@funds.ae').warnings, []);
-  assert.deepEqual(withEnv({ FUNDSAE_MODE: 'demo', FUNDSAE_CONTACT_EMAIL: '' }, () => loadAll()).warnings, [], 'demo mode fetches nothing');
+  assert.deepEqual(withEnv({ FUNDSAE_MODE: 'demo', FUNDSAE_NEWS_STORE: 'file', FUNDSAE_CONTACT_EMAIL: '' }, () => loadAll()).warnings, [], 'demo mode fetches nothing');
 });
 
 /* --------------------------- excerpts and images --------------------------- */

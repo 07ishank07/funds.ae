@@ -107,8 +107,13 @@ jobs:
         if: steps.work.outputs.go == 'true'
         run: npm run publish:content
 
+      # If news is refused (for example the safety stop when the number of live stories would fall sharply), the site
+      # keeps its current news and the run still saves the sponsors, events and page content published above. The
+      # last step then marks the run red, so a failure alert opens.
       - name: Publish approved news
+        id: news
         if: steps.work.outputs.go == 'true'
+        continue-on-error: true
         env:
           SANITY_PROJECT_ID: ${{ secrets.SANITY_PROJECT_ID }}
           SANITY_DATASET: ${{ secrets.SANITY_DATASET }}
@@ -170,3 +175,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null 2>&1 || echo "Pages will rebuild on its own."
+
+      - name: Report refused news
+        if: steps.news.outcome == 'failure'
+        working-directory: .
+        run: |
+          echo "::error::News was not published (see the \"Publish approved news\" step). The site keeps its current news; everything else was saved. Switching from demo to live news: run this workflow by hand with \"Let the number of live stories fall sharply\" ticked (docs/NEWS-REVIEW-GUIDE.md, Part 8)."
+          exit 1

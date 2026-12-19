@@ -137,9 +137,14 @@ async function main() {
   }
   const store = new JsonStore(dataDir);
   const repos = createRepositories(store);
+  // Commands that never read or write the news queue don't open it, so they need no Sanity credentials (CI runs
+  // `validate` and the tests without secrets).
+  const QUEUE_FREE = ['validate', 'content', 'sponsors', 'events', 'economy', 'cms:pull', 'submissions:prune'];
   let review;
   try {
-    review = createNewsReviewRepository({ ...cfg, demo: cfg.newsDemo }, store);
+    review = QUEUE_FREE.includes(command)
+      ? { kind: 'none' }
+      : createNewsReviewRepository({ ...cfg, demo: cfg.newsDemo }, store);
   } catch (err) {
     log.error('config.invalid', { detail: err.message });
     process.exitCode = 1;
