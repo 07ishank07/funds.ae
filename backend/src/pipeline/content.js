@@ -11,6 +11,7 @@
 //   thoughtLeaders    the home page "UAE Thought Leaders and Influencers" box (the first is the Top voice)
 //   media             the Watch & Learn library (Videos & Podcasts page and episode pages); items link out
 //   partnerPage       the Partner with us page copy (headline, readers, benefits, contact details, form subjects)
+//   fundTracker       the home page "GCC Fund Tracker": funds as publicly announced, each with its source link
 // `npm run cms:pull` writes it from Sanity; it can also be edited by hand.
 //
 // Invalid content fails the step with a plain-language message and the
@@ -21,9 +22,9 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG_DIR, readJson } from '../config.js';
 import { log } from '../lib/logger.js';
-import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
+import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_CURRENCIES, FUND_STATUSES, FUND_STRATEGIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
 import { NEWS_PILLARS } from '../news/rules.js';
-import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto } from '../contracts/serializers.js';
+import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto } from '../contracts/serializers.js';
 import { EMAIL_RE, cleanInline, cleanText, rules, validate } from '../validation/validate.js';
 import { isSafePublicUrl } from '../lib/http.js';
 
@@ -34,11 +35,12 @@ export const CONTENT_LIMITS = {
   tiers: { maxItems: 4, name: [2, 40], badge: [2, 30], price: [2, 30], priceNote: [2, 40], duration: [2, 40], features: 12, feature: [2, 120], ctaLabel: [2, 30], placementDetail: [2, 120] },
   pages: { title: [2, 80], intro: [0, 400], blocks: 120, blockText: 2000 },
   hero: { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 },
-  grants: { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 100, provider: [2, 70], description: [20, 200], types: [1, 3] },
+  grants: { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 100, provider: [2, 70], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] },
   banners: { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
   settings: { footerTagline: [2, 60] },
   leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
   media: { maxItems: 200, series: [2, 60], title: [8, 140], duration: [1, 20], label: [2, 60], summary: [0, 600], topics: 8, topic: [2, 120], thumbs: 7 },
+  fundTracker: { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000] },
   partnerPage: { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] }
 };
 
@@ -249,9 +251,34 @@ const FUNDING_PROGRAMME_SCHEMA = {
     types: fundingTypeList(),
     description: text({ min: L.grants.description[0], max: L.grants.description[1] }),
     url: httpsUrl({ required: false }),
+    amount: text({ min: L.grants.amount[0], max: L.grants.amount[1], required: false }),
+    eligibility: text({ min: L.grants.eligibility[0], max: L.grants.eligibility[1], required: false }),
+    deadline: isoDate({ required: false, minDays: -3650, maxDays: 3650 }),
+    rolling: bool(),
+    lastChecked: isoDate({ required: false, minDays: -3650, maxDays: 1 }),
     featured: bool(),
     position: wholeNumber({ min: 0, max: 999, required: false })
-  }
+  },
+  check: (v) => (v.rolling && v.deadline ? { deadline: 'and "Open all year" do not go together (choose one).' } : null)
+};
+
+// GCC Fund Tracker: public facts from a public announcement; amounts in millions of the fund's currency.
+const TRACKED_FUND_SCHEMA = {
+  fields: {
+    id: id(),
+    enabled: enabledFlag(),
+    name: text({ min: L.fundTracker.name[0], max: L.fundTracker.name[1] }),
+    manager: text({ min: L.fundTracker.manager[0], max: L.fundTracker.manager[1] }),
+    strategy: enumOf(FUND_STRATEGIES),
+    currency: enumOf(FUND_CURRENCIES),
+    target: wholeNumber({ min: L.fundTracker.amount[0], max: L.fundTracker.amount[1] }),
+    raised: wholeNumber({ min: 0, max: L.fundTracker.amount[1], required: false }),
+    status: enumOf(FUND_STATUSES),
+    announcedAt: isoDate({ minDays: -3650, maxDays: 1 }),
+    sourceName: text({ min: L.fundTracker.sourceName[0], max: L.fundTracker.sourceName[1] }),
+    sourceUrl: httpsUrl()
+  },
+  check: (v) => (v.status === 'final-close' && v.raised === null ? { raised: 'is needed for a final close (the amount closed).' } : null)
 };
 
 /** content.json grants -> the published types (with their programme counts) and programmes, or null when absent. */
@@ -401,7 +428,7 @@ function validateList(list, schema, label, { now, maxItems, key = 'id' }) {
  * @returns {{ errors: string[], content: { slots: object, pages: object } }}
  */
 // The groups content.json may hold (each optional).
-const CONTENT_GROUPS = ['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'settings', 'thoughtLeaders', 'media', 'partnerPage'];
+const CONTENT_GROUPS = ['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'settings', 'thoughtLeaders', 'media', 'partnerPage', 'fundTracker'];
 
 export function validateContent(config, { now = new Date() } = {}) {
   const errors = [];
@@ -448,6 +475,12 @@ export function validateContent(config, { now = new Date() } = {}) {
     errors.push(...result.errors);
     media = [...result.items].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)).map(toMediaItemDto);
   }
+  let fundTracker = null;
+  if (config?.fundTracker !== undefined && config?.fundTracker !== null) {
+    const result = validateList(config.fundTracker, TRACKED_FUND_SCHEMA, 'fundTracker', { now, maxItems: L.fundTracker.maxItems });
+    errors.push(...result.errors);
+    fundTracker = [...result.items].sort((a, b) => b.announcedAt.localeCompare(a.announcedAt) || a.name.localeCompare(b.name)).map(toTrackedFundDto);
+  }
   let partnerPage = null;
   if (config?.partnerPage !== undefined && config?.partnerPage !== null) {
     const result = validate(PARTNER_PAGE_SCHEMA, config.partnerPage, { now });
@@ -468,7 +501,8 @@ export function validateContent(config, { now = new Date() } = {}) {
       settings,
       thoughtLeaders,
       media,
-      partnerPage
+      partnerPage,
+      fundTracker
     }
   };
 }
@@ -493,7 +527,8 @@ export function runContent(ctx, config = loadContentConfig()) {
     pages: Object.keys(content.pages).length,
     fundingProgrammes: content.grants ? content.grants.programmes.length : 0,
     thoughtLeaders: content.thoughtLeaders ? content.thoughtLeaders.length : 0,
-    media: content.media ? content.media.length : 0
+    media: content.media ? content.media.length : 0,
+    trackedFunds: content.fundTracker ? content.fundTracker.length : 0
   });
   return { ok: true, content };
 }

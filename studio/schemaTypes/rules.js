@@ -105,7 +105,7 @@ export const HERO_BUTTON_TARGETS = {
 export const HERO_LIMITS = { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 };
 
 /** Grants & Funding (equals CONTENT_LIMITS.grants and the FUNDING_* lists in the backend; test/cms.test.js checks). */
-export const GRANTS_LIMITS = { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 100, provider: [2, 70], description: [20, 200], types: [1, 3] };
+export const GRANTS_LIMITS = { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 100, provider: [2, 70], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] };
 // The twelve type tiles; each id has its own icon on the site, so the list is fixed.
 export const FUNDING_TYPES = [
   {value: 'sme-grants', title: 'SME Grants'},
@@ -163,6 +163,27 @@ export const MEDIA_LIMITS = { maxItems: 200, series: [2, 60], title: [8, 140], d
 /** Partner with us page copy (equal to CONTENT_LIMITS.partnerPage in the backend). The highlight must appear in the
  *  headline. The first subject is the one a package's "Get started" button chooses. */
 export const PARTNER_PAGE_LIMITS = { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] };
+
+/** GCC Fund Tracker (equal to CONTENT_LIMITS.fundTracker and the FUND_* lists in the backend). Amounts in millions. */
+export const FUND_TRACKER_LIMITS = { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000] };
+export const FUND_STRATEGIES = [
+  {value: 'private-equity', title: 'Private equity'},
+  {value: 'venture-capital', title: 'Venture capital'},
+  {value: 'private-credit', title: 'Private credit'},
+  {value: 'real-estate', title: 'Real estate'},
+  {value: 'infrastructure', title: 'Infrastructure'},
+  {value: 'secondaries', title: 'Secondaries'},
+  {value: 'hedge-fund', title: 'Hedge fund'},
+  {value: 'fund-of-funds', title: 'Fund of funds'},
+  {value: 'other', title: 'Other'},
+];
+export const FUND_STATUSES = [
+  {value: 'launched', title: 'Launched'},
+  {value: 'raising', title: 'Raising'},
+  {value: 'first-close', title: 'First close'},
+  {value: 'final-close', title: 'Final close'},
+];
+export const FUND_CURRENCIES = ['USD', 'AED', 'SAR', 'QAR', 'EUR', 'GBP'].map((value) => ({value, title: value}));
 
 /** Site settings (equal to CONTENT_LIMITS.settings in the backend). */
 export const SETTINGS_LIMITS = { footerTagline: [2, 60] };

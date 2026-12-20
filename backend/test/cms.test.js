@@ -635,6 +635,80 @@ test('Grants & Funding documents hold public content only (privacy)', () => {
   assert.ok(/fundingProgramme" && enabled != false && \$\{published\}/.test(query) && /fundingType" && enabled != false && \$\{published\}/.test(query), 'only published, shown documents are pulled');
 });
 
+/* ------------------- Grant programme details and the GCC Fund Tracker ------------------- */
+
+test('grant programmes carry optional amount, who can apply, deadline (or open all year) and last checked', () => {
+  const type = { id: 'sme-grants', title: 'SME Grants', description: 'Grants for established businesses' };
+  const base = { id: 'crescent-fund', provider: 'Crescent Fund', kind: 'grant', place: 'uae', types: ['sme-grants'], description: 'Grants of up to AED 500,000 for growth projects.' };
+  const run = (p) => validateContent({ grants: { types: [type], programmes: [{ ...base, ...p }] } }, { now: NOW });
+  const full = run({ amount: 'AED 50,000 to 500,000', eligibility: 'UAE SMEs trading 2+ years', deadline: '2027-01-31', lastChecked: '2026-10-01' });
+  assert.deepEqual(full.errors, []);
+  const card = full.content.grants.programmes[0];
+  sameKeys(card, DTO_FIELDS.fundingProgramme, card.id);
+  assert.deepEqual([card.amount, card.eligibility, card.deadline, card.rolling, card.lastChecked], ['AED 50,000 to 500,000', 'UAE SMEs trading 2+ years', '2027-01-31', false, '2026-10-01']);
+  const bare = run({}).content.grants.programmes[0];
+  assert.deepEqual([bare.amount, bare.eligibility, bare.deadline, bare.rolling, bare.lastChecked], [null, null, null, false, null], 'all optional');
+  assert.ok(run({ amount: 'x'.repeat(61) }).errors.some((e) => /amount/.test(e)), 'amount up to 60 characters');
+  assert.ok(run({ eligibility: 'x'.repeat(121) }).errors.some((e) => /eligibility/.test(e)), 'who can apply up to 120 characters');
+  assert.ok(run({ deadline: '31/01/2027' }).errors.some((e) => /deadline/.test(e)), 'dates as YYYY-MM-DD');
+  assert.ok(run({ deadline: '2027-01-31', rolling: true }).errors.some((e) => /deadline/.test(e)), 'a deadline or open all year, not both');
+  assert.ok(run({ lastChecked: '2027-06-01' }).errors.some((e) => /lastChecked/.test(e)), 'last checked cannot be in the future');
+  // From Sanity: the new fields are copied; empty ones are left out.
+  const mapped = mapSanityContent({ fundingTypes: [type], fundingProgrammes: [{ ...base, amount: 'Up to AED 2m', rolling: true, lastChecked: '2026-10-01', eligibility: null }] });
+  assert.deepEqual(mapped.content.grants.programmes[0], { ...base, amount: 'Up to AED 2m', rolling: true, lastChecked: '2026-10-01', featured: false });
+});
+
+test('the Studio enforces the same GCC Fund Tracker rules as the backend', async () => {
+  const models = await import('../src/contracts/models.js');
+  assert.deepEqual(studio.FUND_TRACKER_LIMITS, CONTENT_LIMITS.fundTracker);
+  assert.deepEqual(studio.FUND_STRATEGIES.map((t) => t.value), models.FUND_STRATEGIES);
+  assert.deepEqual(Object.fromEntries(studio.FUND_STRATEGIES.map((t) => [t.value, t.title])), models.FUND_STRATEGY_LABELS);
+  assert.deepEqual(studio.FUND_STATUSES.map((t) => t.value), models.FUND_STATUSES);
+  assert.deepEqual(Object.fromEntries(studio.FUND_STATUSES.map((t) => [t.value, t.title])), models.FUND_STATUS_LABELS);
+  assert.deepEqual(studio.FUND_CURRENCIES.map((t) => t.value), models.FUND_CURRENCIES);
+});
+
+test('GCC Fund Tracker from Sanity: published funds become content.json fundTracker, newest first, each with its source', () => {
+  const fund = (over) => ({ id: 'falcon-credit-ii', name: 'Falcon Ridge Credit Fund II', manager: 'Falcon Ridge Capital', strategy: 'private-credit', currency: 'USD', target: 750, raised: 750, status: 'final-close', announcedAt: '2026-09-30', sourceName: 'PR Newswire', sourceUrl: 'https://www.prnewswire.com/news/falcon-ridge', ...over });
+  const mapped = mapSanityContent({ fundTracker: [fund(), fund({ id: 'dune-iii', name: 'Dune Ventures III', manager: 'Dune Ventures', strategy: 'venture-capital', target: 150, raised: null, status: 'raising', announcedAt: '2026-10-02' })] });
+  assert.deepEqual(mapped.errors, []);
+  assert.equal(mapped.content.fundTracker[1].raised, undefined, 'not announced: left out');
+  const { errors, content } = validateContent(mapped.content, { now: NOW });
+  assert.deepEqual(errors, []);
+  assert.deepEqual(content.fundTracker.map((f) => f.id), ['dune-iii', 'falcon-credit-ii'], 'newest announcement first');
+  for (const f of content.fundTracker) sameKeys(f, DTO_FIELDS.trackedFund, f.id);
+  assert.deepEqual([content.fundTracker[0].raised, content.fundTracker[0].statusLabel, content.fundTracker[1].strategyLabel], [null, 'Raising', 'Private credit']);
+  // Nothing published: no group, so the home page keeps its sample rows (demo) or hides the box (live).
+  assert.equal(mapSanityContent({ fundTracker: [] }).content.fundTracker, undefined);
+  assert.equal(validateContent({}, { now: NOW }).content.fundTracker, null);
+  // Refused in plain language.
+  const refused = (over) => validateContent({ fundTracker: [fund(over)] }, { now: NOW }).errors;
+  assert.ok(refused({ sourceUrl: undefined }).some((e) => /sourceUrl/.test(e)), 'every row links to its announcement');
+  assert.ok(refused({ sourceUrl: 'http://insecure.example/a' }).some((e) => /sourceUrl/.test(e)), 'https only');
+  assert.ok(refused({ status: 'closed' }).some((e) => /status/.test(e)), 'known statuses only');
+  assert.ok(refused({ strategy: 'crypto' }).some((e) => /strategy/.test(e)), 'known strategies only');
+  assert.ok(refused({ currency: 'BTC' }).some((e) => /currency/.test(e)), 'known currencies only');
+  assert.ok(refused({ target: 0 }).some((e) => /target/.test(e)), 'a target of at least 1 million');
+  assert.ok(refused({ target: 1.5 }).some((e) => /target/.test(e)), 'whole millions');
+  assert.ok(refused({ raised: null }).some((e) => /raised/.test(e)), 'a final close states the amount closed');
+  assert.ok(refused({ announcedAt: '2027-06-01' }).some((e) => /announcedAt/.test(e)), 'no future announcements');
+  assert.ok(refused({ managerEmail: 'a@b.ae' }).some((e) => /managerEmail/.test(e)), 'no extra fields (such as personal details) are accepted');
+  const hidden = validateContent({ fundTracker: [fund({ enabled: false })] }, { now: NOW });
+  assert.deepEqual([hidden.errors, hidden.content.fundTracker], [[], []], 'a hidden fund never reaches the site');
+});
+
+test('GCC Fund Tracker documents hold public facts only (privacy), and only published, shown ones are pulled', () => {
+  const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
+  const schema = readFileSync(path.join(here, '..', '..', 'studio', 'schemaTypes', 'trackedFund.js'), 'utf8');
+  const fieldNames = [...schema.matchAll(/name: '([a-zA-Z]+)'/g)].map((m) => m[1]);
+  for (const personal of ['email', 'phone', 'mobile', 'contactName', 'firstName', 'lastName', 'personName', 'whatsapp']) {
+    assert.ok(!fieldNames.includes(personal), `no ${personal} field`);
+  }
+  assert.ok(schema.includes('readable by anyone') && schema.includes('no personal details'), 'editors are told the content is public');
+  const query = readFileSync(path.join(here, '..', 'src', 'cms', 'queries.js'), 'utf8');
+  assert.ok(/trackedFund" && enabled != false && \$\{published\}/.test(query), 'only published, shown documents are pulled');
+});
+
 /* ----------------------------------- Banners ----------------------------------- */
 
 test('the Studio enforces the same banner rules as the backend', async () => {

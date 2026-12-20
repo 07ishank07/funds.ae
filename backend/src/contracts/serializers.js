@@ -5,7 +5,7 @@
 // Rule: every DTO key in models.js DTO_FIELDS is always present; optional
 // values are null, never "".
 
-import { ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, BANNER_TARGETS } from './models.js';
+import { ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, BANNER_TARGETS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
 import { NEWS_PILLAR_LABELS,
   NEWS_GEOGRAPHIES, NEWS_GEOGRAPHY_LABELS, NEWS_TRANSACTION_LABELS, NEWS_TRANSACTION_TYPES, PUBLISHABLE_LICENSE_STATUSES
 } from '../news/rules.js';
@@ -242,7 +242,31 @@ export function toFundingProgrammeDto(p) {
     types: [...p.types],
     description: p.description,
     url: nullable(p.url),
+    amount: nullable(p.amount),
+    eligibility: nullable(p.eligibility),
+    deadline: nullable(p.deadline),
+    rolling: Boolean(p.rolling),
+    lastChecked: nullable(p.lastChecked),
     featured: Boolean(p.featured)
+  };
+}
+
+/** One GCC Fund Tracker row (amounts in millions of its currency; raised null = not announced). */
+export function toTrackedFundDto(f) {
+  return {
+    id: f.id,
+    name: f.name,
+    manager: f.manager,
+    strategy: f.strategy,
+    strategyLabel: FUND_STRATEGY_LABELS[f.strategy] || f.strategy,
+    currency: f.currency,
+    target: f.target,
+    raised: f.raised ?? null,
+    status: f.status,
+    statusLabel: FUND_STATUS_LABELS[f.status] || f.status,
+    announcedAt: f.announcedAt,
+    sourceName: f.sourceName,
+    sourceUrl: f.sourceUrl
   };
 }
 

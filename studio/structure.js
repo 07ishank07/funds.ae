@@ -160,6 +160,8 @@ export const structure = (S, context) =>
         S.listItem().id('top-tweets').title('Top Tweets').child(S.documentTypeList('socialHighlight').title('Top Tweets').defaultOrdering(byPosition)),
         // UAE Thought Leaders and Influencers: the first by order is the Top voice.
         S.listItem().id('thought-leaders').title('Thought Leaders').child(S.documentTypeList('thoughtLeader').title('Thought Leaders').defaultOrdering(byPosition)),
+        // Section 03: funds as publicly announced, newest first; section 05 works out its figures from them.
+        S.listItem().id('fund-tracker').title('GCC Fund Tracker').child(S.documentTypeList('trackedFund').title('GCC Fund Tracker').defaultOrdering([{field: 'announcedAt', direction: 'desc'}])),
       ]),
       // News: the review queue and its settings, and each pillar page's partner ("In partnership with").
       pageGroup(S, 'page-news', 'News (six pillars)', [newsQueue(S), newsSettings(S), sponsorArea(S, 'pillarPartners')]),

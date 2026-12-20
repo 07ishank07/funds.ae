@@ -154,9 +154,22 @@ export function toGrants(types = [], programmes = []) {
     types: types.map((t) => compact({ id: t.id, title: t.title, description: t.description, position: t.position })),
     programmes: programmes.map((p) => compact({
       id: p.id, provider: p.provider, kind: p.kind, place: p.place, types: p.types, description: p.description,
-      url: p.url, featured: Boolean(p.featured), position: p.position
+      url: p.url, amount: p.amount, eligibility: p.eligibility, deadline: p.deadline, rolling: p.rolling ? true : undefined,
+      lastChecked: p.lastChecked, featured: Boolean(p.featured), position: p.position
     }))
   };
+}
+
+/**
+ * GCC Fund Tracker (Sanity "trackedFund"), or undefined when none is published, so the home page keeps its sample rows
+ * in demo mode. Only the fields the site shows are copied.
+ */
+export function toFundTracker(docs = []) {
+  if (!docs.length) return undefined;
+  return docs.map((f) => compact({
+    id: f.id, name: f.name, manager: f.manager, strategy: f.strategy, currency: f.currency, target: f.target,
+    raised: f.raised, status: f.status, announcedAt: f.announcedAt, sourceName: f.sourceName, sourceUrl: f.sourceUrl
+  }));
 }
 
 /** Site settings (Sanity singleton "siteSettings"), or undefined when nothing is set. */
@@ -258,11 +271,12 @@ export function mapSanityContent(result) {
   const thoughtLeaders = toThoughtLeaders(r.thoughtLeaders || [], errors);
   const media = toMedia(r.media || []);
   const partnerPage = toPartnerPage(r.partnerPage);
+  const fundTracker = toFundTracker(r.fundTracker || []);
   return {
     sponsors: sponsors.config,
     events: toEventsList(r.events),
     content: { socialHighlights: toHighlights(r.highlights), advertiseTiers: toTiers(r.tiers), pages: toPages(r.pages), ...(hero ? { hero } : {}), ...(grants ? { grants } : {}), ...(banners ? { banners } : {}), ...(siteSettings ? { settings: siteSettings } : {}),
-      ...(thoughtLeaders ? { thoughtLeaders } : {}), ...(media ? { media } : {}), ...(partnerPage ? { partnerPage } : {}) },
+      ...(thoughtLeaders ? { thoughtLeaders } : {}), ...(media ? { media } : {}), ...(partnerPage ? { partnerPage } : {}), ...(fundTracker ? { fundTracker } : {}) },
     errors
   };
 }

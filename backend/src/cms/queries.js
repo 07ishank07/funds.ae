@@ -27,7 +27,10 @@ export const CONTENT_QUERY = `{
     "id": typeId, title, description, position
   },
   "fundingProgrammes": *[_type == "fundingProgramme" && enabled != false && ${published}] | order(position asc, provider asc) {
-    "id": id.current, provider, kind, place, types, description, url, featured, position
+    "id": id.current, provider, kind, place, types, description, url, amount, eligibility, deadline, rolling, lastChecked, featured, position
+  },
+  "fundTracker": *[_type == "trackedFund" && enabled != false && ${published}] | order(announcedAt desc, name asc) {
+    "id": id.current, name, manager, strategy, currency, target, raised, status, announcedAt, sourceName, sourceUrl
   },
   "banners": *[_type == "banner" && enabled != false && ${published}] | order(placement asc) {
     placement, eyebrow, title, text, buttonLabel, buttonTarget, imageAlt, credit, startDate, endDate,

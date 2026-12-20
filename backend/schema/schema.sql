@@ -265,9 +265,30 @@ CREATE TABLE IF NOT EXISTS funding_programmes (
     types       TEXT[] NOT NULL CHECK (cardinality(types) BETWEEN 1 AND 3),
     description TEXT NOT NULL CHECK (char_length(description) BETWEEN 20 AND 200),
     url         TEXT CHECK (url IS NULL OR url ~ '^https://'),
+    amount      TEXT CHECK (amount IS NULL OR char_length(amount) BETWEEN 2 AND 60),
+    eligibility TEXT CHECK (eligibility IS NULL OR char_length(eligibility) BETWEEN 2 AND 120),
+    deadline    DATE,
+    rolling     BOOLEAN NOT NULL DEFAULT FALSE,
+    last_checked DATE,
     featured    BOOLEAN NOT NULL DEFAULT FALSE,
     position    INTEGER NOT NULL DEFAULT 10,
     enabled     BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+-- GCC Fund Tracker (edited in Sanity: trackedFund). Public facts from public announcements; amounts in millions.
+CREATE TABLE IF NOT EXISTS tracked_funds (
+    id           TEXT PRIMARY KEY CHECK (id ~ '^[a-z0-9][a-z0-9-]{1,60}$'),
+    name         TEXT NOT NULL CHECK (char_length(name) BETWEEN 2 AND 70),
+    manager      TEXT NOT NULL CHECK (char_length(manager) BETWEEN 2 AND 70),
+    strategy     TEXT NOT NULL CHECK (strategy IN ('private-equity', 'venture-capital', 'private-credit', 'real-estate', 'infrastructure', 'secondaries', 'hedge-fund', 'fund-of-funds', 'other')),
+    currency     TEXT NOT NULL CHECK (currency IN ('USD', 'AED', 'SAR', 'QAR', 'EUR', 'GBP')),
+    target       INTEGER NOT NULL CHECK (target BETWEEN 1 AND 1000000),
+    raised       INTEGER CHECK (raised IS NULL OR raised BETWEEN 0 AND 1000000),
+    status       TEXT NOT NULL CHECK (status IN ('launched', 'raising', 'first-close', 'final-close')),
+    announced_at DATE NOT NULL,
+    source_name  TEXT NOT NULL CHECK (char_length(source_name) BETWEEN 2 AND 60),
+    source_url   TEXT NOT NULL CHECK (source_url ~ '^https://'),
+    enabled      BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 -- Reusable banners (edited in Sanity: banner). One per placement; public content, a photo carries its credit.

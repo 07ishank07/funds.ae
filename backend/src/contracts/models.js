@@ -66,6 +66,13 @@ export const FUNDING_KIND_LABELS = { grant: 'Grant', loan: 'Loan', equity: 'Equi
 export const FUNDING_PLACES = ['uae', 'abu-dhabi', 'dubai', 'sharjah', 'northern'];
 export const FUNDING_PLACE_LABELS = { uae: 'UAE-wide', 'abu-dhabi': 'Abu Dhabi', dubai: 'Dubai', sharjah: 'Sharjah', northern: 'Northern Emirates' };
 export const PAGE_SLUGS = ['about', 'privacy', 'terms'];
+// GCC Fund Tracker (content.json "fundTracker", Sanity "trackedFund"): funds as announced in public; amounts in millions
+// of the fund's currency. Equal to studio/schemaTypes/rules.js.
+export const FUND_STRATEGIES = ['private-equity', 'venture-capital', 'private-credit', 'real-estate', 'infrastructure', 'secondaries', 'hedge-fund', 'fund-of-funds', 'other'];
+export const FUND_STRATEGY_LABELS = { 'private-equity': 'Private equity', 'venture-capital': 'Venture capital', 'private-credit': 'Private credit', 'real-estate': 'Real estate', infrastructure: 'Infrastructure', secondaries: 'Secondaries', 'hedge-fund': 'Hedge fund', 'fund-of-funds': 'Fund of funds', other: 'Other' };
+export const FUND_STATUSES = ['launched', 'raising', 'first-close', 'final-close'];
+export const FUND_STATUS_LABELS = { launched: 'Launched', raising: 'Raising', 'first-close': 'First close', 'final-close': 'Final close' };
+export const FUND_CURRENCIES = ['USD', 'AED', 'SAR', 'QAR', 'EUR', 'GBP'];
 // Watch & Learn (content.json "media", Sanity "mediaItem"): the tab an item appears in. Equal to studio/schemaTypes/rules.js.
 export const MEDIA_KINDS = ['video', 'podcast', 'interview', 'event'];
 export const PAGE_BLOCK_TYPES = ['p', 'h2', 'h3', 'li'];
@@ -264,6 +271,22 @@ export { NEWS_STATUSES, NEWS_GEOGRAPHIES, NEWS_TRANSACTION_TYPES, NEWS_HOME_SECT
  */
 
 /**
+ * @typedef {Object} TrackedFundRecord  (config/content.json "fundTracker"; home "GCC Fund Tracker")
+ * @property {string} id
+ * @property {boolean} [enabled]
+ * @property {string} name
+ * @property {string} manager       the firm, never a person
+ * @property {string} strategy      one of FUND_STRATEGIES
+ * @property {string} currency      one of FUND_CURRENCIES
+ * @property {number} target        millions
+ * @property {number|null} raised   millions, as last announced
+ * @property {string} status        one of FUND_STATUSES
+ * @property {string} announcedAt   YYYY-MM-DD of the latest announcement
+ * @property {string} sourceName    who announced or reported it
+ * @property {string} sourceUrl     https link to that announcement
+ */
+
+/**
  * @typedef {Object} PartnerPageRecord  (config/content.json "partnerPage"; Partner with us page copy)
  * @property {string} headline
  * @property {string|null} highlight  words of the headline shown in the accent colour
@@ -393,7 +416,12 @@ export const DB_MODELS = {
   },
   fundingProgrammes: {
     table: 'funding_programmes',
-    fields: ['id', 'provider', 'kind', 'place', 'types', 'description', 'url', 'featured', 'position', 'enabled']
+    fields: ['id', 'provider', 'kind', 'place', 'types', 'description', 'url', 'amount', 'eligibility', 'deadline', 'rolling', 'lastChecked', 'featured', 'position', 'enabled']
+  },
+  // GCC Fund Tracker (Sanity "trackedFund"): public facts from public announcements, each with its source link.
+  trackedFunds: {
+    table: 'tracked_funds',
+    fields: ['id', 'name', 'manager', 'strategy', 'currency', 'target', 'raised', 'status', 'announcedAt', 'sourceName', 'sourceUrl', 'enabled']
   },
   // Reusable banners (Sanity "banner"): public content, a photo carries its credit and licence.
   siteBanners: {
@@ -459,7 +487,12 @@ export const DTO_FIELDS = {
   advertiseTier: ['id', 'name', 'badge', 'price', 'priceNote', 'showPrice', 'duration', 'placements', 'features', 'ctaLabel', 'ctaUrl', 'featured'],
   // content.json grants.types (count = shown programmes of that type) and grants.programmes (url null = "coming soon").
   fundingType: ['id', 'title', 'description', 'count'],
-  fundingProgramme: ['id', 'provider', 'kind', 'place', 'types', 'description', 'url', 'featured'],
+  // amount/eligibility: our words; deadline YYYY-MM-DD (null: none given); rolling: open all year; lastChecked: when an
+  // editor last checked it against the provider's page.
+  fundingProgramme: ['id', 'provider', 'kind', 'place', 'types', 'description', 'url', 'amount', 'eligibility', 'deadline', 'rolling', 'lastChecked', 'featured'],
+  // content.json fundTracker (null: the home page keeps its sample rows in demo mode), newest announcement first.
+  // target/raised: millions of currency (raised null = not announced).
+  trackedFund: ['id', 'name', 'manager', 'strategy', 'strategyLabel', 'currency', 'target', 'raised', 'status', 'statusLabel', 'announcedAt', 'sourceName', 'sourceUrl'],
   // content.json banners.<placement> (null: the built-in banner shows). Dates are checked by the website on the day.
   // content.json settings (null: today's defaults: featured or newest UAE story, built-in footer tagline).
   siteSettings: ['topUaeStoryId', 'footerTagline'],
