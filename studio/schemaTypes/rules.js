@@ -15,8 +15,8 @@ export const SPONSOR_SLOTS = {
   },
   platinum: {
     label: 'Spotlight (home page)',
-    where: 'Home page, third column: 5 large picture tiles. Add an image; dummy pictures show until you do.',
-    maxItems: 5, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
+    where: 'Home page, third column: 5 sponsored cards, each a picture with a dark panel under it: the sponsor\'s name (small), the headline (large) and "Sponsored". Add an image; dummy pictures show until you do.',
+    maxItems: 5, sponsored: true, text: { label: 40, title: 60 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
   },
   gold: {
     label: 'Gold Sponsors (not shown)',

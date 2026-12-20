@@ -17,7 +17,7 @@ const LABELS = {
 }
 const HINTS = {
   blurb: 'Hidden on phones.',
-  label: 'Sponsored Posts: the sponsor\'s name, shown above the headline (for example Zoho). Other slots: for example "Sponsored" or "Podcast".',
+  label: 'Sponsored Posts and Spotlight: the sponsor\'s name, shown above the headline (for example Zoho). Other slots: for example "Sponsored" or "Podcast".',
   logoText: 'Shown on the coloured tile when there is no logo image.',
   website: 'For example www.example.ae. Shown as text only; the link below is what people click.',
 }

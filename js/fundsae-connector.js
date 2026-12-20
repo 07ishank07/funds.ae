@@ -995,7 +995,8 @@
       }
     });
 
-    // Spotlight (home page): picture tiles. A sponsor's own image wins; then the page's dummy picture for that sponsor id
+    // Spotlight (home page): sponsored cards. The sponsor's name (the item's label, hidden when empty), the headline (title)
+    // and "Sponsored" (kept from the page). A sponsor's own image wins; then the page's dummy picture for that sponsor id
     // (data-partner); then the dummy pictures in turn; then the sponsor's colours.
     slots('sponsor-platinum').forEach(function (box) {
       var dummies = children(box, ':scope > a > .fx-platinum-img');
@@ -1003,9 +1004,14 @@
       var byId = {};
       dummies.forEach(function (n) { if (n.dataset.partner && n.style.backgroundImage) byId[n.dataset.partner] = n.style.backgroundImage; });
       fillList(box, ':scope > a', pick('platinum'), function (a, item, i) {
+        var sponsor = a.querySelector('.fx-platinum-sponsor');
+        if (sponsor) {
+          sponsor.textContent = item.label || '';
+          sponsor.hidden = !item.label;
+        }
         var name = a.querySelector('.fx-platinum-name') || a;
         name.textContent = item.title;
-        a.setAttribute('aria-label', 'Gold partner: ' + item.title);
+        a.setAttribute('aria-label', 'Sponsored: ' + (item.label ? item.label + ', ' : '') + item.title);
         var picture = a.querySelector('.fx-platinum-img') || a;
         var image = api.imageUrl(item.image);
         var from = api.hex(item.colorFrom);

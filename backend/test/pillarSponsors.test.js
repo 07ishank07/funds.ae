@@ -96,3 +96,20 @@ test('Sponsored Posts: the sponsor name (label) is kept, up to 40 characters, an
   assert.ok(fill.includes("sponsor.textContent = item.label ? item.label + ':' : '';") && fill.includes('sponsor.hidden = !item.label;') &&
     fill.includes("blurb.hidden = !item.blurb;") && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent, sponsored links, empty parts hidden');
 });
+
+test('Spotlight: sponsored cards with the sponsor name (label), a large headline and "Sponsored", like a sponsored post card', () => {
+  const r = validateSponsors({ platinum: [{ id: 's1', label: 'Malaysia Airlines', title: 'Book now, pay later' }, { id: 's2', title: 'No name' }] });
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.slots.platinum.map((p) => p.label), ['Malaysia Airlines', null]);
+  assert.ok(validateSponsors({ platinum: [{ id: 'p', label: 'x'.repeat(41), title: 'Spot' }] }).errors.length > 0, 'a name over 40 characters is refused');
+  assert.ok(validateSponsors({ platinum: [{ id: 'p', title: 'x'.repeat(61) }] }).errors.length > 0, 'a headline over 60 characters is refused');
+  const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
+  assert.ok(home.includes('<span class="fx-platinum-body"><span class="fx-platinum-sponsor">${name}</span><span class="fx-platinum-name">${headline}</span><span class="fx-platinum-tag">Sponsored</span></span>'),
+    'each card: picture, then sponsor name, headline and "Sponsored"');
+  assert.ok(home.includes('.fx-platinum-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; background: #0E3A43;') &&
+    home.includes('.fx-platinum-name { display: block; margin-top: 4px; font-size: 20px; font-weight: 600;'), 'dark panel, large headline');
+  const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
+  const fill = js.slice(js.indexOf("slots('sponsor-platinum')"), js.indexOf("slots('sponsor-posts')"));
+  assert.ok(fill.includes("sponsor.textContent = item.label || '';") && fill.includes('sponsor.hidden = !item.label;') &&
+    fill.includes('name.textContent = item.title;') && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent; no name, no name line');
+});
