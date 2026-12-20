@@ -54,12 +54,12 @@ test('the hero banner stays under the header, as a slim strip; no content-type s
   assert.ok(!/What happened|What it means|What you can act on/.test(home) && !home.includes('hm-types'), 'no News / Intelligence / Opportunities strip under the header');
 });
 
-test('seven sections in order, numbered and labelled News, Intelligence or Opportunities', () => {
+test('seven sections in order, labelled News, Intelligence or Opportunities; no numbers or intro lines', () => {
   const order = SECTIONS.map(([id]) => home.indexOf(`id="${id}"`));
   assert.ok(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), 'sections in order');
   for (const [id, no, title, labels] of SECTIONS) {
     const html = section(id);
-    assert.ok(html.includes(`<span class="hm-no" aria-hidden="true">${no}</span><h2 id="hm-${no}-title">${title}</h2>`), `${id}: number and heading`);
+    assert.ok(html.includes(`<div class="hm-head"><h2 id="hm-${no}-title">${title}</h2><`), `${id}: heading, with no number or intro line`);
     const found = [...html.matchAll(/<span class="hm-type hm-type--([a-z]+)">/g)].map((m) => m[1]);
     assert.deepEqual(found, labels, `${id}: labels`);
   }
@@ -113,8 +113,9 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
   // Every headline names its publisher; the source links come from the API's URL checks.
   assert.ok(homeJs.includes("meta.appendChild(document.createTextNode(story.source + (age ? ' \\u00b7 ' + age : '')));"), 'source on every row');
   assert.ok(homeJs.includes('api.setLink(a, story.url);') && homeJs.includes("a.href = 'news/' + story.slug + '.html';"), 'a story page, else the original article');
-  // Paid places: three Sponsored Posts (See all opens the rest) and five Spotlight cards, both marked.
+  // Paid places: every Sponsored Post (eight at most) down the column beside the news, and five Spotlight cards, both marked.
   assert.equal((latest.match(/<span class="hm-paid">Paid placement<\/span>/g) || []).length, 2, 'both paid boxes say Paid placement');
+  assert.ok(!/class="hm-no"/.test(home) && !css.includes('.hm-no {') && !css.includes('.hm-head p {'), 'no section numbers or intro lines');
   assert.ok(latest.indexOf('class="hm-spot"') > latest.indexOf('</aside>'), 'Spotlight runs under the news, five across');
   // The newsletter form posts the API's field names (contract.test.js checks them against the schema).
   assert.ok(latest.includes('<form method="post" data-fundsae-form="newsletter">') && latest.includes('name="email" required maxlength="254"') &&

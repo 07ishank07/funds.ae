@@ -40,9 +40,7 @@ main.hm { width: 100%; flex: 1 0 auto; }
 
 /* Section heading: number, title, one line, label(s), link. */
 .hm-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 16px; margin-bottom: 20px; padding-top: 12px; border-top: 2px solid var(--ink); }
-.hm-no { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--mint); }
 .hm-head h2 { font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
-.hm-head p { flex: 1 1 240px; font-size: 13.5px; color: var(--muted); }
 .hm-type { display: inline-block; padding: 3px 8px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFFFFF; }
 .hm-type--news { background: var(--news); }
 .hm-type--intel { background: var(--intel); }
@@ -117,7 +115,6 @@ main.hm { width: 100%; flex: 1 0 auto; }
 /* Sponsored Posts: three show until "See all" opens the list (data-open). */
 .hm-sp-list { list-style: none; }
 .fx-sp { display: flow-root; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
-.hm-sp-list:not([data-open]) > .fx-sp:nth-child(n+4) { display: none; }
 .fx-sp-sponsor { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: #6B7F80; }
 .fx-sp-sponsor[hidden] { display: none; }
 .fx-sp-logo { float: right; display: flex; align-items: center; justify-content: center; width: 64px; height: 36px; margin: 2px 0 6px 12px; border-radius: 3px; background: #1F6A6E center / contain no-repeat; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #F1F5F4; }

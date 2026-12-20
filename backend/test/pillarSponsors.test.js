@@ -92,9 +92,8 @@ test('Sponsored Posts: the sponsor name (label) is kept, up to 40 characters, an
   assert.ok(home.includes('<li class="fx-sp"><p class="fx-sp-sponsor">') && home.includes('<span class="fx-sp-logo" aria-hidden="true">') &&
     home.includes('<a class="fx-sp-title" href="#">') && home.includes('<span class="fx-sp-blurb"> \u2014 '), 'each post: sponsor name, logo, headline, " — message"');
   const css = readFileSync(path.join(repo, 'frontend_demo', 'home.css'), 'utf8');
-  assert.ok(css.includes('.hm-sp-list:not([data-open]) > .fx-sp:nth-child(n+4) { display: none; }') && home.includes('data-hm-sp-more aria-controls="hm-sp-list"') &&
-    js.includes('var SPONSORED_POSTS_SHOWN = 8;') && fill.includes("pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN)"), 'three posts show, See all opens up to eight');
-  assert.ok(js.includes("button.textContent = 'See all ' + n + ' sponsored posts \\u2192';") && js.includes('button.hidden = n <= 3'), 'See all counts the posts and hides with three or fewer');
+  assert.ok(!/\.hm-sp-list[^{]*\{ display: none/.test(css) && !home.includes('data-hm-sp-more') &&
+    js.includes('var SPONSORED_POSTS_SHOWN = 8;') && fill.includes("pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN)"), 'all posts show, up to eight, with no See all button');
   assert.ok(fill.includes("sponsor.textContent = item.label ? item.label + ':' : '';") && fill.includes('sponsor.hidden = !item.label;') &&
     fill.includes("blurb.hidden = !item.blurb;") && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent, sponsored links, empty parts hidden');
 });

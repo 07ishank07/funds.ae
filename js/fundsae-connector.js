@@ -2096,26 +2096,6 @@
     });
   }
 
-  /** 01: Sponsored Posts show three; "See all N sponsored posts" opens the rest in place. */
-  function bindSponsoredMore() {
-    document.querySelectorAll('[data-hm-sp-more]').forEach(function (button) {
-      var list = document.getElementById(button.getAttribute('aria-controls'));
-      if (!list) return;
-      var n = children(list, ':scope > li').filter(function (li) { return !li.hidden; }).length;
-      button.textContent = 'See all ' + n + ' sponsored posts \u2192';
-      button.hidden = n <= 3 || list.hasAttribute('data-open');
-      if (button.__hmSp) return;
-      button.__hmSp = true;
-      button.addEventListener('click', function () {
-        list.setAttribute('data-open', '');
-        button.setAttribute('aria-expanded', 'true');
-        button.hidden = true;
-        var fourth = list.querySelector(':scope > li:nth-child(4) a');
-        if (fourth) fourth.focus();
-      });
-    });
-  }
-
   /* ------------------------------------ main ----------------------------------- */
 
   function guard(label, promise) {
@@ -2128,7 +2108,6 @@
     // Home page controls that work on the built-in content too (before, or without, the API).
     slots('home-latest').forEach(function (box) { bindHomeLatest(box); applyHomeLatest(box); });
     slots('home-funds').forEach(bindHomeFunds);
-    bindSponsoredMore();
     api.meta().then(function (meta) {
       state.mode = meta.mode === 'live' ? 'live' : 'demo';
       state.newsLive = state.mode === 'live' || meta.newsLive === true;
@@ -2165,7 +2144,7 @@
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
       var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
-      if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); bindSponsoredMore(); }));
+      if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
       if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('grants-types-home') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('home-voice') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }

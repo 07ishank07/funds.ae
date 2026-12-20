@@ -131,7 +131,7 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
   if (doc.partnerPage !== null) sameKeys(doc.partnerPage, DTO_FIELDS.partnerPage, 'partnerPage');
   const cmsJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const cmsFn = cmsJs.slice(cmsJs.indexOf('function sponsoredTag('), cmsJs.indexOf('function renderContent(')) +
-    cmsJs.slice(cmsJs.indexOf('function renderHomeVoice('), cmsJs.indexOf('function bindSponsoredMore('));
+    cmsJs.slice(cmsJs.indexOf('function renderHomeVoice('), cmsJs.indexOf('/* ------------------------------------ main'));
   assert.ok(cmsFn.includes('textContent') && !/innerHTML/.test(cmsFn) && cmsFn.includes('api.imageUrl(p.photo)') && cmsFn.includes("{ httpsOnly: true, sponsored: p.sponsored }"), 'Thought Leaders and Partner copy: textContent, https links and photos');
   assert.ok(cmsFn.includes("if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }"), 'live mode hides Industry Voices until people are published');
   const mediaJs = readFileSync(path.join(repo, 'js', 'fundsae-media.js'), 'utf8');
