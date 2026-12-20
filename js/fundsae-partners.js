@@ -39,6 +39,11 @@
     var title = el('h2', 'partners-title', 'Partners');
     title.id = 'partners-title';
     title.appendChild(el('span', 'fxh-sr', ' (sponsored)'));
+    // The visible paid label, as on the home page (site.css); screen readers already hear "(sponsored)".
+    title.appendChild(document.createTextNode(' '));
+    var paid = el('span', 'hm-paid hm-paid--dark', 'Sponsored');
+    paid.setAttribute('aria-hidden', 'true');
+    title.appendChild(paid);
     var viewport = el('div', 'partners-viewport');
     var track = el('div', 'partners-track');
     var list = el('div', 'partners-list');

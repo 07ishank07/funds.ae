@@ -20,28 +20,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="founding-banner.css">
 <link rel="stylesheet" href="site-header.css?v=3">
+<link rel="stylesheet" href="site.css?v=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  /* Editorial theme tokens. Keep in sync with the theme block at the end of this.html's script. */
-  :root {
-    --ink: #0E3A43;
-    --ink-2: #3D5A5F;
-    --muted: #587176;
-    --ghost: #62797D;
-    --line: #D3DFDF;
-    --line-2: #E4ECEB;
-    --mint: #4FB3B8;
-    --accent: #1F6A6E;
-    --accent-2: #1F6A6E;
-    --surface: #FFFFFF;
-    --panel: #E8F0EF;
-    --wash: #FAFBFA;
-    --serif: 'Newsreader', Georgia, serif;
-    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
   body {
     font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif;
-    background: var(--wash);
     color: var(--ink);
     line-height: 1.6;
   }
@@ -195,25 +178,10 @@
   .post-role p, .contact-box p { color: #3D5F66; }
   .post-role a, .contact-box a { background: #0E3A43; border-color: #0E3A43; color: #F5FAF9; }
   .post-role a:hover, .contact-box a:hover { background: #1F5560; border-color: #1F5560; color: #FFFFFF; }
-  /* Site footer, shared with this.html: double rule, brand, tagline, links. Pinned to the bottom on short pages. */
-  body { min-height: 100vh; display: flex; flex-direction: column; }
-  body > main, body > .page { width: 100%; flex: 1 0 auto; }
-  .site-footer { flex-shrink: 0; margin-top: 40px; background: var(--wash); border-top: 3px double var(--ink); }
-  .foot-inner { max-width: 1288px; margin: 0 auto; padding: 26px 24px 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-  .foot-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-  .foot-brand svg { width: 26px; height: 26px; flex-shrink: 0; }
-  .foot-brand span { font-size: 20px; font-weight: 500; line-height: 1; letter-spacing: -0.015em; }
-  .foot-brand .dot { display: inline-block; width: 0.18em; height: 0.18em; margin: 0 0.05em 0 0.065em; border-radius: 50%; background: var(--mint); overflow: hidden; color: transparent; }
-  .foot-note { font-size: 14px; color: var(--muted); }
-  .foot-nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-  .foot-nav a { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
-  .foot-nav a:hover { color: var(--accent); }
-  .foot-bottom { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .foot-bottom .foot-note { font-size: 13px; color: var(--ghost); }
-  @media (max-width: 720px) { .foot-nav { margin-left: 0; } }
-  /* One typeface across the site: Jost, as on the home page. Replaces the serif headlines and monospace labels.
-     Sizes, weights and caps styling are unchanged. Skipped in Arabic mode, where i18n.js sets its own font. */
-  html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif !important; }
+  /* ---- The home page look (site.css), last so it wins: the page title under the 2px ink rule at the home heading
+     size, 4px corners, thin borders and no shadows. ---- */
+  .intro { padding-top: 14px; border-top: 2px solid var(--ink); }
+  .intro h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); line-height: 1.15; }
 </style>
 </head>
 <body>

@@ -19,14 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-header.css?v=3">
+<link rel="stylesheet" href="site.css?v=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  /* Editorial theme tokens. Keep in sync with the theme block at the end of this.html's script. */
-  :root {
-    --ink: #0E3A43; --ink-2: #3D5A5F; --muted: #587176; --ghost: #62797D; --line: #D3DFDF; --line-2: #E4ECEB;
-    --mint: #4FB3B8; --accent: #1F6A6E; --gold: #C9A961; --surface: #FFFFFF; --wash: #FAFBFA;
-  }
-  body { font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; background: var(--wash); color: var(--ink); line-height: 1.6; }
+  body { font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; color: var(--ink); line-height: 1.6; }
   a { color: inherit; }
   a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -38,6 +34,7 @@
   .gf-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(6, 24, 30, 0.92) 0%, rgba(6, 24, 30, 0.7) 45%, rgba(6, 24, 30, 0.15) 80%); }
   .gf-hero-in { position: relative; z-index: 2; width: 100%; max-width: 1288px; margin: 0 auto; padding: 60px 24px; }
   .gf-hero-eb { font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #C9A961; }
+  .gf-hero-eb .hm-type { margin-left: 10px; letter-spacing: 0.1em; }
   .gf-hero h1 { margin-top: 14px; max-width: 680px; font-size: clamp(2.3rem, 4.6vw, 3.4rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.025em; color: #FFFFFF; }
   .gf-hero-rule { display: block; width: 64px; height: 3px; margin-top: 26px; background: #C9A961; }
 
@@ -45,9 +42,9 @@
   .gf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .gf-types { margin-top: 0; }
   .gf-type-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .gf-type { display: flex; align-items: flex-start; gap: 14px; padding: 20px 20px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .gf-type { display: flex; align-items: flex-start; gap: 14px; padding: 20px 20px 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
   .gf-type:hover { border-color: var(--mint); }
-  .gf-type[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; background: #F2F8F7; }
+  .gf-type[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; background: var(--paper); }
   .gf-type svg { flex: 0 0 26px; width: 26px; height: 26px; margin-top: 2px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .gf-type-text strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; }
   .gf-type-text span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
@@ -56,46 +53,44 @@
   .gf-active[hidden] { display: none; }
   .gf-active strong { font-weight: 600; color: var(--ink); }
   .gf-active button { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; cursor: pointer; }
-  .gf-active button:hover { border-color: var(--ink); color: var(--ink); }
+  .gf-active button:hover { border-color: var(--accent); color: var(--accent); }
   .gf-cats { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
-  .gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
-  /* A short gold rule on the line above the results, shared with the home, Partner with us and Industry Events pages. */
-  .gf-results::before { content: ""; position: absolute; top: -1px; left: 0; width: 26px; height: 2px; background: #C9A961; }
+  .gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--ink); }
   .gf-results .gf-active { margin-top: 0; margin-bottom: 8px; }
   .gf-count { margin-top: 0; font-size: 13px; color: var(--ghost); }
 
   .gf-list { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   /* Cards (like the reference): a "TYPE · EMIRATE" line, the company name, one sentence about the funding, a link. */
-  .gf-card { display: flex; flex-direction: column; padding: 24px 24px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .gf-card { display: flex; flex-direction: column; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
   .gf-card[hidden] { display: none; }
-  .gf-kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ghost); }
-  .gf-card h3 { margin-top: 6px; font-size: 22px; font-weight: 600; line-height: 1.25; color: var(--ink); }
-  .gf-brief { margin-top: 10px; font-size: 16px; line-height: 1.65; color: var(--ink-2); }
-  .gf-link { margin-top: auto; padding-top: 22px; align-self: flex-start; font-size: 16px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .gf-link:hover { color: var(--accent); }
+  .gf-kicker { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .gf-card h3 { margin-top: 6px; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--ink); }
+  .gf-brief { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .gf-link { margin-top: auto; padding-top: 16px; align-self: flex-start; font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .gf-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .gf-featured { grid-column: span 2; border-color: var(--gold); background: #FCF8EF; }
-  .gf-featured h3 { font-size: 26px; }
+  .gf-featured h3 { font-size: 22px; }
   .gf-pick { color: #8A6A1F; }
   .gf-empty { margin-top: 18px; padding: 24px; border: 1px dashed var(--line); border-radius: 4px; text-align: center; color: var(--muted); }
   .gf-empty[hidden] { display: none; }
 
   .gf-cta h2 { font-size: 22px; font-weight: 600; line-height: 1.2; }
-  .gf-cta { margin-top: 48px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-radius: 6px; background: var(--ink); color: #FFFFFF; }
+  .gf-cta { margin-top: 48px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-radius: 4px; background: var(--ink); color: #FFFFFF; }
   .gf-cta p { margin-top: 4px; color: #CFE3E1; }
-  .gf-cta a { padding: 11px 18px; border-radius: 4px; background: var(--gold); color: #0B2228; font-size: 14px; font-weight: 600; text-decoration: none; }
-  .gf-cta a:hover { background: #D9BE7A; }
+  .gf-cta a { padding: 9px 18px; border-radius: 3px; background: var(--opp); color: #FFFFFF; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+  .gf-cta a:hover { background: #7E4F14; }
   .gf-disclaimer { margin-top: 22px; font-size: 12px; color: var(--ghost); max-width: 860px; }
 
   /* Business funding news: two parallel columns (same format as Real Estate News), each lead story on a brand colour. */
   /* Jump link at the top of the page, to the funding finder (the sticky header is allowed for when it scrolls). */
-  .gf-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 28px; padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: var(--surface); font-size: 15px; color: var(--muted); }
+  .gf-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 28px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 15px; color: var(--muted); }
   .gf-jump a { font-weight: 600; color: var(--accent); text-decoration: none; }
   .gf-jump a:hover { text-decoration: underline; text-underline-offset: 3px; }
   #funding-programmes { scroll-margin-top: 84px; }
   .gf-news { margin-bottom: 48px; padding-bottom: 36px; border-bottom: 1px solid var(--line); scroll-margin-top: 84px; }
-  .gf-news > h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
-  .gf-news > h2::after { content: ""; display: block; width: 34px; height: 2px; margin-top: 12px; background: var(--gold); }
-  .gf-news-lead { margin-top: 12px; max-width: 700px; font-size: 16px; color: var(--muted); }
+  .gf-news > h2 { padding-top: 12px; border-top: 2px solid var(--ink); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+  .gf-news > h2 .hm-type { margin-left: 10px; vertical-align: 5px; }
+  .gf-news-lead { margin-top: 8px; max-width: 700px; font-size: 16px; color: var(--muted); }
   .gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 26px; align-items: start; }
   .gf-news .ren-col > h2 { padding-top: 10px; border-top: 2px solid var(--ink); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
   .gf-news .ren-stories { display: flex; flex-direction: column; margin-top: 14px; }
@@ -103,7 +98,7 @@
   .gf-news #grants-funding .ren-visual { background: #0E3A43 url('img/pillars/grants-programmes.jpg') center / cover no-repeat; }
   .gf-news #business-finance .ren-visual { background: #8A6330 url('img/pillars/business-finance.jpg') center / cover no-repeat; }
   .gf-news .ren-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .gf-news .ren-tag { position: relative; padding: 2px 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.92); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .gf-news .ren-tag { position: relative; padding: 3px 8px; border-radius: 2px; background: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #0B2228; }
   .gf-news .ren-lead { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
   .gf-news .ren-lead h3 { margin-top: 12px; font-size: 21px; font-weight: 600; line-height: 1.28; }
   .gf-news .ren-sum { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: #33494E; }
@@ -114,8 +109,8 @@
   .gf-news .ren-meta { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
   .gf-news .ren-empty { padding: 16px 0; font-size: 14px; color: var(--ghost); }
   .gf-news .ren-more { display: flex; justify-content: center; margin-top: 32px; }
-  .gf-news .ren-more button { padding: 12px 26px; border: 0; border-radius: 3px; background: var(--ink); font: inherit; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; }
-  .gf-news .ren-more button:hover { background: var(--accent); }
+  .gf-news .ren-more button { padding: 9px 22px; border: 1px solid var(--ink); border-radius: 3px; background: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .gf-news .ren-more button:hover { background: var(--ink); color: #FFFFFF; }
   .gf-news .ren-more button[hidden] { display: none; }
   .gf-news .ren-stories > [data-ren-demo]:nth-child(n+9) { display: none; }
   @media (max-width: 980px) { .gf-news .ren-cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
@@ -130,24 +125,6 @@
     .gf-list, .gf-type-grid { grid-template-columns: minmax(0, 1fr); }
   }
 
-  /* Site footer, shared with this.html: double rule, brand, tagline, links. Pinned to the bottom on short pages. */
-  body { min-height: 100vh; display: flex; flex-direction: column; }
-  body > main, body > .page { width: 100%; flex: 1 0 auto; }
-  .site-footer { flex-shrink: 0; margin-top: 40px; background: var(--wash); border-top: 3px double var(--ink); }
-  .foot-inner { max-width: 1288px; margin: 0 auto; padding: 26px 24px 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-  .foot-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-  .foot-brand svg { width: 26px; height: 26px; flex-shrink: 0; }
-  .foot-brand span { font-size: 20px; font-weight: 500; line-height: 1; letter-spacing: -0.015em; }
-  .foot-brand .dot { display: inline-block; width: 0.18em; height: 0.18em; margin: 0 0.05em 0 0.065em; border-radius: 50%; background: var(--mint); overflow: hidden; color: transparent; }
-  .foot-note { font-size: 14px; color: var(--muted); }
-  .foot-nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-  .foot-nav a { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
-  .foot-nav a:hover { color: var(--accent); }
-  .foot-bottom { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .foot-bottom .foot-note { font-size: 13px; color: var(--ghost); }
-  @media (max-width: 720px) { .foot-nav { margin-left: 0; } }
-  /* One typeface across the site: Jost, as on the home page. Skipped in Arabic mode, where i18n.js sets its own font. */
-  html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif !important; }
 </style>
 </head>
 <body>
@@ -189,7 +166,7 @@
 <section class="gf-hero" aria-labelledby="gf-hero-title">
   <img class="gf-hero-img" src="img/grants-hero.jpg" alt="Downtown Dubai and the Burj Khalifa above a highway interchange at sunrise" width="1920" height="1280" fetchpriority="high" decoding="async">
   <div class="gf-hero-in">
-    <p class="gf-hero-eb">Grants &amp; Funding</p>
+    <p class="gf-hero-eb">Grants &amp; Funding <span class="hm-type hm-type--opp">Opportunities</span></p>
     <h1 id="gf-hero-title">Capital for every stage of your business.</h1>
     <span class="gf-hero-rule" aria-hidden="true"></span>
   </div>
@@ -203,7 +180,7 @@
        mode only. Eight stories per column show; "Load more news" adds eight more. The News menu's Business Funding
        link opens here (#funding-news). -->
   <section class="gf-news" id="funding-news" aria-labelledby="gf-news-title">
-    <h2 id="gf-news-title">Business funding news</h2>
+    <h2 id="gf-news-title">Business funding news <span class="hm-type hm-type--news">News</span></h2>
     <p class="gf-news-lead">Grants, SME loans, trade and project finance and alternative lending for UAE businesses. Every story is checked by an editor and links to the original publisher.</p>
     <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="business-funding"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Business Funding and Finance news partner &rarr;</a></p>
     <div class="ren-cols">

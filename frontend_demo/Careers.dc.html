@@ -19,31 +19,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-header.css?v=3">
+<link rel="stylesheet" href="site.css?v=1">
 <link rel="stylesheet" href="careers-banner.css?v=2">
 <link rel="stylesheet" href="grants-promo.css?v=1">
 <link rel="stylesheet" href="partners-wall.css?v=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  /* Editorial theme tokens. Keep in sync with the theme block at the end of this.html's script. */
-  :root {
-    --ink: #0E3A43;
-    --ink-2: #3D5A5F;
-    --muted: #587176;
-    --ghost: #62797D;
-    --line: #D3DFDF;
-    --line-2: #E4ECEB;
-    --mint: #4FB3B8;
-    --accent: #1F6A6E;
-    --accent-2: #1F6A6E;
-    --surface: #FFFFFF;
-    --panel: #E8F0EF;
-    --wash: #FAFBFA;
-    --serif: 'Newsreader', Georgia, serif;
-    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
   body {
     font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif;
-    background: var(--wash);
     color: var(--ink);
     line-height: 1.5;
   }
@@ -193,25 +176,6 @@
   .role-info .company { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; }
   .role-info .location { font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; }
   @media (max-width: 860px) { aside { border-left: 0; padding-left: 0; margin-top: 32px; } }
-  /* Site footer, shared with this.html: double rule, brand, tagline, links. Pinned to the bottom on short pages. */
-  body { min-height: 100vh; display: flex; flex-direction: column; }
-  body > main, body > .page { width: 100%; flex: 1 0 auto; }
-  .site-footer { flex-shrink: 0; margin-top: 40px; background: var(--wash); border-top: 3px double var(--ink); }
-  .foot-inner { max-width: 1288px; margin: 0 auto; padding: 26px 24px 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-  .foot-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-  .foot-brand svg { width: 26px; height: 26px; flex-shrink: 0; }
-  .foot-brand span { font-size: 20px; font-weight: 500; line-height: 1; letter-spacing: -0.015em; }
-  .foot-brand .dot { display: inline-block; width: 0.18em; height: 0.18em; margin: 0 0.05em 0 0.065em; border-radius: 50%; background: var(--mint); overflow: hidden; color: transparent; }
-  .foot-note { font-size: 14px; color: var(--muted); }
-  .foot-nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-  .foot-nav a { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
-  .foot-nav a:hover { color: var(--accent); }
-  .foot-bottom { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .foot-bottom .foot-note { font-size: 13px; color: var(--ghost); }
-  @media (max-width: 720px) { .foot-nav { margin-left: 0; } }
-  /* One typeface across the site: Jost, as on the home page. Replaces the serif headlines and monospace labels.
-     Sizes, weights and caps styling are unchanged. Skipped in Arabic mode, where i18n.js sets its own font. */
-  html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif !important; }
   /* Current Opportunities: compact two-column job cards, 20 per page */
   .opportunities .roles {
     margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
@@ -329,11 +293,9 @@
   /* ---- Colour accents: each block gets a soft tint from the site palette, a thin coloured top edge, a coloured mark
      beside its heading and tinted rank badges (the top three filled). Sand for Top Jobs,
      slate for Career Resources; mint washes on the filters, job tags and page background. ---- */
-  body { background: linear-gradient(180deg, #EEF6F5 0, var(--wash) 420px) no-repeat, var(--wash); }
   /* ---- Job cards in the style of a classic job board: white card, uppercase title on one line, a short accent line
      and dot, the company, three fact rows with outline icons (location, salary, job type), and an outlined button at
      the bottom right. The employer's logo sits small in the top-right corner. ---- */
-  body { background: linear-gradient(180deg, #EEF5F4 0, #F2F0EB 360px) no-repeat, #F2F0EB; }
   .opportunities .roles { gap: 18px; }
   .opportunities .role {
     position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 250px; padding: 24px 24px 20px;
@@ -446,19 +408,11 @@
     letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink);
   }
   .opportunities > h2 { font-size: 18px; }
-  .jobs-by-location h2::before, .top-jobs h2::before, .resources-box h2::before, .browse-functions h2::before, .opportunities > h2::before {
-    content: ""; position: absolute; left: 0; bottom: 0; display: block; width: 30px; height: 3px; border-radius: 2px; background: #C9A961; transform: none;
-  }
-  .jobs-by-location h2::after, .top-jobs h2::after, .resources-box h2::after, .browse-functions h2::after, .opportunities > h2::after {
-    content: ""; position: absolute; left: 36px; bottom: -0.5px; width: 4px; height: 4px; border-radius: 50%; background: #C9A961;
-  }
   .jbl-grid, .bf-list, .resources-box .links { margin-top: 16px; }
   /* Top hiring companies: the same card and heading; two columns of names (with a chevron) over their job counts. */
   .top-hiring { --tone: #2F8A8C; padding: 22px 22px 18px; border: 1px solid var(--card-border); border-radius: 12px; background: #FFFFFF; box-shadow: var(--card-shadow); }
   .th-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
   .top-hiring h2 { position: relative; display: block; padding-bottom: 17px; font-size: 15.5px; font-weight: 600; line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); }
-  .top-hiring h2::before { content: ""; position: absolute; left: 0; bottom: 0; width: 30px; height: 3px; border-radius: 2px; background: #C9A961; }
-  .top-hiring h2::after { content: ""; position: absolute; left: 36px; bottom: -0.5px; width: 4px; height: 4px; border-radius: 50%; background: #C9A961; }
   .th-all { flex-shrink: 0; margin-top: 1px; font-size: 13.5px; font-weight: 600; color: #1F6A6E; text-decoration: none; white-space: nowrap; }
   .th-all::after, .th-name::after { content: " \203A"; font-weight: 600; }
   .th-all:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -485,6 +439,20 @@
   .jf-clear { padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: #1F6A6E; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .jf-clear[hidden] { display: none; }
   .pager button[aria-current="page"] { background: #1F6A6E; border-color: #1F6A6E; }
+  /* ---- The home page look (site.css), last so it wins: white boxes with a thin border, the 2px ink rule on top and
+     4px corners, no shadows or lift; box headings in small capitals with no gold line; Current Opportunities as a
+     home section heading; flat job cards. ---- */
+  .jobs-by-location, .top-jobs, .resources-box, .browse-functions, .top-hiring { border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: 4px; background: #FFFFFF; box-shadow: none; }
+  .jobs-by-location h2, .top-jobs h2, .resources-box h2, .browse-functions h2, .top-hiring h2 { padding-bottom: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
+  .jobs-by-location h2::before, .top-jobs h2::before, .resources-box h2::before, .browse-functions h2::before, .top-hiring h2::before, .opportunities > h2::before,
+  .jobs-by-location h2::after, .top-jobs h2::after, .resources-box h2::after, .browse-functions h2::after, .top-hiring h2::after, .opportunities > h2::after { content: none; }
+  .opportunities > h2 { padding: 12px 0 0; border-top: 2px solid var(--ink); font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; text-transform: none; }
+  .opportunities .role { border: 1px solid var(--line); border-radius: 4px; box-shadow: none; }
+  .opportunities .role:hover { border-color: var(--accent); box-shadow: none; transform: none; }
+  .opportunities .role-logo, .resources-box .logo, .top-jobs-list a, .resources-box .links a, .jbl-card { border-radius: 4px; }
+  .jbl-card:hover { box-shadow: none; transform: none; }
+  .fx-careers-top, .gf-promo { border-radius: 4px; box-shadow: none; }
+  .pager button { box-shadow: none; }
 </style>
 </head>
 <body>
@@ -805,7 +773,7 @@
      adds the aria-hidden copy the loop needs. These cards are the built-in content shown until the API answers. -->
 <!-- "Partners" heading; screen readers also hear that these are sponsored placements (links carry rel="sponsored"). -->
 <section class="partners" aria-labelledby="partners-title">
-  <h2 id="partners-title" class="partners-title">Partners<span class="fxh-sr"> (sponsored)</span></h2>
+  <h2 id="partners-title" class="partners-title">Partners<span class="fxh-sr"> (sponsored)</span> <span class="hm-paid hm-paid--dark" aria-hidden="true">Sponsored</span></h2>
   <div class="partners-viewport">
     <div class="partners-track">
       <div class="partners-list" data-fundsae-slot="sponsor-companies">

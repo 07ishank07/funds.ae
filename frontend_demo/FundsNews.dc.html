@@ -19,38 +19,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-header.css?v=3">
+<link rel="stylesheet" href="site.css?v=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  /* Editorial theme tokens. Keep in sync with the theme block at the end of this.html's script. */
-  :root {
-    --ink: #0E3A43;
-    --ink-2: #3D5A5F;
-    --muted: #587176;
-    --ghost: #62797D;
-    --line: #D3DFDF;
-    --line-2: #E4ECEB;
-    --mint: #4FB3B8;
-    --accent: #1F6A6E;
-    --accent-2: #1F6A6E;
-    --surface: #FFFFFF;
-    --panel: #E8F0EF;
-    --wash: #FAFBFA;
-    --serif: 'Newsreader', Georgia, serif;
-    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
   body {
     font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif;
-    background: var(--wash);
     color: var(--ink);
     line-height: 1.6;
   }
   a { color: inherit; }
   a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  main.ren-page { max-width: 1240px; margin: 0 auto; padding: 40px 24px 72px; }
+  main.ren-page { max-width: 1288px; margin: 0 auto; padding: 36px 24px 72px; }
   /* Intro: title and lead. */
-  .ren-intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-  .ren-intro h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
-  .ren-intro .lead { margin-top: 10px; max-width: 700px; font-size: 16px; color: var(--muted); }
+  .ren-intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
+  .ren-intro .lead { margin-top: 8px; max-width: 700px; font-size: 15px; color: var(--muted); }
   /* Three parallel columns (MENAFN "News by Industry" structure): heading, lead story with picture and summary, headlines. */
   .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 30px; align-items: start; }
   .ren-col { scroll-margin-top: 84px; }
@@ -64,7 +46,7 @@
   /* Two columns: a wider, shorter lead block. */
   .ren-visual { aspect-ratio: 21 / 9; }
   .ren-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .ren-tag { position: relative; padding: 2px 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.92); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .ren-tag { position: relative; padding: 3px 8px; border-radius: 2px; background: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #0B2228; }
   .ren-lead { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
   .ren-lead h3 { margin-top: 12px; font-size: 21px; font-weight: 600; line-height: 1.28; }
   .ren-sum { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: #33494E; }
@@ -75,8 +57,8 @@
   .ren-meta { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
   .ren-empty { padding: 16px 0; font-size: 14px; color: var(--ghost); }
   .ren-more { display: flex; justify-content: center; margin-top: 40px; }
-  .ren-more button { padding: 12px 26px; border: 0; border-radius: 3px; background: var(--ink); font: inherit; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; }
-  .ren-more button:hover { background: var(--accent); }
+  .ren-more button { padding: 9px 22px; border: 1px solid var(--ink); border-radius: 3px; background: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .ren-more button:hover { background: var(--ink); color: #FFFFFF; }
   /* Before the stories load, eight per column show; Load more (js/fundsae-connector.js) shows the rest. */
   .ren-stories > [data-ren-demo]:nth-child(n+9) { display: none; }
   .ren-note { margin-top: 32px; font-size: 13px; color: var(--ghost); text-align: center; }
@@ -88,25 +70,6 @@
   @media (max-width: 560px) {
     main.ren-page { padding: 28px 16px 56px; }
   }
-  /* Site footer, shared with this.html: double rule, brand, tagline, links. Pinned to the bottom on short pages. */
-  body { min-height: 100vh; display: flex; flex-direction: column; }
-  body > main, body > .page { width: 100%; flex: 1 0 auto; }
-  .site-footer { flex-shrink: 0; margin-top: 40px; background: var(--wash); border-top: 3px double var(--ink); }
-  .foot-inner { max-width: 1288px; margin: 0 auto; padding: 26px 24px 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-  .foot-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-  .foot-brand svg { width: 26px; height: 26px; flex-shrink: 0; }
-  .foot-brand span { font-size: 20px; font-weight: 500; line-height: 1; letter-spacing: -0.015em; }
-  .foot-brand .dot { display: inline-block; width: 0.18em; height: 0.18em; margin: 0 0.05em 0 0.065em; border-radius: 50%; background: var(--mint); overflow: hidden; color: transparent; }
-  .foot-note { font-size: 14px; color: var(--muted); }
-  .foot-nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-  .foot-nav a { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
-  .foot-nav a:hover { color: var(--accent); }
-  .foot-bottom { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .foot-bottom .foot-note { font-size: 13px; color: var(--ghost); }
-  @media (max-width: 720px) { .foot-nav { margin-left: 0; } }
-  /* One typeface across the site: Jost, as on the home page. Replaces the serif headlines and monospace labels.
-     Sizes, weights and caps styling are unchanged. Skipped in Arabic mode, where i18n.js sets its own font. */
-  html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif !important; }
 </style>
 </head>
 <body>
@@ -149,9 +112,9 @@
      (backend/config/taxonomy.json "pillars"); the built-in headlines (data-ren-demo) are demo content, shown in demo mode
      only. Eight stories per column show; "Load more news" adds eight more to each column on this page. -->
 <main class="ren-page">
-  <div class="ren-intro">
+  <div class="ren-intro hm-title">
     <div>
-      <h1>Funds and Asset Management News</h1>
+      <div class="hm-title-row"><h1>Funds and Asset Management News</h1><span class="hm-type hm-type--news">News</span></div>
       <p class="lead">Fund launches and closes, hedge funds, secondaries and the sovereign, pension and institutional investors that back them. Every story is checked by an editor and links to the original publisher.</p>
       <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="funds"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Funds and Asset Management news partner &rarr;</a></p>
     </div>

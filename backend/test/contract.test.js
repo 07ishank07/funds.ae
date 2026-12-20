@@ -311,7 +311,7 @@ test('Business Funding news sits on the Grants & Funding page; the old page forw
   const cols = [...news.matchAll(/data-fundsae-slot="news-column" data-fundsae-sections="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(cols, taxonomy.pillars.find((p) => p.id === 'business-funding').sections, 'one column per Business Funding section');
   assert.ok(grants.indexOf('<main class="gf">') < grants.indexOf('id="funding-news"') && grants.indexOf('id="funding-news"') < grants.indexOf('<section class="gf-types"'), 'news at the top of the page, above the funding finder');
-  assert.ok(news.includes('<h2 id="gf-news-title">Business funding news</h2>') && news.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') &&
+  assert.ok(news.includes('<h2 id="gf-news-title">Business funding news <span class="hm-type hm-type--news">News</span></h2>') && news.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') &&
     news.includes('data-fundsae-news-more-status') && news.includes('Dummy summary for the demo.'), 'heading, Load more and demo rows');
   assert.ok(grants.includes('.gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'), 'two columns');
   assert.ok(grants.indexOf('<p class="gf-jump">') < grants.indexOf('id="funding-news"') && grants.includes('<a href="#funding-programmes">Jump to funding programmes') && grants.includes('<section class="gf-types" id="funding-programmes"'), 'jump link at the top to the funding finder');
@@ -460,14 +460,16 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   }
   const headerJs = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
   assert.ok(!/runSearch|Search news, funds and firms|fxh-search-panel/.test(headerJs) && headerJs.includes("header.fxb button[aria-label=\"Open menu\"]"), 'header script: menu only, no search');
-  // The same subtle gold touch on Watch & Learn (section headings), Funding Opportunities (results line) and Careers (box headings).
+  // The home page look on Watch & Learn (section headings), Funding Opportunities (results line) and Careers (boxes):
+  // the 2px ink rule of the home section heading, no gold touch (siteStyle.test.js checks the rest).
   {
     const pageOf = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
-    assert.ok(pageOf('Videos.dc.html').includes('.vp-head h2::after { content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: #C9A961; }'), 'Watch & Learn gold rule');
-    assert.ok(pageOf('GrantsFunding.dc.html').includes('.gf-results::before { content: ""; position: absolute; top: -1px; left: 0; width: 26px; height: 2px; background: #C9A961; }'), 'Funding Opportunities gold rule');
-    const careersCss = pageOf('Careers.dc.html');
-    assert.ok(careersCss.includes('width: 30px; height: 3px; border-radius: 2px; background: #C9A961; transform: none;') && careersCss.includes('.top-hiring h2::before { content: ""; position: absolute; left: 0; bottom: 0; width: 30px; height: 3px; border-radius: 2px; background: #C9A961; }') &&
-      careersCss.includes('.role-accent { position: relative; display: block; width: 30px; height: 3px; margin: 13px 0 14px; border-radius: 2px; background: #2F8A8C; }'), 'Careers box headings gold, job cards teal');
+    assert.ok(!pageOf('Videos.dc.html').includes('.vp-head h2::after') && pageOf('Videos.dc.html').includes('border-top: 2px solid var(--ink); }'), 'Watch & Learn headings: the ink rule only');
+    assert.ok(pageOf('GrantsFunding.dc.html').includes('.gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--ink); }') && !pageOf('GrantsFunding.dc.html').includes('.gf-results::before'), 'Funding Opportunities results under the ink rule');
+    const careersCss = pageOf('Careers.dc.html').replace(/\r\n/g, '\n');
+    assert.ok(careersCss.includes('.jobs-by-location, .top-jobs, .resources-box, .browse-functions, .top-hiring { border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: 4px; background: #FFFFFF; box-shadow: none; }') &&
+      careersCss.includes('.opportunities > h2::after { content: none; }') &&
+      careersCss.includes('.role-accent { position: relative; display: block; width: 30px; height: 3px; margin: 13px 0 14px; border-radius: 2px; background: #2F8A8C; }'), 'Careers boxes in the home look, job cards keep their teal line');
   }
   // One bar in the header: the News menu (six pillars) | Watch & Learn, Funding Opportunities, Finance Careers, Industry Events.
   {
@@ -515,7 +517,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
     careers.includes('<img class="gf-promo-img" src="img/grants-hero.jpg" alt="" loading="lazy">') &&
     careers.includes('id="gf-promo-title">Capital for every stage of your business.</span>'), 'Grants & Funding banner on Careers');
   assert.match(careers, /<a class="gf-promo"[\s\S]*?<\/a>\s*<section class="resources-box">/, 'directly above Career Resources in column 2');
-  assert.ok(read('GrantsFunding.dc.html').includes('<p class="gf-hero-eb">Grants &amp; Funding</p>'), 'Grants hero label without UAE');
+  assert.ok(read('GrantsFunding.dc.html').includes('<p class="gf-hero-eb">Grants &amp; Funding <span class="hm-type hm-type--opp">Opportunities</span></p>'), 'Grants hero label without UAE');
   // Filters: no search box and no Job type; Location lists every main Gulf country and its main cities, plus Remote.
   assert.ok(!careers.includes('id="job-search-input"') && !careers.includes('id="jf-type"'), 'no search box or Job type filter');
   // No filter menus: the Jobs by location cards and Browse jobs by function links filter the list; a count line stays.
@@ -586,8 +588,8 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   // The Exclusive Elite Sponsor box is gone from Careers (and Events), the connector no longer fills it and the
   // Elite package no longer promises it.
   const events = read('Events.dc.html');
-  // Industry Events shares the light brand look: the list and form as white cards with a gold top edge, a teal eyebrow.
-  assert.ok(!events.includes('body { background: #091C21; }') && events.includes('.events { padding: 22px 24px 8px; border: 1px solid var(--card-line); border-top: 2px solid var(--gold);') &&
+  // Industry Events has the home page look: the list under the 2px ink rule, the form in a thin box, a teal eyebrow.
+  assert.ok(!events.includes('body { background: #091C21; }') && events.includes('.events { padding: 12px 0 0; border-top: 2px solid var(--ink); }') && !events.includes('border-top: 2px solid var(--gold);') &&
     events.includes('<p class="eyebrow">Industry Events</p>') && events.includes('.ad-travel {'), 'Events uses the light brand look and keeps the travel advert');
   assert.ok(!/elite-sponsor|sponsor-elite-exclusive/.test(careers), 'Careers has no Exclusive Elite Sponsor box');
   assert.ok(!/elite-sponsor|sponsor-elite-exclusive/.test(events), 'Events has no Exclusive Elite Sponsor box');
@@ -602,7 +604,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(!sponsorConnector.includes("slots('sponsor-elite-exclusive')") && !sponsorConnector.includes("pick('eliteExclusive')"), 'connector no longer fills the box');
   assert.equal(careers.split('class="partners"').length, 2, 'one Featured Companies strip');
   assert.match(careers, /class="partners-track">\s*<div class="partners-list" data-fundsae-slot="sponsor-companies">/);
-  assert.ok(careers.includes('<h2 id="partners-title" class="partners-title">Partners<span class="fxh-sr"> (sponsored)</span></h2>'), 'a Partners heading, labelled as sponsored for screen readers');
+  assert.ok(careers.includes('<h2 id="partners-title" class="partners-title">Partners<span class="fxh-sr"> (sponsored)</span> <span class="hm-paid hm-paid--dark" aria-hidden="true">Sponsored</span></h2>'), 'a Partners heading, labelled as sponsored for screen readers');
   assert.ok(!careers.includes('partners-head') && !careers.includes('Feature your firm'), 'no visible tag or link above the strip');
   // Partners: a dark logo wall, two rows of white logos (mark and name) gliding right to left; still for reduced motion.
   // Partners: a dark logo wall (partners-wall.css, js/fundsae-partners.js), two rows of white logos gliding right to left,
@@ -631,9 +633,9 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(/<main>\s*<!-- Finance Careers banner[\s\S]*?<\/section>\s*<!-- Browse jobs by function[\s\S]*?<\/section>\s*<section class="opportunities"/.test(careers), 'the banner, then Browse jobs by function, then Current Opportunities');
   assert.ok(careers.includes('FUNCTIONS.forEach(function (fn) {') && careers.includes("a.setAttribute('data-bf-function', fn);") &&
     careers.includes('syncFunctionLinks(seen);') && careers.includes("selects.department.value = selects.department.value === fn ? '' : fn;"), 'links come from the Function list, show counts and filter');
-  // One card style across the page, matching the job cards: white cards, capital headings with the teal accent line, teal accents.
+  // One box style across the page (the home look): white boxes, small capital headings, teal accents.
   assert.ok(careers.includes('.jobs-by-location, .top-jobs, .resources-box, .browse-functions, .job-search {') && careers.includes("--tone: #2F8A8C; --tone-soft: #E3F1F0; --tint: #FFFFFF;"), 'every block shares the job card style');
-  assert.ok(/\.top-jobs h2::before, [^{]*\{\s*content: ""; position: absolute; left: 0; bottom: 0; display: block; width: 30px; height: 3px;/.test(careers), 'headings carry the accent line');
+  assert.ok(careers.includes('.top-hiring h2::after, .opportunities > h2::after { content: none; }'), 'headings in the home look: the accent lines are switched off');
   for (const page of ['Careers.dc.html', 'Events.dc.html', 'Videos.dc.html']) {
     const html = read(page);
     assert.ok(html.includes('<link rel="stylesheet" href="partners-wall.css?v=1">'), `${page} loads partners-wall.css`);

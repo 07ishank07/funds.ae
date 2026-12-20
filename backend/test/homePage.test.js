@@ -1,6 +1,6 @@
 // The home page (frontend_demo/this.html): plain HTML like every other page, the shared header and the slim hero
 // strip, then seven sections labelled News, Intelligence or Opportunities, filled by js/fundsae-connector.js with
-// textContent only. Styles in frontend_demo/home.css. WebP photos, loaded lazily below the fold.
+// textContent only. Styles in frontend_demo/site.css (shared) and home.css (home layout). WebP photos, loaded lazily below the fold.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (...f) => readFileSync(path.join(repo, ...f), 'utf8');
 const home = read('frontend_demo', 'this.html');
-const css = read('frontend_demo', 'home.css');
+// The shared look (site.css) and the home layout (home.css), in the order the page loads them.
+const css = read('frontend_demo', 'site.css') + read('frontend_demo', 'home.css');
 const connector = read('js', 'fundsae-connector.js');
 const homeJs = connector.slice(connector.indexOf('/* --------------------------- Home page: seven sections'), connector.indexOf('/* ------------------------------------ main'));
 
@@ -36,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=3"') && home.includes('href="hero-banner.css?v=4"') && home.includes('href="home.css?v=1"'), 'shared header, hero and home styles');
+  assert.ok(home.includes('href="site-header.css?v=3"') && home.includes('href="hero-banner.css?v=4"') && home.includes('<link rel="stylesheet" href="site.css?v=1">\n<link rel="stylesheet" href="home.css?v=2">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Jost:wght@400;500;600&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Jost from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
