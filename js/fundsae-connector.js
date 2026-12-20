@@ -1059,6 +1059,7 @@
         var img = document.createElement('img');
         img.src = image;
         img.alt = partner.title;
+        img.loading = 'lazy';
         a.appendChild(img);
       } else {
         a.textContent = partner.title;
@@ -1325,7 +1326,7 @@
    *  page keeps its built-in banner. The gold word is a span; everything goes in with textContent. */
   // The pages the hero's button may open (HERO_BUTTON_TARGETS in backend/src/contracts/models.js).
   var HERO_PAGES = ['RealEstateNews.dc.html', 'Videos.dc.html', 'Events.dc.html', 'Careers.dc.html', 'PartnerWithUs.dc.html'];
-  var HERO_ART = { photo: 'img/hero-dubai.jpg', minimal: 'img/hero-skyline-warm.svg', classic: 'img/hero-skyline.svg' };
+  var HERO_ART = { photo: 'img/hero-dubai.webp', minimal: 'img/hero-skyline-warm.svg', classic: 'img/hero-skyline.svg' };
   var HERO_ART_ALT = {
     photo: 'The Burj Khalifa and Downtown Dubai towers above Sheikh Zayed Road',
     minimal: 'A financial district skyline at sunrise, with glass and sandstone towers',

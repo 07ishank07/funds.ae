@@ -233,11 +233,11 @@ test('home page: the Gulf Economy box sits directly above Spotlight and is fille
   // Finance Careers banner: directly under the funding tiles (inside the zone that spans columns 1 and 2), licensed photo.
   assert.ok(home.includes("careersBanner.className = 'fx-careers-banner';") && home.includes('fundZone.appendChild(careersBanner);') &&
     home.indexOf('fundZone.appendChild(fundViewAll);') < home.indexOf('fundZone.appendChild(careersBanner);'), 'Finance Careers banner under the funding tiles');
-  assert.ok(home.includes('<a class="fx-cb-btn" href="Careers.dc.html">View finance jobs</a>') && home.includes('src="img/careers-banner.jpg" alt=""'), 'banner links to Careers and shows its photo');
-  assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'careers-banner.jpg')).size < 400 * 1024 &&
+  assert.ok(home.includes('<a class="fx-cb-btn" href="Careers.dc.html">View finance jobs</a>') && home.includes('src="img/careers-banner.webp" alt=""'), 'banner links to Careers and shows its photo');
+  assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'careers-banner.webp')).size < 100 * 1024 &&
     readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8').includes('| `careers-banner.jpg` |'), 'banner photo is light and credited');
   // A top story per news tab (UAE, GCC, International), above Residential Estate News; the open tab's shows.
-  for (const [region, id, heading, photo] of [['News', 'top-uae-title', 'UAE Top Story', 'img/partner-banner.jpg'], ['GCC', 'top-gcc-title', 'GCC Top Story', 'img/re-commercial.jpg'], ['Global', 'top-intl-title', 'International Top Story', 'img/careers-banner.jpg']]) {
+  for (const [region, id, heading, photo] of [['News', 'top-uae-title', 'UAE Top Story', 'img/partner-banner-card.webp'], ['GCC', 'top-gcc-title', 'GCC Top Story', 'img/re-commercial-card.webp'], ['Global', 'top-intl-title', 'International Top Story', 'img/careers-banner-card.webp']]) {
     assert.ok(home.includes(`['${region}', '${id}', '${heading}', `) && home.includes(`'${photo}'`), `${heading} section with a licensed sample photo`);
   }
   assert.ok(home.includes("topStory.setAttribute('data-fundsae-slot', 'top-story');") && home.includes('if (topAnchor.nextElementSibling !== topStory) topAnchor.after(topStory);') &&
@@ -489,8 +489,8 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(!home.includes('fx-founding') && !home.includes('Your firm here'), 'no Elite Founding Sponsor banner on the home page');
   // Built-in hero: the Photo style (full-bleed Dubai photo), with no buttons and no figures row.
   for (const s of ['>The future of capital</p>', '<h1 id="fx-hero-title" class="fx-hero-title">Capital. Markets. Opportunity.</h1>',
-    '<img src="img/hero-dubai.jpg" alt="', "hero.className = 'fx-hero fx-hero--photo';",
-    "(designHeader || document.querySelector('.fx-hero') || mainColumns).before(dateLine, siteHeader);", "heroStyle.href = 'hero-banner.css?v=3';"]) {
+    '<img src="img/hero-dubai.webp" alt="', "hero.className = 'fx-hero fx-hero--photo';",
+    "(designHeader || document.querySelector('.fx-hero') || mainColumns).before(dateLine, siteHeader);", "heroStyle.href = 'hero-banner.css?v=4';"]) {
     assert.ok(home.includes(s), `hero: ${s}`);
   }
   assert.ok(!home.includes('fx-hero-form') && !home.includes('fx-hero-links'), 'the hero has no form or link list');
@@ -648,7 +648,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(!careers.includes('data-fundsae-slot="events"') && !careers.includes('data-fundsae-form="event"'), 'Careers no longer has events');
   // The Finance Careers banner (as on the home page) tops the page; its heading is the page h1. No Demo data badge.
   assert.match(careers, /<h1 id="careers-banner-title" class="fx-cb-title">Your next move in finance<\/h1>/);
-  assert.ok(careers.includes('href="careers-banner.css?v=2"') && careers.includes('<img class="fx-cb-photo" src="img/careers-banner.jpg" alt="">'), 'Careers shows the banner');
+  assert.ok(careers.includes('href="careers-banner.css?v=2"') && careers.includes('<img class="fx-cb-photo" src="img/careers-banner.webp" alt="">'), 'Careers shows the banner');
   assert.ok(!careers.includes('View finance jobs') && !careers.includes('fx-cb-acts') && !careers.includes('post-job-btn'), 'the Careers banner has no buttons');
   assert.ok(!careers.includes('Financial Services Jobs') && careers.indexOf('fx-careers-top') < careers.indexOf('id="opportunities"'), 'banner replaces the old heading, above the listings');
   // Grants & Funding banner (the Grants page hero: photo, label, headline) in column 2, directly above Career Resources;
@@ -656,7 +656,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   const homePage = read('this.html');
   assert.ok(careers.includes('href="grants-promo.css?v=1"') && homePage.includes("promoCss.href = 'grants-promo.css?v=1';"), 'shared banner styles');
   assert.ok(homePage.includes('sponsoredPostsBox.before(grantsPromo);') && homePage.includes("grantsPromo.href = 'GrantsFunding.dc.html';") &&
-    homePage.includes('<img class="gf-promo-img" src="img/grants-hero.jpg" alt="" loading="lazy">'), 'home: Grants & Funding banner above Sponsored Posts');
+    homePage.includes('<img class="gf-promo-img" src="img/grants-hero-card.webp" alt="" loading="lazy">'), 'home: Grants & Funding banner above Sponsored Posts');
   assert.ok(careers.includes('<a class="gf-promo" href="GrantsFunding.dc.html" aria-labelledby="gf-promo-title" data-fundsae-slot="banner-grants">') &&
     careers.includes('<img class="gf-promo-img" src="img/grants-hero.jpg" alt="" loading="lazy">') &&
     careers.includes('id="gf-promo-title">Capital for every stage of your business.</span>'), 'Grants & Funding banner on Careers');

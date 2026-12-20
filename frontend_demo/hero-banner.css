@@ -79,3 +79,33 @@
   .fx-hero--minimal .fx-hero-art { margin-top: 22px; }
   .fx-hero--minimal .fx-hero-art img { aspect-ratio: 4 / 3; }
 }
+
+/* Slim strip (all three styles): a short band, so the top story and the latest headlines show without scrolling.
+   These rules come last and override the taller sizes above. */
+.fx-hero--photo, .fx-hero--photo .fx-hero-inner { min-height: 0; }
+.fx-hero--photo .fx-hero-inner { justify-content: center; padding: 30px 24px 28px; }
+.fx-hero--photo .fx-hero-copy { max-width: 880px; }
+.fx-hero .fx-hero-eyebrow { font-size: 11px; }
+.fx-hero .fx-hero-title, .fx-hero--photo .fx-hero-title, .fx-hero--minimal .fx-hero-title { margin-top: 8px; font-size: clamp(1.6rem, 2.4vw, 2.15rem); line-height: 1.1; }
+.fx-hero .fx-hero-sub, .fx-hero--minimal .fx-hero-sub { max-width: 860px; margin-top: 8px; font-size: 15px; line-height: 1.45; }
+.fx-hero--photo .fx-hero-acts, .fx-hero--minimal .fx-hero-acts { margin-top: 14px; }
+.fx-hero-btn, .fx-hero-btn2 { padding: 9px 16px; font-size: 13px; }
+.fx-hero-inner { padding: 26px 24px; }
+.fx-hero-art { max-width: 300px; }
+.fx-hero-art img { max-height: 150px; object-fit: contain; }
+.fx-hero--photo .fx-hero-art { max-width: none; }
+.fx-hero--photo .fx-hero-art img { max-height: none; }
+.fx-hero--minimal .fx-hero-inner { padding: 24px 24px 26px; }
+.fx-hero--minimal .fx-hero-art { max-width: none; margin-top: 16px; }
+.fx-hero--minimal .fx-hero-art img { max-height: none; aspect-ratio: 8 / 1; object-fit: cover; }
+@media (max-width: 860px) {
+  .fx-hero--photo, .fx-hero--photo .fx-hero-inner { min-height: 0; }
+  .fx-hero--photo .fx-hero-inner { padding: 22px 16px 20px; }
+  .fx-hero-inner, .fx-hero--minimal .fx-hero-inner { padding: 20px 16px; }
+  .fx-hero .fx-hero-title, .fx-hero--photo .fx-hero-title, .fx-hero--minimal .fx-hero-title { font-size: 1.45rem; }
+  .fx-hero .fx-hero-sub, .fx-hero--minimal .fx-hero-sub { font-size: 14px; }
+  .fx-hero:not(.fx-hero--photo) .fx-hero-art { display: none; }
+}
+@media (max-width: 640px) {
+  .fx-hero .fx-hero-sub, .fx-hero--minimal .fx-hero-sub { display: none; }
+}

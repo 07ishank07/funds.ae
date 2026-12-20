@@ -2,6 +2,13 @@
 
 Photos used on the site that Funds.ae did not create. Illustrations (SVG) in this folder are original work.
 
+**WebP copies.** The home page shows WebP copies of these photos, sized for where they appear (same source and
+licence as the original listed below): `re/*.webp` (480 px wide), `hero-dubai.webp` (the band the slim hero strip
+shows, 1600 × 584), `careers-banner.webp` (1280 px) and `*-card.webp`, `events/featured-event.webp`,
+`influencers/top-voice.webp` (640 px). The originals stay for the other pages and for share previews. To remake one
+with ffmpeg: `ffmpeg -i re/res-01-dubai-skyline.jpg -vf "scale='min(480,iw)':-2" -c:v libwebp -quality 72 -compression_level 6 -map_metadata -1 re/res-01-dubai-skyline.webp`
+(the hero: `-vf "crop=1920:700:0:213,scale=1600:-2" -quality 66`).
+
 | File | Source | Licence |
 | --- | --- | --- |
 | `hero-dubai.jpg` | "Burj Khalifa near city buildings", Unsplash, https://unsplash.com/photos/2jfZ2Vj06sk (resized to 1920 px) | [Unsplash License](https://unsplash.com/license): free for commercial use, no attribution required |
