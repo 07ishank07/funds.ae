@@ -91,8 +91,10 @@ test('Sponsored Posts: the sponsor name (label) is kept, up to 40 characters, an
   const fill = js.slice(js.indexOf("slots('sponsor-posts')"), js.indexOf("slots('pillar-partner')"));
   assert.ok(home.includes('<li class="fx-sp"><p class="fx-sp-sponsor">') && home.includes('<span class="fx-sp-logo" aria-hidden="true">') &&
     home.includes('<a class="fx-sp-title" href="#">') && home.includes('<span class="fx-sp-blurb"> \u2014 '), 'each post: sponsor name, logo, headline, " — message"');
-  assert.ok(home.includes('li.fx-sp:nth-child(n+9) { display: none !important; }') && js.includes('var SPONSORED_POSTS_SHOWN = 8;') &&
-    fill.includes("pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN)"), 'eight posts show');
+  const css = readFileSync(path.join(repo, 'frontend_demo', 'home.css'), 'utf8');
+  assert.ok(css.includes('.hm-sp-list:not([data-open]) > .fx-sp:nth-child(n+4) { display: none; }') && home.includes('data-hm-sp-more aria-controls="hm-sp-list"') &&
+    js.includes('var SPONSORED_POSTS_SHOWN = 8;') && fill.includes("pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN)"), 'three posts show, See all opens up to eight');
+  assert.ok(js.includes("button.textContent = 'See all ' + n + ' sponsored posts \\u2192';") && js.includes('button.hidden = n <= 3'), 'See all counts the posts and hides with three or fewer');
   assert.ok(fill.includes("sponsor.textContent = item.label ? item.label + ':' : '';") && fill.includes('sponsor.hidden = !item.label;') &&
     fill.includes("blurb.hidden = !item.blurb;") && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent, sponsored links, empty parts hidden');
 });
@@ -104,10 +106,11 @@ test('Spotlight: sponsored cards with the sponsor name (label), a large headline
   assert.ok(validateSponsors({ platinum: [{ id: 'p', label: 'x'.repeat(41), title: 'Spot' }] }).errors.length > 0, 'a name over 40 characters is refused');
   assert.ok(validateSponsors({ platinum: [{ id: 'p', title: 'x'.repeat(61) }] }).errors.length > 0, 'a headline over 60 characters is refused');
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
-  assert.ok(home.includes('<span class="fx-platinum-body"><span class="fx-platinum-sponsor">${name}</span><span class="fx-platinum-name">${headline}</span><span class="fx-platinum-tag">Sponsored</span></span>'),
-    'each card: picture, then sponsor name, headline and "Sponsored"');
-  assert.ok(home.includes('.fx-platinum-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; background: #0E3A43;') &&
-    home.includes('.fx-platinum-name { display: block; margin-top: 4px; font-size: 20px; font-weight: 600;'), 'dark panel, large headline');
+  const cards = [...home.matchAll(/<a href="#" class="fx-platinum-tile" aria-label="Sponsored: [^"]+"><span class="fx-platinum-img" aria-hidden="true" data-partner="[a-z-]+" style="[^"]+"><\/span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">[^<]+<\/span><span class="fx-platinum-name">[^<]+<\/span><span class="fx-platinum-tag">Sponsored<\/span><\/span><\/a>/g)];
+  assert.equal(cards.length, 5, 'five cards: picture, then sponsor name, headline and "Sponsored"');
+  const css = readFileSync(path.join(repo, 'frontend_demo', 'home.css'), 'utf8');
+  assert.ok(css.includes('.fx-platinum-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; background: #0E3A43;') &&
+    css.includes('.fx-platinum-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));'), 'dark panels, five across under the news');
   const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const fill = js.slice(js.indexOf("slots('sponsor-platinum')"), js.indexOf("slots('sponsor-posts')"));
   assert.ok(fill.includes("sponsor.textContent = item.label || '';") && fill.includes('sponsor.hidden = !item.label;') &&

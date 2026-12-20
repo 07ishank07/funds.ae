@@ -36,11 +36,12 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 |---|---|---|---|
 | **Sponsors**, grouped by area | Elite Founding Sponsor banner, Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (and the Partners logo strip), Career Resources, each news pillar's partner. Gold Sponsors and Exclusive Elite Sponsor are kept but not shown | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page hero banner** | The banner under the header bar on the home page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
-| **Events** | Home "Events and Expos", Events page | `event` | `config/events.json` → `api/v1/events.json` |
-| **Top Tweets (home)** | Home "Top Tweets" box (5 shown) | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
+| **Events** | Home "Industry Events" (the next three, with Location, Date and Industry filters), Events page | `event` | `config/events.json` → `api/v1/events.json` |
+| **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
-| **Thought Leaders** | Home "UAE Thought Leaders and Influencers" (up to 15; seven show; the first is the Top voice) | `thoughtLeader` | … `thoughtLeaders` |
+| **Thought Leaders** | Home "Industry Voices" in Discover & Connect (the first person in the order shows) | `thoughtLeader` | … `thoughtLeaders` |
+| **GCC Fund Tracker** | Home "GCC Fund Tracker" table (Funds & Private Capital) and the three investment figures in GCC Economy & Market Intelligence | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
 
@@ -114,7 +115,7 @@ backend/
 
 js/fundsae-api.js                    valid.socialHighlight / advertiseTier / page, setCopyLink
 js/fundsae-connector.js              renderHighlights, renderTiers, renderPage (createElement + textContent)
-frontend_demo/                       Slots: this.html (social-highlights), PartnerWithUs (advertise-tiers),
+frontend_demo/                       Slots: this.html (fund-tracker, grants-directory, home-voice), PartnerWithUs (advertise-tiers),
                                      About/Privacy/Terms (page-body on <main>)
 .github/workflows/publish-content.yml  repository_dispatch "cms-publish" → cms:pull → publish → commit
 .github/workflows/ci.yml             "studio" job: schema validate + build
@@ -426,8 +427,8 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
   - The package with id `exclusive` is the dark Elite Partner card that the Elite Founding Sponsor banner links to. The id `silver` is the Gold Partner card: ids stay fixed when titles change.
 - **Home page hero banner** (in the Studio menu; it shows on the home page only): choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB, landscape, at least 1920 px wide for Photo) with a description. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo, credited in frontend_demo/img/CREDITS.md).
-- **Spotlight** (Sponsors → Spotlight (home page); home page, third column): each of the 5 cards is a picture over a dark panel showing **Small label or sponsor name** (small, for example Malaysia Airlines), **Name or headline** (large, for example Book now, pay later; up to 60 characters) and the word "Sponsored". Leave the sponsor name empty and the card shows the headline alone. Add an **Image** (16:9); a dummy picture shows until you do.
-- **Sponsored Posts** (Sponsors → Sponsored Posts; home page, column 2): each post shows **Small label or sponsor name**
+- **Spotlight** (Sponsors → Spotlight (home page); home page, a row of five cards under the news in section 01): each of the 5 cards is a picture over a dark panel showing **Small label or sponsor name** (small, for example Malaysia Airlines), **Name or headline** (large, for example Book now, pay later; up to 60 characters) and the word "Sponsored". Leave the sponsor name empty and the card shows the headline alone. Add an **Image** (16:9); a dummy picture shows until you do.
+- **Sponsored Posts** (Sponsors → Sponsored Posts; home page, the right column of section 01; three show and "See all" opens up to eight): each post shows **Small label or sponsor name**
   as "Zoho:" above the headline (up to 40 characters; left empty, the line is hidden), the logo image (or the
   **Logo text** initials on the tile colour) on the right, and **Name or headline** followed by " — **One-line message**".
   The first 8 by **Order** show; the rest wait their turn.
@@ -538,31 +539,32 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 | Menu group | What you edit there |
 |---|---|
-| **Home page** | Hero banner, UAE Top Story (pin), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), Featured Partners, Top Tweets, Thought Leaders |
+| **Home page** | Hero banner, UAE Top Story (pin: the Editor's selection), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), Featured Partners, GCC Fund Tracker, Top Tweets (not shown), Thought Leaders |
 | **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each pillar page |
-| **Grants & Funding** | Programmes (the opportunity cards) and Types of funding (the twelve tiles, also on the home page) |
+| **Grants & Funding** | Programmes (the opportunity cards; the home page shows three, featured first) and Types of funding (the twelve tiles; on the home page, chips in two groups) |
 | **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
 | **Events** | Events and Expos |
 | **Finance Careers** | Jobs, employers, Top Employers and Top Jobs, Career Resources |
 | **Partner with us** | The packages and the Page copy (headline, readers, benefits, contact details, form subjects) |
-| **Banners** | The Finance Careers banner (home, Careers, Events) and the Grants & Funding card (home, Careers) |
+| **Banners** | The Finance Careers banner (Careers, Events) and the Grants & Funding card (Careers) |
 | **Site-wide** | Site settings (Top UAE Story pin, footer tagline); the Elite Founding Sponsor banner; About, Privacy and Terms; sponsor areas not shown on the site |
 
 ### 12.1 Grants & Funding
 
 - **Programmes:** provider name, what it offers (Grant, Loan, Equity or Trade finance), where it applies (UAE-wide or an emirate), one to three types of funding, a short description (20 to 200 characters) and an optional https link. With no link the card says "View details" as coming soon. Tick *Featured* to highlight it; untick *Show on the site* to hide it.
+- **Programme details (optional, shown on the home page cards):** **Amount** (as the provider states it, for example "AED 50,000 – 500,000", up to 60 characters), **Who can apply** (up to 120 characters), **Application deadline** or **Open all year** (not both), and **Last checked**: the date you last checked the programme against the provider's own page. A card shows only the details you fill in; "✓ Checked <date>" appears once Last checked is set.
 - **Types of funding:** the twelve tiles keep their icons, so you choose the tile and change its title, one-line description and order, or hide it. The number of programmes on each tile is counted automatically.
 - Publishing works as for other content (Publish, then the site updates). With nothing published the page keeps its built-in programmes.
 
 ### 12.2 Banners
 
-- Two banners, one document each: the **Finance Careers banner** (home page under the funding tiles, top of the Careers page, Events page) and the **Grants & Funding card** (home page column 2, Careers page column 2). Change it once; every page that shows it updates.
+- Two banners, one document each: the **Finance Careers banner** (top of the Careers page, Events page) and the **Grants & Funding card** (Careers page column 2). The home page no longer shows either. Change it once; every page that shows it updates.
 - Fields: small label, heading, one line of text (the Grants & Funding card does not show it), button text and the site page it opens, a photo with its description and its **credit and licence**, and optional *Show from* / *Show until* dates for campaigns.
 - Unpublished, hidden or outside its dates, the built-in banner shows. Photos: PNG, JPG or WebP up to 1.5 MB, only photos you are licensed to use.
 
 ### 12.3 Site settings
 
-- **UAE Top Story (pin):** choose a published UAE story to show as the home page's UAE Top Story (the GCC and International Top Stories pick themselves: featured, else newest). Clear it to go back to the automatic choice (the featured UAE story, or else the newest). A pinned story that is no longer live is ignored.
+- **UAE Top Story (pin):** choose a published UAE story to show as the home page's **Editor's selection** (the large story at the top of section 01). Clear it to go back to the automatic choice (the first featured story, or else the newest). A pinned story that is no longer live, or is not a UAE story, is ignored.
 - **Footer tagline:** the short line beside the logo in every page's footer ("Discover. Connect. Grow." today).
 - The site does not show a contact email, so none is kept here: nothing personal is stored in site settings.
 
@@ -570,7 +572,27 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 - One document per person (Home page → Thought Leaders): name, role or topic, an optional https link to their public profile, initials and avatar colour, the order (lowest first: the first is the **Top voice** and leads with a picture), and *Sponsored* for paid listings (the site labels them).
 - List only people who agreed to be listed. A **photo** (PNG, JPG or WebP up to 500 KB, with a description) is published only when *This person agreed to be listed and we may use this photo* is ticked: the Studio and the publisher both refuse it otherwise. Keep their written agreement on file. Only the Top voice shows the photo; the others show initials.
-- Up to 15 people; seven show. With nobody published, demo mode keeps the built-in dummy list and live mode hides the box.
+- Up to 15 people. The home page's Industry Voices shows the first in the order. With nobody published, demo mode keeps the built-in dummy person and live mode hides the box.
+
+### 12.4a GCC Fund Tracker
+
+- One document per fund (Home page → GCC Fund Tracker), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Final close), the announcement date, and the **source name and https link** (required: each fund in the table links to it).
+- Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund.
+- The home table shows the six newest announcements first (Show all opens the rest). The three figures beside the IMF table are worked out from it: money raised by funds announced in the last 90 days (in US dollars; AED, SAR and QAR at their dollar pegs; EUR and GBP are left out), fund closes announced in that time, and funds raising now (Raising or First close).
+- With nothing published, demo mode shows sample rows and live mode hides the table and the figures.
+
+### 12.4b The home page, section by section
+
+| Section | Label | Where its content comes from |
+|---|---|---|
+| Hero banner | | Home page hero banner |
+| 01 Top News & Latest News | News | Published news (the pin, then featured, then newest); Subscribe; Sponsored Posts; Spotlight |
+| 02 Real Estate & Infrastructure | News | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories) |
+| 03 Funds & Private Capital | News, Intelligence | News sections for private equity, venture, private credit, family offices, asset managers, institutional investors and wealth; GCC Fund Tracker |
+| 04 Business Grants & Funding Resources | Opportunities | Grants & Funding: Types of funding and Programmes |
+| 05 GCC Economy & Market Intelligence | Intelligence | IMF figures (`npm run economy`), news sections GCC economy and Banking & markets, figures from the GCC Fund Tracker |
+| 06 Discover & Connect | Opportunities | Top Jobs, Events, Featured Partners, Thought Leaders |
+| 07 Watch & Learn | | Videos & Podcasts library and the sponsored Videos and Podcasts |
 
 ### 12.5 Videos & Podcasts
 

@@ -273,10 +273,16 @@
     }
   }
 
+  /** The label on a home strip card: "Sponsored" for paid items, "Funds.ae original" for our own. */
+  function stripBadge(sponsored) {
+    return el('span', 'fx-vs-badge' + (sponsored ? ' fx-vs-badge--paid' : ''), sponsored ? 'Sponsored' : 'Funds.ae original');
+  }
+
   function stripCard(item) {
     var node = el('a', 'fx-vs-card');
     stripLink(node, item);
     node.appendChild(thumb(item));
+    node.appendChild(stripBadge(item.sponsored));
     var meta = el('p', 'fx-vs-meta', item.series + ' · ' + dateText(item.date));
     if (item.sponsored) meta.appendChild(el('span', 'vp-sponsored', ' · Sponsored'));
     node.appendChild(meta);
@@ -294,6 +300,7 @@
     box.appendChild(el('span', 'vp-mark', item.label || 'Featured'));
     box.appendChild(el('span', 'vp-play'));
     node.appendChild(box);
+    node.appendChild(stripBadge(true));
     var meta = el('p', 'fx-vs-meta', item.label ? item.label.charAt(0) + item.label.slice(1).toLowerCase() : 'Featured');
     meta.appendChild(el('span', 'vp-sponsored', ' · Sponsored'));
     node.appendChild(meta);

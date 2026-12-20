@@ -23,27 +23,14 @@
     return;
   }
 
-  var LIMITS = { newsPerRegion: 15, newsMore: 35, headline: 92, tileHeadline: 110, tiles: 15, eventsPerList: 10, eventsMax: 100, topJobs: 20, topHiring: 10 };
+  var LIMITS = { tileHeadline: 110, eventsPerList: 10, eventsMax: 100, topJobs: 20, topHiring: 10 };
   var ROLES_DEMO_TOTAL = 120; // Careers page, demo mode: live roles are topped up with dummy roles to this many (6 pages of PER_PAGE = 20 in Careers.dc.html)
-  var TILES_SHOWN = 9; // Residential, Commercial and Alternative Real Estate boxes (three rows of three)
-  // The six news pillars (backend/config/taxonomy.json "pillars"): short labels for the headline chips and source lines,
-  // and the page sections behind each tab of the home "Beyond Real Estate" box (Real Estate has its own three boxes).
-  // Chips run Real Estate first, then as the home "Beyond Real Estate" tabs: Private Capital, Funds, Markets, Wealth, SME Funding.
-  var PILLAR_ORDER = ['real-estate', 'private-capital', 'funds', 'markets', 'wealth', 'business-funding'];
+  // The six news pillars (backend/config/taxonomy.json "pillars"): short labels for source lines, events and tags.
   var PILLAR_SHORT = { 'real-estate': 'Real Estate', funds: 'Funds', 'private-capital': 'Private Capital', 'business-funding': 'SME Funding', wealth: 'Wealth', markets: 'Markets' };
   var SPONSORED_POSTS_SHOWN = 8; // home Sponsored Posts box (the page CSS hides any ninth row as well)
-  var PILLAR_SECTIONS = {
-    funds: ['asset-managers', 'institutional-investors'],
-    'private-capital': ['private-equity-ma', 'venture-capital', 'private-credit'],
-    'business-funding': ['grants-funding', 'business-finance'],
-    wealth: ['wealth-management', 'family-offices'],
-    markets: ['gcc-economy', 'banking-markets']
-  };
-  var PILLAR_TILES = 6;
-  // Home news tabs, each in the API's order: UAE Stories (key "News"), GCC Stories ("GCC": the other five GCC states,
-  // no UAE) and International Stories ("Global": no GCC country). regionOf() puts every story in exactly one tab.
+  // Home Latest News regions: UAE (key "News"), GCC ("GCC": the other five GCC states, no UAE) and International
+  // ("Global": no GCC country). regionOf() puts every story in exactly one region.
   var REGIONS = { uae: 'News', world: 'Global' };
-  var NEWS_REGIONS = ['News', 'GCC', 'Global'];
   var GCC_GEOGRAPHIES = ['saudi-arabia', 'gcc'];
   var GCC_WORDS = /\b(saudi|ksa|riyadh|jeddah|dammam|qatar|qatari|doha|kuwait|kuwaiti|bahrain|bahraini|manama|oman|omani|muscat|gcc)\b/i;
 
@@ -60,7 +47,6 @@
     return GCC_WORDS.test(story.headline || '') ? 'GCC' : (REGIONS[story.category] || 'Global');
   }
   var EMPTY_TEXT = 'Nothing to show yet. Check back soon.';
-  var NAV_ID = /^[a-z0-9][a-z0-9-]{0,60}$/; // a Capital Type id, as used in "capital:<id>" news topics
   // mode: the whole site (demo or live). newsLive: real, approved news only (meta.json newsLive), which can be on while
   // the rest of the site stays in demo mode: news boxes then never fall back to, or pad with, the built-in demo stories.
   var state = { mode: null, newsLive: false };
@@ -86,11 +72,6 @@
     var words = String(text || '').replace(/\([^)]*\)/g, ' ').split(/\s+/).filter(Boolean);
     return ((words[0] || '?').charAt(0) + (words[1] || '').charAt(0)).toUpperCase();
   }
-  function backgroundsOf(nodes) {
-    return nodes.map(function (n) { return n.style.background || n.style.backgroundImage; }).filter(Boolean);
-  }
-
-  /** Hides (page-owned lists) or removes the built-in placeholder rows of a slot. */
   function retire(container, rows) {
     var hideOnly = container.hasAttribute('data-fundsae-hide-placeholders');
     rows.forEach(function (row) {
@@ -213,275 +194,6 @@
     });
   }
 
-  /* ------------------------------------ news ----------------------------------- */
-  // Region tabs belong to the page script (this.html), which shows articles whose
-  // data-news-region equals the active tab ("News" / "Global") every 250 ms.
-  // Articles the connector wants hidden therefore get a region value that never
-  // matches a tab; the page's own placeholders get "placeholder".
-
-  // topics/topicLabel: the category bar's filter (this.html dispatches "fundsae:news-topics"); null shows every story.
-  var newsView = { query: '', expanded: {}, topics: null, topicLabel: '' };
-
-  function inTopics(art) {
-    if (!newsView.topics) return true;
-    return art.getAttribute('data-fundsae-topics').split(' ').some(function (t) { return newsView.topics.indexOf(t) !== -1; });
-  }
-
-  function applyNewsVisibility(news) {
-    var query = newsView.query;
-    var totals = {};
-    var matches = 0;
-    news.querySelectorAll('[data-fundsae-story]').forEach(function (art) {
-      var region = art.getAttribute('data-fundsae-region');
-      var wanted = inTopics(art);
-      // Position among the stories the category filter keeps, so each category shows its first 15.
-      var index = wanted ? (totals[region] || 0) : -1;
-      if (wanted) totals[region] = index + 1;
-      art.setAttribute('data-fundsae-index', String(index));
-      var visible = wanted && (query
-        ? art.getAttribute('data-fundsae-text').indexOf(query) !== -1
-        : newsView.expanded[region] || index < LIMITS.newsPerRegion);
-      if (visible && query) matches++;
-      art.setAttribute('data-news-region', visible ? region : region + ':hidden');
-    });
-    news.querySelectorAll('[data-fundsae-more]').forEach(function (link) {
-      var region = link.getAttribute('data-fundsae-more');
-      var show = !query && !newsView.expanded[region] && (totals[region] || 0) > LIMITS.newsPerRegion;
-      link.setAttribute('data-more-news-region', show ? region : region + ':none');
-    });
-    var status = news.querySelector('[data-fundsae-search-status]');
-    var label = newsView.topicLabel;
-    news.querySelectorAll('[data-fundsae-filter-empty]').forEach(function (row) {
-      var region = row.getAttribute('data-fundsae-filter-empty');
-      var empty = newsView.topics && !query && !totals[region];
-      row.querySelector('p').textContent = empty ? 'No ' + label + ' stories here yet. Check back soon.' : '';
-      row.setAttribute('data-news-region', empty ? region : region + ':hidden');
-    });
-    if (status) {
-      status.textContent = query
-        ? (matches ? matches + (matches === 1 ? ' story matches' : ' stories match') + ' "' + query + '"' : 'No stories match "' + query + '"') + (newsView.topics ? ' in ' + label + '.' : '.')
-        : newsView.topics ? 'Showing ' + label + ' stories.' : '';
-      status.style.display = query || newsView.topics ? '' : 'none';
-    }
-  }
-
-  document.addEventListener('fundsae:news-topics', function (event) {
-    var detail = event.detail;
-    newsView.topics = detail && Array.isArray(detail.topics) ? detail.topics.map(String) : null;
-    newsView.topicLabel = newsView.topics ? String(detail.label || '') : '';
-    newsView.expanded = {};
-    var news = slots('news')[0];
-    if (news) applyNewsVisibility(news);
-  });
-
-  /**
-   * Top story of each home news tab (slot "top-story", data-top-region News / GCC / Global): that tab's featured
-   * story, else its newest; for UAE the editors' pin (Sanity Site settings) comes first. The sample picture stays
-   * unless the publisher allows its image. Live mode with no story for a tab hides that tab's section.
-   */
-  function renderTopUae(stories) {
-    slots('top-story').forEach(function (box) {
-      var region = box.getAttribute('data-top-region');
-      if (NEWS_REGIONS.indexOf(region) === -1) return;
-      var inTab = stories.filter(function (s) { return regionOf(s) === region; });
-      var pinned = region === 'News' && siteSettings.topUaeStoryId && inTab.filter(function (s) { return s.id === siteSettings.topUaeStoryId; })[0];
-      var story = pinned || inTab.filter(function (s) { return s.featured; })[0] || inTab[0];
-      if (!story) { if (state.newsLive) box.hidden = true; return; }
-      var page = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(story.slug || '') ? 'news/' + story.slug + '.html' : null;
-      var link = function (a) { if (page) a.href = page; else api.setLink(a, story.url); };
-      var title = box.querySelector('.fx-top-uae-title a');
-      if (title) { title.textContent = story.headline; link(title); }
-      var media = box.querySelector('.fx-top-uae-media');
-      if (media) {
-        link(media);
-        var picture = api.imageUrl(story.imageUrl);
-        var img = media.querySelector('img');
-        if (picture && img) { img.src = picture; img.referrerPolicy = 'no-referrer'; }
-      }
-      var asset = Array.isArray(story.assetClasses) && story.assetClasses[0] && story.assetClasses[0].label;
-      var kicker = box.querySelector('.fx-top-uae-kicker');
-      if (kicker) kicker.textContent = asset || story.topicLabel || '';
-      var sum = box.querySelector('.fx-top-uae-sum');
-      if (sum) { if (story.summary) sum.textContent = truncate(story.summary, 220); else sum.remove(); }
-      var src = box.querySelector('.fx-top-uae-src');
-      var when = !isNaN(Date.parse(story.publishedAt)) ? new Date(story.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' }) : '';
-      if (src) src.textContent = 'Source: ' + story.source + (when ? ' \u00b7 ' + when : '');
-      box.hidden = false;
-    });
-  }
-
-  function renderNews(doc) {
-    var news = slots('news')[0];
-    if (!news) return;
-    var stories = api.items(doc.items, api.valid.story, 'stories');
-    if (!stories.length && !state.newsLive) return;
-
-    var placeholders = children(news, ':scope > article');
-    // Template: a placeholder row built by the page script (headline + "Source:" line).
-    var template = placeholders.filter(function (a) { return a.querySelector('h2 a') && a.querySelector(':scope > p'); }).pop();
-    if (!template) return;
-    template = template.cloneNode(true);
-    placeholders.forEach(function (art) {
-      art.setAttribute('data-news-region', 'placeholder');
-      art.setAttribute('aria-hidden', 'true');
-      art.setAttribute('data-fundsae-placeholder', '');
-      art.removeAttribute('id');
-    });
-
-    lastStories = stories;
-    renderTopUae(stories);
-
-    var moreLink = news.querySelector('[data-more-news-region]');
-    var anchor = moreLink ? moreLink.parentElement : null;
-    var byRegion = {};
-    var addTo = function (region, story) { (byRegion[region] = byRegion[region] || []).push(story); };
-    stories.forEach(function (s) { addTo(regionOf(s), s); });
-
-    NEWS_REGIONS.forEach(function (region) {
-      var list = (byRegion[region] || []).slice(0, LIMITS.newsPerRegion + LIMITS.newsMore);
-      var filtered = document.createElement('article');
-      filtered.setAttribute('data-fundsae-row', '');
-      filtered.setAttribute('data-fundsae-filter-empty', region);
-      filtered.setAttribute('data-news-region', region + ':hidden');
-      var fp = document.createElement('p');
-      fp.style.cssText = 'margin: 12px 0; font-size: 14px; color: #62797D';
-      filtered.appendChild(fp);
-      // Only for a tab that has stories; an empty tab already shows EMPTY_TEXT.
-      if (list.length) news.insertBefore(filtered, anchor);
-      if (!list.length) {
-        var none = document.createElement('article');
-        none.setAttribute('data-news-region', region);
-        none.setAttribute('data-fundsae-row', '');
-        var p = document.createElement('p');
-        p.textContent = EMPTY_TEXT;
-        p.style.cssText = 'margin: 12px 0; font-size: 14px; color: #62797D';
-        none.appendChild(p);
-        news.insertBefore(none, anchor);
-      }
-      list.forEach(function (story, i) {
-        var art = template.cloneNode(true);
-        art.removeAttribute('aria-hidden');
-        art.removeAttribute('data-fundsae-placeholder');
-        art.style.display = '';
-        art.setAttribute('data-fundsae-row', '');
-        art.setAttribute('data-fundsae-story', story.id);
-        art.setAttribute('data-fundsae-region', region);
-        art.setAttribute('data-fundsae-index', String(i));
-        // Topics, plus "capital:<id>" for each Capital Type an editor gave the story (the category bar filters on those).
-        var capital = (Array.isArray(story.capitalTypes) ? story.capitalTypes : [])
-          .filter(function (c) { return c && NAV_ID.test(c.id); })
-          .map(function (c) { return 'capital:' + c.id; });
-        var pillarKey = PILLAR_SHORT[story.pillar] ? ['pillar:' + story.pillar] : [];
-        art.setAttribute('data-fundsae-topics', [story.topic].concat(story.topics || [], capital, pillarKey).join(' '));
-        art.setAttribute('data-fundsae-text', (story.headline + ' ' + story.source).toLowerCase());
-        var a = art.querySelector('h2 a');
-        a.textContent = truncate(story.headline, LIMITS.headline);
-        a.title = story.headline;
-        api.setLink(a, story.url);
-        art.querySelector(':scope > p').textContent = (PILLAR_SHORT[story.pillar] ? PILLAR_SHORT[story.pillar] + ' · ' : '') + 'Source: ' + story.source;
-        news.insertBefore(art, anchor);
-      });
-    });
-
-    // "View All" expands a region to every story the API returned for it.
-    news.querySelectorAll('[data-more-news-region]').forEach(function (link) {
-      var region = link.getAttribute('data-more-news-region');
-      if (NEWS_REGIONS.indexOf(region) === -1) return;
-      link.setAttribute('data-fundsae-more', region);
-      link.setAttribute('role', 'button');
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-        newsView.expanded[region] = true;
-        applyNewsVisibility(news);
-        var first = news.querySelector('[data-fundsae-region="' + region + '"][data-fundsae-index="' + LIMITS.newsPerRegion + '"] h2 a');
-        if (first) first.focus();
-      });
-    });
-    renderPillarChips(news, stories);
-    applyNewsVisibility(news);
-  }
-
-  /**
-   * Pillar chips above the headline list: All, then each pillar that has stories (Real Estate first). A chip filters
-   * the headlines through the same "fundsae:news-topics" filter as before (key "pillar:<id>"); fewer than two pillars
-   * with stories hides the row. Buttons built with textContent.
-   */
-  function renderPillarChips(news, stories) {
-    var counts = {};
-    stories.forEach(function (s) { if (PILLAR_SHORT[s.pillar]) counts[s.pillar] = (counts[s.pillar] || 0) + 1; });
-    var row = news.querySelector(':scope > .fx-pillar-chips');
-    if (!row) {
-      row = document.createElement('div');
-      row.className = 'fx-pillar-chips';
-      row.setAttribute('role', 'group');
-      row.setAttribute('aria-label', 'Filter the headlines by pillar');
-      news.insertBefore(row, news.querySelector(':scope > article'));
-      row.addEventListener('click', function (event) {
-        var chip = event.target.closest ? event.target.closest('button[data-pillar]') : null;
-        if (!chip) return;
-        var id = chip.getAttribute('data-pillar');
-        Array.prototype.forEach.call(row.querySelectorAll('button[data-pillar]'), function (b) { b.setAttribute('aria-pressed', String(b === chip)); });
-        document.dispatchEvent(new CustomEvent('fundsae:news-topics', { detail: id ? { topics: ['pillar:' + id], label: PILLAR_SHORT[id] } : null }));
-      });
-    }
-    var current = newsView.topics && newsView.topics.length === 1 && newsView.topics[0].indexOf('pillar:') === 0 ? newsView.topics[0].slice(7) : '';
-    var chips = [['', 'All']].concat(PILLAR_ORDER.filter(function (id) { return counts[id]; }).map(function (id) { return [id, PILLAR_SHORT[id]]; }));
-    row.textContent = '';
-    row.style.display = chips.length < 3 ? 'none' : '';
-    chips.forEach(function (c) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'fx-pillar-chip';
-      b.setAttribute('data-pillar', c[0]);
-      b.setAttribute('aria-pressed', String(c[0] === current));
-      b.textContent = c[1];
-      row.appendChild(b);
-    });
-  }
-
-  /** The masthead search box filters the loaded stories (both regions) as you type. */
-  function bindSearch() {
-    var input = document.getElementById('home-search');
-    var news = slots('news')[0];
-    if (!input || !news || input.hasAttribute('data-fundsae-search')) return;
-    input.setAttribute('data-fundsae-search', '');
-    input.setAttribute('maxlength', '100');
-    var status = document.createElement('p');
-    status.setAttribute('data-fundsae-search-status', '');
-    status.setAttribute('role', 'status');
-    status.setAttribute('aria-live', 'polite');
-    status.style.cssText = 'display: none; margin: 10px 0 0; font-size: 14px; color: #1F6A6E';
-    var tabs = news.querySelector('.tabs-row');
-    news.insertBefore(status, tabs ? tabs.nextSibling : news.firstChild);
-    var timer = null;
-    var run = function () {
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        newsView.query = input.value.replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 100);
-        applyNewsVisibility(news);
-      }, 150);
-    };
-    input.addEventListener('input', run);
-    input.addEventListener('search', run);
-    input.addEventListener('keydown', function (event) { if (event.key === 'Enter') event.preventDefault(); });
-  }
-
-  /* -------------------------------- topic tiles -------------------------------- */
-
-  // padTo (optional): the box always shows this many tiles. Live mode shows only real stories;
-  // demo mode tops the live stories up with the page's own dummy tiles so the box never looks half empty.
-  // Home "Alternative Real Estate News" box: one box for the Infrastructure and Special & Alternative page sections.
-  var ALTERNATIVE_SECTIONS = ['special-alternative-real-estate', 'infrastructure'];
-
-  /**
-   * The home page's real estate boxes show UAE stories only (as the UAE Stories tab: regionOf). The Real Estate News
-   * page keeps every story of its sections.
-   */
-  function uaeOnly(doc) {
-    var items = doc && Array.isArray(doc.items) ? doc.items : [];
-    return { items: items.filter(function (s) { return s && typeof s === 'object' && regionOf(s) === 'News'; }) };
-  }
-
   /** Several story lists as one: each story once, newest first. */
   function mergeStoryDocs(docs) {
     var seen = {};
@@ -497,73 +209,6 @@
     return { items: items };
   }
 
-  function renderTiles(slotName, doc, padTo) {
-    var stories = api.items(doc.items, api.valid.story, 'stories').slice(0, padTo || LIMITS.tiles);
-    slots(slotName).forEach(function (box) { fillTiles(box, stories, padTo); });
-  }
-
-  /**
-   * Home "Beyond Real Estate" (slot "pillar-tiles"): each tab's tiles from its pillar's sections, newest first, only
-   * stories whose pillar is that tab's. Live mode hides an empty tab (and the box when all are empty) and opens the
-   * first tab that has stories.
-   */
-  function renderPillarTiles(box) {
-    var panels = Array.prototype.slice.call(box.querySelectorAll('[data-pillar-panel]'));
-    return Promise.all(panels.map(function (panel) {
-      var id = panel.getAttribute('data-pillar-panel');
-      return Promise.all((PILLAR_SECTIONS[id] || []).map(function (section) {
-        return load('news/sections/' + section + '.json', 'news').catch(function () { return null; });
-      })).then(function (docs) {
-        var stories = api.items(mergeStoryDocs(docs).items, api.valid.story, 'stories')
-          .filter(function (s) { return !s.pillar || s.pillar === id; }).slice(0, PILLAR_TILES);
-        fillTiles(panel, stories, PILLAR_TILES);
-        var empty = !stories.length && state.newsLive;
-        var tab = box.querySelector('[data-pillar-tab="' + id + '"]');
-        // Hidden with display (the page runtime does not keep the hidden attribute).
-        if (tab) {
-          tab.style.display = empty ? 'none' : '';
-          tab.setAttribute('data-pillar-empty', String(empty));
-        }
-        return !empty;
-      });
-    })).then(function (filled) {
-      if (!filled.some(Boolean)) { box.style.display = 'none'; return; }
-      var open = box.querySelector('[data-pillar-tab][aria-selected="true"]');
-      if (!open || open.getAttribute('data-pillar-empty') === 'true') {
-        var first = box.querySelector('[data-pillar-tab][data-pillar-empty="false"]');
-        if (first) first.click();
-      }
-    });
-  }
-
-  function fillTiles(box, stories, padTo) {
-    (function () {
-      var dummies = padTo ? children(box, ':scope > article').filter(function (r) { return !r.hasAttribute('data-fundsae-row'); }).map(function (r) { return r.cloneNode(true); }) : [];
-      var palette = backgroundsOf(children(box, ':scope > article [role="img"], :scope > article [data-fundsae-tag]'));
-      fillList(box, ':scope > article', stories, function (art, story, i) {
-        var tag = art.querySelector('[role="img"], [data-fundsae-tag]');
-        if (tag) {
-          // The tile's picture (a licensed photo on the home page) carries no text: the headline sits underneath.
-          tag.textContent = '';
-          tag.removeAttribute('role');
-          tag.setAttribute('aria-hidden', 'true');
-          tag.setAttribute('data-fundsae-tag', '');
-          if (palette.length) tag.style.background = palette[i % palette.length];
-        }
-        var a = art.querySelector('a');
-        a.textContent = truncate(story.headline, LIMITS.tileHeadline);
-        a.title = story.headline;
-        api.setLink(a, story.url);
-        // Real estate boxes carry a small source line under the headline (see frontend_demo/this.html).
-        var source = art.querySelector('.fx-tile-source');
-        if (source) source.textContent = 'Source: ' + story.source;
-      }, { live: state.newsLive });
-      if (padTo && !state.newsLive && stories.length) {
-        dummies.slice(stories.length, padTo).forEach(function (tile) { box.appendChild(tile); });
-      }
-    })();
-  }
-
   /* ------------------------------------ jobs ----------------------------------- */
 
   /** "2h", "3d", "2w" from an ISO date (news lists). */
@@ -574,34 +219,6 @@
     if (hours < 24) return hours < 1 ? 'now' : hours + 'h';
     var days = Math.floor(hours / 24);
     return days < 14 ? days + 'd' : Math.floor(days / 7) + 'w';
-  }
-
-  /** Home, column 3: GCC Economy News, the 10 newest UAE and GCC stories of news/sections/gcc-economy.json, each headline
-   *  linking to its publisher, with "Source: <publisher>" underneath (the name links to the original story) and the
-   *  story's age (textContent only). */
-  function renderGccEconomy(doc) {
-    var stories = api.items(doc.items, api.valid.story, 'stories').filter(function (s) {
-      var region = regionOf(s);
-      return region === 'News' || region === 'GCC';
-    }).slice(0, 10);
-    slots('gcc-economy').forEach(function (list) {
-      fillList(list, ':scope > li', stories, function (li, story) {
-        var a = li.querySelector('a');
-        a.textContent = truncate(story.headline, LIMITS.headline);
-        a.title = story.headline;
-        api.setLink(a, story.url);
-        var src = li.querySelector('.fx-gccecon-src');
-        if (src) {
-          src.textContent = story.source;
-          api.setLink(src, story.url);
-        }
-        var age = li.querySelector('.fx-gccecon-age');
-        if (age) {
-          var when = newsAge(story.publishedAt);
-          age.textContent = when ? ' · ' + when : '';
-        }
-      }, { live: state.newsLive });
-    });
   }
 
   /** "Today", "3 days ago", "2 weeks ago", "1 month ago" from an ISO date. */
@@ -829,7 +446,9 @@
     // Hand-picked in the Studio (careers.json), in the editors' order; otherwise featured first, then newest.
     var jobs = pickedOrder(automatic, careersDoc && careersDoc.topJobs).slice(0, LIMITS.topJobs);
     slots('top-jobs').forEach(function (ul) {
-      fillList(ul, ':scope > li', jobs, function (li, job) {
+      // data-fundsae-limit: fewer rows (the home page shows three).
+      var limit = parseInt(ul.getAttribute('data-fundsae-limit'), 10);
+      fillList(ul, ':scope > li', limit > 0 ? jobs.slice(0, limit) : jobs, function (li, job) {
         var a = li.querySelector('a');
         a.querySelector('.tj-title').textContent = job.title;
         a.querySelector('.tj-co').textContent = [job.company, job.location].filter(Boolean).join(' · ');
@@ -899,38 +518,11 @@
     var upcoming = api.items(doc.items, api.valid.event, 'events').filter(function (ev) {
       return (ev.endDate || ev.startDate) >= today;
     });
-    // Home page highlight card: the first upcoming event marked featured, else the next one. A list in the same box
-    // then starts after it, so the highlighted event is not shown twice.
-    var highlight = upcoming.filter(function (ev) { return ev.featured; })[0] || upcoming[0] || null;
-    slots('events-feature').forEach(function (card) {
-      if (!highlight) {
-        if (state.mode === 'live') card.hidden = true;
-        return;
-      }
-      var when = eventDate(highlight);
-      // "28 Oct \u2013 1 Nov" when the event spans two months, else "2-6 Nov".
-      var days = when.day.split('-');
-      var months = when.month.split('-');
-      var dateText = months.length === 2 && days.length === 2
-        ? days[0] + ' ' + months[0] + ' \u2013 ' + days[1] + ' ' + months[1]
-        : when.day + ' ' + when.month;
-      var title = card.querySelector('.fx-event-feature-title');
-      if (title) title.textContent = highlight.title;
-      var meta = card.querySelector('.fx-event-feature-meta');
-      if (meta) meta.textContent = [dateText, highlight.city, highlight.eventType].filter(Boolean).join(' \u00b7 ');
-      card.setAttribute('aria-label', 'Featured event: ' + highlight.title);
-      // Its own page when it has one, otherwise the Events page.
-      if (!api.setLink(card, highlight.url, { httpsOnly: true })) card.setAttribute('href', 'Events.dc.html');
-    });
     slots('events').forEach(function (list) {
-      // The home page box shows the next few; the Events page asks for more with data-fundsae-limit.
+      // The Events page asks for more rows with data-fundsae-limit.
       var limit = parseInt(list.getAttribute('data-fundsae-limit'), 10);
       limit = limit > 0 ? Math.min(limit, LIMITS.eventsMax) : LIMITS.eventsPerList;
-      var box = list.closest('section');
-      var rows = highlight && box && box.querySelector('[data-fundsae-slot="events-feature"]')
-        ? upcoming.filter(function (ev) { return ev !== highlight; })
-        : upcoming;
-      fillList(list, ':scope > li', rows.slice(0, limit), function (li, ev) {
+      fillList(list, ':scope > li', upcoming.slice(0, limit), function (li, ev) {
         var when = eventDate(ev);
         // Events page rows use classes; the home page rows are styled inline.
         var day = li.querySelector('.day') || li.querySelector(':scope > div:first-child > span:first-child');
@@ -1153,41 +745,6 @@
   }
 
   /** Home "Top Tweets": avatar initials, account name, @handle, our one-line summary, link to the post. */
-  function renderHighlights(items) {
-    slots('social-highlights').forEach(function (list) {
-      fillList(list, ':scope > a', items, function (a, item) {
-        var avatar = a.querySelector(':scope > span:first-child');
-        if (avatar) {
-          avatar.textContent = item.initials;
-          avatar.removeAttribute('role');
-          avatar.removeAttribute('aria-label');
-          avatar.setAttribute('aria-hidden', 'true');
-          var color = api.hex(item.color);
-          if (color) avatar.style.background = color;
-        }
-        var body = a.querySelector(':scope > span:last-child');
-        if (body && body !== avatar) {
-          var handleTemplate = body.querySelector('span');
-          body.textContent = '';
-          var name = document.createElement('strong');
-          name.textContent = item.accountName;
-          var handle = handleTemplate ? handleTemplate.cloneNode(false) : document.createElement('span');
-          handle.textContent = '@' + item.handle;
-          body.appendChild(name);
-          body.appendChild(document.createTextNode(' '));
-          body.appendChild(handle);
-          body.appendChild(document.createElement('br'));
-          body.appendChild(document.createTextNode(item.text));
-        }
-        a.setAttribute('aria-label', item.accountName + ' (@' + item.handle + ') on X: ' + item.text);
-        api.setLink(a, item.url, { httpsOnly: true });
-      });
-    });
-  }
-
-  /** Partner with us page: one card per package, in the published order (editors add, hide and reorder packages in
-   *  Sanity). The "exclusive" package is the dark card and carries id="elite-partner", which the Elite Founding
-   *  Sponsor banner links to. */
   function renderTiers(tiers) {
     if (!tiers.length) return;
     slots('advertise-tiers').forEach(function (box) {
@@ -1403,11 +960,8 @@
     });
   }
 
-  /* ----------------------------- Thought Leaders ----------------------------- */
-  // Home page "UAE Thought Leaders and Influencers" (slot "thought-leaders", content.json thoughtLeaders, edited in
-  // Sanity). null: demo mode keeps the built-in dummy list, live mode hides the box. The first person is the Top voice
-  // and leads with a picture (their photo when one was published with their consent); the others show initials.
-  // Paid listings say "Sponsored". textContent only.
+  /* ------------------------------- Sponsored tag ------------------------------- */
+  // A paid Thought Leader (home Industry Voices) says "Sponsored".
 
   function sponsoredTag() {
     var tag = document.createElement('span');
@@ -1415,64 +969,6 @@
     tag.textContent = 'Sponsored';
     tag.style.cssText = 'margin-left: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6330';
     return tag;
-  }
-
-  function renderThoughtLeaders(list) {
-    slots('thought-leaders').forEach(function (box) {
-      var section = box.closest('section');
-      if (list === null || list === undefined) {
-        if (state.mode === 'live' && section) section.hidden = true;
-        return;
-      }
-      var people = api.items(list, api.valid.thoughtLeader, 'Thought Leaders');
-      if (!people.length && state.mode === 'live' && section) { section.hidden = true; return; }
-      var intro = section && section.querySelector(':scope > p');
-      if (intro && people.length && /dummy/i.test(intro.textContent)) intro.textContent = 'The voices shaping UAE finance conversations.';
-      var rows = children(box, ':scope > a');
-      var template = box.__fundsTemplate ? null : (rows[1] || rows[0]);
-      if (template) {
-        template = template.cloneNode(true);
-        template.classList.remove('fx-voice-lead');
-        children(template, '.fx-voice-img').forEach(function (n) { n.remove(); });
-      }
-      fillList(box, ':scope > a', people, function (a, p, i) {
-        var avatar = a.querySelector(':scope > span:first-child');
-        if (avatar) {
-          avatar.textContent = p.initials || initials(p.name);
-          avatar.removeAttribute('role');
-          avatar.removeAttribute('aria-label');
-          avatar.setAttribute('aria-hidden', 'true');
-          var color = api.hex(p.color);
-          if (color) avatar.style.background = color;
-        }
-        var lines = children(a, ':scope > span:last-child > span');
-        if (lines[0]) lines[0].textContent = p.name;
-        if (lines[1]) {
-          lines[1].textContent = p.role;
-          if (p.sponsored) lines[1].appendChild(sponsoredTag());
-        }
-        a.setAttribute('aria-label', p.name + ', ' + p.role + (p.sponsored ? ' (sponsored)' : ''));
-        api.setLink(a, p.url, { httpsOnly: true, sponsored: p.sponsored });
-        a.classList.toggle('fx-voice-lead', i === 0);
-        if (i === 0) {
-          var picture = document.createElement('span');
-          picture.className = 'fx-voice-img';
-          var photo = api.imageUrl(p.photo);
-          if (photo) {
-            picture.style.backgroundImage = 'url("' + photo + '")';
-            picture.setAttribute('role', 'img');
-            picture.setAttribute('aria-label', p.photoAlt || p.name);
-          } else {
-            picture.setAttribute('aria-hidden', 'true');
-          }
-          var label = document.createElement('span');
-          label.className = 'fx-voice-tag';
-          label.textContent = 'Top voice';
-          picture.appendChild(label);
-          a.insertBefore(picture, a.firstChild);
-        }
-      }, { template: template });
-    });
   }
 
   /* --------------------------- Partner with us copy --------------------------- */
@@ -1542,10 +1038,10 @@
     renderGrants(doc.grants);
     renderBanners(doc.banners);
     renderSettings(doc.settings);
-    renderThoughtLeaders(doc.thoughtLeaders);
+    renderHomeVoice(doc.thoughtLeaders);
+    renderFundTracker(doc.fundTracker);
     renderPartnerPage(doc.partnerPage);
     var s = doc.slots || {};
-    renderHighlights(api.items(s.socialHighlights, api.valid.socialHighlight, 'Top Tweets items'));
     renderTiers(api.items(s.advertiseTiers, api.valid.advertiseTier, 'Advertise packages'));
     renderPage(doc.pages && typeof doc.pages === 'object' ? doc.pages : {});
   }
@@ -1785,10 +1281,8 @@
       fillTypeTiles(grid, children(grid, '[data-gf-cat]'), function (tile) { return tile.getAttribute('data-gf-cat'); }, types,
         { title: 'strong', description: '.gf-type-text > span', count: 'small' });
     });
-    slots('grants-types-home').forEach(function (grid) {
-      fillTypeTiles(grid, children(grid, '[data-fund-type]'), function (tile) { return tile.getAttribute('data-fund-type'); }, types,
-        { title: 'strong', description: 'span > span', count: 'small' });
-    });
+    slots('grants-types-home').forEach(function (box) { renderHomeGrantTypes(box, types); });
+    renderHomeProgrammes(programmes);
     slots('grants-programmes').forEach(function (list) {
       list.textContent = '';
       programmes.forEach(function (p) { list.appendChild(programmeCard(p, titles)); });
@@ -1850,17 +1344,16 @@
   }
 
   /* ------------------------------- Site settings ------------------------------- */
-  // content.json settings (edited in Sanity): the pinned Top UAE Story and the footer tagline.
+  // content.json settings (edited in Sanity): the story pinned as the home page's Editor's selection, and the footer tagline.
 
   var FOOTER_TAGLINE = 'Discover. Connect. Grow.';
   var siteSettings = { topUaeStoryId: null };
-  var lastStories = null;
 
   function renderSettings(settings) {
     if (!settings || typeof settings !== 'object') return;
     if (typeof settings.topUaeStoryId === 'string' && /^[A-Za-z0-9_-]{4,80}$/.test(settings.topUaeStoryId)) {
       siteSettings.topUaeStoryId = settings.topUaeStoryId;
-      if (lastStories) renderTopUae(lastStories);
+      if (homeNews.stories) renderHomeNews(homeNews.stories);
     }
     var tagline = typeof settings.footerTagline === 'string' ? settings.footerTagline.trim() : '';
     if (tagline) {
@@ -1945,6 +1438,684 @@
     });
   }
 
+  /* --------------------------- Home page: seven sections --------------------------- */
+  // frontend_demo/this.html. Every filler builds with textContent only. Demo mode with no data keeps the page's
+  // built-in content; live mode (or live news) replaces it, and hides a part that has nothing real to show.
+
+  var HOME_PICK_TOPIC_PHOTOS = {
+    'private-credit': 'img/pillars/pc-private-credit.jpg', 'venture-capital': 'img/pillars/pc-venture.jpg',
+    'private-equity': 'img/pillars/pc-private-equity.jpg', 'family-offices': 'img/pillars/wealth-family-offices.jpg',
+    'institutional-investors': 'img/pillars/funds-institutional.jpg', 'grants-funding': 'img/pillars/grants-programmes.jpg',
+    'commercial-real-estate': 'img/re/com-01-offices.webp', infrastructure: 'img/re/alt-05-infra-funds.webp',
+    'residential-real-estate': 'img/re/res-05-waterfront.webp'
+  };
+  var HOME_PICK_PILLAR_PHOTOS = {
+    'real-estate': 'img/re/res-01-dubai-skyline.webp', funds: 'img/pillars/funds-asset-managers.jpg',
+    'private-capital': 'img/pillars/pc-private-equity.jpg', 'business-funding': 'img/pillars/business-finance.jpg',
+    wealth: 'img/pillars/wealth-management.jpg', markets: 'img/pillars/markets-economy.jpg'
+  };
+  // Latest news topic chips: a chip's pillars (Funds & Private Capital includes Wealth).
+  var HOME_TOPIC_PILLARS = { 'real-estate': ['real-estate'], funds: ['funds', 'private-capital', 'wealth'], 'business-funding': ['business-funding'], markets: ['markets'] };
+  var HOME_TOP_STORIES = 5;
+  var HOME_LATEST_STEP = 6;
+  var HOME_LATEST_MAX = 60;
+  var homeNews = { stories: null, region: '', topic: '', query: '', shown: HOME_LATEST_STEP, wired: false };
+
+  /** A story's own page on the site when it has one, else the original article. */
+  function storyLink(a, story) {
+    if (STORY_SLUG.test(story.slug || '')) {
+      a.href = 'news/' + story.slug + '.html';
+      a.removeAttribute('target');
+      a.removeAttribute('rel');
+    } else {
+      api.setLink(a, story.url);
+    }
+  }
+
+  function storyTag(story) {
+    var asset = Array.isArray(story.assetClasses) && story.assetClasses[0] && story.assetClasses[0].label;
+    return asset || story.topicLabel || '';
+  }
+
+  function newestFirst(list) {
+    return list.slice().sort(function (a, b) { return (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0); });
+  }
+
+  /** "<category> · <publisher> · 2h": the publisher is always shown (legal rule: every item names its source). */
+  function storyMeta(meta, story, category) {
+    meta.textContent = '';
+    if (category) {
+      var cat = document.createElement('span');
+      cat.className = 'hm-cat';
+      cat.textContent = category;
+      meta.appendChild(cat);
+      meta.appendChild(document.createTextNode(' \u00b7 '));
+    }
+    var age = newsAge(story.publishedAt);
+    meta.appendChild(document.createTextNode(story.source + (age ? ' \u00b7 ' + age : '')));
+  }
+
+  /** A headline row: link (its page or the original) and the meta line. */
+  function headlineRow(story, category) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.textContent = truncate(story.headline, LIMITS.tileHeadline);
+    a.title = story.headline;
+    storyLink(a, story);
+    var meta = document.createElement('span');
+    meta.className = 'hm-meta';
+    storyMeta(meta, story, category);
+    li.appendChild(a);
+    li.appendChild(meta);
+    return li;
+  }
+
+  function emptyRow(text) {
+    var li = document.createElement('li');
+    li.className = 'hm-empty';
+    li.textContent = text;
+    return li;
+  }
+
+  /** Editor's selection: the story pinned in Sanity, else the first featured story, else the newest. */
+  function homePick(stories) {
+    // The pin (Sanity: Home page > UAE Top Story) only takes a live UAE story.
+    var pinned = siteSettings.topUaeStoryId && stories.filter(function (s) { return s.id === siteSettings.topUaeStoryId && regionOf(s) === 'News'; })[0];
+    return pinned || stories.filter(function (s) { return s.featured; })[0] || stories[0] || null;
+  }
+
+  function renderHomePick(box, story) {
+    if (!story) { if (state.newsLive) box.hidden = true; return; }
+    box.hidden = false;
+    var title = box.querySelector('.hm-pick-title a');
+    if (title) { title.textContent = story.headline; storyLink(title, story); }
+    var media = box.querySelector('.hm-pick-media');
+    if (media) {
+      storyLink(media, story);
+      var img = media.querySelector('img');
+      var picture = api.imageUrl(story.imageUrl);
+      var stock = HOME_PICK_TOPIC_PHOTOS[story.topic] || (story.topics || []).map(function (t) { return HOME_PICK_TOPIC_PHOTOS[t]; }).filter(Boolean)[0] || HOME_PICK_PILLAR_PHOTOS[story.pillar];
+      if (img && picture) { img.src = picture; img.referrerPolicy = 'no-referrer'; }
+      else if (img && stock) img.setAttribute('src', stock);
+      var pill = media.querySelector('.hm-pill');
+      if (pill) pill.textContent = storyTag(story);
+    }
+    var sum = box.querySelector('.hm-pick-sum');
+    if (sum) { sum.textContent = story.summary ? truncate(story.summary, 220) : ''; sum.hidden = !story.summary; }
+    var src = box.querySelector('.hm-pick-src');
+    var when = COLUMN_DATE && !isNaN(Date.parse(story.publishedAt)) ? COLUMN_DATE.format(new Date(story.publishedAt)) : '';
+    if (src) src.textContent = story.source + (when ? ' \u00b7 ' + when : '');
+    var more = box.querySelector('.hm-more');
+    if (more) { storyLink(more, story); more.setAttribute('aria-label', 'Read story: ' + story.headline); }
+  }
+
+  function renderHomeTopStories(list, stories) {
+    list.textContent = '';
+    if (!stories.length) { if (state.newsLive) list.closest('.hm-ts').hidden = true; return; }
+    list.closest('.hm-ts').hidden = false;
+    stories.forEach(function (story, i) {
+      var li = document.createElement('li');
+      var rank = document.createElement('span');
+      rank.className = 'hm-rank';
+      rank.setAttribute('aria-hidden', 'true');
+      rank.textContent = String(i + 1);
+      var div = document.createElement('div');
+      var row = headlineRow(story, '');
+      while (row.firstChild) div.appendChild(row.firstChild);
+      li.appendChild(rank);
+      li.appendChild(div);
+      list.appendChild(li);
+    });
+  }
+
+  /** Latest news: the chips (region, topic) and the search box filter the rows; "More news" shows six more. */
+  function applyHomeLatest(box) {
+    var rows = children(box.querySelector('.hm-feed'), ':scope > li[data-region]');
+    var matches = rows.filter(function (li) {
+      var topic = li.getAttribute('data-topic');
+      var text = li.getAttribute('data-text') || li.textContent.toLowerCase();
+      return (!homeNews.region || li.getAttribute('data-region') === homeNews.region) &&
+        (!homeNews.topic || topic === homeNews.topic) &&
+        (!homeNews.query || text.indexOf(homeNews.query) !== -1);
+    });
+    rows.forEach(function (li) { li.hidden = true; });
+    matches.slice(0, homeNews.shown).forEach(function (li) { li.hidden = false; });
+    var more = box.querySelector('[data-hm-more]');
+    if (more) more.hidden = matches.length <= homeNews.shown;
+    var status = box.querySelector('[data-hm-status]');
+    var filtered = homeNews.region || homeNews.topic || homeNews.query;
+    if (status) {
+      status.textContent = !filtered ? '' : matches.length
+        ? matches.length + (matches.length === 1 ? ' story' : ' stories') + (homeNews.query ? ' match "' + homeNews.query + '".' : '.')
+        : 'No stories match. Try another filter.';
+    }
+  }
+
+  function bindHomeLatest(box) {
+    if (homeNews.wired) return;
+    homeNews.wired = true;
+    box.addEventListener('click', function (event) {
+      var chip = event.target.closest ? event.target.closest('button.hm-chip') : null;
+      if (chip) {
+        var key = chip.hasAttribute('data-hm-region') ? 'data-hm-region' : 'data-hm-topic';
+        // A topic chip clicked again switches off (regions have their own All chip).
+        var off = key === 'data-hm-topic' && chip.getAttribute('aria-pressed') === 'true';
+        homeNews[key === 'data-hm-region' ? 'region' : 'topic'] = off ? '' : chip.getAttribute(key);
+        children(box, 'button[' + key + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(!off && b === chip)); });
+        homeNews.shown = HOME_LATEST_STEP;
+        applyHomeLatest(box);
+        return;
+      }
+      if (event.target.closest && event.target.closest('[data-hm-more]')) {
+        homeNews.shown += HOME_LATEST_STEP;
+        applyHomeLatest(box);
+      }
+    });
+    var input = box.querySelector('[data-hm-search]');
+    if (input) {
+      var timer = null;
+      var search = function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          homeNews.query = input.value.replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 100);
+          homeNews.shown = HOME_LATEST_STEP;
+          applyHomeLatest(box);
+        }, 150);
+      };
+      input.addEventListener('input', search);
+      input.addEventListener('search', search);
+      input.addEventListener('keydown', function (event) { if (event.key === 'Enter') event.preventDefault(); });
+    }
+  }
+
+  function homeTopicOf(story) {
+    var keys = Object.keys(HOME_TOPIC_PILLARS);
+    for (var i = 0; i < keys.length; i++) if (HOME_TOPIC_PILLARS[keys[i]].indexOf(story.pillar) !== -1) return keys[i];
+    return '';
+  }
+
+  function renderHomeLatest(box, stories) {
+    var feed = box.querySelector('.hm-feed');
+    if (!feed) return;
+    feed.textContent = '';
+    if (!stories.length) feed.appendChild(emptyRow(EMPTY_TEXT));
+    stories.slice(0, HOME_LATEST_MAX).forEach(function (story) {
+      var li = headlineRow(story, storyTag(story));
+      li.setAttribute('data-region', regionOf(story));
+      li.setAttribute('data-topic', homeTopicOf(story));
+      li.setAttribute('data-text', (story.headline + ' ' + story.source).toLowerCase());
+      feed.appendChild(li);
+    });
+    applyHomeLatest(box);
+  }
+
+  /** 01: the Editor's selection, Top Stories (featured first, then newest) and Latest News (the rest, newest first). */
+  function renderHomeNews(doc) {
+    var stories = newestFirst(api.items(doc.items, api.valid.story, 'stories'));
+    if (!stories.length && !state.newsLive) return;
+    homeNews.stories = doc;
+    var pick = homePick(stories);
+    var rest = stories.filter(function (s) { return s !== pick; });
+    var top = rest.filter(function (s) { return s.featured; }).concat(rest.filter(function (s) { return !s.featured; })).slice(0, HOME_TOP_STORIES);
+    slots('home-editors-pick').forEach(function (box) { renderHomePick(box, pick); });
+    slots('home-top-stories').forEach(function (list) { renderHomeTopStories(list, top); });
+    var latest = rest.filter(function (s) { return top.indexOf(s) === -1; });
+    slots('home-latest').forEach(function (box) { renderHomeLatest(box, latest); });
+  }
+
+  function loadSections(box) {
+    return Promise.all(columnSections(box).map(function (id) {
+      return load('news/sections/' + id + '.json', 'news').catch(function () { return null; });
+    })).then(function (docs) { return newestFirst(api.items(mergeStoryDocs(docs).items, api.valid.story, 'stories')); });
+  }
+
+  /** "Also" tags: the story's other asset classes and capital types (two at most). */
+  function alsoTags(p, story, own) {
+    var labels = [].concat(story.assetClasses || [], story.capitalTypes || [])
+      .map(function (c) { return c && typeof c.label === 'string' ? c.label : ''; })
+      .filter(function (label, i, all) { return label && label.toLowerCase() !== own && all.indexOf(label) === i; })
+      .slice(0, 2);
+    p.textContent = labels.length ? 'Also ' : '';
+    labels.forEach(function (label) {
+      var span = document.createElement('span');
+      span.textContent = label;
+      p.appendChild(span);
+      p.appendChild(document.createTextNode(' '));
+    });
+    p.hidden = !labels.length;
+  }
+
+  /** 02: one column per real estate section, UAE stories only: a lead story with a photo, then two headlines. */
+  function renderHomeRealEstate(box) {
+    return loadSections(box).then(function (all) {
+      var stories = all.filter(function (s) { return regionOf(s) === 'News'; }).slice(0, 3);
+      if (!stories.length) { if (state.newsLive) box.hidden = true; return; }
+      var heading = box.querySelector('h3');
+      var own = heading ? heading.textContent.trim().toLowerCase() : '';
+      var lead = box.querySelector('.hm-re-lead');
+      if (lead) {
+        var story = stories[0];
+        var a = lead.querySelector('h4 a');
+        if (a) { a.textContent = truncate(story.headline, LIMITS.tileHeadline); a.title = story.headline; storyLink(a, story); }
+        var media = lead.querySelector('.hm-re-media');
+        if (media) {
+          storyLink(media, story);
+          var picture = api.imageUrl(story.imageUrl);
+          var img = media.querySelector('img');
+          if (picture && img) { img.src = picture; img.referrerPolicy = 'no-referrer'; }
+        }
+        var meta = lead.querySelector('.hm-meta');
+        if (meta) storyMeta(meta, story, '');
+        var also = lead.querySelector('.hm-also');
+        if (also) alsoTags(also, story, own);
+      }
+      var list = box.querySelector('.hm-re-list');
+      if (!list) return;
+      var built = children(list, ':scope > li');
+      list.textContent = '';
+      stories.slice(1).forEach(function (s) { list.appendChild(headlineRow(s, '')); });
+      // Demo mode keeps the built-in headlines under a short real list.
+      if (!state.newsLive) built.slice(stories.length - 1).forEach(function (li) { list.appendChild(li); });
+    });
+  }
+
+  // 03: the capital chips, each matched on the stories' topics.
+  var HOME_CAPITAL_TOPICS = {
+    pe: ['private-equity', 'private-equity-ma', 'mergers-acquisitions'], vc: ['venture-capital'], credit: ['private-credit'],
+    hedge: ['hedge-funds-alternatives'], family: ['family-offices'],
+    management: ['asset-managers', 'fundraising', 'secondaries', 'service-providers']
+  };
+  var HOME_CAPITAL_LABELS = { pe: 'Private Equity', vc: 'Venture Capital', credit: 'Private Credit', hedge: 'Hedge Funds', family: 'Family Offices', management: 'Fund Management' };
+  var HOME_FUNDS_SHOWN = 5;
+
+  function capitalOf(story) {
+    var topics = [story.topic].concat(story.topics || []);
+    return Object.keys(HOME_CAPITAL_TOPICS).filter(function (key) {
+      return HOME_CAPITAL_TOPICS[key].some(function (t) { return topics.indexOf(t) !== -1; });
+    });
+  }
+
+  function applyHomeFunds(box, capital) {
+    var rows = children(box.querySelector('[data-hm-funds-list]'), ':scope > li[data-capital]');
+    var shown = 0;
+    rows.forEach(function (li) {
+      var match = !capital || li.getAttribute('data-capital').split(' ').indexOf(capital) !== -1;
+      li.hidden = !match || shown >= HOME_FUNDS_SHOWN;
+      if (!li.hidden) shown++;
+    });
+    var empty = box.querySelector('[data-hm-funds-empty]');
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  function bindHomeFunds(box) {
+    if (box.__hmFunds) return;
+    box.__hmFunds = true;
+    box.addEventListener('click', function (event) {
+      var chip = event.target.closest ? event.target.closest('button[data-hm-capital]') : null;
+      if (!chip) return;
+      children(box, 'button[data-hm-capital]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === chip)); });
+      applyHomeFunds(box, chip.getAttribute('data-hm-capital'));
+    });
+    applyHomeFunds(box, '');
+  }
+
+  function renderHomeFunds(box) {
+    bindHomeFunds(box);
+    return loadSections(box).then(function (stories) {
+      if (!stories.length && !state.newsLive) return;
+      var list = box.querySelector('[data-hm-funds-list]');
+      if (!list) return;
+      list.textContent = '';
+      stories.slice(0, 40).forEach(function (story) {
+        var keys = capitalOf(story);
+        var li = headlineRow(story, keys.length ? HOME_CAPITAL_LABELS[keys[0]] : storyTag(story));
+        li.setAttribute('data-capital', keys.join(' '));
+        list.appendChild(li);
+      });
+      var on = box.querySelector('button[data-hm-capital][aria-pressed="true"]');
+      applyHomeFunds(box, on ? on.getAttribute('data-hm-capital') : '');
+    });
+  }
+
+  /** 05: markets and regulation headlines, UAE and GCC first. */
+  function renderHomeMarkets(list) {
+    return loadSections(list).then(function (stories) {
+      if (!stories.length && !state.newsLive) return;
+      var near = stories.filter(function (s) { var r = regionOf(s); return r === 'News' || r === 'GCC'; });
+      var picked = near.concat(stories.filter(function (s) { return near.indexOf(s) === -1; })).slice(0, 5);
+      list.textContent = '';
+      if (!picked.length) list.appendChild(emptyRow(EMPTY_TEXT));
+      picked.forEach(function (story) { list.appendChild(headlineRow(story, story.topicLabel || '')); });
+    });
+  }
+
+  /* GCC Fund Tracker (03) and the investment figures worked out from it (05). Amounts are in millions. */
+  var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'final-close'];
+  var FUND_SHOWN = 6;
+  // Gulf currencies at their US dollar pegs; EUR and GBP have no peg, so they stay out of the dollar total.
+  var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64 };
+
+  function validTrackedFund(f) {
+    return !!f && typeof f.id === 'string' && typeof f.name === 'string' && f.name && typeof f.manager === 'string' &&
+      typeof f.currency === 'string' && /^[A-Z]{3}$/.test(f.currency) && typeof f.target === 'number' && f.target > 0 &&
+      (f.raised === null || typeof f.raised === 'number') && FUND_STATUS_IDS.indexOf(f.status) !== -1 && typeof f.sourceUrl === 'string';
+  }
+
+  /** 750 USD -> "$750m"; 1200 AED -> "AED 1.2bn". */
+  function fundAmount(millions, currency) {
+    var text = millions >= 1000 ? (Math.round(millions / 100) / 10) + 'bn' : Math.round(millions) + 'm';
+    return currency === 'USD' ? '$' + text : currency + ' ' + text;
+  }
+
+  function fundRow(f) {
+    var tr = document.createElement('tr');
+    var name = document.createElement('th');
+    name.scope = 'row';
+    var a = document.createElement('a');
+    a.textContent = f.name;
+    if (api.setLink(a, f.sourceUrl, { httpsOnly: true })) {
+      a.title = 'Announcement' + (f.sourceName ? ' (' + f.sourceName + ')' : '');
+      name.appendChild(a);
+    } else {
+      name.textContent = f.name;
+    }
+    var manager = document.createElement('span');
+    manager.className = 'hm-mgr';
+    manager.textContent = f.manager;
+    name.appendChild(manager);
+    tr.appendChild(name);
+    var cell = function (text, cls) {
+      var td = document.createElement('td');
+      if (cls) td.className = cls;
+      td.textContent = text;
+      tr.appendChild(td);
+      return td;
+    };
+    cell(f.strategyLabel || '');
+    cell(fundAmount(f.target, f.currency), 'hm-num');
+    var raised = cell('');
+    var bar = document.createElement('span');
+    bar.className = 'hm-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    var fill = document.createElement('i');
+    fill.style.width = (f.raised === null ? 0 : Math.min(100, Math.round(f.raised / f.target * 100))) + '%';
+    bar.appendChild(fill);
+    raised.appendChild(bar);
+    raised.appendChild(document.createTextNode(f.raised === null ? 'Not announced' : fundAmount(f.raised, f.currency)));
+    var status = cell('');
+    var pill = document.createElement('span');
+    pill.className = 'hm-st hm-st--' + f.status;
+    pill.textContent = f.statusLabel || f.status;
+    status.appendChild(pill);
+    return tr;
+  }
+
+  function renderFundTracker(list) {
+    var funds = list === null || list === undefined ? null : api.items(list, validTrackedFund, 'GCC Fund Tracker');
+    slots('fund-tracker').forEach(function (box) {
+      if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }
+      box.hidden = !funds.length;
+      var rows = box.querySelector('[data-hm-tracker-rows]');
+      if (!rows) return;
+      rows.textContent = '';
+      funds.forEach(function (f, i) {
+        var tr = fundRow(f);
+        if (i >= FUND_SHOWN) tr.hidden = true;
+        rows.appendChild(tr);
+      });
+      var count = box.querySelector('[data-hm-tracker-count]');
+      if (count) count.textContent = funds.length + (funds.length === 1 ? ' fund tracked' : ' funds tracked') + (state.mode === 'demo' ? ' (demo data)' : '');
+      var more = box.querySelector('[data-hm-tracker-more]');
+      if (more) {
+        more.hidden = funds.length <= FUND_SHOWN;
+        more.onclick = function () { children(rows, ':scope > tr').forEach(function (tr) { tr.hidden = false; }); more.hidden = true; };
+      }
+    });
+    slots('market-figures').forEach(function (box) {
+      if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }
+      box.hidden = !funds.length;
+      var since = Date.now() - 90 * 86400000;
+      var recent = funds.filter(function (f) { return (Date.parse(f.announcedAt) || 0) >= since; });
+      var raised = recent.reduce(function (sum, f) {
+        return f.raised !== null && USD_PEGS[f.currency] ? sum + f.raised / USD_PEGS[f.currency] : sum;
+      }, 0);
+      var set = function (key, text) { var b = box.querySelector('[data-hm-kpi="' + key + '"]'); if (b) b.textContent = text; };
+      set('raised', fundAmount(raised, 'USD'));
+      set('closes', String(recent.filter(function (f) { return f.status === 'first-close' || f.status === 'final-close'; }).length));
+      set('raising', String(funds.filter(function (f) { return f.status === 'raising' || f.status === 'first-close'; }).length));
+      var demo = box.querySelector('[data-hm-kpi-demo]');
+      if (demo) demo.hidden = state.mode !== 'demo';
+    });
+  }
+
+  /* 04: the grant type chips (two groups) and the programme cards. */
+  var GRANT_DATE = typeof Intl !== 'undefined' ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : null;
+  var HOME_PROGRAMMES = 3;
+
+  function grantDate(iso) {
+    var t = Date.parse(String(iso || '').slice(0, 10) + 'T00:00:00Z');
+    return isNaN(t) || !GRANT_DATE ? '' : GRANT_DATE.format(new Date(t));
+  }
+
+  /** The home chips keep their two groups: each shows its type's title, or hides when the type is not published. */
+  function renderHomeGrantTypes(box, types) {
+    var byId = {};
+    types.forEach(function (t) { byId[t.id] = t; });
+    var chips = children(box, '[data-fund-type]');
+    chips.forEach(function (chip) {
+      var t = byId[chip.getAttribute('data-fund-type')];
+      chip.hidden = !t;
+      if (t) { chip.textContent = t.title; chip.title = t.description + ' (' + programmeCount(t.count) + ')'; }
+    });
+    // A type added in the Studio after this page was written joins the Funding group.
+    var group = box.querySelector('.hm-chips');
+    types.forEach(function (t) {
+      if (!group || chips.some(function (c) { return c.getAttribute('data-fund-type') === t.id; })) return;
+      var a = document.createElement('a');
+      a.className = 'hm-chip';
+      a.setAttribute('data-fund-type', t.id);
+      a.href = 'GrantsFunding.dc.html?category=' + encodeURIComponent(t.id);
+      a.textContent = t.title;
+      group.appendChild(a);
+    });
+  }
+
+  function homeProgrammeCard(p) {
+    var art = document.createElement('article');
+    art.className = 'hm-card';
+    var k = document.createElement('p');
+    k.className = 'hm-card-k';
+    var kind = document.createElement('span');
+    kind.className = 'hm-kind';
+    kind.textContent = GRANT_KINDS[p.kind];
+    var place = document.createElement('span');
+    place.className = 'hm-meta';
+    place.textContent = p.featured ? 'Featured' : GRANT_PLACES[p.place];
+    k.appendChild(kind);
+    k.appendChild(place);
+    var h4 = document.createElement('h4');
+    h4.textContent = p.provider;
+    var brief = document.createElement('p');
+    brief.className = 'hm-card-brief';
+    brief.textContent = truncate(p.description, 140);
+    art.appendChild(k);
+    art.appendChild(h4);
+    art.appendChild(brief);
+    var dl = document.createElement('dl');
+    var row = function (term, value) {
+      if (!value) return;
+      var div = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = term;
+      var dd = document.createElement('dd');
+      dd.textContent = value;
+      div.appendChild(dt);
+      div.appendChild(dd);
+      dl.appendChild(div);
+    };
+    row('Amount', typeof p.amount === 'string' ? p.amount : '');
+    row('Who can apply', typeof p.eligibility === 'string' ? p.eligibility : '');
+    row('Available in', GRANT_PLACES[p.place]);
+    row('Deadline', p.rolling === true ? 'Open all year' : grantDate(p.deadline));
+    art.appendChild(dl);
+    var foot = document.createElement('p');
+    foot.className = 'hm-card-foot';
+    var checked = document.createElement('span');
+    checked.className = 'hm-checked';
+    var when = grantDate(p.lastChecked);
+    checked.textContent = when ? '\u2713 Checked ' + when : '';
+    var apply = document.createElement('a');
+    apply.className = 'hm-apply';
+    if (api.setLink(apply, p.url, { httpsOnly: true })) {
+      apply.textContent = 'Apply \u2197';
+      apply.setAttribute('aria-label', 'Apply: ' + p.provider + ' (opens the provider\'s site)');
+    } else {
+      apply.textContent = 'Details';
+      apply.href = 'GrantsFunding.dc.html';
+    }
+    foot.appendChild(checked);
+    foot.appendChild(apply);
+    art.appendChild(foot);
+    return art;
+  }
+
+  function renderHomeProgrammes(programmes) {
+    var picked = programmes.filter(function (p) { return p.featured; }).concat(programmes.filter(function (p) { return !p.featured; })).slice(0, HOME_PROGRAMMES);
+    slots('grants-directory').forEach(function (box) {
+      if (!picked.length) { if (state.mode === 'live') box.hidden = true; return; }
+      box.textContent = '';
+      picked.forEach(function (p) { box.appendChild(homeProgrammeCard(p)); });
+    });
+  }
+
+  /* 06: Industry Events with Location, Date (month) and Industry filters; the next three that match. */
+  var HOME_EVENTS = 3;
+  var monthNameFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  function homeEventRow(ev) {
+    var li = document.createElement('li');
+    var when = eventDate(ev);
+    var date = document.createElement('span');
+    date.className = 'hm-ev-date';
+    var day = document.createElement('b');
+    day.textContent = when.day;
+    date.appendChild(day);
+    date.appendChild(document.createTextNode(when.month));
+    var div = document.createElement('div');
+    var a = document.createElement('a');
+    a.textContent = ev.title;
+    if (!api.setLink(a, ev.url, { httpsOnly: true })) a.href = 'Events.dc.html';
+    var meta = document.createElement('span');
+    meta.className = 'hm-meta';
+    meta.textContent = [ev.city, PILLAR_SHORT[ev.pillar] || ev.eventType].filter(Boolean).join(' \u00b7 ');
+    div.appendChild(a);
+    div.appendChild(meta);
+    li.appendChild(date);
+    li.appendChild(div);
+    return li;
+  }
+
+  function renderHomeEvents(doc) {
+    var today = api.dubaiToday();
+    var upcoming = api.items(doc.items, api.valid.event, 'events').filter(function (ev) { return (ev.endDate || ev.startDate) >= today; });
+    if (!upcoming.length && state.mode !== 'live') return;
+    slots('home-events').forEach(function (box) {
+      var list = box.querySelector('[data-hm-ev-list]');
+      if (!list) return;
+      var selects = {};
+      children(box, 'select[data-hm-ev]').forEach(function (s) { selects[s.getAttribute('data-hm-ev')] = s; });
+      var keyOf = {
+        city: function (ev) { return ev.city || ''; },
+        month: function (ev) { return String(ev.startDate).slice(0, 7); },
+        pillar: function (ev) { return PILLAR_SHORT[ev.pillar] ? ev.pillar : ''; }
+      };
+      var labelOf = {
+        city: function (v) { return v; },
+        month: function (v) { return monthNameFmt.format(new Date(v + '-01T00:00:00Z')); },
+        pillar: function (v) { return PILLAR_SHORT[v]; }
+      };
+      Object.keys(selects).forEach(function (key) {
+        var select = selects[key];
+        if (!keyOf[key]) return;
+        children(select, 'option').slice(1).forEach(function (o) { o.remove(); });
+        var seen = {};
+        upcoming.map(keyOf[key]).forEach(function (v) {
+          if (!v || seen[v]) return;
+          seen[v] = true;
+          var option = document.createElement('option');
+          option.value = v;
+          option.textContent = labelOf[key](v);
+          select.appendChild(option);
+        });
+        select.disabled = Object.keys(seen).length < 2;
+      });
+      var draw = function () {
+        var rows = upcoming.filter(function (ev) {
+          return Object.keys(selects).every(function (key) { return !selects[key].value || keyOf[key](ev) === selects[key].value; });
+        }).slice(0, HOME_EVENTS);
+        list.textContent = '';
+        if (!rows.length) list.appendChild(emptyRow(upcoming.length ? 'No events match. Try another filter.' : 'No upcoming events yet. Check back soon.'));
+        rows.forEach(function (ev) { list.appendChild(homeEventRow(ev)); });
+      };
+      if (!box.__hmEvents) {
+        box.__hmEvents = true;
+        Object.keys(selects).forEach(function (key) { selects[key].addEventListener('change', function () { draw(); }); });
+      }
+      draw();
+    });
+  }
+
+  /* 06: Industry Voices, the first Thought Leader in the Studio's order. */
+  function renderHomeVoice(list) {
+    slots('home-voice').forEach(function (box) {
+      if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }
+      var p = api.items(list, api.valid.thoughtLeader, 'Thought Leaders')[0];
+      if (!p) { if (state.mode === 'live') box.hidden = true; return; }
+      var a = box.querySelector('.hm-voice');
+      if (!a) return;
+      var picture = a.querySelector('.hm-voice-img');
+      if (picture) {
+        var img = picture.querySelector('img');
+        var photo = api.imageUrl(p.photo);
+        if (img && photo) { img.src = photo; img.alt = p.photoAlt || p.name; picture.removeAttribute('aria-hidden'); }
+        else if (img) img.remove();
+        var init = picture.querySelector('.hm-voice-init');
+        if (init) init.textContent = photo ? '' : (p.initials || initials(p.name));
+        var color = api.hex(p.color);
+        if (color) picture.style.background = color;
+      }
+      var name = a.querySelector('.hm-voice-name');
+      if (name) name.textContent = p.name;
+      var role = a.querySelector('.hm-voice-role');
+      if (role) {
+        role.textContent = p.role;
+        if (p.sponsored) role.appendChild(sponsoredTag());
+      }
+      a.setAttribute('aria-label', p.name + ', ' + p.role + (p.sponsored ? ' (sponsored)' : ''));
+      if (!api.setLink(a, p.url, { httpsOnly: true, sponsored: p.sponsored })) a.removeAttribute('href');
+    });
+  }
+
+  /** 01: Sponsored Posts show three; "See all N sponsored posts" opens the rest in place. */
+  function bindSponsoredMore() {
+    document.querySelectorAll('[data-hm-sp-more]').forEach(function (button) {
+      var list = document.getElementById(button.getAttribute('aria-controls'));
+      if (!list) return;
+      var n = children(list, ':scope > li').filter(function (li) { return !li.hidden; }).length;
+      button.textContent = 'See all ' + n + ' sponsored posts \u2192';
+      button.hidden = n <= 3 || list.hasAttribute('data-open');
+      if (button.__hmSp) return;
+      button.__hmSp = true;
+      button.addEventListener('click', function () {
+        list.setAttribute('data-open', '');
+        button.setAttribute('aria-expanded', 'true');
+        button.hidden = true;
+        var fourth = list.querySelector(':scope > li:nth-child(4) a');
+        if (fourth) fourth.focus();
+      });
+    });
+  }
+
   /* ------------------------------------ main ----------------------------------- */
 
   function guard(label, promise) {
@@ -1954,6 +2125,10 @@
   }
 
   function run() {
+    // Home page controls that work on the built-in content too (before, or without, the API).
+    slots('home-latest').forEach(function (box) { bindHomeLatest(box); applyHomeLatest(box); });
+    slots('home-funds').forEach(bindHomeFunds);
+    bindSponsoredMore();
     api.meta().then(function (meta) {
       state.mode = meta.mode === 'live' ? 'live' : 'demo';
       state.newsLive = state.mode === 'live' || meta.newsLive === true;
@@ -1961,18 +2136,6 @@
       renderDate();
       renderBadge();
 
-      if (hasSlot('news')) guard('News', load('news.json', 'news').then(function (doc) { renderNews(doc); bindSearch(); }));
-      if (hasSlot('tiles-residential-real-estate')) {
-        guard('Residential real estate stories', load('news/sections/residential-real-estate.json', 'news').then(function (doc) { renderTiles('tiles-residential-real-estate', uaeOnly(doc), TILES_SHOWN); }));
-      }
-      if (hasSlot('tiles-commercial-real-estate')) {
-        guard('Commercial real estate stories', load('news/sections/commercial-real-estate.json', 'news').then(function (doc) { renderTiles('tiles-commercial-real-estate', uaeOnly(doc), TILES_SHOWN); }));
-      }
-      if (hasSlot('tiles-alternative-real-estate')) {
-        // One home box for two page sections: Infrastructure and Special & Alternative, merged newest first.
-        guard('Alternative real estate stories', Promise.all(ALTERNATIVE_SECTIONS.map(function (id) { return load('news/sections/' + id + '.json', 'news'); }))
-          .then(function (docs) { renderTiles('tiles-alternative-real-estate', uaeOnly(mergeStoryDocs(docs)), TILES_SHOWN); }));
-      }
       // careers.json: the Top Jobs picked in the Studio (missing on older data: automatic order).
       var careersDoc = (hasSlot('top-jobs') || hasSlot('top-hiring')) ? load('careers.json', 'careers').catch(function () { return null; }) : null;
       if (hasSlot('top-hiring')) {
@@ -1986,20 +2149,24 @@
         ]).then(function (docs) { renderRoles(docs[0], docs[1]); renderTopJobs(docs[0], docs[2]); }));
       }
       if (hasSlot('events')) guard('Events', load('events.json', 'events').then(renderEvents));
+      // Home page (this.html): sections 01, 02, 03, 05 and 06.
+      if (hasSlot('home-latest') || hasSlot('home-editors-pick') || hasSlot('home-top-stories')) guard('Home news', load('news.json', 'news').then(renderHomeNews));
+      slots('home-re').forEach(function (box) { guard('Real estate column', renderHomeRealEstate(box)); });
+      slots('home-funds').forEach(function (box) { guard('Funds and private capital stories', renderHomeFunds(box)); });
+      slots('home-markets').forEach(function (list) { guard('Markets headlines', renderHomeMarkets(list)); });
+      if (hasSlot('home-events')) guard('Home events', load('events.json', 'events').then(renderHomeEvents));
       slots('news-column').forEach(function (box) {
         var sections = columnSections(box);
         if (!sections.length) return;
         guard('Real estate news column', Promise.all(sections.map(function (id) { return load('news/sections/' + id + '.json', 'news'); }))
           .then(function (docs) { renderNewsColumn(box, docs); }));
       });
-      if (hasSlot('pillar-tiles')) slots('pillar-tiles').forEach(function (box) { guard('Beyond Real Estate', renderPillarTiles(box)); });
-      if (hasSlot('gcc-economy')) guard('GCC economy news', load('news/sections/gcc-economy.json', 'news').then(renderGccEconomy));
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
       var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
-      if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(renderSponsors));
-      if (hasSlot('social-highlights') || hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('grants-types-home') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('thought-leaders') || hasSlot('partner-pitch') || document.querySelector('footer')) {
+      if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); bindSponsoredMore(); }));
+      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('grants-types-home') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('home-voice') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }
     }).catch(function (err) {

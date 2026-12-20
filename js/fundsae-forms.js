@@ -36,7 +36,8 @@
   };
 
   var CSS =
-    '.fx-hp{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}' +
+    // Hidden by clipping, not by moving it off-screen: an element at left:-10000px widens right-to-left (Arabic) pages.
+    '.fx-hp{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}' +
     '.fx-form-status{margin:2px 0 0;min-height:1.4em;font-size:14px;line-height:1.5;color:#1F6A6E}' +
     '.fx-form-status:empty{display:none}' +
     '.fx-form-status[data-state="error"]{color:#9E4A2F}' +

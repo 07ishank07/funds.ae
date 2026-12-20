@@ -70,11 +70,13 @@ test('the website uses newsLive for news boxes and the site mode for everything 
   for (const line of [
     "if (!story) { if (state.newsLive) box.hidden = true; return; }",
     'if (!stories.length && !state.newsLive) return;',
-    'var empty = !stories.length && state.newsLive;',
-    'if (padTo && !state.newsLive && stories.length) {',
+    "if (!stories.length) { if (state.newsLive) list.closest('.hm-ts').hidden = true; return; }",
+    "if (!stories.length) { if (state.newsLive) box.hidden = true; return; }",
+    'if (!state.newsLive) built.slice(stories.length - 1).forEach(function (li) { list.appendChild(li); });',
     'if (!state.newsLive) {\n      var demo = columnDemoEntries(box);'
   ]) assert.ok(js.replace(/\r\n/g, '\n').includes(line), line);
-  assert.equal((js.match(/\}, \{ live: state\.newsLive \}\);/g) || []).length, 2, 'news tiles and GCC Economy News show "nothing yet" when news is live');
+  // Home sections 01, 02, 03 and 05 are news: with news live they never fall back to built-in stories.
+  assert.equal((js.match(/if \(!stories\.length && !state\.newsLive\) return;/g) || []).length, 3, 'latest news, funds and markets keep the built-in rows only before news is live');
   assert.ok(js.includes("var live = opts.live !== undefined ? opts.live : state.mode === 'live';"), 'other lists follow the site mode');
   assert.ok(js.includes("if (state.mode === 'demo' && jobs.length) {"), 'jobs keep following the site mode');
 });
