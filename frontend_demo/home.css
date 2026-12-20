@@ -117,16 +117,13 @@ main.hm { width: 100%; flex: 1 0 auto; }
 .hm-tracker-foot .hm-link-btn { margin: 0 0 0 8px; font-size: 12.5px; }
 
 /* ------------------------------- 04 Grants ------------------------------- */
-.hm-gr { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 36px; }
-.hm-grp h3 { margin: 2px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.hm-grp .hm-chips { margin-bottom: 18px; }
-.hm-dir { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.hm-dir { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .hm-card { display: flex; flex-direction: column; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: #FFFFFF; }
 .hm-card-k { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .hm-kind { padding: 2px 7px; border-radius: 2px; background: #E2F1EF; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .hm-kind--support { background: #ECE7F6; color: #5B4391; }
 .hm-card h4 { margin: 8px 0 2px; font-size: 16.5px; font-weight: 600; line-height: 1.25; }
-.hm-card dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); row-gap: 6px; margin: 12px 0; font-size: 13px; }
+.hm-card dl { display: grid; grid-template-columns: 84px minmax(0, 1fr); row-gap: 6px; margin: 12px 0; font-size: 13px; }
 .hm-card dl > div { display: contents; }
 .hm-card dt { color: var(--muted); }
 .hm-card dd { font-weight: 500; }
@@ -221,7 +218,7 @@ a.fx-vs-card:hover .fx-vs-title { text-decoration: underline; text-underline-off
   .hm-mk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .hm-kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
   .hm-kpis > .hm-ey, .hm-kpis > .hm-meta { grid-column: 1 / -1; }
-  .hm-gr { grid-template-columns: minmax(0, 1fr); }
+  .hm-dir { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fx-vs-row { grid-auto-columns: calc((100% - 3 * 18px) / 4); }
   .fx-platinum-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

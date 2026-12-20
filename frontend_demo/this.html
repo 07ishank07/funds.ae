@@ -24,8 +24,7 @@
 <link rel="stylesheet" href="home.css?v=2">
 </head>
 <body>
-<!-- The home page in seven sections (01 Top News & Latest News ... 07 Watch & Learn), each labelled News, Intelligence or
-     Opportunities. Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
+<!-- The home page in seven sections (01 Top News ... 07 Watch & Learn). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
      the API (textContent only) and js/fundsae-media.js fills Watch & Learn. Styles: home.css. -->
 <div class="fxb-top"><div class="fxb-in"><span data-fundsae-date data-fundsae-badge></span><span class="fxb-tagline">Real estate, funds and private capital intelligence</span></div></div>
 <header class="fxb">
@@ -74,12 +73,12 @@
 
 <main class="hm">
 
-<!-- 01 Top News & Latest News (News). Editor's selection: the story pinned in Sanity (Home page > UAE Top Story), else the
+<!-- 01 Top News. Editor's selection: the story pinned in Sanity (Home page > UAE Top Story), else the
      first featured story, else the newest. Top Stories: the next five, featured first. Latest News: the rest, filtered by
      region and topic chips and the search box. The right column holds Subscribe and the paid placements. -->
 <section class="hm-sec" id="top-news" aria-labelledby="hm-01-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-01-title">Top News &amp; Latest News</h2><span class="hm-type hm-type--news">News</span></div>
+    <div class="hm-head"><h2 id="hm-01-title">Top News</h2></div>
     <div class="hm-ed">
       <div class="hm-ed-main">
         <div class="hm-top">
@@ -159,27 +158,15 @@
         </section>
       </aside>
     </div>
-    <section class="hm-spot" aria-labelledby="platinum-sponsors-title">
-      <div class="hm-rail-head"><h3 id="platinum-sponsors-title">Spotlight</h3><span class="hm-paid">Paid placement</span></div>
-      <!-- Sanity: Home page > Spotlight. Five sponsored cards in a row under the news: picture, sponsor name, headline, "Sponsored". Each demo
-           sponsor has its own dummy picture, img/partners/<id>.png (data-partner = its id in Sanity). -->
-      <div class="fx-platinum-list" data-fundsae-slot="sponsor-platinum">
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Sandhaven Capital (demo), Private credit for Gulf mid-market firms"><span class="fx-platinum-img" aria-hidden="true" data-partner="sandhaven-capital" style="background-image: url('img/partners/sandhaven-capital.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Sandhaven Capital (demo)</span><span class="fx-platinum-name">Private credit for Gulf mid-market firms</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Tidewell Holdings (demo), Logistics space in Abu Dhabi, ready now"><span class="fx-platinum-img" aria-hidden="true" data-partner="tidewell-holdings" style="background-image: url('img/partners/tidewell-holdings.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Tidewell Holdings (demo)</span><span class="fx-platinum-name">Logistics space in Abu Dhabi, ready now</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Qamar Ridge Partners (demo), Your partner for GCC buyouts"><span class="fx-platinum-img" aria-hidden="true" data-partner="qamar-ridge-partners" style="background-image: url('img/partners/qamar-ridge-partners.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Qamar Ridge Partners (demo)</span><span class="fx-platinum-name">Your partner for GCC buyouts</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Almira Private Bank (demo), Wealth planning for Gulf families"><span class="fx-platinum-img" aria-hidden="true" data-partner="almira-private-bank" style="background-image: url('img/partners/almira-private-bank.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Almira Private Bank (demo)</span><span class="fx-platinum-name">Wealth planning for Gulf families</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Saltmarsh Investments (demo), Invest in UAE renewable infrastructure"><span class="fx-platinum-img" aria-hidden="true" data-partner="saltmarsh-investments" style="background-image: url('img/partners/saltmarsh-investments.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Saltmarsh Investments (demo)</span><span class="fx-platinum-name">Invest in UAE renewable infrastructure</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-      </div>
-    </section>
   </div>
 </section>
 
-<!-- 02 Real Estate & Infrastructure (News): four columns, each from its own news section (data-fundsae-sections), UAE
+<!-- 02 Real Estate & Infrastructure: four columns, each from its own news section (data-fundsae-sections), UAE
      stories only, newest first: a lead story with a photo, then two headlines. Each story sits in one column; its other
-     tags show as "Also". Live mode hides a column with no stories. -->
+     tags show as "Also". Live mode hides a column with no stories. Spotlight runs under the four columns. -->
 <section class="hm-sec" id="real-estate" aria-labelledby="hm-02-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-02-title">Real Estate &amp; Infrastructure</h2><span class="hm-type hm-type--news">News</span><a class="hm-more" href="RealEstateNews.dc.html">All real estate news →</a></div>
+    <div class="hm-head"><h2 id="hm-02-title">Real Estate &amp; Infrastructure</h2><a class="hm-more" href="RealEstateNews.dc.html">All real estate news →</a></div>
     <div class="hm-re">
       <div class="hm-re-col" data-fundsae-slot="home-re" data-fundsae-sections="residential-real-estate">
         <h3>Residential</h3><p class="hm-def">Housing, build-to-rent and residential developments.</p>
@@ -202,15 +189,27 @@
         <ul class="hm-re-list"><li><a href="#">Self-storage operator raises AED 90m to expand</a></li><li><a href="#">Healthcare property fund closes on AED 250m</a></li></ul>
       </div>
     </div>
+    <section class="hm-spot" aria-labelledby="platinum-sponsors-title">
+      <div class="hm-rail-head"><h3 id="platinum-sponsors-title">Spotlight</h3><span class="hm-paid">Paid placement</span></div>
+      <!-- Sanity: Home page > Spotlight. Five sponsored cards in a row under Real Estate & Infrastructure: picture, sponsor name, headline, "Sponsored". Each demo
+           sponsor has its own dummy picture, img/partners/<id>.png (data-partner = its id in Sanity). -->
+      <div class="fx-platinum-list" data-fundsae-slot="sponsor-platinum">
+        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Sandhaven Capital (demo), Private credit for Gulf mid-market firms"><span class="fx-platinum-img" aria-hidden="true" data-partner="sandhaven-capital" style="background-image: url('img/partners/sandhaven-capital.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Sandhaven Capital (demo)</span><span class="fx-platinum-name">Private credit for Gulf mid-market firms</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Tidewell Holdings (demo), Logistics space in Abu Dhabi, ready now"><span class="fx-platinum-img" aria-hidden="true" data-partner="tidewell-holdings" style="background-image: url('img/partners/tidewell-holdings.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Tidewell Holdings (demo)</span><span class="fx-platinum-name">Logistics space in Abu Dhabi, ready now</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Qamar Ridge Partners (demo), Your partner for GCC buyouts"><span class="fx-platinum-img" aria-hidden="true" data-partner="qamar-ridge-partners" style="background-image: url('img/partners/qamar-ridge-partners.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Qamar Ridge Partners (demo)</span><span class="fx-platinum-name">Your partner for GCC buyouts</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Almira Private Bank (demo), Wealth planning for Gulf families"><span class="fx-platinum-img" aria-hidden="true" data-partner="almira-private-bank" style="background-image: url('img/partners/almira-private-bank.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Almira Private Bank (demo)</span><span class="fx-platinum-name">Wealth planning for Gulf families</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Saltmarsh Investments (demo), Invest in UAE renewable infrastructure"><span class="fx-platinum-img" aria-hidden="true" data-partner="saltmarsh-investments" style="background-image: url('img/partners/saltmarsh-investments.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Saltmarsh Investments (demo)</span><span class="fx-platinum-name">Invest in UAE renewable infrastructure</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+      </div>
+    </section>
   </div>
 </section>
 
-<!-- 03 Funds & Private Capital (News + Intelligence): headlines from the fund, private capital and wealth sections,
+<!-- 03 Funds & Private Capital: headlines from the fund, private capital and wealth sections,
      filtered by the chips (each story's topics), and the GCC Fund Tracker (Sanity: Home page > GCC Fund Tracker),
      funds as publicly announced, each linking to its announcement. -->
 <section class="hm-sec" id="funds" aria-labelledby="hm-03-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-03-title">Funds &amp; Private Capital</h2><span class="hm-type hm-type--news">News</span><span class="hm-type hm-type--intel">Intelligence</span></div>
+    <div class="hm-head"><h2 id="hm-03-title">Funds &amp; Private Capital</h2></div>
     <div class="hm-fu" data-fundsae-slot="home-funds" data-fundsae-sections="private-equity-ma,venture-capital,private-credit,family-offices,asset-managers,institutional-investors,wealth-management">
       <div class="hm-chips" role="group" aria-label="Filter by type of capital">
         <button type="button" class="hm-chip" data-hm-capital="" aria-pressed="true">All</button>
@@ -254,63 +253,51 @@
   </div>
 </section>
 
-<!-- 04 Business Grants & Funding Resources (Opportunities): the funding types in two groups (Funding: money; Support:
-     help other than money) linking to the Grants & Funding page filtered to that type, and three programme cards,
-     featured first (Sanity: Grants & Funding > Programmes). A card shows the details an editor has filled in. -->
+<!-- 04 Business Grants & Funding Resources: five programme cards, featured first (Sanity: Grants & Funding >
+     Programmes). A card shows the details an editor has filled in. -->
 <section class="hm-sec hm-sec--warm" id="grants" aria-labelledby="hm-04-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-04-title">Business Grants &amp; Funding Resources</h2><span class="hm-type hm-type--opp">Opportunities</span><a class="hm-more" href="GrantsFunding.dc.html">Open the directory →</a></div>
-    <div class="hm-gr">
-      <div class="hm-grp" data-fundsae-slot="grants-types-home">
-        <h3>Funding: money for your business</h3>
-        <div class="hm-chips">
-          <a class="hm-chip" data-fund-type="sme-grants" href="GrantsFunding.dc.html?category=sme-grants">SME Grants</a>
-          <a class="hm-chip" data-fund-type="startup" href="GrantsFunding.dc.html?category=startup">Startup Funding</a>
-          <a class="hm-chip" data-fund-type="venture" href="GrantsFunding.dc.html?category=venture">Venture &amp; Angel Investment</a>
-          <a class="hm-chip" data-fund-type="sme-loans" href="GrantsFunding.dc.html?category=sme-loans">SME Loans</a>
-          <a class="hm-chip" data-fund-type="export" href="GrantsFunding.dc.html?category=export">Export &amp; Trade Finance</a>
-          <a class="hm-chip" data-fund-type="green" href="GrantsFunding.dc.html?category=green">Green &amp; Sustainability</a>
-          <a class="hm-chip" data-fund-type="islamic" href="GrantsFunding.dc.html?category=islamic">Islamic Finance</a>
-        </div>
-        <h3>Support: help other than direct funding</h3>
-        <div class="hm-chips">
-          <a class="hm-chip" data-fund-type="rd" href="GrantsFunding.dc.html?category=rd">Innovation &amp; R&amp;D</a>
-          <a class="hm-chip" data-fund-type="technology" href="GrantsFunding.dc.html?category=technology">Technology &amp; AI</a>
-          <a class="hm-chip" data-fund-type="manufacturing" href="GrantsFunding.dc.html?category=manufacturing">Manufacturing &amp; Industry</a>
-          <a class="hm-chip" data-fund-type="emirati" href="GrantsFunding.dc.html?category=emirati">Emirati Founders</a>
-          <a class="hm-chip" data-fund-type="free-zone" href="GrantsFunding.dc.html?category=free-zone">Free Zone Support</a>
-        </div>
-        <p class="hm-note">Each programme is checked against the provider's own page. A card shows when we last checked it.</p>
-      </div>
-      <div class="hm-dir" data-fundsae-slot="grants-directory">
-        <article class="hm-card">
-          <p class="hm-card-k"><span class="hm-kind">Grant</span><span class="hm-meta">Abu Dhabi</span></p>
-          <h4>Gulf SME Growth Grant (demo)</h4><p class="hm-meta">Demo Development Fund</p>
-          <dl><div><dt>Amount</dt><dd>AED 50,000 – 500,000</dd></div><div><dt>Who can apply</dt><dd>UAE SMEs trading 2+ years</dd></div><div><dt>Available in</dt><dd>Abu Dhabi</dd></div><div><dt>Deadline</dt><dd>31 Jan 2027</dd></div></dl>
-          <p class="hm-card-foot"><span class="hm-checked">✓ Checked 15 Dec 2026</span><a class="hm-apply" href="#">Apply ↗</a></p>
-        </article>
-        <article class="hm-card">
-          <p class="hm-card-k"><span class="hm-kind">Loan</span><span class="hm-meta">UAE-wide</span></p>
-          <h4>Equipment Soft Loan (demo)</h4><p class="hm-meta">Demo SME Bank</p>
-          <dl><div><dt>Amount</dt><dd>Up to AED 2m at 0–3%</dd></div><div><dt>Who can apply</dt><dd>Manufacturers and food firms</dd></div><div><dt>Available in</dt><dd>UAE-wide</dd></div><div><dt>Deadline</dt><dd>Open all year</dd></div></dl>
-          <p class="hm-card-foot"><span class="hm-checked">✓ Checked 9 Dec 2026</span><a class="hm-apply" href="#">Apply ↗</a></p>
-        </article>
-        <article class="hm-card">
-          <p class="hm-card-k"><span class="hm-kind hm-kind--support">Support</span><span class="hm-meta">Dubai</span></p>
-          <h4>Free Zone Founder Package (demo)</h4><p class="hm-meta">Demo Free Zone Authority</p>
-          <dl><div><dt>What you get</dt><dd>Licence, desk, one visa, mentoring</dd></div><div><dt>Who can apply</dt><dd>First-time founders</dd></div><div><dt>Available in</dt><dd>Dubai</dd></div><div><dt>Deadline</dt><dd>1 Mar 2027</dd></div></dl>
-          <p class="hm-card-foot"><span class="hm-checked">✓ Checked 2 Dec 2026</span><a class="hm-apply" href="#">Apply ↗</a></p>
-        </article>
-      </div>
+    <div class="hm-head"><h2 id="hm-04-title">Business Grants &amp; Funding Resources</h2><a class="hm-more" href="GrantsFunding.dc.html">Open the directory →</a></div>
+    <div class="hm-dir" data-fundsae-slot="grants-directory">
+      <article class="hm-card">
+        <p class="hm-card-k"><span class="hm-kind">Grant</span><span class="hm-meta">Abu Dhabi</span></p>
+        <h4>Gulf SME Growth Grant (demo)</h4><p class="hm-meta">Demo Development Fund</p>
+        <dl><div><dt>Amount</dt><dd>AED 50,000 – 500,000</dd></div><div><dt>Who can apply</dt><dd>UAE SMEs trading 2+ years</dd></div><div><dt>Available in</dt><dd>Abu Dhabi</dd></div><div><dt>Deadline</dt><dd>31 Jan 2027</dd></div></dl>
+        <p class="hm-card-foot"><span class="hm-checked">✓ Checked 15 Dec 2026</span><a class="hm-apply" href="#">Apply ↗</a></p>
+      </article>
+      <article class="hm-card">
+        <p class="hm-card-k"><span class="hm-kind">Loan</span><span class="hm-meta">UAE-wide</span></p>
+        <h4>Equipment Soft Loan (demo)</h4><p class="hm-meta">Demo SME Bank</p>
+        <dl><div><dt>Amount</dt><dd>Up to AED 2m at 0–3%</dd></div><div><dt>Who can apply</dt><dd>Manufacturers and food firms</dd></div><div><dt>Available in</dt><dd>UAE-wide</dd></div><div><dt>Deadline</dt><dd>Open all year</dd></div></dl>
+        <p class="hm-card-foot"><span class="hm-checked">✓ Checked 9 Dec 2026</span><a class="hm-apply" href="#">Apply ↗</a></p>
+      </article>
+      <article class="hm-card">
+        <p class="hm-card-k"><span class="hm-kind hm-kind--support">Support</span><span class="hm-meta">Dubai</span></p>
+        <h4>Free Zone Founder Package (demo)</h4><p class="hm-meta">Demo Free Zone Authority</p>
+        <dl><div><dt>What you get</dt><dd>Licence, desk, one visa, mentoring</dd></div><div><dt>Who can apply</dt><dd>First-time founders</dd></div><div><dt>Available in</dt><dd>Dubai</dd></div><div><dt>Deadline</dt><dd>1 Mar 2027</dd></div></dl>
+        <p class="hm-card-foot"><span class="hm-checked">✓ Checked 2 Dec 2026</span><a class="hm-apply" href="#">Apply ↗</a></p>
+      </article>
+      <article class="hm-card">
+        <p class="hm-card-k"><span class="hm-kind">Grant</span><span class="hm-meta">Sharjah</span></p>
+        <h4>Innovation Voucher (demo)</h4><p class="hm-meta">Demo Research Council</p>
+        <dl><div><dt>Amount</dt><dd>Up to AED 150,000</dd></div><div><dt>Who can apply</dt><dd>SMEs with an R&amp;D project</dd></div><div><dt>Available in</dt><dd>Sharjah</dd></div><div><dt>Deadline</dt><dd>30 Apr 2027</dd></div></dl>
+        <p class="hm-card-foot"><span class="hm-checked">✓ Checked 12 Dec 2026</span><a class="hm-apply" href="#">Apply ↗</a></p>
+      </article>
+      <article class="hm-card">
+        <p class="hm-card-k"><span class="hm-kind hm-kind--support">Support</span><span class="hm-meta">UAE-wide</span></p>
+        <h4>Export Readiness Programme (demo)</h4><p class="hm-meta">Demo Export Office</p>
+        <dl><div><dt>What you get</dt><dd>Market studies, trade fair places</dd></div><div><dt>Who can apply</dt><dd>UAE-made goods makers</dd></div><div><dt>Available in</dt><dd>UAE-wide</dd></div><div><dt>Deadline</dt><dd>Open all year</dd></div></dl>
+        <p class="hm-card-foot"><span class="hm-checked">✓ Checked 5 Dec 2026</span><a class="hm-apply" href="#">Apply ↗</a></p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- 05 GCC Economy & Market Intelligence (Intelligence): the IMF's figures (api/v1/economy.json), markets and regulation
+<!-- 05 GCC Economy & Market Intelligence: the IMF's figures (api/v1/economy.json), markets and regulation
      headlines (gcc-economy and banking-markets sections) and three figures worked out from the GCC Fund Tracker. -->
 <section class="hm-sec" id="markets" aria-labelledby="hm-05-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-05-title">GCC Economy &amp; Market Intelligence</h2><span class="hm-type hm-type--intel">Intelligence</span><a class="hm-more" href="MarketsNews.dc.html">Markets →</a></div>
+    <div class="hm-head"><h2 id="hm-05-title">GCC Economy &amp; Market Intelligence</h2><a class="hm-more" href="MarketsNews.dc.html">Markets →</a></div>
     <div class="hm-mk">
       <div class="hm-econ" data-fundsae-slot="economy">
         <p class="hm-ey" id="gulf-economy-title">Economy at a glance</p>
@@ -347,11 +334,11 @@
   </div>
 </section>
 
-<!-- 06 Discover & Connect (Opportunities): the Top Jobs picked in the Studio, the next events (with filters), Featured
+<!-- 06 Discover & Connect: the Top Jobs picked in the Studio, the next events (with filters), Featured
      Partners (paid) and one Thought Leader. -->
 <section class="hm-sec" id="discover" aria-labelledby="hm-06-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-06-title">Discover &amp; Connect</h2><span class="hm-type hm-type--opp">Opportunities</span></div>
+    <div class="hm-head"><h2 id="hm-06-title">Discover &amp; Connect</h2></div>
     <div class="hm-dc">
       <div>
         <h3 class="hm-col-head">Finance Careers <a class="hm-more" href="Careers.dc.html">All jobs →</a></h3>

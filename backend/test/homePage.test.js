@@ -1,5 +1,5 @@
 // The home page (frontend_demo/this.html): plain HTML like every other page, the shared header and the slim hero
-// strip, then seven sections labelled News, Intelligence or Opportunities, filled by js/fundsae-connector.js with
+// strip, then seven sections, filled by js/fundsae-connector.js with
 // textContent only. Styles in frontend_demo/site.css (shared) and home.css (home layout). WebP photos, loaded lazily below the fold.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,13 +16,13 @@ const connector = read('js', 'fundsae-connector.js');
 const homeJs = connector.slice(connector.indexOf('/* --------------------------- Home page: seven sections'), connector.indexOf('/* ------------------------------------ main'));
 
 const SECTIONS = [
-  ['top-news', '01', 'Top News &amp; Latest News', ['news']],
-  ['real-estate', '02', 'Real Estate &amp; Infrastructure', ['news']],
-  ['funds', '03', 'Funds &amp; Private Capital', ['news', 'intel']],
-  ['grants', '04', 'Business Grants &amp; Funding Resources', ['opp']],
-  ['markets', '05', 'GCC Economy &amp; Market Intelligence', ['intel']],
-  ['discover', '06', 'Discover &amp; Connect', ['opp']],
-  ['watch', '07', 'Watch &amp; Learn', []]
+  ['top-news', '01', 'Top News'],
+  ['real-estate', '02', 'Real Estate &amp; Infrastructure'],
+  ['funds', '03', 'Funds &amp; Private Capital'],
+  ['grants', '04', 'Business Grants &amp; Funding Resources'],
+  ['markets', '05', 'GCC Economy &amp; Market Intelligence'],
+  ['discover', '06', 'Discover &amp; Connect'],
+  ['watch', '07', 'Watch &amp; Learn']
 ];
 
 /** The markup of one section, from its opening tag to the next section. */
@@ -55,26 +55,22 @@ test('the hero banner stays under the header, as a slim strip; no content-type s
   assert.ok(!/What happened|What it means|What you can act on/.test(home) && !home.includes('hm-types'), 'no News / Intelligence / Opportunities strip under the header');
 });
 
-test('seven sections in order, labelled News, Intelligence or Opportunities; no numbers or intro lines', () => {
+test('seven sections in order, with no labels, numbers or intro lines', () => {
   const order = SECTIONS.map(([id]) => home.indexOf(`id="${id}"`));
   assert.ok(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])), 'sections in order');
-  for (const [id, no, title, labels] of SECTIONS) {
+  for (const [id, no, title] of SECTIONS) {
     const html = section(id);
     assert.ok(html.includes(`<div class="hm-head"><h2 id="hm-${no}-title">${title}</h2><`), `${id}: heading, with no number or intro line`);
-    const found = [...html.matchAll(/<span class="hm-type hm-type--([a-z]+)">/g)].map((m) => m[1]);
-    assert.deepEqual(found, labels, `${id}: labels`);
   }
-  for (const [type, word] of [['news', 'News'], ['intel', 'Intelligence'], ['opp', 'Opportunities']]) {
-    assert.ok(home.includes(`<span class="hm-type hm-type--${type}">${word}</span>`) && css.includes(`.hm-type--${type} {`), `${word} label styled`);
-  }
+  assert.ok(!home.includes('hm-type'), 'no News / Intelligence / Opportunities labels on the sections');
 });
 
 test('every section has its data hooks, and the connector fills each one', () => {
   const slotsOn = (id) => [...section(id).matchAll(/data-fundsae-slot="([a-z-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(slotsOn('top-news'), ['home-editors-pick', 'home-top-stories', 'home-latest', 'sponsor-posts', 'sponsor-platinum']);
-  assert.deepEqual(slotsOn('real-estate'), ['home-re', 'home-re', 'home-re', 'home-re']);
+  assert.deepEqual(slotsOn('top-news'), ['home-editors-pick', 'home-top-stories', 'home-latest', 'sponsor-posts']);
+  assert.deepEqual(slotsOn('real-estate'), ['home-re', 'home-re', 'home-re', 'home-re', 'sponsor-platinum']);
   assert.deepEqual(slotsOn('funds'), ['home-funds', 'fund-tracker']);
-  assert.deepEqual(slotsOn('grants'), ['grants-types-home', 'grants-directory']);
+  assert.deepEqual(slotsOn('grants'), ['grants-directory']);
   assert.deepEqual(slotsOn('markets'), ['economy', 'home-markets', 'market-figures']);
   assert.deepEqual(slotsOn('discover'), ['top-jobs', 'home-events', 'sponsor-companies', 'home-voice']);
   assert.ok(section('watch').includes('data-vp-strip hidden') && section('watch').includes('data-vp-strip-row'), 'Watch & Learn is the media strip');
@@ -115,9 +111,11 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
   assert.ok(homeJs.includes("meta.appendChild(document.createTextNode(story.source + (age ? ' \\u00b7 ' + age : '')));"), 'source on every row');
   assert.ok(homeJs.includes('api.setLink(a, story.url);') && homeJs.includes("a.href = 'news/' + story.slug + '.html';"), 'a story page, else the original article');
   // Paid places: every Sponsored Post (eight at most) down the column beside the news, and five Spotlight cards, both marked.
-  assert.equal((latest.match(/<span class="hm-paid">Paid placement<\/span>/g) || []).length, 2, 'both paid boxes say Paid placement');
+  assert.equal((latest.match(/<span class="hm-paid">Paid placement<\/span>/g) || []).length, 1, 'Sponsored Posts say Paid placement');
+  assert.ok(section('real-estate').includes('<span class="hm-paid">Paid placement</span>'), 'so does Spotlight');
   assert.ok(!/class="hm-no"/.test(home) && !css.includes('.hm-no {') && !css.includes('.hm-head p {'), 'no section numbers or intro lines');
-  assert.ok(latest.indexOf('class="hm-spot"') > latest.indexOf('</aside>'), 'Spotlight runs under the news, five across');
+  const re = section('real-estate');
+  assert.ok(!latest.includes('class="hm-spot"') && re.indexOf('class="hm-spot"') > re.lastIndexOf('class="hm-re-col"'), 'Spotlight runs under Real Estate & Infrastructure, above Funds & Private Capital');
   // The newsletter form posts the API's field names (contract.test.js checks them against the schema).
   assert.ok(latest.includes('<form method="post" data-fundsae-form="newsletter">') && latest.includes('name="email" required maxlength="254"') &&
     latest.includes('<input type="hidden" name="placement" value="home">') && latest.includes('name="website" tabindex="-1"'), 'Subscribe is a real form');
@@ -138,14 +136,12 @@ test('03 and 05: the GCC Fund Tracker table and the figures worked out from it',
   assert.ok(markets.includes('data-hm-kpi="raised"') && markets.includes('data-hm-kpi="closes"') && markets.includes('data-hm-kpi="raising"'), 'three figures');
 });
 
-test('04: grant chips in two groups and programme cards with the details editors fill in', () => {
+test('04: five programme cards with the details editors fill in, and no type chips', () => {
   const grants = section('grants');
-  const group = (title) => {
-    const at = grants.indexOf(`<h3>${title}`);
-    return [...grants.slice(at, grants.indexOf('</div>', at)).matchAll(/data-fund-type="([a-z-]+)"/g)].map((m) => m[1]);
-  };
-  assert.deepEqual(group('Funding: money for your business'), ['sme-grants', 'startup', 'venture', 'sme-loans', 'export', 'green', 'islamic']);
-  assert.deepEqual(group('Support: help other than direct funding'), ['rd', 'technology', 'manufacturing', 'emirati', 'free-zone']);
+  assert.ok(!grants.includes('data-fund-type') && !grants.includes('Funding: money for your business') && !grants.includes('Each programme is checked'), 'no type chips or note');
+  assert.equal((grants.match(/<article class="hm-card">/g) || []).length, 5, 'five demo cards');
+  assert.ok(homeJs.includes('var HOME_PROGRAMMES = 5;') && !connector.includes('grants-types-home'), 'five programmes, featured first');
+  assert.ok(css.includes('.hm-dir { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));'), 'five across');
   assert.ok(homeJs.includes("row('Deadline', p.rolling === true ? 'Open all year' : grantDate(p.deadline));") && homeJs.includes("'\\u2713 Checked ' + when"), 'deadline or Open all year, and when we checked');
   assert.ok(homeJs.includes('if (api.setLink(apply, p.url, { httpsOnly: true })) {'), 'Apply opens the provider over https');
   assert.ok(homeJs.includes("if (!picked.length) { if (state.mode === 'live') box.hidden = true; return; }"), 'live mode hides the directory without programmes');

@@ -1281,7 +1281,6 @@
       fillTypeTiles(grid, children(grid, '[data-gf-cat]'), function (tile) { return tile.getAttribute('data-gf-cat'); }, types,
         { title: 'strong', description: '.gf-type-text > span', count: 'small' });
     });
-    slots('grants-types-home').forEach(function (box) { renderHomeGrantTypes(box, types); });
     renderHomeProgrammes(programmes);
     slots('grants-programmes').forEach(function (list) {
       list.textContent = '';
@@ -1890,34 +1889,11 @@
 
   /* 04: the grant type chips (two groups) and the programme cards. */
   var GRANT_DATE = typeof Intl !== 'undefined' ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : null;
-  var HOME_PROGRAMMES = 3;
+  var HOME_PROGRAMMES = 5;
 
   function grantDate(iso) {
     var t = Date.parse(String(iso || '').slice(0, 10) + 'T00:00:00Z');
     return isNaN(t) || !GRANT_DATE ? '' : GRANT_DATE.format(new Date(t));
-  }
-
-  /** The home chips keep their two groups: each shows its type's title, or hides when the type is not published. */
-  function renderHomeGrantTypes(box, types) {
-    var byId = {};
-    types.forEach(function (t) { byId[t.id] = t; });
-    var chips = children(box, '[data-fund-type]');
-    chips.forEach(function (chip) {
-      var t = byId[chip.getAttribute('data-fund-type')];
-      chip.hidden = !t;
-      if (t) { chip.textContent = t.title; chip.title = t.description + ' (' + programmeCount(t.count) + ')'; }
-    });
-    // A type added in the Studio after this page was written joins the Funding group.
-    var group = box.querySelector('.hm-chips');
-    types.forEach(function (t) {
-      if (!group || chips.some(function (c) { return c.getAttribute('data-fund-type') === t.id; })) return;
-      var a = document.createElement('a');
-      a.className = 'hm-chip';
-      a.setAttribute('data-fund-type', t.id);
-      a.href = 'GrantsFunding.dc.html?category=' + encodeURIComponent(t.id);
-      a.textContent = t.title;
-      group.appendChild(a);
-    });
   }
 
   function homeProgrammeCard(p) {
@@ -2145,7 +2121,7 @@
       }
       var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
-      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('grants-types-home') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('home-voice') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
+      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('home-voice') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }
     }).catch(function (err) {

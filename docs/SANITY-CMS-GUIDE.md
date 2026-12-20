@@ -583,16 +583,16 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 ### 12.4b The home page, section by section
 
-| Section | Label | Where its content comes from |
-|---|---|---|
-| Hero banner | | Home page hero banner |
-| 01 Top News & Latest News | News | Published news (the pin, then featured, then newest); Subscribe; Sponsored Posts; Spotlight |
-| 02 Real Estate & Infrastructure | News | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories) |
-| 03 Funds & Private Capital | News, Intelligence | News sections for private equity, venture, private credit, family offices, asset managers, institutional investors and wealth; GCC Fund Tracker |
-| 04 Business Grants & Funding Resources | Opportunities | Grants & Funding: Types of funding and Programmes |
-| 05 GCC Economy & Market Intelligence | Intelligence | IMF figures (`npm run economy`), news sections GCC economy and Banking & markets, figures from the GCC Fund Tracker |
-| 06 Discover & Connect | Opportunities | Top Jobs, Events, Featured Partners, Thought Leaders |
-| 07 Watch & Learn | | Videos & Podcasts library and the sponsored Videos and Podcasts |
+| Section | Where its content comes from |
+|---|---|
+| Hero banner | Home page hero banner |
+| 01 Top News | Published news (the pin, then featured, then newest); Subscribe; Sponsored Posts |
+| 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories); Spotlight underneath |
+| 03 Funds & Private Capital | News sections for private equity, venture, private credit, family offices, asset managers, institutional investors and wealth; GCC Fund Tracker |
+| 04 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |
+| 05 GCC Economy & Market Intelligence | IMF figures (`npm run economy`), news sections GCC economy and Banking & markets, figures from the GCC Fund Tracker |
+| 06 Discover & Connect | Top Jobs, Events, Featured Partners, Thought Leaders |
+| 07 Watch & Learn | Videos & Podcasts library and the sponsored Videos and Podcasts |
 
 ### 12.5 Videos & Podcasts
 

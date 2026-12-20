@@ -482,13 +482,12 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
     const css = readFileSync(path.join(repo, 'frontend_demo', 'site-header.css'), 'utf8');
     assert.ok(css.includes('.fx-news-panel {') && css.includes('@media (min-width: 981px) { .fx-catbar-row { overflow: visible; } }'), 'News menu styles');
   }
-  // The home Grants chips: the Grants & Funding page's type ids, each linking to that page filtered.
+  // The Grants & Funding page has twelve types; the home page shows programme cards only, no type chips.
   const grantsPage = readFileSync(path.join(repo, 'frontend_demo', 'GrantsFunding.dc.html'), 'utf8');
   const pageTypes = [...grantsPage.matchAll(/data-gf-cat="([a-z-]+)" aria-pressed="false">[\s\S]*?<strong>([^<]+)<\/strong><span>[^<]+<\/span><small>([^<]+)<\/small>/g)]
     .map((m) => [m[1], m[2].replace(/&amp;/g, '&'), m[3]]);
-  const homeTypes = [...home.matchAll(/data-fund-type="([a-z-]+)" href="GrantsFunding\.dc\.html\?category=\1"/g)].map((m) => m[1]);
   assert.equal(pageTypes.length, 12, 'twelve types on the Grants & Funding page');
-  assert.deepEqual([...homeTypes].sort(), pageTypes.map((t) => t[0]).sort(), 'home grant chips: every Grants & Funding page type, linked to the filtered page');
+  assert.ok(!home.includes('data-fund-type'), 'no grant type chips on the home page');
   assert.ok(readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8').includes("['Funding Opportunities', 'GrantsFunding.dc.html']"), 'mobile menu links to Funding Opportunities');
   for (const tpl of ['story.html', 'job.html']) {
     assert.ok(readFileSync(path.join(backend, 'templates', tpl), 'utf8').includes('<a href="../GrantsFunding.dc.html">Funding Opportunities</a>'), `${tpl} header links to Funding Opportunities`);

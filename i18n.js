@@ -379,7 +379,7 @@
     'Enter a public website address.': 'أدخل عنوان موقع عام.',
     'Choose one of the listed options.': 'اختر أحد الخيارات المتاحة.',
     // Home page sections (this.html)
-    'Top News & Latest News': 'أبرز الأخبار وآخرها',
+    'Top News': 'أبرز الأخبار',
     'Real Estate & Infrastructure': 'العقارات والبنية التحتية',
     'Funds & Private Capital': 'الصناديق ورأس المال الخاص',
     'GCC Economy & Market Intelligence': 'اقتصاد الخليج ومعلومات الأسواق',
