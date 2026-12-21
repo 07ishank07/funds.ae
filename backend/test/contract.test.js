@@ -441,7 +441,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
     for (const label of ['Top news', 'Careers', 'Events', 'Partner with us']) assert.ok(!footNav.includes(`>${label}</a>`), `${page} footer has no ${label}`);
     // Header (option B): a date line, then one sticky row with the logo, the sections, the language slot, the
     // Partner with us button and the phone menu button. No search box and no share icons.
-    assert.ok(html.includes('href="site-header.css?v=4"') && html.includes('src="../js/fundsae-header.js"'), `${page} uses the shared header`);
+    assert.ok(html.includes('href="site-header.css?v=5"') && html.includes('src="../js/fundsae-header.js"'), `${page} uses the shared header`);
     assert.ok(html.includes('<div class="fxb-top">') && html.includes('<header class="fxb">') && html.includes('<nav class="fx-catbar fxb-nav" aria-label="News categories">'), `${page} has the option B header`);
     assert.ok(html.includes('data-fundsae-date') && html.includes('<span class="fxb-lang"></span>') && html.includes('aria-label="Open menu"'), `${page} header has the date, language slot and menu button`);
     assert.ok(/<a class="fxb-cta" href="PartnerWithUs\.dc\.html"( aria-current="page")?>Partner with us<\/a>/.test(html), `${page} header has the Partner with us button`);

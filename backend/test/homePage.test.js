@@ -1,5 +1,5 @@
 // The home page (frontend_demo/this.html): plain HTML like every other page, the shared header and the slim hero
-// strip, then seven sections, filled by js/fundsae-connector.js with
+// strip, then seven sections (03 is GCC Fund Intelligence: figures, fund table, activity), filled by js/fundsae-connector.js with
 // textContent only. Styles in frontend_demo/site.css (shared) and home.css (home layout). WebP photos, loaded lazily below the fold.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,7 +18,7 @@ const homeJs = connector.slice(connector.indexOf('/* ---------------------------
 const SECTIONS = [
   ['top-news', '01', 'Top News'],
   ['real-estate', '02', 'Real Estate &amp; Infrastructure'],
-  ['funds', '03', 'Funds &amp; Private Capital'],
+  ['funds', '03', 'GCC Fund Intelligence'],
   ['grants', '04', 'Business Grants &amp; Funding Resources'],
   ['markets', '05', 'GCC Economy'],
   ['discover', '06', 'Discover &amp; Connect'],
@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=4"') && home.includes('href="hero-banner.css?v=5"') && home.includes('<link rel="stylesheet" href="site.css?v=2">\n<link rel="stylesheet" href="home.css?v=6">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=5"') && home.includes('href="hero-banner.css?v=5"') && home.includes('<link rel="stylesheet" href="site.css?v=2">\n<link rel="stylesheet" href="home.css?v=7">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -69,7 +69,7 @@ test('every section has its data hooks, and the connector fills each one', () =>
   const slotsOn = (id) => [...section(id).matchAll(/data-fundsae-slot="([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(slotsOn('top-news'), ['home-editors-pick', 'home-top-stories', 'home-latest', 'sponsor-posts']);
   assert.deepEqual(slotsOn('real-estate'), ['home-re', 'home-re', 'home-re', 'home-re', 'sponsor-platinum']);
-  assert.deepEqual(slotsOn('funds'), ['home-funds', 'fund-tracker']);
+  assert.deepEqual(slotsOn('funds'), ['fund-tracker', 'fund-activity', 'home-funds']);
   assert.deepEqual(slotsOn('grants'), ['grants-directory']);
   assert.deepEqual(slotsOn('markets'), ['economy', 'home-markets', 'sponsor-companies']);
   assert.deepEqual(slotsOn('discover'), ['home-events', 'whos-hiring']);
@@ -80,16 +80,16 @@ test('every section has its data hooks, and the connector fills each one', () =>
   ]);
   const sections = new Set(JSON.parse(read('api', 'v1', 'taxonomy.json')).sections.map((s) => s.id));
   for (const m of home.matchAll(/data-fundsae-sections="([a-z,-]+)"/g)) for (const id of m[1].split(',')) assert.ok(sections.has(id), `section ${id} exists`);
-  for (const slot of ['home-editors-pick', 'home-top-stories', 'home-latest', 'home-re', 'home-funds', 'fund-tracker', 'grants-directory', 'home-markets', 'home-events', 'whos-hiring']) {
+  for (const slot of ['home-editors-pick', 'home-top-stories', 'home-latest', 'home-re', 'home-funds', 'fund-tracker', 'fund-activity', 'grants-directory', 'home-markets', 'home-events', 'whos-hiring']) {
     assert.ok(connector.includes(`slots('${slot}')`), `connector fills ${slot}`);
   }
 });
 
 test('the old home boxes are gone: Top Tweets, Careers and Grants banners, Partners strip, Beyond Real Estate', () => {
-  for (const gone of ['tweets-title', 'social-highlights', 'fx-careers-banner', 'gf-promo', 'data-fundsae-partners', 'fx-pillars', 'Beyond Real Estate', 'fx-founding', 'UAE Stories', 'thought-leaders', 'home-voice', 'Industry Voices', 'market-figures', 'data-hm-kpi', 'Investment data']) {
+  for (const gone of ['tweets-title', 'social-highlights', 'fx-careers-banner', 'gf-promo', 'data-fundsae-partners', 'fx-pillars', 'Beyond Real Estate', 'fx-founding', 'UAE Stories', 'thought-leaders', 'home-voice', 'Industry Voices', 'market-figures', 'Investment data']) {
     assert.ok(!home.includes(gone), `no ${gone}`);
   }
-  for (const fn of ['function renderNews(', 'function renderTiles(', 'function renderPillarTiles(', 'function renderGccEconomy(', 'function renderHighlights(', 'function renderThoughtLeaders(', 'function renderHomeVoice(', "slots('events-feature')", "slots('market-figures')", 'var USD_PEGS']) {
+  for (const fn of ['function renderNews(', 'function renderTiles(', 'function renderPillarTiles(', 'function renderGccEconomy(', 'function renderHighlights(', 'function renderThoughtLeaders(', 'function renderHomeVoice(', "slots('events-feature')", "slots('market-figures')"]) {
     assert.ok(!connector.includes(fn), `connector no longer has ${fn}`);
   }
 });
@@ -120,16 +120,55 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
     latest.includes('<input type="hidden" name="placement" value="home">') && latest.includes('name="website" tabindex="-1"'), 'Subscribe is a real form');
 });
 
-test('03: the GCC Fund Tracker table', () => {
-  assert.ok(homeJs.includes("if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }"), 'live mode hides the tracker until funds are published');
-  assert.ok(homeJs.includes('api.setLink(a, f.sourceUrl, { httpsOnly: true })'), 'each fund links to its announcement over https');
-  assert.ok(homeJs.includes("var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];") && homeJs.includes('hm-st--'), 'status pills');
-  for (const s of ['launched', 'raising', 'first-close', 'interim-close', 'final-close']) assert.ok(css.includes(`.hm-st--${s} {`), `status ${s} styled`);
-  // fundAmount: 750 USD -> $750m; 1200 AED -> AED 1.2bn.
-  const fn = homeJs.slice(homeJs.indexOf('function fundAmount('), homeJs.indexOf('function fundRow('));
-  const fundAmount = new Function(`${fn}; return fundAmount;`)();
-  assert.equal(fundAmount(750, 'USD'), '$750m');
-  assert.equal(fundAmount(1200, 'AED'), 'AED 1.2bn');
+test('03 GCC Fund Intelligence: figures, country tabs, a full-width fund table, then activity and private capital news', () => {
+  const funds = section('funds');
+  assert.ok(funds.includes('<p class="hm-fi-lead">Fund launches, closes and capital targets across the GCC, from public announcements.</p>'), 'lead line');
+  // Figures: five, each filled by the connector; the sample label shows in demo mode only.
+  for (const k of ['tracked', 'raising', 'launched', 'target', 'raised', 'since', 'left']) assert.ok(funds.includes(`data-hm-kpi="${k}"`), `figure ${k}`);
+  assert.ok(funds.includes('data-hm-fi-sample>Sample figures</span>') && funds.includes('<details class="hm-fi-how"><summary>How we count</summary>'), 'sample label and how we count');
+  // Country tabs, the table columns and the sample rows (ten shown, the rest behind All N funds).
+  assert.deepEqual([...funds.matchAll(/data-hm-country="([A-Z]*)"/g)].map((m) => m[1]), ['', 'AE', 'SA', 'QA', 'KW', 'BH', 'OM']);
+  assert.ok(funds.includes('<th scope="col">Fund and manager</th><th scope="col">Country</th><th scope="col">Asset class</th><th scope="col" class="hm-num">Target</th><th scope="col">Raised</th><th scope="col">Status</th><th scope="col">Launched</th><th scope="col">Updated</th>'), 'columns');
+  const rows = [...funds.matchAll(/<tr data-country="([A-Z]{2})"( hidden)?>/g)];
+  assert.equal(rows.length, 16);
+  assert.deepEqual(rows.map((m) => !!m[2]), rows.map((m, i) => i >= 10), 'ten rows shown');
+  assert.ok(funds.includes('<b data-hm-kpi="tracked">16</b>') && funds.includes('<span>All</span> <span class="hm-fi-n">16</span>'), 'sample figures agree with the sample rows');
+  for (const [c, n] of [['AE', 5], ['SA', 3], ['QA', 3], ['KW', 2], ['BH', 2], ['OM', 1]]) assert.equal(rows.filter((m) => m[1] === c).length, n, `${c} rows`);
+  // Under the table: six activity steps and four headlines; no capital chips any more.
+  assert.equal((funds.slice(funds.indexOf('data-hm-fi-activity>'), funds.indexOf('</ul>', funds.indexOf('data-hm-fi-activity>'))).match(/<li>/g) || []).length, 6);
+  assert.equal((funds.slice(funds.indexOf('data-hm-funds-list>'), funds.indexOf('</ul>', funds.indexOf('data-hm-funds-list>'))).match(/<li>/g) || []).length, 4);
+  assert.ok(!funds.includes('data-hm-capital') && !homeJs.includes('data-hm-capital') && homeJs.includes('var HOME_FUNDS_SHOWN = 4;'), 'four headlines, no chips');
+  // Styles.
+  assert.ok(css.includes('.hm-fi-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));') && css.includes('.hm-fi-tab[aria-pressed="true"] { border-bottom-color: var(--accent);'), 'figures and tabs');
+  assert.ok(css.includes('.hm-fi-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);') && css.includes('.hm-fi-act[hidden] + .hm-fu { grid-column: 1 / -1; }'), 'activity and news share a row; news alone takes it');
+  for (const st of ['launched', 'raising', 'first-close', 'interim-close', 'final-close']) assert.ok(css.includes(`.hm-st--${st} {`), `status ${st} styled`);
+  // The connector: live mode with no funds hides the tracker and activity; every link is https; figures from 15 funds.
+  assert.equal(homeJs.split("if (funds === null) { if (state.mode === 'live') box.hidden = true;").length, 3, 'tracker and activity hidden in live mode with no funds');
+  assert.ok(homeJs.includes('api.setLink(a, f.sourceUrl, { httpsOnly: true })') && homeJs.includes('api.setLink(a, m.sourceUrl || f.sourceUrl, { httpsOnly: true })'), 'funds and steps link to their sources over https');
+  assert.ok(homeJs.includes('var FUND_SHOWN = 10;') && homeJs.includes('var FUND_FIGURES_FROM = 15;') && homeJs.includes('var FUND_ACTIVITY = 6;'), 'limits');
+  assert.ok(homeJs.includes('var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 };'), 'fixed pegs; KWD stays out');
+  assert.ok(connector.includes("slots('fund-tracker').forEach(function (box) { bindFundTracker(box); applyFundFilter(box); });"), 'tabs work on the sample rows too');
+  // The pure helpers.
+  const pick = (from, to) => homeJs.slice(homeJs.indexOf(from), homeJs.indexOf(to));
+  const lib = new Function('api', `var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];
+    ${pick('function fundAmount(', 'function fundDate(')}${pick('function fundActivityText(', 'function fundActivity(')}
+    return { fundAmount: fundAmount, fundSteps: fundSteps, fundLaunched: fundLaunched, fundUpdated: fundUpdated, fundActivityText: fundActivityText };`)({ lang: () => 'en' });
+  assert.equal(lib.fundAmount(750, 'USD'), '$750m');
+  assert.equal(lib.fundAmount(1200, 'AED'), 'AED 1.2bn');
+  const fund = { name: 'Falcon Ridge Credit Fund II', currency: 'USD', target: 750, raised: 750, status: 'final-close', announcedAt: '2026-12-14',
+    history: [{ date: '2026-12-14', status: 'final-close', raised: 750 }, { date: '2026-06-01', status: 'launched', raised: null }, { date: '2026-10-01', status: 'interim-close', raised: 300 }] };
+  assert.deepEqual(lib.fundSteps(fund).map((m) => m.date), ['2026-06-01', '2026-10-01', '2026-12-14'], 'oldest first');
+  assert.deepEqual([lib.fundLaunched(fund), lib.fundUpdated(fund)], ['2026-06-01', '2026-12-14']);
+  assert.deepEqual(lib.fundSteps({ ...fund, history: [] }), [{ date: '2026-12-14', status: 'final-close', raised: 750 }], 'a fund with no history is one step');
+  const [launch, interim, final] = lib.fundSteps(fund);
+  assert.equal(lib.fundActivityText(fund, launch, null), 'launched with a target of $750m.');
+  assert.equal(lib.fundActivityText(fund, interim, { raised: 120 }), 'held an interim close at $300m, up from $120m.');
+  assert.equal(lib.fundActivityText(fund, final, interim), 'held its final close at $750m, on target.');
+  assert.equal(lib.fundActivityText({ ...fund, target: 600 }, final, interim), 'held its final close at $750m, above its $600m target.');
+  assert.equal(lib.fundActivityText(fund, { date: '2026-12-01', status: 'raising', raised: null }, null), 'is raising, with a target of $750m.');
+  // Arabic.
+  const i18n = read('i18n.js');
+  for (const k of ['GCC Fund Intelligence', 'Fundraising activity', 'Private capital news', 'Funds tracked', 'Not disclosed', 'Saudi Arabia']) assert.ok(i18n.includes(`    '${k}': '`), `Arabic for ${k}`);
 });
 
 test('05 GCC Economy: the IMF table, markets headlines and Featured Partners (no investment figures)', () => {

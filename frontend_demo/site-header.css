@@ -124,3 +124,11 @@ html[lang="ar"] .fx-catbar a { font-family: inherit; }
   .fxb-menu { display: flex; }
   html[dir="rtl"] .fxb-tools { margin-left: 0; margin-right: auto; }
 }
+/* ---- small phones: the logo and the tools keep to one line ---- */
+@media (max-width: 420px) {
+  .fxb > .fxb-in { gap: 0 8px; }
+  .fxb-brand { gap: 8px; }
+  .fxb-word { font-size: 20px; }
+  .fxb-tools { gap: 8px; }
+  .fxb-cta { padding: 7px 9px; }
+}

@@ -419,7 +419,10 @@ test('the API carries country, themes and history, and never a withdrawn fund', 
   assert.deepEqual(errors, []);
   const f = content.fundTracker[0];
   assert.deepEqual([f.country, f.themes], ['AE', ['climate']]);
-  assert.deepEqual(f.history, [{ date: '2026-10-01', status: 'first-close', raised: 300 }, { date: '2026-12-14', status: 'final-close', raised: 750 }], 'oldest first; sources stay in Sanity');
+  assert.deepEqual(f.history, [
+    { date: '2026-10-01', status: 'first-close', raised: 300, sourceName: 'Gulf Wire', sourceUrl: 'https://www.gulfwire.example/a' },
+    { date: '2026-12-14', status: 'final-close', raised: 750, sourceName: 'PR Newswire', sourceUrl: STORY.originalUrl }
+  ], 'oldest first, each step with its source');
   assert.deepEqual(Object.keys(f).sort(), [...models.DTO_FIELDS.trackedFund].sort());
   const plain = validateContent(mapSanityContent({ fundTracker: [fund({ country: undefined, themes: undefined, history: undefined, status: 'interim-close' })] }).content, { now: NOW });
   assert.deepEqual([plain.errors, plain.content.fundTracker[0].country, plain.content.fundTracker[0].history, plain.content.fundTracker[0].statusLabel], [[], null, [], 'Interim close']);

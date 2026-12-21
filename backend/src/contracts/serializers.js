@@ -269,8 +269,8 @@ export function toTrackedFundDto(f) {
     sourceUrl: f.sourceUrl,
     country: f.country ?? null,
     themes: Array.isArray(f.themes) ? f.themes : [],
-    // Only what the site needs to count new money per step; the sources stay in Sanity until fund pages use them.
-    history: (Array.isArray(f.history) ? f.history : []).map((m) => ({ date: m.date, status: m.status, raised: m.raised ?? null }))
+    // Each step with its source: the home page counts new money per step and lists the newest steps with their links.
+    history: (Array.isArray(f.history) ? f.history : []).map((m) => ({ date: m.date, status: m.status, raised: m.raised ?? null, sourceName: m.sourceName, sourceUrl: m.sourceUrl }))
   };
 }
 

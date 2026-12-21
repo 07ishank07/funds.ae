@@ -507,7 +507,8 @@ export const DTO_FIELDS = {
   fundingProgramme: ['id', 'provider', 'kind', 'place', 'types', 'description', 'url', 'amount', 'eligibility', 'deadline', 'rolling', 'lastChecked', 'featured'],
   // content.json fundTracker (null: the home page keeps its sample rows in demo mode), newest announcement first.
   // target/raised: millions of currency (raised null = not announced). country: null when not set. history: the
-  // milestones as { date, status, raised (null = not announced) }, oldest first, so the site counts only new money.
+  // milestones as { date, status, raised (null = not announced), sourceName, sourceUrl }, oldest first: the home page
+  // counts only new money and lists the newest steps with their sources.
   trackedFund: ['id', 'name', 'manager', 'strategy', 'strategyLabel', 'currency', 'target', 'raised', 'status', 'statusLabel', 'announcedAt', 'sourceName', 'sourceUrl', 'country', 'themes', 'history'],
   // content.json banners.<placement> (null: the built-in banner shows). Dates are checked by the website on the day.
   // content.json settings (null: today's defaults: featured or newest UAE story, built-in footer tagline).

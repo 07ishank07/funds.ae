@@ -1707,14 +1707,14 @@
     });
   }
 
-  // 03: the capital chips, each matched on the stories' topics.
+  // 03 Private capital news: the newest headlines, each tagged with its type of capital (matched on its topics).
   var HOME_CAPITAL_TOPICS = {
     pe: ['private-equity', 'private-equity-ma', 'mergers-acquisitions'], vc: ['venture-capital'], credit: ['private-credit'],
     hedge: ['hedge-funds-alternatives'], family: ['family-offices'],
     management: ['asset-managers', 'fundraising', 'secondaries', 'service-providers']
   };
   var HOME_CAPITAL_LABELS = { pe: 'Private Equity', vc: 'Venture Capital', credit: 'Private Credit', hedge: 'Hedge Funds', family: 'Family Offices', management: 'Fund Management' };
-  var HOME_FUNDS_SHOWN = 5;
+  var HOME_FUNDS_SHOWN = 4;
 
   function capitalOf(story) {
     var topics = [story.topic].concat(story.topics || []);
@@ -1723,45 +1723,18 @@
     });
   }
 
-  function applyHomeFunds(box, capital) {
-    var rows = children(box.querySelector('[data-hm-funds-list]'), ':scope > li[data-capital]');
-    var shown = 0;
-    rows.forEach(function (li) {
-      var match = !capital || li.getAttribute('data-capital').split(' ').indexOf(capital) !== -1;
-      li.hidden = !match || shown >= HOME_FUNDS_SHOWN;
-      if (!li.hidden) shown++;
-    });
-    var empty = box.querySelector('[data-hm-funds-empty]');
-    if (empty) empty.hidden = shown > 0;
-  }
-
-  function bindHomeFunds(box) {
-    if (box.__hmFunds) return;
-    box.__hmFunds = true;
-    box.addEventListener('click', function (event) {
-      var chip = event.target.closest ? event.target.closest('button[data-hm-capital]') : null;
-      if (!chip) return;
-      children(box, 'button[data-hm-capital]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === chip)); });
-      applyHomeFunds(box, chip.getAttribute('data-hm-capital'));
-    });
-    applyHomeFunds(box, '');
-  }
-
   function renderHomeFunds(box) {
-    bindHomeFunds(box);
     return loadSections(box).then(function (stories) {
       if (!stories.length && !state.newsLive) return;
       var list = box.querySelector('[data-hm-funds-list]');
       if (!list) return;
       list.textContent = '';
-      stories.slice(0, 40).forEach(function (story) {
+      stories.slice(0, HOME_FUNDS_SHOWN).forEach(function (story) {
         var keys = capitalOf(story);
-        var li = headlineRow(story, keys.length ? HOME_CAPITAL_LABELS[keys[0]] : storyTag(story));
-        li.setAttribute('data-capital', keys.join(' '));
-        list.appendChild(li);
+        list.appendChild(headlineRow(story, keys.length ? HOME_CAPITAL_LABELS[keys[0]] : storyTag(story)));
       });
-      var on = box.querySelector('button[data-hm-capital][aria-pressed="true"]');
-      applyHomeFunds(box, on ? on.getAttribute('data-hm-capital') : '');
+      var empty = box.querySelector('[data-hm-funds-empty]');
+      if (empty) empty.hidden = stories.length > 0;
     });
   }
 
@@ -1777,16 +1750,26 @@
     });
   }
 
-  /* GCC Fund Tracker (03). Amounts are in millions. */
+  /* 03 GCC Fund Intelligence: the figures, the fund table with its country tabs, and the fundraising activity.
+     Amounts are in millions. Everything is worked out here from the published funds; nothing is stored. */
   // Withdrawn funds never reach the API; one that did would fail this check and stay off the page.
   var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];
-  var FUND_SHOWN = 6;
+  var FUND_STATUS_LABELS = { launched: 'Launched', raising: 'Raising', 'first-close': 'First close', 'interim-close': 'Interim close', 'final-close': 'Final close' };
+  var FUND_RAISING = ['raising', 'first-close', 'interim-close'];
+  var FUND_COUNTRIES = { AE: 'UAE', SA: 'Saudi Arabia', QA: 'Qatar', KW: 'Kuwait', BH: 'Bahrain', OM: 'Oman' };
+  // Fixed US dollar pegs. Other currencies (KWD, EUR, GBP) stay out of the dollar totals.
+  var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 };
+  var FUND_SHOWN = 10;
+  var FUND_FIGURES_FROM = 15;
+  var FUND_ACTIVITY = 6;
+  var FUND_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var fundList = null;
 
   function validTrackedFund(f) {
     return !!f && typeof f.id === 'string' && typeof f.name === 'string' && f.name && typeof f.manager === 'string' &&
       typeof f.currency === 'string' && /^[A-Z]{3}$/.test(f.currency) && typeof f.target === 'number' && f.target > 0 &&
       (f.raised === null || typeof f.raised === 'number') && FUND_STATUS_IDS.indexOf(f.status) !== -1 && typeof f.sourceUrl === 'string' &&
-      (f.history === undefined || Array.isArray(f.history));
+      typeof f.announcedAt === 'string' && (f.history === undefined || Array.isArray(f.history));
   }
 
   /** 750 USD -> "$750m"; 1200 AED -> "AED 1.2bn". */
@@ -1795,8 +1778,38 @@
     return currency === 'USD' ? '$' + text : currency + ' ' + text;
   }
 
+  /** A fund's announcements, oldest first: its history, or the row alone for a fund with none. */
+  function fundSteps(f) {
+    var steps = (f.history || []).filter(function (m) { return m && typeof m.date === 'string' && FUND_STATUS_IDS.indexOf(m.status) !== -1; });
+    if (!steps.length) steps = [{ date: f.announcedAt, status: f.status, raised: f.raised }];
+    return steps.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+
+  function fundLaunched(f) { return fundSteps(f)[0].date; }
+
+  function fundUpdated(f) {
+    var steps = fundSteps(f);
+    var last = steps[steps.length - 1].date;
+    return f.announcedAt > last ? f.announcedAt : last;
+  }
+
+  /** "2026-12-18" -> "18 Dec" (day) or "Dec 2026" (month); Arabic month names in Arabic. */
+  function fundDate(iso, form) {
+    var t = Date.parse(String(iso || '').slice(0, 10) + 'T00:00:00Z');
+    if (isNaN(t)) return '';
+    var d = new Date(t);
+    if (api.lang() === 'ar' && typeof Intl !== 'undefined') {
+      var opts = form === 'month' ? { month: 'short', year: 'numeric' } : form === 'full' ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' };
+      opts.timeZone = 'UTC';
+      return new Intl.DateTimeFormat('ar-AE', opts).format(d);
+    }
+    var mon = FUND_MONTHS[d.getUTCMonth()];
+    return form === 'month' ? mon + ' ' + d.getUTCFullYear() : form === 'full' ? d.getUTCDate() + ' ' + mon + ' ' + d.getUTCFullYear() : d.getUTCDate() + ' ' + mon;
+  }
+
   function fundRow(f) {
     var tr = document.createElement('tr');
+    tr.setAttribute('data-country', f.country || '');
     var name = document.createElement('th');
     name.scope = 'row';
     var a = document.createElement('a');
@@ -1819,6 +1832,7 @@
       tr.appendChild(td);
       return td;
     };
+    cell(FUND_COUNTRIES[f.country] || '—');
     cell(f.strategyLabel || '');
     cell(fundAmount(f.target, f.currency), 'hm-num');
     var raised = cell('');
@@ -1829,35 +1843,191 @@
     fill.style.width = (f.raised === null ? 0 : Math.min(100, Math.round(f.raised / f.target * 100))) + '%';
     bar.appendChild(fill);
     raised.appendChild(bar);
-    raised.appendChild(document.createTextNode(f.raised === null ? 'Not announced' : fundAmount(f.raised, f.currency)));
+    if (f.raised === null) {
+      var none = document.createElement('em');
+      none.textContent = 'Not disclosed';
+      raised.appendChild(none);
+    } else {
+      raised.appendChild(document.createTextNode(fundAmount(f.raised, f.currency)));
+    }
     var status = cell('');
-    var pill = document.createElement('span');
-    pill.className = 'hm-st hm-st--' + f.status;
-    pill.textContent = f.statusLabel || f.status;
-    status.appendChild(pill);
+    status.appendChild(fundPill(f.status));
+    cell(fundDate(fundLaunched(f), 'month'));
+    cell(fundDate(fundUpdated(f)));
     return tr;
+  }
+
+  function fundPill(status) {
+    var pill = document.createElement('span');
+    pill.className = 'hm-st hm-st--' + status;
+    pill.textContent = FUND_STATUS_LABELS[status] || status;
+    return pill;
+  }
+
+  /** The figures strip. Live mode shows it from FUND_FIGURES_FROM funds; below that the table shows alone. */
+  function fundFigures(box, funds) {
+    var show = state.mode === 'demo' || funds.length >= FUND_FIGURES_FROM;
+    ['[data-hm-fi-kpis]', '[data-hm-fi-note]'].forEach(function (sel) { var n = box.querySelector(sel); if (n) n.hidden = !show; });
+    var sample = box.querySelector('[data-hm-fi-sample]');
+    if (sample) sample.hidden = state.mode !== 'demo';
+    if (!show) return;
+    var since = Date.now() - 90 * 86400000;
+    var usd = function (key) {
+      return funds.reduce(function (sum, f) { return USD_PEGS[f.currency] && typeof f[key] === 'number' ? sum + f[key] / USD_PEGS[f.currency] : sum; }, 0);
+    };
+    var set = function (key, text) { var b = box.querySelector('[data-hm-kpi="' + key + '"]'); if (b) b.textContent = text; };
+    set('tracked', String(funds.length));
+    set('raising', String(funds.filter(function (f) { return FUND_RAISING.indexOf(f.status) !== -1; }).length));
+    set('launched', String(funds.filter(function (f) { return (Date.parse(fundLaunched(f)) || 0) >= since; }).length));
+    var from = fundDate(new Date(since).toISOString().slice(0, 10), 'full');
+    set('since', api.lang() === 'ar' ? 'منذ ' + from : 'Since ' + from);
+    set('target', fundAmount(usd('target'), 'USD'));
+    set('raised', fundAmount(usd('raised'), 'USD'));
+    set('left', String(funds.filter(function (f) { return !USD_PEGS[f.currency]; }).length));
+  }
+
+  /** Country tabs and the row limit; works on the built-in rows too. */
+  function applyFundFilter(box) {
+    var rows = box.querySelector('[data-hm-tracker-rows]');
+    if (!rows) return;
+    var country = box.__fiCountry || '';
+    var all = children(rows, ':scope > tr');
+    var inCountry = function (c) { return all.filter(function (tr) { return !c || tr.getAttribute('data-country') === c; }); };
+    var match = inCountry(country);
+    all.forEach(function (tr) { tr.hidden = match.indexOf(tr) === -1 || (!box.__fiAll && match.indexOf(tr) >= FUND_SHOWN); });
+    children(box, 'button[data-hm-country]').forEach(function (b) {
+      var c = b.getAttribute('data-hm-country');
+      var n = inCountry(c).length;
+      b.setAttribute('aria-pressed', String(c === country));
+      b.hidden = !!c && !n && c !== country;
+      var num = b.querySelector('.hm-fi-n');
+      if (num) num.textContent = String(n);
+    });
+    var ar = api.lang() === 'ar';
+    var total = match.length;
+    var shown = box.__fiAll ? total : Math.min(total, FUND_SHOWN);
+    var count = box.querySelector('[data-hm-tracker-count]');
+    if (count) {
+      count.textContent = (shown < total ? (ar ? 'عرض ' + shown + ' من ' + total + ' صندوقًا' : 'Showing ' + shown + ' of ' + total + ' funds')
+        : (ar ? total + ' صندوقًا' : total + (total === 1 ? ' fund' : ' funds'))) + (state.mode === 'demo' ? (ar ? ' (بيانات تجريبية)' : ' (demo data)') : '');
+    }
+    var more = box.querySelector('[data-hm-tracker-more]');
+    if (more) {
+      more.hidden = !!box.__fiAll || total <= FUND_SHOWN;
+      more.textContent = ar ? 'كل الصناديق (' + total + ') ←' : 'All ' + total + ' funds →';
+    }
+  }
+
+  function bindFundTracker(box) {
+    if (box.__fiBound) return;
+    box.__fiBound = true;
+    box.addEventListener('click', function (event) {
+      var target = event.target && event.target.closest ? event.target : null;
+      if (!target) return;
+      var tab = target.closest('button[data-hm-country]');
+      if (tab) {
+        box.__fiCountry = tab.getAttribute('data-hm-country');
+        box.__fiAll = false;
+      } else if (target.closest('[data-hm-tracker-more]')) {
+        box.__fiAll = true;
+      } else {
+        return;
+      }
+      applyFundFilter(box);
+    });
+  }
+
+  /** What a step changed, as a short sentence after the fund's name. */
+  function fundActivityText(f, m, prev) {
+    var ar = api.lang() === 'ar';
+    var target = fundAmount(f.target, f.currency);
+    var raised = typeof m.raised === 'number' ? fundAmount(m.raised, f.currency) : '';
+    var before = prev && typeof prev.raised === 'number' && typeof m.raised === 'number' && prev.raised < m.raised ? fundAmount(prev.raised, f.currency) : '';
+    if (m.status === 'launched') return ar ? 'أُطلق بهدف ' + target + '.' : 'launched with a target of ' + target + '.';
+    if (m.status === 'raising') {
+      if (!raised) return ar ? 'يجمع الأموال بهدف ' + target + '.' : 'is raising, with a target of ' + target + '.';
+      return ar ? 'جمع ' + raised + ' من هدف ' + target + '.' : 'has raised ' + raised + ' towards its ' + target + ' target.';
+    }
+    if (m.status === 'first-close') {
+      if (!raised) return ar ? 'حقق إغلاقًا أول.' : 'reached a first close.';
+      return ar ? 'حقق إغلاقًا أول بقيمة ' + raised + ' من هدف ' + target + '.' : 'reached a first close of ' + raised + ' of its ' + target + ' target.';
+    }
+    if (m.status === 'interim-close') {
+      if (!raised) return ar ? 'حقق إغلاقًا مرحليًا.' : 'held an interim close.';
+      return ar ? 'حقق إغلاقًا مرحليًا بقيمة ' + raised + (before ? '، ارتفاعًا من ' + before : '') + '.'
+        : 'held an interim close at ' + raised + (before ? ', up from ' + before : '') + '.';
+    }
+    if (!raised) return ar ? 'حقق الإغلاق النهائي.' : 'held its final close.';
+    var vs = m.raised === f.target ? (ar ? '، بما يساوي الهدف' : ', on target')
+      : m.raised > f.target ? (ar ? '، فوق هدف ' + target : ', above its ' + target + ' target') : (ar ? ' من هدف ' + target : ' against a ' + target + ' target');
+    return (ar ? 'حقق الإغلاق النهائي بقيمة ' : 'held its final close at ') + raised + vs + '.';
+  }
+
+  /** The newest steps across all funds; a fund without a history counts its row as one step. */
+  function fundActivity(funds) {
+    var all = [];
+    funds.forEach(function (f) {
+      var steps = fundSteps(f);
+      steps.forEach(function (m, i) { all.push({ fund: f, step: m, prev: i ? steps[i - 1] : null }); });
+    });
+    all.sort(function (a, b) { return a.step.date < b.step.date ? 1 : a.step.date > b.step.date ? -1 : 0; });
+    return all.slice(0, FUND_ACTIVITY);
+  }
+
+  function activityRow(item) {
+    var f = item.fund;
+    var m = item.step;
+    var li = document.createElement('li');
+    var date = document.createElement('span');
+    date.className = 'hm-fi-date';
+    date.textContent = fundDate(m.date);
+    li.appendChild(date);
+    var p = document.createElement('p');
+    p.appendChild(fundPill(m.status));
+    p.appendChild(document.createTextNode(' '));
+    var name = document.createElement('b');
+    name.textContent = f.name;
+    p.appendChild(name);
+    p.appendChild(document.createTextNode(' '));
+    var what = document.createElement('span');
+    what.textContent = fundActivityText(f, m, item.prev);
+    p.appendChild(what);
+    li.appendChild(p);
+    var meta = document.createElement('span');
+    meta.className = 'hm-meta';
+    var sourceName = m.sourceUrl ? m.sourceName : f.sourceName;
+    meta.textContent = sourceName ? sourceName + ' · ' : '';
+    var a = document.createElement('a');
+    a.textContent = 'Source ↗';
+    if (api.setLink(a, m.sourceUrl || f.sourceUrl, { httpsOnly: true })) meta.appendChild(a);
+    li.appendChild(meta);
+    return li;
   }
 
   function renderFundTracker(list) {
     var funds = list === null || list === undefined ? null : api.items(list, validTrackedFund, 'GCC Fund Tracker');
+    if (funds) {
+      funds = funds.slice().sort(function (a, b) { var x = fundUpdated(a); var y = fundUpdated(b); return x < y ? 1 : x > y ? -1 : 0; });
+      fundList = list;
+    }
     slots('fund-tracker').forEach(function (box) {
-      if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }
+      bindFundTracker(box);
+      if (funds === null) { if (state.mode === 'live') box.hidden = true; else applyFundFilter(box); return; }
       box.hidden = !funds.length;
+      fundFigures(box, funds);
       var rows = box.querySelector('[data-hm-tracker-rows]');
       if (!rows) return;
       rows.textContent = '';
-      funds.forEach(function (f, i) {
-        var tr = fundRow(f);
-        if (i >= FUND_SHOWN) tr.hidden = true;
-        rows.appendChild(tr);
-      });
-      var count = box.querySelector('[data-hm-tracker-count]');
-      if (count) count.textContent = funds.length + (funds.length === 1 ? ' fund tracked' : ' funds tracked') + (state.mode === 'demo' ? ' (demo data)' : '');
-      var more = box.querySelector('[data-hm-tracker-more]');
-      if (more) {
-        more.hidden = funds.length <= FUND_SHOWN;
-        more.onclick = function () { children(rows, ':scope > tr').forEach(function (tr) { tr.hidden = false; }); more.hidden = true; };
-      }
+      funds.forEach(function (f) { rows.appendChild(fundRow(f)); });
+      applyFundFilter(box);
+    });
+    slots('fund-activity').forEach(function (box) {
+      if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }
+      box.hidden = !funds.length;
+      var ul = box.querySelector('[data-hm-fi-activity]');
+      if (!ul) return;
+      ul.textContent = '';
+      fundActivity(funds).forEach(function (item) { ul.appendChild(activityRow(item)); });
     });
   }
 
@@ -2081,7 +2251,7 @@
   function run() {
     // Home page controls that work on the built-in content too (before, or without, the API).
     slots('home-latest').forEach(function (box) { bindHomeLatest(box); applyHomeLatest(box); });
-    slots('home-funds').forEach(bindHomeFunds);
+    slots('fund-tracker').forEach(function (box) { bindFundTracker(box); applyFundFilter(box); });
     api.meta().then(function (meta) {
       state.mode = meta.mode === 'live' ? 'live' : 'demo';
       state.newsLive = state.mode === 'live' || meta.newsLive === true;
@@ -2119,7 +2289,7 @@
       }
       var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
-      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
+      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('fund-activity') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }
     }).catch(function (err) {
@@ -2131,6 +2301,8 @@
   // Dynamic text that i18n.js cannot translate by exact match: redo it after a language switch.
   api.onLanguageChange(function () {
     renderDate();
+    if (fundList) renderFundTracker(fundList);
+    else slots('fund-tracker').forEach(applyFundFilter);
     document.querySelectorAll('[data-fundsae-count]').forEach(function (node) {
       node.textContent = jobCount(Number(node.getAttribute('data-fundsae-count')));
     });
