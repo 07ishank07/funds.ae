@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const read = (...f) => readFileSync(path.join(repo, ...f), 'utf8');
+const read = (...f) => readFileSync(path.join(repo, ...f), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts use CRLF
 const home = read('frontend_demo', 'this.html');
 // The shared look (site.css) and the home layout (home.css), in the order the page loads them.
 const css = read('frontend_demo', 'site.css') + read('frontend_demo', 'home.css');
