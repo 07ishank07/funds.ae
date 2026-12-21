@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="site-header.css?v=6">
 <link rel="stylesheet" href="hero-banner.css?v=6">
 <link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="home.css?v=9">
+<link rel="stylesheet" href="home.css?v=10">
 </head>
 <body>
 <!-- The home page in seven sections (01 Top News ... 07 Watch & Learn). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
@@ -205,10 +205,9 @@
   </div>
 </section>
 
-<!-- 03 GCC Fund Intelligence: the figures, the fund table (country tabs) and, under it, the newest fundraising
-     steps and the private capital headlines. Funds come from Sanity (GCC Fund Tracker), each linking to its
-     announcement; the figures are worked out in the browser from those funds. In live mode the figures show from
-     15 funds, and with no funds published only the headlines show. -->
+<!-- 03 GCC Fund Intelligence: the figures and the fund table (country tabs). Funds come from Sanity (GCC Fund
+     Tracker), each linking to its announcement; the figures are worked out in the browser from those funds. In live
+     mode the figures show from 15 funds, and with no funds published the section is hidden. -->
 <section class="hm-sec" id="funds" aria-labelledby="hm-03-title">
   <div class="hm-in">
     <div class="hm-head"><h2 id="hm-03-title">GCC Fund Intelligence</h2><a class="hm-more" href="PrivateCapitalNews.dc.html">Funds &amp; Private Capital news →</a></div>
@@ -260,29 +259,6 @@
           </table>
         </div>
         <p class="hm-tracker-foot"><span data-hm-tracker-count>Showing 10 of 16 funds (demo data)</span><span>Each fund links to its source announcement.</span><button type="button" class="hm-link-btn" data-hm-tracker-more>All 16 funds →</button></p>
-      </div>
-    </div>
-    <div class="hm-fi-row">
-      <div class="hm-fi-act" data-fundsae-slot="fund-activity">
-        <div class="hm-dc-head"><h3>Fundraising activity</h3></div>
-        <ul class="hm-fi-acts" data-hm-fi-activity>
-            <li><span class="hm-fi-date">18 Dec</span><p><span class="hm-st hm-st--final-close">Final close</span> <b>Falcon Ridge Credit Fund II</b> <span>held its final close at $750m, on target.</span></p><span class="hm-meta">Demo Gulf Wire · <a href="#">Source ↗</a></span></li>
-            <li><span class="hm-fi-date">12 Dec</span><p><span class="hm-st hm-st--first-close">First close</span> <b>Crescent Peak Secondaries I</b> <span>reached a first close of $280m of its $500m target.</span></p><span class="hm-meta">Demo Private Capital Daily · <a href="#">Source ↗</a></span></li>
-            <li><span class="hm-fi-date">9 Dec</span><p><span class="hm-st hm-st--raising">Raising</span> <b>Dune Ventures III</b> <span>has raised $45m towards its $150m target.</span></p><span class="hm-meta">Demo Venture Ledger · <a href="#">Source ↗</a></span></li>
-            <li><span class="hm-fi-date">4 Dec</span><p><span class="hm-st hm-st--launched">Launched</span> <b>Najd Infrastructure Partners I</b> <span>launched with a target of SAR 2bn.</span></p><span class="hm-meta">Demo Gulf Wire · <a href="#">Source ↗</a></span></li>
-            <li><span class="hm-fi-date">28 Nov</span><p><span class="hm-st hm-st--interim-close">Interim close</span> <b>Gulf Climate Fund I</b> <span>held an interim close at $120m, up from $80m.</span></p><span class="hm-meta">Demo Emirates Markets · <a href="#">Source ↗</a></span></li>
-            <li><span class="hm-fi-date">21 Nov</span><p><span class="hm-st hm-st--launched">Launched</span> <b>Sandhaven Build-to-Rent Fund</b> <span>launched with a target of AED 500m.</span></p><span class="hm-meta">Demo Property Wire · <a href="#">Source ↗</a></span></li>
-        </ul>
-      </div>
-      <div class="hm-fu" data-fundsae-slot="home-funds" data-fundsae-sections="private-equity-ma,venture-capital,private-credit,family-offices,asset-managers,institutional-investors,wealth-management">
-        <div class="hm-dc-head"><h3>Private capital news</h3><a class="hm-more" href="PrivateCapitalNews.dc.html">All news →</a></div>
-        <ul class="hm-fl" data-hm-funds-list>
-          <li><a href="#">Sandstone Holdings takes majority stake in Egyptian dairy group</a><span class="hm-meta"><span class="hm-cat">Private Equity</span> · Demo Gulf Wire · 7h</span></li>
-          <li><a href="#">Dubai fintech Qirsh raises $45 million Series B</a><span class="hm-meta"><span class="hm-cat">Venture Capital</span> · Demo Private Capital Daily · 6h</span></li>
-          <li><a href="#">DIFC fund managers pass 500 as hedge funds arrive</a><span class="hm-meta"><span class="hm-cat">Hedge Funds</span> · Demo Emirates Markets · 1d</span></li>
-          <li><a href="#">Sharjah family office backs regional climate managers</a><span class="hm-meta"><span class="hm-cat">Family Offices</span> · Demo Property Wire · 1d</span></li>
-        </ul>
-        <p class="hm-empty" data-hm-funds-empty hidden>No stories of this kind yet. Check back soon.</p>
       </div>
     </div>
   </div>
@@ -376,8 +352,8 @@
 
 <!-- 06 Discover & Connect, on a wider band: the next eight Industry Events (with filters) and Who's Hiring in
      Private Capital (twenty roles from the Studio, each opening the employer's own page in a new tab). -->
-<section class="hm-sec hm-sec--band" id="discover" aria-labelledby="hm-06-title">
-  <div class="hm-in hm-in--wide">
+<section class="hm-sec" id="discover" aria-labelledby="hm-06-title">
+  <div class="hm-in">
     <div class="hm-head"><h2 id="hm-06-title">Discover &amp; Connect</h2></div>
     <div class="hm-dc">
       <div class="hm-dc-col" data-fundsae-slot="home-events">

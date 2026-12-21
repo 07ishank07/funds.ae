@@ -75,8 +75,8 @@ test('the website uses newsLive for news boxes and the site mode for everything 
     'if (!state.newsLive) built.slice(stories.length - 1).forEach(function (li) { list.appendChild(li); });',
     'if (!state.newsLive) {\n      var demo = columnDemoEntries(box);'
   ]) assert.ok(js.replace(/\r\n/g, '\n').includes(line), line);
-  // Home sections 01, 02, 03 and 05 are news: with news live they never fall back to built-in stories.
-  assert.equal((js.match(/if \(!stories\.length && !state\.newsLive\) return;/g) || []).length, 3, 'latest news, funds and markets keep the built-in rows only before news is live');
+  // Home sections 01, 02 and 05 are news: with news live they never fall back to built-in stories.
+  assert.equal((js.match(/if \(!stories\.length && !state\.newsLive\) return;/g) || []).length, 2, 'latest news and markets keep the built-in rows only before news is live');
   assert.ok(js.includes("var live = opts.live !== undefined ? opts.live : state.mode === 'live';"), 'other lists follow the site mode');
   assert.ok(js.includes("if (state.mode === 'demo' && jobs.length) {"), 'jobs keep following the site mode');
 });
