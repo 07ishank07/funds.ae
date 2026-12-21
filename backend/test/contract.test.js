@@ -370,39 +370,48 @@ test('each pillar has a page like Real Estate News, filled from its own sections
   }
 });
 
-test('every page but the home page and Careers shows the same Elite Founding Sponsor banner, and all link to the Events page', () => {
+test('the pages that had the Elite Founding Sponsor banner show the hero banner instead, and all link to the Events page', () => {
   const read = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
   const pages = readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !MOVED_PAGES[f]);
   assert.ok(pages.includes('Events.dc.html'), 'Events and Expos has its own page');
-  const bannerText = [
-    '>Elite Founding Sponsor<', '>Space available<', '>Your firm here<', '>Become a founding sponsor<',
-    ">Put your firm in front of the UAE's GPs, LPs, family offices and fund service providers, every day.<"
+  assert.ok(!existsSync(path.join(repo, 'frontend_demo', 'founding-banner.css')), 'founding-banner.css is gone');
+  const connectorJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
+  assert.ok(!connectorJs.includes('sponsor-founding') && !connectorJs.includes('fx-founding'), 'the connector no longer fills a founding banner');
+  const heroAt = (p) => [
+    '<section class="fx-hero fx-hero--photo" aria-label="Funds.ae" data-fundsae-slot="home-hero">', '<p class="fx-hero-title">Capital. Markets. Opportunity.</p>',
+    `<source media="(max-width: 760px)" srcset="${p}img/hero-750x500.webp" width="750" height="500">`, `<img src="${p}img/hero-1440x320.webp" alt="`, `href="${p}hero-banner.css?v=7"`
   ];
+  const inner = ['About.dc.html', 'PostJob.dc.html', 'Privacy.dc.html', 'Terms.dc.html'];
   for (const file of pages) {
     const html = read(file);
-    assert.ok(html.includes('fundsae-connector.js'), `${file} does not load the connector, so sponsors would never show`);
+    assert.ok(html.includes('fundsae-connector.js'), `${file} does not load the connector, so the banner would never update`);
     assert.ok(!html.includes('Careers.dc.html#events'), `${file} still links to the old Careers events box`);
     assert.ok(!/Platinum (Sponsors|Partner)/.test(html), `${file} still shows "Platinum" instead of "Elite"`);
     if (file !== 'this.html') assert.match(html, /<a href="Events\.dc\.html"( aria-current="page")?>Industry Events<\/a>/, `${file}: nav Industry Events link`);
-    // The hero banner is on the home page only (checked below).
-    if (file !== 'this.html') assert.ok(!html.includes('fx-hero') && !html.includes('hero-banner.css'), `${file} has no hero banner`);
-    // The home page shows the hero instead, and Careers has neither banner.
-    if (file === 'this.html' || NO_BANNER_PAGES.includes(file)) {
-      assert.ok(!html.includes('class="fx-founding"') && !html.includes('href="founding-banner.css"'), `${file} has no Elite Founding Sponsor banner`);
-      continue;
-    }
-    for (const text of bannerText) assert.ok(html.includes(text), `${file}: banner lacks ${text}`);
-    assert.ok(html.includes('founding-banner.css'), `${file} does not load founding-banner.css`);
-    assert.match(html, /class="fx-founding-cta" href="(PartnerWithUs\.dc\.html)?#elite-partner"/, `${file}: banner button`);
-    if (file !== 'this.html') assert.ok(html.includes('data-fundsae-slot="sponsor-founding"'), `${file}: banner slot`);
+    assert.ok(!html.includes('fx-founding') && !html.includes('founding-banner.css') && !html.includes('Your firm here'), `${file} has no Elite Founding Sponsor banner`);
+    if (inner.includes(file)) for (const t of heroAt('')) assert.ok(html.includes(t), `${file}: hero lacks ${t}`);
+    else if (file !== 'this.html') assert.ok(!html.includes('fx-hero') && !html.includes('hero-banner.css'), `${file} has no hero banner`);
   }
+  for (const tpl of ['story.html', 'job.html']) {
+    const html = readFileSync(path.join(backend, 'templates', tpl), 'utf8');
+    for (const t of heroAt('../')) assert.ok(html.includes(t), `${tpl}: hero lacks ${t}`);
+    assert.ok(!html.includes('fx-founding'), `${tpl} has no founding banner`);
+  }
+  for (const f of readdirSync(path.join(repo, 'frontend_demo', 'news')).filter((n) => n.endsWith('.html'))) {
+    const html = readFileSync(path.join(repo, 'frontend_demo', 'news', f), 'utf8');
+    assert.ok(html.includes('data-fundsae-slot="home-hero"') && !html.includes('fx-founding'), `news/${f}: hero, no founding banner`);
+  }
+  // The banner size: 1440 × 320 (4.5:1), 750 × 500 on phones.
+  const heroCss = readFileSync(path.join(repo, 'frontend_demo', 'hero-banner.css'), 'utf8').replace(/\r\n/g, '\n');
+  assert.ok(heroCss.includes('.fx-hero--photo { display: flex; width: 100%; max-width: 1440px; margin: 0 auto; aspect-ratio: 1440 / 320; }') &&
+    heroCss.includes('@media (max-width: 760px) {\n  .fx-hero--photo { aspect-ratio: 750 / 500; }'), 'banner sizes');
   const home = read('this.html');
   // Home: a hero banner (headline and an original illustration, no form or links) in place of the Elite Founding Sponsor banner.
   assert.ok(!home.includes('fx-founding') && !home.includes('Your firm here'), 'no Elite Founding Sponsor banner on the home page');
   // Built-in hero: the Photo style (full-bleed Dubai photo), with no buttons and no figures row.
   for (const s of ['>The future of capital</p>', '<h1 id="fx-hero-title" class="fx-hero-title">Capital. Markets. Opportunity.</h1>',
-    '<img src="img/hero-dubai.webp" alt="', '<section class="fx-hero fx-hero--photo" aria-labelledby="fx-hero-title" data-fundsae-slot="home-hero">',
-    'href="hero-banner.css?v=6"']) {
+    '<img src="img/hero-1440x320.webp" alt="', '<section class="fx-hero fx-hero--photo" aria-labelledby="fx-hero-title" data-fundsae-slot="home-hero">',
+    'href="hero-banner.css?v=7"']) {
     assert.ok(home.includes(s), `hero: ${s}`);
   }
   assert.ok(!home.includes('fx-hero-form') && !home.includes('fx-hero-links'), 'the hero has no form or link list');

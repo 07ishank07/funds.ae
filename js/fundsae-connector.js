@@ -553,40 +553,6 @@
     var s = doc.slots || {};
     var pick = function (name) { return api.items(s[name], api.valid.sponsorItem, name + ' items'); };
 
-    // Elite Founding Sponsor banner. With no sponsor it keeps its "Your firm here" advert in every
-    // mode (that advert is ours, not demo data), so it never shows the "nothing yet" note.
-    slots('sponsor-founding').forEach(function (banner) {
-      var item = pick('founding')[0];
-      if (!item || !item.title) return;
-      banner.classList.add('is-sponsor');
-      banner.setAttribute('aria-label', 'Elite Founding Sponsor: ' + item.title);
-      var status = banner.querySelector('.fx-founding-status');
-      if (status) status.remove();
-      var name = banner.querySelector('.fx-founding-name');
-      if (name) {
-        name.textContent = item.title;
-        var image = api.imageUrl(item.image);
-        if (image) {
-          var logo = document.createElement('span');
-          logo.className = 'fx-founding-logo';
-          logo.setAttribute('aria-hidden', 'true');
-          logo.style.backgroundImage = 'url("' + image + '")';
-          name.parentNode.insertBefore(logo, name);
-        }
-      }
-      var pitch = banner.querySelector('.fx-founding-pitch');
-      if (pitch) {
-        if (item.blurb) pitch.textContent = item.blurb;
-        else pitch.remove();
-      }
-      var cta = banner.querySelector('.fx-founding-cta');
-      if (cta) {
-        var ctaText = cta.querySelector('span');
-        if (ctaText) ctaText.textContent = api.tr('Learn more');
-        if (!sponsorLink(cta, item)) cta.remove();
-      }
-    });
-
     // Spotlight (home page): sponsored cards. The sponsor's name (the item's label, hidden when empty), the headline (title)
     // and "Sponsored" (kept from the page). A sponsor's own image wins; then the page's dummy picture for that sponsor id
     // (data-partner); then the dummy pictures in turn; then the sponsor's colours.
@@ -889,7 +855,14 @@
    *  page keeps its built-in banner. The gold word is a span; everything goes in with textContent. */
   // The pages the hero's button may open (HERO_BUTTON_TARGETS in backend/src/contracts/models.js).
   var HERO_PAGES = ['RealEstateNews.dc.html', 'Videos.dc.html', 'Events.dc.html', 'Careers.dc.html', 'PartnerWithUs.dc.html'];
-  var HERO_ART = { photo: 'img/hero-dubai.webp', minimal: 'img/hero-skyline-warm.svg', classic: 'img/hero-skyline.svg' };
+  // Built-in pictures, beside the page's own (img/ or ../img/). Photo keeps the page's 1440 × 320 and 750 × 500 pair.
+  var HERO_ART = { photo: 'hero-1440x320.webp', minimal: 'hero-skyline-warm.svg', classic: 'hero-skyline.svg' };
+  /** A Sanity picture cut to the banner sizes, or null for any other address. */
+  function heroSizes(src) {
+    if (!/^https:\/\/cdn\.sanity\.io\//.test(src)) return null;
+    var base = src.split('?')[0];
+    return { wide: base + '?w=1440&h=320&fit=crop&fm=webp&q=80', phone: base + '?w=750&h=500&fit=crop&fm=webp&q=80' };
+  }
   var HERO_ART_ALT = {
     photo: 'The Burj Khalifa and Downtown Dubai towers above Sheikh Zayed Road',
     minimal: 'A financial district skyline at sunrise, with glass and sandstone towers',
@@ -947,14 +920,20 @@
       }
       var img = box.querySelector('.fx-hero-art img');
       var src = api.httpUrl(hero.image, true);
+      var phone = img && img.parentNode && img.parentNode.tagName === 'PICTURE' ? img.parentNode.querySelector('source') : null;
+      if (img && !img.hasAttribute('data-built-in')) img.setAttribute('data-built-in', img.getAttribute('src') || '');
       if (img && src) {
-        img.src = src;
+        // A Sanity picture comes cut to 1440 × 320 and, on phones, 750 × 500; any other picture is used as it is.
+        var sized = heroSizes(src);
+        if (phone && sized) phone.setAttribute('srcset', sized.phone);
+        else if (phone) phone.remove();
+        img.src = sized ? sized.wide : src;
         img.alt = typeof hero.imageAlt === 'string' ? hero.imageAlt : '';
-        img.removeAttribute('width');
-        img.removeAttribute('height');
       } else if (img) {
-        // No photo uploaded: the built-in illustration that suits the style.
-        img.setAttribute('src', HERO_ART[style]);
+        // No photo uploaded: the built-in picture that suits the style, from the page's own img folder.
+        var builtIn = img.getAttribute('data-built-in');
+        if (phone && style !== 'photo') phone.remove();
+        img.setAttribute('src', builtIn.slice(0, builtIn.lastIndexOf('/') + 1) + HERO_ART[style]);
         img.alt = HERO_ART_ALT[style];
       }
     });
@@ -2171,7 +2150,7 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
+      var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
       if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));

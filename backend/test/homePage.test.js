@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=6"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=10">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=7"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=10">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -249,12 +249,14 @@ test('home page photos are WebP, light, and lazy below the hero', () => {
   }
   // Stock photos the Editor's selection may use (by topic or pillar) exist.
   for (const m of homeJs.matchAll(/'(img\/[\w/-]+\.(?:webp|jpg))'/g)) assert.ok(existsSync(path.join(repo, 'frontend_demo', m[1])), `${m[1]} exists`);
-  const imgs = [...home.matchAll(/<img [^>]*>/g)].map((m) => m[0]).filter((t) => !t.includes('hero-dubai'));
+  const imgs = [...home.matchAll(/<img [^>]*>/g)].map((m) => m[0]).filter((t) => !t.includes('img/hero-1440x320.webp'));
   for (const tag of imgs) assert.ok(tag.includes('loading="lazy"'), `lazy: ${tag.slice(0, 80)}`);
   // Spotlight pictures are backgrounds: held until the row is near the window.
   assert.ok(css.includes('.fx-lazy-bg, .fx-lazy-bg * { background-image: none !important; }') && home.includes("document.querySelectorAll('main.hm .hm-spot')") &&
     home.includes("{ rootMargin: '100% 0px' }") && home.includes("entry.target.classList.remove('fx-lazy-bg');"), 'Spotlight pictures load about one screen ahead');
-  assert.ok(connector.includes("var HERO_ART = { photo: 'img/hero-dubai.webp',"), 'connector default hero photo is WebP');
+  assert.ok(connector.includes("var HERO_ART = { photo: 'hero-1440x320.webp',"), 'connector default hero photo is WebP');
+  // The hero pictures: 1440 × 320 and, on phones, 750 × 500, WebP, under 250 KB.
+  for (const f of ['hero-1440x320.webp', 'hero-750x500.webp']) assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', f)).size < 250 * 1024, `${f} under 250 KB`);
 });
 
 test('phones: sections stack and wide tables scroll inside their box', () => {

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-header.css?v=6">
-<link rel="stylesheet" href="hero-banner.css?v=6">
+<link rel="stylesheet" href="hero-banner.css?v=7">
 <link rel="stylesheet" href="site.css?v=3">
 <link rel="stylesheet" href="home.css?v=10">
 </head>
@@ -59,7 +59,8 @@
 </header>
 
 <!-- Hero banner (hero-banner.css), editable in Sanity ("Home page > Hero banner"): js/fundsae-connector.js (slot
-     "home-hero") replaces the text and photo from content.json. -->
+     "home-hero") replaces the text and photo from content.json. 1440 × 320 (4.5:1); 750 × 500 on phones; WebP under 250 KB.
+     The inner pages show the same banner. -->
 <section class="fx-hero fx-hero--photo" aria-labelledby="fx-hero-title" data-fundsae-slot="home-hero">
   <div class="fx-hero-inner">
     <div class="fx-hero-copy">
@@ -67,7 +68,7 @@
       <h1 id="fx-hero-title" class="fx-hero-title">Capital. Markets. Opportunity.</h1>
       <p class="fx-hero-sub">Daily intelligence on real estate, funds, private capital, business funding, wealth and markets in Dubai and the Gulf.</p>
     </div>
-    <div class="fx-hero-art"><img src="img/hero-dubai.webp" alt="The Burj Khalifa and Downtown Dubai towers above Sheikh Zayed Road" width="1600" height="584" decoding="async" fetchpriority="high"></div>
+    <picture class="fx-hero-art"><source media="(max-width: 760px)" srcset="img/hero-750x500.webp" width="750" height="500"><img src="img/hero-1440x320.webp" alt="The Burj Khalifa and Downtown Dubai towers above Sheikh Zayed Road" width="1440" height="320" decoding="async" fetchpriority="high"></picture>
   </div>
 </section>
 

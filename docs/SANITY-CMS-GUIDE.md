@@ -34,8 +34,8 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
-| **Sponsors**, grouped by area | Elite Founding Sponsor banner, Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (and the Partners logo strip), Career Resources, each news pillar's partner. Gold Sponsors and Exclusive Elite Sponsor are kept but not shown | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
-| **Home page hero banner** | The banner under the header bar on the home page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
+| **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (and the Partners logo strip), Career Resources, each news pillar's partner. Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, Post a Job, every story page and every job page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Industry Events" (the next eight, as cards, with Location, Date and Industry filters), Events page | `event` | `config/events.json` → `api/v1/events.json` |
 | **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
@@ -419,15 +419,15 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   4. Drafts, meaning unpublished changes, are never shown.
 - **Take something down without deleting it:** switch off **Show on the site** and publish.
 - **Order:** lower **Order** numbers show first.
-- **Limits:** the Studio tells you when a field is too long or an area is full. Each area holds only as many items as the page has room for: one founding sponsor, 5 Spotlight tiles, 5 Top Tweets, 4 Partner with us packages.
+- **Limits:** the Studio tells you when a field is too long or an area is full. Each area holds only as many items as the page has room for: 5 Spotlight tiles, 5 Top Tweets, 4 Partner with us packages.
 - **Top Tweets:** write one line in your own words about the post, then paste the link to the post. Don't paste the post's text.
 - **Partner with us packages** (Partner with us packages in the Studio menu). Each document is one card on the Partner with us page and one choice in its enquiry form:
   - **Add** a package: create a document, give it a **Package id** (for example `silver-plus`; lowercase letters, numbers and dashes; keep it once the package is live, because enquiries record it), a title and a price. The page has room for 4 packages.
   - **Edit** the title, badge, price and price note, **Show the price on the card**, **Duration** (for example "Minimum term: 3 months"), **Other inclusions** (one line each: `Heading: detail` shows a bold heading with the detail under it; a line ending in `:` at the top becomes the gold lead-in, as on the Elite Partner card), **Highlight this card**, **Button text** and **Button link** (empty = the enquiry form opens with this package selected; otherwise an `https://` link).
   - **Home page placements:** add Sponsored Posts, Videos and Podcasts, Events and Expos, Thought Leaders and Influencers or Top Tweets (X posts) once each, switch each on or off for this package, and describe what the partner gets ("One slot, rotating weekly"). Only placements that are switched on appear on the card. A package needs at least one placement switched on or one other inclusion.
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
-  - The package with id `exclusive` is the dark Elite Partner card that the Elite Founding Sponsor banner links to. The id `silver` is the Gold Partner card: ids stay fixed when titles change.
-- **Home page hero banner** (in the Studio menu; it shows on the home page only): choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB, landscape, at least 1920 px wide for Photo) with a description. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo, credited in frontend_demo/img/CREDITS.md).
+  - The package with id `exclusive` is the dark Elite Partner card (id `elite-partner` on the page). The id `silver` is the Gold Partner card: ids stay fixed when titles change.
+- **Home page hero banner** (in the Studio menu; it shows on the home page and, with the headline as a plain line, on About, Privacy, Terms, Post a Job and every story and job page). The banner is **1440 × 320 px (4.5:1)** on wide screens and **750 × 500 px** on phones: choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB; best as WebP under 250 KB, landscape, at least 1440 px wide with the subject in the middle) with a description. The site cuts it to 1440 × 320 and, for phones, 750 × 500 (WebP) through Sanity's image service, so keep the subject away from the top and bottom edges. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo at both sizes, img/hero-1440x320.webp and img/hero-750x500.webp, credited in frontend_demo/img/CREDITS.md).
 - **Spotlight** (Sponsors → Spotlight (home page); home page, a row of five cards under the news in section 01): each of the 5 cards is a picture over a dark panel showing **Small label or sponsor name** (small, for example Malaysia Airlines), **Name or headline** (large, for example Book now, pay later; up to 60 characters) and the word "Sponsored". Leave the sponsor name empty and the card shows the headline alone. Add an **Image** (16:9); a dummy picture shows until you do.
 - **Sponsored Posts** (Sponsors → Sponsored Posts; home page, the right column of section 01; three show and "See all" opens up to eight): each post shows **Small label or sponsor name**
   as "Zoho:" above the headline (up to 40 characters; left empty, the line is hidden), the logo image (or the
@@ -548,7 +548,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 | **Finance Careers** | Jobs, employers, Top Employers and Top Jobs, Career Resources |
 | **Partner with us** | The packages and the Page copy (headline, readers, benefits, contact details, form subjects) |
 | **Banners** | The Finance Careers banner (Careers, Events) and the Grants & Funding card (Careers) |
-| **Site-wide** | Site settings (Top UAE Story pin, footer tagline); the Elite Founding Sponsor banner; About, Privacy and Terms; sponsor areas not shown on the site |
+| **Site-wide** | Site settings (Top UAE Story pin, footer tagline); About, Privacy and Terms; sponsor areas not shown on the site |
 
 ### 12.1 Grants & Funding
 
@@ -602,7 +602,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 
 | Section | Where its content comes from |
 |---|---|
-| Hero banner | Home page hero banner |
+| Hero banner | Home page hero banner: 1440 × 320, 750 × 500 on phones (also on About, Privacy, Terms, Post a Job, story and job pages) |
 | 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
 | 02 GCC Fund Intelligence | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the Funds & Private Capital news page it links to. Spotlight (five sponsored cards) ends the section |
 | 03 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |

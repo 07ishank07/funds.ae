@@ -110,7 +110,7 @@ export const homeHero = defineType({
       name: 'image',
       title: 'Image',
       type: 'image',
-      description: `A photo you have the rights to, PNG, JPG or WebP up to ${HERO_LIMITS.imageMaxBytes / 1024 / 1024} MB. Photo: it fills the whole banner behind the text (landscape, at least 1920 px wide; the left side is darkened for the text). Minimal: a wide photo under the text (about 21:9, cropped to fit). Classic: on the right of the banner (about 16:10). Leave empty to keep the built-in picture.`,
+      description: `A photo you have the rights to, PNG, JPG or WebP up to ${HERO_LIMITS.imageMaxBytes / 1024 / 1024} MB. Photo: it fills the whole banner behind the text, cut to 1440 × 320 (750 × 500 on phones); best as WebP under 250 KB, at least 1440 px wide, subject in the middle; the left side is darkened for the text. Minimal: a wide photo under the text (about 21:9, cropped to fit). Classic: on the right of the banner (about 16:10). Leave empty to keep the built-in picture.`,
       options: {accept: 'image/png,image/jpeg,image/webp'},
       validation: heroImageRule,
     }),

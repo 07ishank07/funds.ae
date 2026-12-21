@@ -1,10 +1,10 @@
-/* Hero banner, under the header bar on the home page (no buttons in its markup; the button rules stay for later).
+/* Hero banner, under the header bar on the home page and the inner pages that had the Elite Founding Sponsor banner (no buttons in its markup; the button rules stay for later).
    Text, buttons, image and style are edited in Sanity ("Home page hero banner"); js/fundsae-connector.js fills every
    data-fundsae-slot="home-hero". One markup serves three styles:
      .fx-hero--photo    Photo (the default): the photo fills the banner, white text and two buttons on a darkened left side
      .fx-hero--minimal  Minimal: warm off-white, text and buttons, then a wide rounded photo under the text
      (neither)          Classic: the teal banner with the picture on the right, no buttons
-   The headline is the home page's h1 and an h2 elsewhere (those pages have their own h1): .fx-hero-title styles both. */
+   The headline is the home page's h1 and a paragraph elsewhere (those pages have their own h1): .fx-hero-title styles both. */
 
 /* Classic (the base rules) */
 .fx-hero { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 85% 20%, #0B7A5E 0%, #12355A 45%, #0B2540 100%); color: #FFFFFF; }
@@ -108,4 +108,15 @@
 }
 @media (max-width: 640px) {
   .fx-hero .fx-hero-sub, .fx-hero--minimal .fx-hero-sub { display: none; }
+}
+
+/* Banner size (home page and inner pages): 1440 × 320 (4.5:1), and 750 × 500 (3:2) on phones. The pictures are WebP
+   (img/hero-1440x320.webp, img/hero-750x500.webp), under 250 KB. Longer text makes the box taller rather than spill. */
+.fx-hero--photo { display: flex; width: 100%; max-width: 1440px; margin: 0 auto; aspect-ratio: 1440 / 320; }
+.fx-hero--photo .fx-hero-inner { flex: 1 1 auto; width: 100%; }
+.fx-hero--photo .fx-hero-art img { position: absolute; inset: 0; }
+@media (max-width: 760px) {
+  .fx-hero--photo { aspect-ratio: 750 / 500; }
+  .fx-hero--photo .fx-hero-inner { justify-content: flex-end; }
+  .fx-hero--photo .fx-hero-art img { object-position: 50% 50%; }
 }

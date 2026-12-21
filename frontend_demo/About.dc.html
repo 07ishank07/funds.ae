@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="founding-banner.css">
+<link rel="stylesheet" href="hero-banner.css?v=7">
 <link rel="stylesheet" href="site-header.css?v=6">
 <link rel="stylesheet" href="site.css?v=3">
 <style>
@@ -219,16 +219,17 @@
     </div>
   </div>
 </header>
-<!-- Elite Founding Sponsor banner: same markup and text as this.html; styles in founding-banner.css;
-     js/fundsae-connector.js (slot "sponsor-founding") swaps the advert for a signed sponsor. -->
-<section class="fx-founding" aria-label="Elite Founding Sponsor" data-fundsae-slot="sponsor-founding">
-  <div class="fx-founding-frame">
-    <p class="fx-founding-id">
-      <span class="fx-founding-tags"><span class="fx-founding-label">Elite Founding Sponsor</span><span class="fx-founding-status">Space available</span></span>
-      <span class="fx-founding-brand"><span class="fx-founding-name">Your firm here<span class="fx-caret" aria-hidden="true"></span></span></span>
-    </p>
-    <p class="fx-founding-pitch">Put your firm in front of the UAE's GPs, LPs, family offices and fund service providers, every day.</p>
-    <a class="fx-founding-cta" href="PartnerWithUs.dc.html#elite-partner"><span>Become a founding sponsor</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<!-- Hero banner (hero-banner.css): the home page's banner, 1440 × 320 (750 × 500 on phones), in place of the
+     Elite Founding Sponsor banner. js/fundsae-connector.js (slot "home-hero") fills it from Sanity ("Home page > Hero banner").
+     The headline is a paragraph here: the page has its own h1. -->
+<section class="fx-hero fx-hero--photo" aria-label="Funds.ae" data-fundsae-slot="home-hero">
+  <div class="fx-hero-inner">
+    <div class="fx-hero-copy">
+      <p class="fx-hero-eyebrow">The future of capital</p>
+      <p class="fx-hero-title">Capital. Markets. Opportunity.</p>
+      <p class="fx-hero-sub">Daily intelligence on real estate, funds, private capital, business funding, wealth and markets in Dubai and the Gulf.</p>
+    </div>
+    <picture class="fx-hero-art"><source media="(max-width: 760px)" srcset="img/hero-750x500.webp" width="750" height="500"><img src="img/hero-1440x320.webp" alt="The Burj Khalifa and Downtown Dubai towers above Sheikh Zayed Road" width="1440" height="320" decoding="async" fetchpriority="high"></picture>
   </div>
 </section>
 <main data-fundsae-slot="page-body" data-fundsae-page="about">
