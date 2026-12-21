@@ -212,11 +212,15 @@ test("06 Discover & Connect: eight Industry Events across the section; Who's Hir
 test('03 Business Grants & Funding: a lead line, tabs by kind with counts, six cards with the featured one large', () => {
   const grants = section('grants');
   assert.ok(grants.includes('<p class="hm-gx-lead">Grants, loans, investment and trade finance for UAE businesses'), 'lead line');
-  assert.deepEqual([...grants.matchAll(/data-hm-kind="([a-z]*)"/g)].map((m) => m[1]), ['', 'grant', 'loan', 'equity', 'trade'], 'tabs: All and the four kinds');
+  assert.deepEqual([...grants.matchAll(/data-hm-kind="([a-z]*)"/g)].map((m) => m[1]), ['', 'grant', 'loan', 'equity', 'trade', 'support'], 'tabs: All and the five kinds');
+  assert.ok(grants.includes('data-hm-kind="support" aria-pressed="false" hidden>'), 'Support waits for a support programme');
+  assert.ok(grants.includes('<a class="hm-more" href="FundingDirectory.dc.html">Open the directory →</a>') && !grants.includes('GrantsFunding.dc.html#funding-programmes'), 'links go to the directory');
+  assert.equal((grants.match(/class="hm-gx-more" href="FundingDirectory\.dc\.html#p-[a-z0-9-]+"/g) || []).length, 6, 'View details opens the card in the directory');
+  assert.ok(homeJs.includes("more.href = 'FundingDirectory.dc.html#p-' + p.id;"), 'published cards link to their directory entry');
   assert.ok(!grants.includes('gx-find') && !grants.includes('gx-stats') && !/<select/.test(grants), 'no finder bar or figures');
   assert.equal((grants.match(/<article class="hm-gx-card/g) || []).length, 6, 'six built-in cards');
   assert.equal((grants.match(/hm-gx-card--feat/g) || []).length, 1, 'one large featured card');
-  assert.ok(grants.includes('href="PartnerWithUs.dc.html">List your programme</a>') && grants.includes('<span>See all</span> <span data-hm-gx-all>15</span> <span>programmes →</span>'), 'list your programme, see all');
+  assert.ok(grants.includes('href="PartnerWithUs.dc.html">List your programme</a>') && grants.includes('href="FundingDirectory.dc.html"><span>See all</span> <span data-hm-gx-all>15</span> <span>programmes →</span>'), 'list your programme, see all');
   assert.ok(css.includes('.hm-gx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));') && css.includes('.hm-gx-card--feat { grid-column: span 2; grid-row: span 2;'), 'three columns, the featured card two by two');
   assert.ok(!css.includes('.hm-dir') && !css.includes('.hm-card ') && !homeJs.includes("'\\u2713 Checked '"), 'the old five-across cards are gone');
   assert.ok(homeJs.includes('var HOME_PROGRAMMES = 6;') && homeJs.includes('picked.forEach(function (p, i) { grid.appendChild(homeProgrammeCard(p, homeGrants.titles, i === 0 && p.featured)); });'), 'six, featured first and large');

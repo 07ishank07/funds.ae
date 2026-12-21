@@ -1164,8 +1164,13 @@
   // content.json grants (edited in Sanity): the type tiles on the Grants & Funding page and the home page, and the
   // programme cards. Built with textContent; links are https only. Without grants the built-in content stays.
 
-  var GRANT_KINDS = { grant: 'Grant', loan: 'Loan', equity: 'Equity', trade: 'Trade finance' };
-  var GRANT_PLACES = { uae: 'UAE-wide', 'abu-dhabi': 'Abu Dhabi', dubai: 'Dubai', sharjah: 'Sharjah', northern: 'Northern Emirates' };
+  var GRANT_KINDS = { grant: 'Grant', loan: 'Loan', equity: 'Equity', trade: 'Trade finance', support: 'Support' };
+  var GRANT_PLACES = { uae: 'UAE-wide', 'abu-dhabi': 'Abu Dhabi', dubai: 'Dubai', sharjah: 'Sharjah', ajman: 'Ajman', 'umm-al-quwain': 'Umm Al Quwain', 'ras-al-khaimah': 'Ras Al Khaimah', fujairah: 'Fujairah', northern: 'Northern Emirates' };
+  var GRANT_CATEGORIES = { 'government-grant': 'Government grants', 'startup-support': 'Startup support', 'sme-finance': 'SME financing', innovation: 'Innovation programmes', investment: 'Investment' };
+  var GRANT_CATEGORY_BY_KIND = { grant: 'government-grant', loan: 'sme-finance', trade: 'sme-finance', equity: 'investment', support: 'startup-support' };
+  var GRANT_PROVIDERS = { government: 'Government', 'semi-government': 'Semi-government', 'free-zone': 'Free zone', 'development-bank': 'Development bank', bank: 'Bank', investor: 'Investor', university: 'University or research' };
+  var GRANT_STAGES = { idea: 'Idea', startup: 'Startup', sme: 'SME', 'scale-up': 'Scale-up' };
+  var has = function (map, key) { return Object.prototype.hasOwnProperty.call(map, key); };
   var GRANT_TYPE_ID = /^[a-z0-9][a-z0-9-]{0,30}$/;
 
   function programmeCount(n) { return n + (n === 1 ? ' programme' : ' programmes'); }
@@ -1177,8 +1182,13 @@
   function validProgramme(p) {
     return !!p && typeof p.id === 'string' && typeof p.provider === 'string' && p.provider && Object.prototype.hasOwnProperty.call(GRANT_KINDS, p.kind) &&
       Object.prototype.hasOwnProperty.call(GRANT_PLACES, p.place) && Array.isArray(p.types) && p.types.every(function (t) { return GRANT_TYPE_ID.test(t); }) &&
-      typeof p.description === 'string' && (p.url === null || typeof p.url === 'string');
+      typeof p.description === 'string' && (p.url === null || typeof p.url === 'string') &&
+      (p.category === undefined || has(GRANT_CATEGORIES, p.category)) && (p.providerType == null || has(GRANT_PROVIDERS, p.providerType)) &&
+      (p.stages === undefined || (Array.isArray(p.stages) && p.stages.every(function (s) { return has(GRANT_STAGES, s); })));
   }
+
+  /** The directory group: the editor's choice, else from what it offers. */
+  function programmeCategory(p) { return has(GRANT_CATEGORIES, p.category) ? p.category : GRANT_CATEGORY_BY_KIND[p.kind]; }
 
   /** Updates a set of type tiles (by id): words, count, order; tiles without a published type are hidden. */
   function fillTypeTiles(grid, tiles, idOf, types, parts) {
@@ -1250,11 +1260,111 @@
         { title: 'strong', description: '.gf-type-text > span', count: 'small' });
     });
     renderHomeProgrammes(programmes, titles);
+    renderFundingDirectory(programmes);
     slots('grants-programmes').forEach(function (list) {
       list.textContent = '';
       programmes.forEach(function (p) { list.appendChild(programmeCard(p, titles)); });
     });
     if (typeof window.__gfRefresh === 'function') window.__gfRefresh();
+  }
+
+  /* UAE Grants & Business Funding Directory (FundingDirectory.dc.html, slot "funding-directory"): one card per
+     programme, featured first, with the data-* attributes js/fundsae-directory.js filters and sorts on. Without
+     programmes the built-in cards stay (demo); live mode shows the empty note instead. */
+  var DIRECTORY_DATE = typeof Intl !== 'undefined' ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : null;
+
+  function directoryDate(iso) {
+    var t = Date.parse(String(iso || '').slice(0, 10) + 'T00:00:00Z');
+    return isNaN(t) || !DIRECTORY_DATE ? '' : DIRECTORY_DATE.format(new Date(t));
+  }
+
+  function directoryCard(p) {
+    var art = document.createElement('article');
+    var cat = programmeCategory(p);
+    art.className = 'fd-card' + (p.featured ? ' fd-card--feat' : '');
+    art.id = 'p-' + p.id;
+    var data = { category: cat, place: p.place, by: has(GRANT_PROVIDERS, p.providerType) ? p.providerType : '',
+      stages: (p.stages || []).join(' '), nationals: String(p.nationalsOnly === true), rolling: String(p.rolling === true),
+      deadline: /^\d{4}-\d{2}-\d{2}$/.test(p.deadline || '') ? p.deadline : '', checked: /^\d{4}-\d{2}-\d{2}$/.test(p.lastChecked || '') ? p.lastChecked : '',
+      featured: String(p.featured === true) };
+    Object.keys(data).forEach(function (k) { art.setAttribute('data-' + k, data[k]); });
+    var add = function (tag, cls, text) {
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text !== undefined) el.textContent = text;
+      art.appendChild(el);
+      return el;
+    };
+    var k = add('p', 'fd-k');
+    var c = document.createElement('span');
+    c.className = 'fd-cat';
+    c.textContent = GRANT_CATEGORIES[cat];
+    k.appendChild(c);
+    k.appendChild(document.createTextNode(' \u00b7 ' + GRANT_PLACES[p.place]));
+    if (p.featured) {
+      k.appendChild(document.createTextNode(' \u00b7 '));
+      var pick = document.createElement('span');
+      pick.className = 'fd-pick';
+      pick.textContent = 'Featured';
+      k.appendChild(pick);
+    }
+    add('h3', '', p.provider);
+    var org = [typeof p.organisation === 'string' ? p.organisation : '', GRANT_PROVIDERS[p.providerType] || ''].filter(Boolean).join(' \u00b7 ');
+    if (org) add('p', 'fd-org', org);
+    add('p', 'fd-brief', p.description);
+    var facts = [['Amount', typeof p.amount === 'string' ? p.amount : ''], ['Who can apply', typeof p.eligibility === 'string' ? p.eligibility : ''],
+      ['Deadline', p.rolling === true ? 'Open all year' : directoryDate(p.deadline)]].filter(function (f) { return f[1]; });
+    if (facts.length) {
+      var dl = add('dl', 'fd-facts');
+      facts.forEach(function (f) {
+        var div = document.createElement('div');
+        var dt = document.createElement('dt');
+        dt.textContent = f[0];
+        var dd = document.createElement('dd');
+        dd.textContent = f[1];
+        div.appendChild(dt);
+        div.appendChild(dd);
+        dl.appendChild(div);
+      });
+    }
+    var tagText = (p.nationalsOnly === true ? ['UAE nationals only'] : []).concat((p.stages || []).map(function (s) { return GRANT_STAGES[s]; }));
+    if (tagText.length) {
+      var tags = add('p', 'fd-tags');
+      tagText.forEach(function (t, i) {
+        var span = document.createElement('span');
+        if (i === 0 && p.nationalsOnly === true) span.className = 'fd-badge';
+        span.textContent = t;
+        tags.appendChild(span);
+      });
+    }
+    var foot = add('p', 'fd-foot');
+    var checked = document.createElement('span');
+    checked.className = 'fd-checked';
+    var when = directoryDate(p.lastChecked);
+    checked.textContent = when ? '\u2713 Checked ' + when : '';
+    foot.appendChild(checked);
+    var site = document.createElement('a');
+    site.className = 'fd-site';
+    if (api.setLink(site, p.url, { httpsOnly: true })) {
+      site.textContent = 'Official site \u2197';
+      site.setAttribute('aria-label', 'Official site: ' + p.provider + ' (opens the provider\'s site)');
+      foot.appendChild(site);
+    }
+    return art;
+  }
+
+  function renderFundingDirectory(programmes) {
+    slots('funding-directory').forEach(function (grid) {
+      if (!programmes.length) {
+        if (state.mode === 'live') grid.textContent = '';
+      } else {
+        var picked = programmes.filter(function (p) { return p.featured; }).concat(programmes.filter(function (p) { return !p.featured; }));
+        var built = picked.map(directoryCard);
+        grid.textContent = '';
+        built.forEach(function (card) { grid.appendChild(card); });
+      }
+      if (typeof window.__fdRefresh === 'function') window.__fdRefresh();
+    });
   }
 
   /* ------------------------------ Reusable banners ----------------------------- */
@@ -1938,7 +2048,7 @@
     foot.className = 'hm-gx-foot';
     var more = document.createElement('a');
     more.className = 'hm-gx-more';
-    more.href = 'GrantsFunding.dc.html#funding-programmes';
+    more.href = 'FundingDirectory.dc.html#p-' + p.id;
     more.textContent = 'View details ';
     var arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
@@ -2184,7 +2294,7 @@
       }
       var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
-      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
+      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('funding-directory') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }
     }).catch(function (err) {

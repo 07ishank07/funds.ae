@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAE Grants &amp; Business Funding Directory · Funds.ae</title>
+<!-- SEO: written by `npm run seo` (backend/src/pipeline/seo.js) from settings.json publicBaseUrl. -->
+<meta name="description" content="The UAE Grants &amp; Business Funding Directory: government grants, startup support, SME financing, innovation programmes and investment, by emirate and business stage.">
+<link rel="canonical" href="https://07ishank07.github.io/funds.ae/frontend_demo/FundingDirectory.dc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Funds.ae">
+<meta property="og:title" content="UAE Grants &amp; Business Funding Directory · Funds.ae">
+<meta property="og:description" content="The UAE Grants &amp; Business Funding Directory: government grants, startup support, SME financing, innovation programmes and investment, by emirate and business stage.">
+<meta property="og:url" content="https://07ishank07.github.io/funds.ae/frontend_demo/FundingDirectory.dc.html">
+<meta property="og:image" content="https://07ishank07.github.io/funds.ae/frontend_demo/img/grants-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /SEO -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-header.css?v=6">
+<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="directory.css?v=1">
+</head>
+<body>
+<!-- Site header, option B (styles in site-header.css, behaviour in js/fundsae-header.js): a slim date line, then one
+     sticky row with the logo, the sections, the language switch (i18n.js fills .fxb-lang), Partner with us and, on
+     phones, a menu button that opens the site menu (About and Contact us too). -->
+<div class="fxb-top"><div class="fxb-in"><span data-fundsae-date data-fundsae-badge></span><span class="fxb-tagline">Real estate, funds and private capital intelligence</span></div></div>
+<header class="fxb">
+  <div class="fxb-in">
+    <a href="this.html" class="fxb-brand" aria-label="Funds.ae home"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="53.03" cy="86.97" r="38.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="42.54" cy="97.46" r="29" fill="#1FA37C"/></svg><span class="fxb-word">Funds<span class="dot">.</span>ae</span></a>
+    <nav class="fx-catbar fxb-nav" aria-label="News categories">
+      <div class="fx-catbar-row">
+        <details class="fx-news-menu">
+          <summary>News</summary>
+          <div class="fx-news-panel">
+            <a href="RealEstateNews.dc.html">Real Estate and Property<span class="fx-news-flag">Flagship</span></a>
+            <a href="FundsNews.dc.html">Funds and Asset Management</a>
+            <a href="PrivateCapitalNews.dc.html">Private Capital and Investments</a>
+            <a href="GrantsFunding.dc.html#funding-news">Business Funding and Finance</a>
+            <a href="WealthNews.dc.html">Wealth Management</a>
+            <a href="MarketsNews.dc.html">Markets and Economy</a>
+            <a class="fx-news-all" href="this.html">All news</a>
+          </div>
+        </details>
+        <a href="Videos.dc.html">Watch &amp; Learn</a>
+        <a href="GrantsFunding.dc.html" aria-current="page">Funding Opportunities</a>
+        <a href="Careers.dc.html">Finance Careers</a>
+        <a href="Events.dc.html">Industry Events</a>
+      </div>
+    </nav>
+    <div class="fxb-tools">
+      <span class="fxb-lang"></span>
+      <a class="fxb-cta" href="PartnerWithUs.dc.html">Partner with us</a>
+      <button type="button" class="fxb-menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- UAE Grants & Business Funding Directory: five groups (tiles with counts), filters, sort and the programme cards.
+     js/fundsae-connector.js (slot "funding-directory") replaces the built-in cards with the programmes published from
+     Sanity (Grants & Funding > Programmes); js/fundsae-directory.js filters and sorts them and keeps the filters in the
+     address (?category=sme-finance&place=dubai). A card's id (#p-<id>) is the link target from the home page. -->
+<section class="gf-hero" aria-labelledby="fd-title">
+  <picture class="gf-hero-img"><source media="(max-width: 720px)" srcset="img/grants-hero-750x500.webp" width="750" height="500"><img src="img/grants-hero-1440x320.webp" alt="Downtown Dubai and the Burj Khalifa above a highway interchange at sunrise" width="1440" height="320" fetchpriority="high"></picture>
+  <div class="gf-hero-in">
+    <p class="gf-hero-eb">Funding directory <span class="hm-type hm-type--opp">Opportunities</span></p>
+    <h1 id="fd-title">UAE Grants &amp; Business Funding Directory</h1>
+    <p class="fd-hero-lead">Government grants, startup support, SME financing, innovation programmes and investment, each linked to the provider's own page.</p>
+  </div>
+</section>
+<main class="fd">
+  <p class="fd-back"><a href="GrantsFunding.dc.html"><span aria-hidden="true">←</span> Funding Opportunities and business funding news</a></p>
+
+  <section class="fd-cats" aria-labelledby="fd-cats-title">
+    <h2 id="fd-cats-title" class="fd-sr">Browse by group</h2>
+    <div class="fd-cat-grid">
+      <button type="button" class="fd-tile" data-fd-cat="government-grant" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z"/></svg>
+        <span class="fd-tile-text"><strong>Government grants</strong><span>Non-repayable funding from federal and emirate governments.</span><small><b data-fd-n>0</b> <span>programmes</span></small></span>
+      </button>
+      <button type="button" class="fd-tile" data-fd-cat="startup-support" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15c-2-2-2-6 3-11 5 0 5 3 5 5-5 5-9 5-11 3z"/><path d="M9 12l-4 1-2 4 4-2M12 15l-1 4-4 2 2-4"/><circle cx="15" cy="9" r="1.5"/></svg>
+        <span class="fd-tile-text"><strong>Startup support</strong><span>Incubators, accelerators and founder packages.</span><small><b data-fd-n>0</b> <span>programmes</span></small></span>
+      </button>
+      <button type="button" class="fd-tile" data-fd-cat="sme-finance" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+        <span class="fd-tile-text"><strong>SME financing</strong><span>Loans, guarantees, export credit and Islamic finance.</span><small><b data-fd-n>0</b> <span>programmes</span></small></span>
+      </button>
+      <button type="button" class="fd-tile" data-fd-cat="innovation" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+        <span class="fd-tile-text"><strong>Innovation programmes</strong><span>R&D grants, innovation funds and research programmes.</span><small><b data-fd-n>0</b> <span>programmes</span></small></span>
+      </button>
+      <button type="button" class="fd-tile" data-fd-cat="investment" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+        <span class="fd-tile-text"><strong>Investment</strong><span>Government-backed venture and co-investment programmes.</span><small><b data-fd-n>0</b> <span>programmes</span></small></span>
+      </button>
+    </div>
+  </section>
+
+  <form class="fd-filters" data-fd-filters role="search" aria-label="Filter the directory">
+    <label class="fd-search"><span class="fd-sr">Search</span><input type="search" name="q" placeholder="Search by name, organisation or keyword" autocomplete="off"></label>
+    <label><span>Emirate</span><select name="place"><option value="">All emirates</option><option value="abu-dhabi">Abu Dhabi</option><option value="dubai">Dubai</option><option value="sharjah">Sharjah</option><option value="ajman">Ajman</option><option value="umm-al-quwain">Umm Al Quwain</option><option value="ras-al-khaimah">Ras Al Khaimah</option><option value="fujairah">Fujairah</option><option value="uae">UAE-wide only</option></select></label>
+    <label><span>Business stage</span><select name="stage"><option value="">Any stage</option><option value="idea">Idea</option><option value="startup">Startup</option><option value="sme">SME</option><option value="scale-up">Scale-up</option></select></label>
+    <label><span>Who runs it</span><select name="by"><option value="">Any provider</option><option value="government">Government</option><option value="semi-government">Semi-government</option><option value="free-zone">Free zone</option><option value="development-bank">Development bank</option><option value="bank">Bank</option><option value="investor">Investor</option><option value="university">University or research</option></select></label>
+    <label><span>Sort</span><select name="sort"><option value="">Featured first</option><option value="az">A to Z</option><option value="checked">Recently checked</option><option value="deadline">Deadline soonest</option></select></label>
+    <label class="fd-check"><input type="checkbox" name="open"> <span>Open now</span></label>
+    <label class="fd-check"><input type="checkbox" name="all"> <span>Open to non-nationals</span></label>
+    <button type="button" class="fd-clear" data-fd-clear>Clear filters</button>
+  </form>
+  <p class="fd-note">An emirate also shows the UAE-wide programmes open to businesses there.</p>
+
+  <div class="fd-results" id="programmes">
+    <p class="fd-count" data-fd-count role="status" aria-live="polite">Showing 15 of 15 programmes</p>
+    <div class="fd-grid" data-fundsae-slot="funding-directory">
+      <article class="fd-card fd-card--feat" id="p-crescent-innovation-fund" data-category="government-grant" data-place="uae" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="true">
+        <p class="fd-k"><span class="fd-cat">Government grants</span> · UAE-wide · <span class="fd-pick">Featured</span></p>
+        <h3>Crescent Innovation Fund</h3>
+        <p class="fd-brief">Grants of up to AED 500,000, covering half the cost of growth and export projects for established SMEs.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-harbour-gate-sme-fund" data-category="government-grant" data-place="abu-dhabi" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">Government grants</span> · Abu Dhabi</p>
+        <h3>Harbour Gate SME Fund</h3>
+        <p class="fd-brief">Grants of AED 100k to 1m towards new equipment for manufacturers automating or cutting energy use.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-lumen-impact-foundation" data-category="government-grant" data-place="dubai" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">Government grants</span> · Dubai</p>
+        <h3>Lumen Impact Foundation</h3>
+        <p class="fd-brief">Pilot grants of up to AED 250,000 for early-stage climate and water start-ups.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-sharjah-research-park" data-category="government-grant" data-place="sharjah" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">Government grants</span> · Sharjah</p>
+        <h3>Sharjah Research Park</h3>
+        <p class="fd-brief">R&amp;D vouchers of AED 50k to 300k for companies working with a UAE university or lab.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-saffron-capital-bank" data-category="sme-finance" data-place="uae" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">SME financing</span> · UAE-wide</p>
+        <h3>Saffron Capital Bank</h3>
+        <p class="fd-brief">Working capital lines of AED 250k to 5m for SMEs with two years of audited accounts.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-al-waha-islamic-finance" data-category="sme-finance" data-place="dubai" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">SME financing</span> · Dubai</p>
+        <h3>Al Waha Islamic Finance</h3>
+        <p class="fd-brief">Sharia-compliant Murabaha finance of AED 100k to 3m for business equipment.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-pearl-coast-development-bank" data-category="sme-finance" data-place="abu-dhabi" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">SME financing</span> · Abu Dhabi</p>
+        <h3>Pearl Coast Development Bank</h3>
+        <p class="fd-brief">Low-rate soft loans of AED 50k to 1m for Emirati founders, with a 12-month grace period.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-northern-emirates-sme-credit" data-category="sme-finance" data-place="northern" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">SME financing</span> · Northern Emirates</p>
+        <h3>Northern Emirates SME Credit</h3>
+        <p class="fd-brief">Revenue-based finance of AED 75k to 750k, repaid as a share of monthly sales.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-oasis-angel-network" data-category="investment" data-place="dubai" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">Investment</span> · Dubai</p>
+        <h3>Oasis Angel Network</h3>
+        <p class="fd-brief">Pre-seed and seed investment of AED 200k to 2m for founder-led start-ups with first customers.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-sandstone-ventures" data-category="investment" data-place="abu-dhabi" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">Investment</span> · Abu Dhabi</p>
+        <h3>Sandstone Ventures</h3>
+        <p class="fd-brief">Series A investment of AED 5m to 25m for B2B scale-ups across the GCC.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-gulf-impact-partners" data-category="investment" data-place="uae" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">Investment</span> · UAE-wide</p>
+        <h3>Gulf Impact Partners</h3>
+        <p class="fd-brief">Growth equity of AED 10m to 50m for profitable SMEs in renewables, water, food and education.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-crowdforge-uae" data-category="investment" data-place="sharjah" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">Investment</span> · Sharjah</p>
+        <h3>CrowdForge UAE</h3>
+        <p class="fd-brief">Equity crowdfunding campaigns raising AED 500k to 5m from a brand’s own customers and community.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-falcon-trade-finance" data-category="sme-finance" data-place="dubai" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">SME financing</span> · Dubai</p>
+        <h3>Falcon Trade Finance</h3>
+        <p class="fd-brief">Invoice discounting that advances up to 90% of what your business customers owe you.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-meridian-export-credit" data-category="sme-finance" data-place="uae" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">SME financing</span> · UAE-wide</p>
+        <h3>Meridian Export Credit</h3>
+        <p class="fd-brief">Export credit insurance and guarantees of up to AED 20m for UAE goods sold abroad.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+      <article class="fd-card" id="p-ras-port-supply-finance" data-category="sme-finance" data-place="northern" data-by="" data-stages="" data-nationals="false" data-rolling="false" data-deadline="" data-checked="" data-featured="false">
+        <p class="fd-k"><span class="fd-cat">SME financing</span> · Northern Emirates</p>
+        <h3>Ras Port Supply Finance</h3>
+        <p class="fd-brief">Supply chain finance of AED 250k to 15m for free zone importers and their suppliers.</p>
+        <p class="fd-foot"><span class="fd-checked"></span></p>
+      </article>
+    </div>
+    <p class="fd-empty" data-fd-empty hidden>No programme matches these filters. <button type="button" data-fd-clear>Clear filters</button></p>
+  </div>
+
+  <section class="gf-cta fd-cta" aria-labelledby="fd-cta-title">
+    <div>
+      <h2 id="fd-cta-title">Run a grant, loan or support programme?</h2>
+      <p>Government bodies, banks, free zones and investors can list their programmes in the directory.</p>
+    </div>
+    <a href="PartnerWithUs.dc.html">List your programme</a>
+  </section>
+
+  <p class="gf-disclaimer">Information only, not financial advice. Funds.ae is not a lender or investor and does not arrange finance. Amounts, terms, deadlines and eligibility are set by each provider and can change: check the provider's own page before you apply. "Checked" is the date our editors last compared a listing with that page.</p>
+</main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <a href="this.html" class="foot-brand" aria-label="Funds.ae home">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="53.03" cy="86.97" r="38.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="42.54" cy="97.46" r="29" fill="#12876A"/></svg>
+      <span>Funds<span class="dot">.</span>ae</span>
+    </a>
+    <span class="foot-note">Discover. Connect. Grow.</span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="FundingDirectory.dc.html">Funding directory</a>
+      <a href="About.dc.html">About</a>
+      <a href="PartnerWithUs.dc.html#contact">Contact us</a>
+      <a href="Terms.dc.html">Terms of Service</a>
+      <a href="Privacy.dc.html">Privacy Policy</a>
+    </nav>
+    <div class="foot-bottom">
+      <span class="foot-note">© 2026 Funds.ae. All rights reserved.</span>
+      <span class="foot-note">Headlines link to the original publishers.</span>
+    </div>
+  </div>
+</footer>
+<script src="../i18n.js"></script>
+<script src="../js/fundsae-header.js" defer></script>
+<script src="../js/fundsae-api.js" defer></script>
+<script src="../js/fundsae-connector.js" defer></script>
+<script src="../js/fundsae-directory.js" defer></script>
+</body>
+</html>

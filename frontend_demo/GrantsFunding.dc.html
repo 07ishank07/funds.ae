@@ -38,6 +38,11 @@
   .gf-hero-eb .hm-type { margin-left: 10px; letter-spacing: 0.1em; }
   .gf-hero h1 { margin-top: 10px; max-width: 680px; font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.025em; color: #FFFFFF; }
   .gf-hero-rule { display: block; width: 64px; height: 3px; margin-top: 18px; background: #C9A961; }
+  .gf-hero-btn { display: inline-block; margin-top: 18px; padding: 10px 18px; border-radius: 6px; background: var(--opp); font-size: 14px; font-weight: 600; color: #FFFFFF; text-decoration: none; }
+  .gf-hero-btn:hover { background: #08654E; }
+  .gf-dir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); font-size: 14px; color: var(--muted); }
+  .gf-dir a { padding: 9px 16px; border-radius: 4px; background: var(--ink); font-weight: 600; color: #FFFFFF; text-decoration: none; }
+  .gf-dir a:hover { background: var(--accent); }
 
   /* Browse by type: tiles like the reference (icon, title, short description, count); a tile filters the list. */
   .gf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -169,6 +174,7 @@
     <p class="gf-hero-eb">Grants &amp; Funding <span class="hm-type hm-type--opp">Opportunities</span></p>
     <h1 id="gf-hero-title">Capital for every stage of your business.</h1>
     <span class="gf-hero-rule" aria-hidden="true"></span>
+    <a class="gf-hero-btn" href="FundingDirectory.dc.html">Browse the UAE funding directory <span aria-hidden="true">→</span></a>
   </div>
 </section>
 <main class="gf">
@@ -393,6 +399,7 @@
       </article>
   </section>
   <p class="gf-empty" data-gf-empty hidden>Nothing listed for this type of funding yet.</p>
+  <p class="gf-dir"><a href="FundingDirectory.dc.html">Browse the full directory <span aria-hidden="true">→</span></a> <span>Search every programme by emirate, business stage and who runs it.</span></p>
 
   <section class="gf-cta" aria-labelledby="gf-cta-title">
     <div>
@@ -412,6 +419,7 @@
     </a>
     <span class="foot-note">Discover. Connect. Grow.</span>
     <nav class="foot-nav" aria-label="Footer">
+      <a href="FundingDirectory.dc.html">Funding directory</a>
       <a href="About.dc.html">About</a>
       <a href="PartnerWithUs.dc.html#contact">Contact us</a>
       <a href="Terms.dc.html">Terms of Service</a>

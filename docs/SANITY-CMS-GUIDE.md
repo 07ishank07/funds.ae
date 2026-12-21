@@ -552,10 +552,24 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 ### 12.1 Grants & Funding
 
-- **Programmes:** provider name, what it offers (Grant, Loan, Equity or Trade finance), where it applies (UAE-wide or an emirate), one to three types of funding, a short description (20 to 200 characters) and an optional https link. With no link the card says "View details" as coming soon. Tick *Featured* to highlight it; untick *Show on the site* to hide it.
+- **Programmes:** programme name, what it offers (Grant, Loan, Equity, Trade finance or Support), where it applies (UAE-wide, one of the seven emirates, or Northern Emirates), one to three types of funding, a short description (20 to 200 characters) and an optional https link. With no link the card says "View details" as coming soon. Tick *Featured* to highlight it; untick *Show on the site* to hide it.
 - **Programme details (optional, shown on the home page cards):** **Amount** (as the provider states it, for example "AED 50,000 – 500,000", up to 60 characters), **Who can apply** (up to 120 characters), **Application deadline** or **Open all year** (not both), and **Last checked**: the date you last checked the programme against the provider's own page. A card shows only the details you fill in; "✓ Checked <date>" appears once Last checked is set.
 - **Types of funding:** the twelve tiles keep their icons, so you choose the tile and change its title, one-line description and order, or hide it. The number of programmes on each tile is counted automatically.
 - Publishing works as for other content (Publish, then the site updates). With nothing published the page keeps its built-in programmes.
+
+#### UAE Grants & Business Funding Directory
+
+The directory page (`FundingDirectory.dc.html`, linked from the home section, Funding Opportunities and every footer) lists every published programme, featured first. Readers filter by **group**, emirate, business stage and who runs it, search by keyword, and tick *Open now* or *Open to non-nationals*. The filters stay in the address, so a filtered view can be shared. Choosing an emirate also shows the UAE-wide programmes (and, for Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah, the Northern Emirates ones).
+
+Fields that feed it (all optional; fill in only what the provider's own page says):
+- **Directory group:** Government grants, Startup support, SME financing, Innovation programmes or Investment. Left empty, the programme is grouped by *What it offers* (grant: Government grants; loan or trade finance: SME financing; equity: Investment; support: Startup support).
+- **Run by:** the organisation behind it (a government body, free zone, bank or investor; up to 90 characters), shown under the programme name. Never a person.
+- **Kind of organisation:** Government, Semi-government, Free zone, Development bank, Bank, Investor, or University or research (the *Who runs it* filter).
+- **Business stages:** Idea, Startup, SME, Scale-up (the *Business stage* filter and the card's tags).
+- **UAE nationals only:** tick only when the provider says so. The card shows a badge and *Open to non-nationals* hides it.
+- **Last checked:** keep it current. The card shows "✓ Checked <date>", and readers can sort by it.
+
+Each card links to the provider's own https page ("Official site ↗") and has its own address (`FundingDirectory.dc.html#p-<id>`), which the home page's "View details" uses. Up to 150 programmes.
 
 ### 12.2 Banners
 

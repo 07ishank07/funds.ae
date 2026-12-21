@@ -17,6 +17,8 @@ export const SEO_PAGES = [
   { file: 'MarketsNews.dc.html', image: 'pillars/markets-economy.jpg', priority: '0.8', changefreq: 'daily' },
   { file: 'GrantsFunding.dc.html', image: 'grants-hero.jpg', priority: '0.8', changefreq: 'weekly',
     description: 'Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news.' },
+  { file: 'FundingDirectory.dc.html', image: 'grants-hero.jpg', priority: '0.8', changefreq: 'weekly',
+    description: 'The UAE Grants & Business Funding Directory: government grants, startup support, SME financing, innovation programmes and investment, by emirate and business stage.' },
   { file: 'Events.dc.html', image: 'hero-dubai.jpg', priority: '0.7', changefreq: 'weekly',
     description: 'Industry events and expos for real estate, funds and private capital in the UAE and the Gulf: summits, forums and conferences by date and city.' },
   { file: 'Videos.dc.html', image: 'hero-dubai.jpg', priority: '0.6', changefreq: 'weekly',
