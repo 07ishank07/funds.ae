@@ -27,7 +27,8 @@ export const CONTENT_QUERY = `{
     "id": typeId, title, description, position
   },
   "fundingProgrammes": *[_type == "fundingProgramme" && enabled != false && ${published}] | order(position asc, provider asc) {
-    "id": id.current, provider, kind, place, types, description, url, amount, eligibility, deadline, rolling, lastChecked, featured, position
+    "id": id.current, provider, organisation, category, kind, place, providerType, stages, nationalsOnly, types, description, url, amount,
+    eligibility, deadline, rolling, lastChecked, featured, position
   },
   "fundTracker": *[_type == "trackedFund" && enabled != false && status != "withdrawn" && ${published}] | order(announcedAt desc, name asc) {
     "id": id.current, name, manager, strategy, currency, target, raised, status, announcedAt, sourceName, sourceUrl,

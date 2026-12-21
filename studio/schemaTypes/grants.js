@@ -8,7 +8,7 @@
 // programmes and organisations only; never enter a person's name, phone number or personal email.
 
 import {defineField, defineType} from 'sanity'
-import {FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPES, GRANTS_LIMITS} from './rules.js'
+import {FUNDING_KINDS, FUNDING_CATEGORIES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_PLACES, FUNDING_TYPES, GRANTS_LIMITS} from './rules.js'
 import {httpsRule, idRule, maxPerGroup, textRule} from './validators.js'
 
 const PUBLIC_NOTE = 'Shown on the public website and readable by anyone: describe organisations only, no personal details.'
@@ -69,7 +69,7 @@ export const fundingProgramme = defineType({
       name: 'provider',
       title: 'Programme or provider name',
       type: 'string',
-      description: 'The organisation or programme, for example "Crescent Innovation Fund". Not a person.',
+      description: 'The programme\'s name, for example "SME Growth Grant". Not a person.',
       validation: (rule) => textRule(rule, GRANTS_LIMITS.provider),
     }),
     defineField({
@@ -78,6 +78,20 @@ export const fundingProgramme = defineType({
       type: 'slug',
       options: {source: 'provider', maxLength: 61},
       validation: idRule,
+    }),
+    defineField({
+      name: 'organisation',
+      title: 'Run by',
+      type: 'string',
+      description: `Optional. The organisation that runs it, for example a government fund, free zone or bank (up to ${GRANTS_LIMITS.organisation[1]} characters). Not a person.`,
+      validation: (rule) => textRule(rule, GRANTS_LIMITS.organisation, {required: false}),
+    }),
+    defineField({
+      name: 'category',
+      title: 'Directory group',
+      type: 'string',
+      description: 'The directory\'s main group. Leave empty to group it by "What it offers" (grant: Government grants, loan or trade finance: SME financing, equity: Investment, support: Startup support).',
+      options: {list: FUNDING_CATEGORIES, layout: 'radio'},
     }),
     defineField({
       name: 'kind',
@@ -93,6 +107,29 @@ export const fundingProgramme = defineType({
       options: {list: FUNDING_PLACES},
       initialValue: 'uae',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'providerType',
+      title: 'Kind of organisation',
+      type: 'string',
+      description: 'Optional. Used by the directory\'s "Who runs it" filter.',
+      options: {list: FUNDING_PROVIDER_TYPES},
+    }),
+    defineField({
+      name: 'stages',
+      title: 'Business stages',
+      type: 'array',
+      of: [{type: 'string'}],
+      description: 'Optional. The stages it is meant for.',
+      options: {list: FUNDING_STAGES},
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
+      name: 'nationalsOnly',
+      title: 'UAE nationals only',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Tick only when the provider\'s own page says so. The card shows a "UAE nationals only" badge.',
     }),
     defineField({
       name: 'types',
@@ -152,10 +189,10 @@ export const fundingProgramme = defineType({
   ],
   orderings: [{title: 'Order', name: 'position', by: [{field: 'position', direction: 'asc'}]}],
   preview: {
-    select: {title: 'provider', kind: 'kind', place: 'place', featured: 'featured', enabled: 'enabled'},
-    prepare: ({title, kind, place, featured, enabled}) => ({
+    select: {title: 'provider', organisation: 'organisation', kind: 'kind', place: 'place', featured: 'featured', enabled: 'enabled'},
+    prepare: ({title, organisation, kind, place, featured, enabled}) => ({
       title: `${title || '(no name)'}${featured ? ' ★' : ''}${enabled === false ? ' (hidden)' : ''}`,
-      subtitle: [label(FUNDING_KINDS, kind), label(FUNDING_PLACES, place)].filter(Boolean).join(' · '),
+      subtitle: [organisation, label(FUNDING_KINDS, kind), label(FUNDING_PLACES, place)].filter(Boolean).join(' · '),
     }),
   },
 })

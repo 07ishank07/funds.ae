@@ -153,7 +153,9 @@ export function toGrants(types = [], programmes = []) {
   return {
     types: types.map((t) => compact({ id: t.id, title: t.title, description: t.description, position: t.position })),
     programmes: programmes.map((p) => compact({
-      id: p.id, provider: p.provider, kind: p.kind, place: p.place, types: p.types, description: p.description,
+      id: p.id, provider: p.provider, organisation: p.organisation, category: p.category, kind: p.kind, place: p.place,
+      providerType: p.providerType, stages: Array.isArray(p.stages) && p.stages.length ? p.stages : undefined,
+      nationalsOnly: p.nationalsOnly ? true : undefined, types: p.types, description: p.description,
       url: p.url, amount: p.amount, eligibility: p.eligibility, deadline: p.deadline, rolling: p.rolling ? true : undefined,
       lastChecked: p.lastChecked, featured: Boolean(p.featured), position: p.position
     }))

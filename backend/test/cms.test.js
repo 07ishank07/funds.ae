@@ -577,6 +577,12 @@ test('the Studio enforces the same Grants & Funding rules as the backend', async
   assert.deepEqual(studio.FUNDING_PLACES.map((t) => t.value), models.FUNDING_PLACES);
   assert.deepEqual(Object.fromEntries(studio.FUNDING_KINDS.map((t) => [t.value, t.title])), models.FUNDING_KIND_LABELS);
   assert.deepEqual(Object.fromEntries(studio.FUNDING_PLACES.map((t) => [t.value, t.title])), models.FUNDING_PLACE_LABELS);
+  for (const [list, ids, labels] of [['FUNDING_CATEGORIES', 'FUNDING_CATEGORIES', 'FUNDING_CATEGORY_LABELS'], ['FUNDING_PROVIDER_TYPES', 'FUNDING_PROVIDER_TYPES', 'FUNDING_PROVIDER_TYPE_LABELS'], ['FUNDING_STAGES', 'FUNDING_STAGES', 'FUNDING_STAGE_LABELS']]) {
+    assert.deepEqual(studio[list].map((t) => t.value), models[ids], list);
+    assert.deepEqual(Object.fromEntries(studio[list].map((t) => [t.value, t.title])), models[labels], list + ' labels');
+  }
+  assert.deepEqual(studio.FUNDING_CATEGORY_BY_KIND, models.FUNDING_CATEGORY_BY_KIND, 'category from kind');
+  assert.deepEqual(Object.keys(models.FUNDING_CATEGORY_BY_KIND).sort(), [...models.FUNDING_KINDS].sort(), 'every kind has a category');
 });
 
 test('Grants & Funding from Sanity: published types and programmes become content.json grants', () => {

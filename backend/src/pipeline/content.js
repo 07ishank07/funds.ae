@@ -23,7 +23,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG_DIR, readJson } from '../config.js';
 import { log } from '../lib/logger.js';
-import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
+import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_CATEGORIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
 import { NEWS_PILLARS } from '../news/rules.js';
 import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto, toHiringRoleDto } from '../contracts/serializers.js';
 import { EMAIL_RE, cleanInline, cleanText, rules, validate } from '../validation/validate.js';
@@ -36,7 +36,7 @@ export const CONTENT_LIMITS = {
   tiers: { maxItems: 4, name: [2, 40], badge: [2, 30], price: [2, 30], priceNote: [2, 40], duration: [2, 40], features: 12, feature: [2, 120], ctaLabel: [2, 30], placementDetail: [2, 120] },
   pages: { title: [2, 80], intro: [0, 400], blocks: 120, blockText: 2000 },
   hero: { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 },
-  grants: { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 100, provider: [2, 70], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] },
+  grants: { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 150, provider: [2, 70], organisation: [2, 90], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] },
   banners: { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
   settings: { footerTagline: [2, 60] },
   leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
@@ -243,13 +243,25 @@ const fundingTypeList = () => (raw) => {
   return { value: [...raw] };
 };
 
+/** Optional list of business stages (each once). */
+const fundingStageList = () => (raw) => {
+  if (raw === undefined || raw === null) return { value: [] };
+  if (!Array.isArray(raw) || raw.some((s) => !FUNDING_STAGES.includes(s))) return { error: `must list stages from: ${FUNDING_STAGES.join(', ')}.` };
+  return { value: [...new Set(raw)] };
+};
+
 const FUNDING_PROGRAMME_SCHEMA = {
   fields: {
     id: id(),
     enabled: enabledFlag(),
     provider: text({ min: L.grants.provider[0], max: L.grants.provider[1] }),
+    organisation: text({ min: L.grants.organisation[0], max: L.grants.organisation[1], required: false }),
+    category: enumOf(FUNDING_CATEGORIES, { required: false }),
     kind: enumOf(FUNDING_KINDS),
     place: enumOf(FUNDING_PLACES),
+    providerType: enumOf(FUNDING_PROVIDER_TYPES, { required: false }),
+    stages: fundingStageList(),
+    nationalsOnly: bool(),
     types: fundingTypeList(),
     description: text({ min: L.grants.description[0], max: L.grants.description[1] }),
     url: httpsUrl({ required: false }),

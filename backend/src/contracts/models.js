@@ -61,10 +61,18 @@ export const CONTENT_SLOTS = ['socialHighlights', 'advertiseTiers'];
 // Grants & Funding (content.json "grants", edited in Sanity): the twelve funding types (each id has its own icon on
 // the site, so the list is fixed), what a programme is, and where it applies. Equal to studio/schemaTypes/rules.js.
 export const FUNDING_TYPE_IDS = ['sme-grants', 'startup', 'rd', 'technology', 'green', 'manufacturing', 'export', 'sme-loans', 'islamic', 'emirati', 'venture', 'free-zone'];
-export const FUNDING_KINDS = ['grant', 'loan', 'equity', 'trade'];
-export const FUNDING_KIND_LABELS = { grant: 'Grant', loan: 'Loan', equity: 'Equity', trade: 'Trade finance' };
-export const FUNDING_PLACES = ['uae', 'abu-dhabi', 'dubai', 'sharjah', 'northern'];
-export const FUNDING_PLACE_LABELS = { uae: 'UAE-wide', 'abu-dhabi': 'Abu Dhabi', dubai: 'Dubai', sharjah: 'Sharjah', northern: 'Northern Emirates' };
+export const FUNDING_KINDS = ['grant', 'loan', 'equity', 'trade', 'support'];
+export const FUNDING_KIND_LABELS = { grant: 'Grant', loan: 'Loan', equity: 'Equity', trade: 'Trade finance', support: 'Support' };
+export const FUNDING_PLACES = ['uae', 'abu-dhabi', 'dubai', 'sharjah', 'ajman', 'umm-al-quwain', 'ras-al-khaimah', 'fujairah', 'northern'];
+export const FUNDING_PLACE_LABELS = { uae: 'UAE-wide', 'abu-dhabi': 'Abu Dhabi', dubai: 'Dubai', sharjah: 'Sharjah', ajman: 'Ajman', 'umm-al-quwain': 'Umm Al Quwain', 'ras-al-khaimah': 'Ras Al Khaimah', fujairah: 'Fujairah', northern: 'Northern Emirates' };
+// The Funding Directory's five main groups; a programme without one is grouped by its kind.
+export const FUNDING_CATEGORIES = ['government-grant', 'startup-support', 'sme-finance', 'innovation', 'investment'];
+export const FUNDING_CATEGORY_LABELS = { 'government-grant': 'Government grants', 'startup-support': 'Startup support', 'sme-finance': 'SME financing', innovation: 'Innovation programmes', investment: 'Investment' };
+export const FUNDING_CATEGORY_BY_KIND = { grant: 'government-grant', loan: 'sme-finance', trade: 'sme-finance', equity: 'investment', support: 'startup-support' };
+export const FUNDING_PROVIDER_TYPES = ['government', 'semi-government', 'free-zone', 'development-bank', 'bank', 'investor', 'university'];
+export const FUNDING_PROVIDER_TYPE_LABELS = { government: 'Government', 'semi-government': 'Semi-government', 'free-zone': 'Free zone', 'development-bank': 'Development bank', bank: 'Bank', investor: 'Investor', university: 'University or research' };
+export const FUNDING_STAGES = ['idea', 'startup', 'sme', 'scale-up'];
+export const FUNDING_STAGE_LABELS = { idea: 'Idea', startup: 'Startup', sme: 'SME', 'scale-up': 'Scale-up' };
 export const PAGE_SLUGS = ['about', 'privacy', 'terms'];
 // GCC Fund Tracker (content.json "fundTracker", Sanity "trackedFund"): funds as announced in public; amounts in millions
 // of the fund's currency. Equal to studio/schemaTypes/rules.js.
@@ -426,7 +434,7 @@ export const DB_MODELS = {
   },
   fundingProgrammes: {
     table: 'funding_programmes',
-    fields: ['id', 'provider', 'kind', 'place', 'types', 'description', 'url', 'amount', 'eligibility', 'deadline', 'rolling', 'lastChecked', 'featured', 'position', 'enabled']
+    fields: ['id', 'provider', 'organisation', 'category', 'kind', 'place', 'providerType', 'stages', 'nationalsOnly', 'types', 'description', 'url', 'amount', 'eligibility', 'deadline', 'rolling', 'lastChecked', 'featured', 'position', 'enabled']
   },
   // GCC Fund Tracker (Sanity "trackedFund"): public facts from public announcements, each with its source link.
   trackedFunds: {
@@ -503,8 +511,9 @@ export const DTO_FIELDS = {
   // content.json grants.types (count = shown programmes of that type) and grants.programmes (url null = "coming soon").
   fundingType: ['id', 'title', 'description', 'count'],
   // amount/eligibility: our words; deadline YYYY-MM-DD (null: none given); rolling: open all year; lastChecked: when an
-  // editor last checked it against the provider's page.
-  fundingProgramme: ['id', 'provider', 'kind', 'place', 'types', 'description', 'url', 'amount', 'eligibility', 'deadline', 'rolling', 'lastChecked', 'featured'],
+  // editor last checked it against the provider's page. organisation/providerType: null when not given; category: always set
+  // (from the kind when not given); stages: [] when not given; nationalsOnly: only when the provider says so.
+  fundingProgramme: ['id', 'provider', 'organisation', 'category', 'kind', 'place', 'providerType', 'stages', 'nationalsOnly', 'types', 'description', 'url', 'amount', 'eligibility', 'deadline', 'rolling', 'lastChecked', 'featured'],
   // content.json fundTracker (null: the home page keeps its sample rows in demo mode), newest announcement first.
   // target/raised: millions of currency (raised null = not announced). country: null when not set. history: the
   // milestones as { date, status, raised (null = not announced), sourceName, sourceUrl }, oldest first: the home page

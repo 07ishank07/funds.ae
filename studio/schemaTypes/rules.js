@@ -105,7 +105,7 @@ export const HERO_BUTTON_TARGETS = {
 export const HERO_LIMITS = { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 };
 
 /** Grants & Funding (equals CONTENT_LIMITS.grants and the FUNDING_* lists in the backend; test/cms.test.js checks). */
-export const GRANTS_LIMITS = { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 100, provider: [2, 70], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] };
+export const GRANTS_LIMITS = { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 150, provider: [2, 70], organisation: [2, 90], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] };
 // The twelve type tiles; each id has its own icon on the site, so the list is fixed.
 export const FUNDING_TYPES = [
   {value: 'sme-grants', title: 'SME Grants'},
@@ -126,12 +126,41 @@ export const FUNDING_KINDS = [
   {value: 'loan', title: 'Loan'},
   {value: 'equity', title: 'Equity'},
   {value: 'trade', title: 'Trade finance'},
+  {value: 'support', title: 'Support'},
+];
+// The directory's five main groups. A programme without one is grouped by what it offers (FUNDING_CATEGORY_BY_KIND).
+export const FUNDING_CATEGORIES = [
+  {value: 'government-grant', title: 'Government grants'},
+  {value: 'startup-support', title: 'Startup support'},
+  {value: 'sme-finance', title: 'SME financing'},
+  {value: 'innovation', title: 'Innovation programmes'},
+  {value: 'investment', title: 'Investment'},
+];
+export const FUNDING_CATEGORY_BY_KIND = {grant: 'government-grant', loan: 'sme-finance', trade: 'sme-finance', equity: 'investment', support: 'startup-support'};
+export const FUNDING_PROVIDER_TYPES = [
+  {value: 'government', title: 'Government'},
+  {value: 'semi-government', title: 'Semi-government'},
+  {value: 'free-zone', title: 'Free zone'},
+  {value: 'development-bank', title: 'Development bank'},
+  {value: 'bank', title: 'Bank'},
+  {value: 'investor', title: 'Investor'},
+  {value: 'university', title: 'University or research'},
+];
+export const FUNDING_STAGES = [
+  {value: 'idea', title: 'Idea'},
+  {value: 'startup', title: 'Startup'},
+  {value: 'sme', title: 'SME'},
+  {value: 'scale-up', title: 'Scale-up'},
 ];
 export const FUNDING_PLACES = [
   {value: 'uae', title: 'UAE-wide'},
   {value: 'abu-dhabi', title: 'Abu Dhabi'},
   {value: 'dubai', title: 'Dubai'},
   {value: 'sharjah', title: 'Sharjah'},
+  {value: 'ajman', title: 'Ajman'},
+  {value: 'umm-al-quwain', title: 'Umm Al Quwain'},
+  {value: 'ras-al-khaimah', title: 'Ras Al Khaimah'},
+  {value: 'fujairah', title: 'Fujairah'},
   {value: 'northern', title: 'Northern Emirates'},
 ];
 

@@ -5,7 +5,7 @@
 // Rule: every DTO key in models.js DTO_FIELDS is always present; optional
 // values are null, never "".
 
-import { ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, BANNER_TARGETS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
+import { FUNDING_CATEGORY_BY_KIND, ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, BANNER_TARGETS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
 import { NEWS_PILLAR_LABELS,
   NEWS_GEOGRAPHIES, NEWS_GEOGRAPHY_LABELS, NEWS_TRANSACTION_LABELS, NEWS_TRANSACTION_TYPES, PUBLISHABLE_LICENSE_STATUSES
 } from '../news/rules.js';
@@ -237,8 +237,13 @@ export function toFundingProgrammeDto(p) {
   return {
     id: p.id,
     provider: p.provider,
+    organisation: nullable(p.organisation),
+    category: p.category || FUNDING_CATEGORY_BY_KIND[p.kind],
     kind: p.kind,
     place: p.place,
+    providerType: nullable(p.providerType),
+    stages: Array.isArray(p.stages) ? [...p.stages] : [],
+    nationalsOnly: Boolean(p.nationalsOnly),
     types: [...p.types],
     description: p.description,
     url: nullable(p.url),
