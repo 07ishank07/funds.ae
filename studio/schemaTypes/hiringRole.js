@@ -47,7 +47,7 @@ export const hiringRole = defineType({
     }),
     defineField({name: 'color', title: 'Square colour', type: 'string', description: 'Optional, for example #0B3D5C.', validation: hexRule}),
     defineField({name: 'endDate', title: 'Take down after', type: 'date', description: 'Optional: the closing date. The role leaves the site the day after.'}),
-    defineField({name: 'position', title: 'Order', type: 'number', initialValue: 10, description: 'Lowest first; the first ten show.', validation: (rule) => rule.integer().min(0).max(999)}),
+    defineField({name: 'position', title: 'Order', type: 'number', initialValue: 10, description: 'Lowest first; the first twenty show.', validation: (rule) => rule.integer().min(0).max(999)}),
     defineField({name: 'enabled', title: 'Show on the site', type: 'boolean', initialValue: true}),
   ],
   orderings: [{title: 'Order', name: 'position', by: [{field: 'position', direction: 'asc'}]}],

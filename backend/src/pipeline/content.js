@@ -40,7 +40,7 @@ export const CONTENT_LIMITS = {
   banners: { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
   settings: { footerTagline: [2, 60] },
   leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
-  hiring: { maxItems: 30, shown: 10, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] },
+  hiring: { maxItems: 40, shown: 20, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] },
   media: { maxItems: 200, series: [2, 60], title: [8, 140], duration: [1, 20], label: [2, 60], summary: [0, 600], topics: 8, topic: [2, 120], thumbs: 7 },
   fundTracker: { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000], historyItems: 30 },
   partnerPage: { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] }

@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="site-header.css?v=3">
 <link rel="stylesheet" href="hero-banner.css?v=4">
 <link rel="stylesheet" href="site.css?v=1">
-<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="home.css?v=5">
 </head>
 <body>
 <!-- The home page in seven sections (01 Top News ... 07 Watch & Learn). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
@@ -339,49 +339,56 @@
   </div>
 </section>
 
-<!-- 06 Discover & Connect: the Top Jobs picked in the Studio, the next events (with filters) and Who's Hiring in
-     Private Capital (ten roles from the Studio, each opening the employer's own page in a new tab). -->
-<section class="hm-sec" id="discover" aria-labelledby="hm-06-title">
-  <div class="hm-in">
+<!-- 06 Discover & Connect, on a wider band: the next eight Industry Events (with filters) and Who's Hiring in
+     Private Capital (twenty roles from the Studio, each opening the employer's own page in a new tab). -->
+<section class="hm-sec hm-sec--band" id="discover" aria-labelledby="hm-06-title">
+  <div class="hm-in hm-in--wide">
     <div class="hm-head"><h2 id="hm-06-title">Discover &amp; Connect</h2></div>
     <div class="hm-dc">
-      <div>
-        <h3 class="hm-col-head">Finance Careers <a class="hm-more" href="Careers.dc.html">All jobs →</a></h3>
-        <ul class="hm-jobs" data-fundsae-slot="top-jobs" data-fundsae-limit="3">
-          <li><a href="#"><span class="tj-rank" aria-hidden="true">1</span><span class="tj-title">Vice President, Private Credit</span><span class="tj-co">Falcon Ridge Capital (demo) · Abu Dhabi</span></a></li>
-          <li><a href="#"><span class="tj-rank" aria-hidden="true">2</span><span class="tj-title">Fund Accountant</span><span class="tj-co">Creekside Fund Services (demo) · DIFC</span></a></li>
-          <li><a href="#"><span class="tj-rank" aria-hidden="true">3</span><span class="tj-title">Real Estate Investment Analyst</span><span class="tj-co">Tidewell Holdings (demo) · Dubai</span></a></li>
-        </ul>
-        <p><a class="hm-more" href="PostJob.dc.html">Post a job →</a></p>
-      </div>
-      <div data-fundsae-slot="home-events">
-        <h3 class="hm-col-head">Industry Events <a class="hm-more" href="Events.dc.html">All events →</a></h3>
+      <div class="hm-dc-col" data-fundsae-slot="home-events">
+        <div class="hm-dc-head"><h3 id="home-events-title">Industry Events</h3><a class="hm-more" href="Events.dc.html">All events →</a></div>
         <div class="hm-ev-filters">
           <label><span class="hm-sr">Location</span><select data-hm-ev="city"><option value="">Location</option></select></label>
           <label><span class="hm-sr">Month</span><select data-hm-ev="month"><option value="">Date</option></select></label>
           <label><span class="hm-sr">Industry</span><select data-hm-ev="pillar"><option value="">Industry</option></select></label>
         </div>
-        <ul class="hm-events" data-hm-ev-list>
-          <li><span class="hm-ev-date"><b>14</b>Jan</span><div><a href="Events.dc.html">GCC Private Credit Forum (demo)</a><span class="hm-meta">Dubai · Funds</span></div></li>
-          <li><span class="hm-ev-date"><b>28</b>Jan</span><div><a href="Events.dc.html">Abu Dhabi Real Estate Investment Summit (demo)</a><span class="hm-meta">Abu Dhabi · Real Estate</span></div></li>
-          <li><span class="hm-ev-date"><b>10</b>Feb</span><div><a href="Events.dc.html">SME Funding Expo (demo)</a><span class="hm-meta">Sharjah · SME Funding</span></div></li>
+        <ul class="hm-events" data-hm-ev-list aria-labelledby="home-events-title">
+          <li><span class="hm-ev-date"><b>14</b>Jan</span><div><a href="Events.dc.html">GCC Private Credit Forum (demo)</a><span class="hm-meta">Dubai · Jumeirah Emirates Towers</span><span class="hm-ev-tag">Funds</span></div></li>
+          <li><span class="hm-ev-date"><b>28</b>Jan</span><div><a href="Events.dc.html">Abu Dhabi Real Estate Investment Summit (demo)</a><span class="hm-meta">Abu Dhabi · ADNEC</span><span class="hm-ev-tag">Real Estate</span></div></li>
+          <li><span class="hm-ev-date"><b>2-3</b>Feb</span><div><a href="Events.dc.html">Gulf Fintech Summit (demo)</a><span class="hm-meta">Dubai · DIFC</span><span class="hm-ev-tag">Private Capital</span></div></li>
+          <li><span class="hm-ev-date"><b>10</b>Feb</span><div><a href="Events.dc.html">SME Funding Expo (demo)</a><span class="hm-meta">Sharjah · Expo Centre</span><span class="hm-ev-tag">SME Funding</span></div></li>
+          <li><span class="hm-ev-date"><b>24</b>Feb</span><div><a href="Events.dc.html">Family Office Gathering (demo)</a><span class="hm-meta">Riyadh · KAFD</span><span class="hm-ev-tag">Wealth</span></div></li>
+          <li><span class="hm-ev-date"><b>9-13</b>Mar</span><div><a href="Events.dc.html">Capital Markets Week (demo)</a><span class="hm-meta">Abu Dhabi · ADGM</span><span class="hm-ev-tag">Markets</span></div></li>
+          <li><span class="hm-ev-date"><b>18</b>Mar</span><div><a href="Events.dc.html">Venture Capital Week (demo)</a><span class="hm-meta">Doha · QFC</span><span class="hm-ev-tag">Private Capital</span></div></li>
+          <li><span class="hm-ev-date"><b>26-27</b>Mar</span><div><a href="Events.dc.html">Infrastructure Investors Gulf (demo)</a><span class="hm-meta">Dubai · Expo City</span><span class="hm-ev-tag">Funds</span></div></li>
         </ul>
+        <p class="hm-dc-foot"><span>Conferences, forums and summits across the GCC.</span><a class="hm-more" href="Events.dc.html#submit-event">List your event →</a></p>
       </div>
-      <div class="hm-wh" data-fundsae-slot="whos-hiring">
-        <h3 class="hm-col-head" id="whos-hiring-title">Who’s Hiring in Private Capital?</h3>
+      <div class="hm-dc-col hm-wh" data-fundsae-slot="whos-hiring">
+        <div class="hm-dc-head"><h3 id="whos-hiring-title">Who’s Hiring in Private Capital?</h3><a class="hm-more" href="Careers.dc.html">All jobs →</a></div>
         <ul class="hm-wh-list" aria-labelledby="whos-hiring-title">
-          <li><span class="hm-wh-logo" style="background:#0B3D5C" aria-hidden="true">FR</span><a href="#">Vice President, Private Credit, Abu Dhabi — <em>Falcon Ridge Capital (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#1F6A6E" aria-hidden="true">CP</span><a href="#">Associate, Secondaries, Dubai — <em>Crescent Peak (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#0E5C3A" aria-hidden="true">DV</span><a href="#">Investment Associate, Seed, Dubai — <em>Dune Ventures (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#7A1F2B" aria-hidden="true">QR</span><a href="#">Director, Infrastructure, Riyadh — <em>Qamar Ridge (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#5B2A6E" aria-hidden="true">TH</span><a href="#">Real Estate Investment Analyst, Dubai — <em>Tidewell Holdings (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#2F4E6D" aria-hidden="true">CF</span><a href="#">Fund Accountant, DIFC — <em>Creekside Fund Services (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#1E1E1E" aria-hidden="true">SH</span><a href="#">Head of Fund Finance, Abu Dhabi — <em>Sandhaven (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#8A5A17" aria-hidden="true">MP</span><a href="#">Investor Relations Manager, Dubai — <em>Marina Private Markets (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#C2410C" aria-hidden="true">GG</span><a href="#">Principal, Growth Equity, Doha — <em>Gulf Growth Capital (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
-          <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AA</span><a href="#">Data Analyst, Portfolio, Bahrain — <em>Atlas Analytics (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0B3D5C" aria-hidden="true">FR</span><a href="#"><span class="hm-wh-role">Vice President, Private Credit</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Falcon Ridge Capital (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#1F6A6E" aria-hidden="true">CP</span><a href="#"><span class="hm-wh-role">Associate, Secondaries</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Crescent Peak (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0E5C3A" aria-hidden="true">DV</span><a href="#"><span class="hm-wh-role">Investment Associate, Seed</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Dune Ventures (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#7A1F2B" aria-hidden="true">QR</span><a href="#"><span class="hm-wh-role">Director, Infrastructure</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Qamar Ridge (demo) <span class="hm-wh-city">· Doha</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#5B2A6E" aria-hidden="true">TH</span><a href="#"><span class="hm-wh-role">Real Estate Investment Analyst</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Tidewell Holdings (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#2F4E6D" aria-hidden="true">CF</span><a href="#"><span class="hm-wh-role">Fund Accountant</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Creekside Fund Services (demo) <span class="hm-wh-city">· DIFC</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#1E1E1E" aria-hidden="true">SH</span><a href="#"><span class="hm-wh-role">Head of Fund Finance</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Sandhaven (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#8A5A17" aria-hidden="true">MP</span><a href="#"><span class="hm-wh-role">Investor Relations Manager</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Marina Private Markets (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#C2410C" aria-hidden="true">GG</span><a href="#"><span class="hm-wh-role">Principal, Growth Equity</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Gulf Growth Capital (demo) <span class="hm-wh-city">· Doha</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AA</span><a href="#"><span class="hm-wh-role">Data Analyst, Portfolio</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Atlas Analytics (demo) <span class="hm-wh-city">· Manama</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#3B5B2A" aria-hidden="true">NC</span><a href="#"><span class="hm-wh-role">Senior Associate, Infrastructure</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Najd Capital (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#6B3A1F" aria-hidden="true">PC</span><a href="#"><span class="hm-wh-role">Analyst, Private Equity</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Pearl Coast Partners (demo) <span class="hm-wh-city">· Manama</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#24476B" aria-hidden="true">RH</span><a href="#"><span class="hm-wh-role">Portfolio Manager, Credit</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Ras Al Hadd Capital (demo) <span class="hm-wh-city">· Muscat</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#5C2E4F" aria-hidden="true">LI</span><a href="#"><span class="hm-wh-role">Compliance Officer, Funds</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Liwan Investments (demo) <span class="hm-wh-city">· Kuwait City</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0F5257" aria-hidden="true">MT</span><a href="#"><span class="hm-wh-role">Venture Partner</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Marina Tech Growth (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0B3D5C" aria-hidden="true">FR</span><a href="#"><span class="hm-wh-role">Legal Counsel, Fund Formation</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Falcon Ridge Capital (demo) <span class="hm-wh-city">· ADGM</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#1F6A6E" aria-hidden="true">CP</span><a href="#"><span class="hm-wh-role">Head of Investor Relations</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Crescent Peak (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#7A4A12" aria-hidden="true">SR</span><a href="#"><span class="hm-wh-role">Asset Manager, Logistics</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Sandhaven (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#C2410C" aria-hidden="true">GG</span><a href="#"><span class="hm-wh-role">Operating Partner</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Gulf Growth Capital (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AT</span><a href="#"><span class="hm-wh-role">Associate, Fund Investments</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Atlas Analytics (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a></li>
         </ul>
-        <p class="hm-wh-foot">Each role opens on the employer’s own site.</p>
+        <p class="hm-dc-foot"><span>Each role opens on the employer’s own site.</span><a class="hm-more" href="PostJob.dc.html">Post a job →</a></p>
       </div>
     </div>
   </div>

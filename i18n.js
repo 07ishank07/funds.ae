@@ -391,6 +391,8 @@
     'Funds & Private Capital': 'الصناديق ورأس المال الخاص',
     'GCC Economy & Market Intelligence': 'اقتصاد الخليج ومعلومات الأسواق',
     'GCC Economy': 'اقتصاد الخليج',
+    'List your event →': 'أضف فعاليتك ←',
+    'Conferences, forums and summits across the GCC.': 'مؤتمرات ومنتديات وقمم في أنحاء دول الخليج.',
     'Who’s Hiring in Private Capital?': 'من يوظّف في رأس المال الخاص؟',
     'Each role opens on the employer’s own site.': 'يُفتح كل دور على موقع جهة العمل نفسها.',
     'Discover & Connect': 'اكتشف وتواصل',

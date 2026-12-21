@@ -1938,8 +1938,8 @@
     });
   }
 
-  /* 06: Industry Events with Location, Date (month) and Industry filters; the next three that match. */
-  var HOME_EVENTS = 3;
+  /* 06: Industry Events with Location, Date (month) and Industry filters; the next eight that match, as cards. */
+  var HOME_EVENTS = 8;
   var monthNameFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   function homeEventRow(ev) {
@@ -1957,9 +1957,13 @@
     if (!api.setLink(a, ev.url, { httpsOnly: true })) a.href = 'Events.dc.html';
     var meta = document.createElement('span');
     meta.className = 'hm-meta';
-    meta.textContent = [ev.city, PILLAR_SHORT[ev.pillar] || ev.eventType].filter(Boolean).join(' \u00b7 ');
+    meta.textContent = [ev.city, ev.venue].filter(Boolean).join(' \u00b7 ');
+    var tag = document.createElement('span');
+    tag.className = 'hm-ev-tag';
+    tag.textContent = PILLAR_SHORT[ev.pillar] || ev.eventType;
     div.appendChild(a);
     div.appendChild(meta);
+    div.appendChild(tag);
     li.appendChild(date);
     li.appendChild(div);
     return li;
@@ -2015,9 +2019,9 @@
     });
   }
 
-  /* 06: Who's Hiring in Private Capital: the first ten roles in the Studio's order, each opening the employer's own
-     page in a new tab. A role leaves the site the day after its endDate. */
-  var WHOS_HIRING_SHOWN = 10;
+  /* 06: Who's Hiring in Private Capital: the first twenty roles in the Studio's order (two lists of ten), each opening
+     the employer's own page in a new tab. A role leaves the site the day after its endDate. */
+  var WHOS_HIRING_SHOWN = 20;
 
   function hiringRow(r) {
     var a = document.createElement('a');
@@ -2029,15 +2033,23 @@
     logo.textContent = r.initials || initials(r.employer);
     var color = api.hex(r.color);
     if (color) logo.style.background = color;
-    a.appendChild(document.createTextNode(r.role + ', ' + r.city + ' — '));
-    var employer = document.createElement('em');
-    employer.textContent = r.employer;
-    a.appendChild(employer);
+    var role = document.createElement('span');
+    role.className = 'hm-wh-role';
+    role.textContent = r.role;
     var out = document.createElement('span');
     out.className = 'hm-wh-out';
     out.setAttribute('aria-hidden', 'true');
     out.textContent = '↗';
+    var firm = document.createElement('span');
+    firm.className = 'hm-wh-firm';
+    firm.textContent = r.employer + ' ';
+    var city = document.createElement('span');
+    city.className = 'hm-wh-city';
+    city.textContent = '\u00b7 ' + r.city;
+    firm.appendChild(city);
+    a.appendChild(role);
     a.appendChild(out);
+    a.appendChild(firm);
     li.appendChild(logo);
     li.appendChild(a);
     return li;

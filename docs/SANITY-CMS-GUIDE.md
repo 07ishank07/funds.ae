@@ -36,12 +36,12 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 |---|---|---|---|
 | **Sponsors**, grouped by area | Elite Founding Sponsor banner, Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (and the Partners logo strip), Career Resources, each news pillar's partner. Gold Sponsors and Exclusive Elite Sponsor are kept but not shown | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page hero banner** | The banner under the header bar on the home page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
-| **Events** | Home "Industry Events" (the next three, with Location, Date and Industry filters), Events page | `event` | `config/events.json` → `api/v1/events.json` |
+| **Events** | Home "Industry Events" (the next eight, as cards, with Location, Date and Industry filters), Events page | `event` | `config/events.json` → `api/v1/events.json` |
 | **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
 | **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
-| **Who's Hiring** | Home "Who's Hiring in Private Capital?" in Discover & Connect (the first ten in the order) | `hiringRole` | … `whosHiring` |
+| **Who's Hiring** | Home "Who's Hiring in Private Capital?" in Discover & Connect (the first twenty in the order) | `hiringRole` | … `whosHiring` |
 | **GCC Fund Tracker** | Home "GCC Fund Tracker" table (Funds & Private Capital) | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
@@ -606,7 +606,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 | 03 Funds & Private Capital | News sections for private equity, venture, private credit, family offices, asset managers, institutional investors and wealth; GCC Fund Tracker |
 | 04 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |
 | 05 GCC Economy | IMF figures (`npm run economy`), news sections GCC economy and Banking & markets, Featured Partners (paid) |
-| 06 Discover & Connect | Top Jobs, Events, Who's Hiring |
+| 06 Discover & Connect | Events (the next eight), Who's Hiring (twenty roles). On a wider, tinted band |
 | 07 Watch & Learn | Videos & Podcasts library and the sponsored Videos and Podcasts |
 
 ### 12.4c Who's Hiring
@@ -614,7 +614,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 - One document per open role (Home page → Who's Hiring): the role as the employer names it, the city, the employer, and the **link to the role** on the employer's own job or careers page (https, required). It opens in a new tab.
 - Type each role in from the employer's own page. Never copy roles from job boards or job feeds. Firms and roles only, never a person's name or email: the dataset is public.
 - Optional: *Logo initials* and *Square colour* for the small square in front of the role (empty: the employer's first letters on the site's teal), and *Take down after*, the closing date; the role leaves the site the day after.
-- The home page shows the first ten by *Order* (lowest first) in two lists of five, across the last two columns of Discover & Connect. Up to 30 can be shown or waiting. Untick *Show on the site* to hide one.
+- The home page shows the first twenty by *Order* (lowest first) in two lists of ten, on the right half of Discover & Connect (phones show the first ten). Up to 40 can be shown or waiting. Untick *Show on the site* to hide one.
 - With nothing published, demo mode shows ten sample roles and live mode hides the box.
 
 ### 12.5 Videos & Podcasts
