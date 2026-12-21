@@ -17,16 +17,16 @@
 <!-- /SEO -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site-header.css?v=3">
-<link rel="stylesheet" href="site.css?v=1">
-<link rel="stylesheet" href="careers-banner.css?v=2">
-<link rel="stylesheet" href="grants-promo.css?v=1">
-<link rel="stylesheet" href="partners-wall.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-header.css?v=4">
+<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="careers-banner.css?v=3">
+<link rel="stylesheet" href="grants-promo.css?v=2">
+<link rel="stylesheet" href="partners-wall.css?v=2">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
     color: var(--ink);
     line-height: 1.5;
   }
@@ -139,7 +139,7 @@
     margin-top: 4px;
     font-size: 13px;
     font-weight: 600;
-    color: #1F6A6E;
+    color: #0B7A5E;
   }
   .role-info .location {
     margin-top: 2px;
@@ -211,7 +211,7 @@
   /* Employer logo: a placeholder badge with the company's initials (dummy until employers supply logos). */
   .opportunities .role-logo {
     grid-area: logo; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 3px;
-    background: linear-gradient(145deg, #0E3A43, #2F8A8C); color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    background: linear-gradient(145deg, #0B2540, #12876A); color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
   }
   .opportunities .role-info { grid-area: info; min-width: 0; }
   .opportunities .apply-btn { grid-area: apply; }
@@ -220,7 +220,7 @@
   /* Salary and visa line on jobs posted through Sanity; the title then links to the job's own page. */
   .opportunities .role-meta .role-pay { flex-basis: 100%; font-weight: 600; color: var(--ink); }
   .opportunities .role-info h2 a { color: inherit; text-decoration: none; }
-  .opportunities .role-info h2 a:hover { color: #1F6A6E; text-decoration: underline; text-underline-offset: 3px; }
+  .opportunities .role-info h2 a:hover { color: #0B7A5E; text-decoration: underline; text-underline-offset: 3px; }
   .pager { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
   .pager button {
     min-width: 36px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 3px;
@@ -309,35 +309,35 @@
     padding-right: 48px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
     font-size: 15.5px; font-weight: 600; line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink);
   }
-  .role-accent { position: relative; display: block; width: 30px; height: 3px; margin: 13px 0 14px; border-radius: 2px; background: #2F8A8C; }
-  .role-accent::after { content: ""; position: absolute; top: -0.5px; left: 36px; width: 4px; height: 4px; border-radius: 50%; background: #2F8A8C; }
-  .opportunities .role-info .company { margin: 0 0 12px; padding-right: 48px; font-size: 13.5px; font-weight: 600; letter-spacing: 0; color: #1F6A6E; }
+  .role-accent { position: relative; display: block; width: 30px; height: 3px; margin: 13px 0 14px; border-radius: 2px; background: #12876A; }
+  .role-accent::after { content: ""; position: absolute; top: -0.5px; left: 36px; width: 4px; height: 4px; border-radius: 50%; background: #12876A; }
+  .opportunities .role-info .company { margin: 0 0 12px; padding-right: 48px; font-size: 13.5px; font-weight: 600; letter-spacing: 0; color: #0B7A5E; }
   .role-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .role-facts li { display: flex; align-items: center; gap: 11px; min-width: 0; font-size: 13.5px; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; color: #22383D; }
   .role-facts li > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .opportunities .role-info .role-facts .location { margin: 0; font-size: inherit; letter-spacing: inherit; color: inherit; }
-  .role-facts svg { flex: 0 0 20px; width: 20px; height: 20px; fill: none; stroke: #3D5A5F; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .role-facts svg { flex: 0 0 20px; width: 20px; height: 20px; fill: none; stroke: #34495E; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .opportunities .role-meta { margin-top: 14px; font-size: 12px; color: var(--muted); }
   .opportunities .role .role-meta > span:not(.role-pay) { padding: 0; border-radius: 0; background: none; color: var(--muted); font-size: 12px; }
-  .opportunities .role-meta .role-pay { color: #1F6A6E; }
+  .opportunities .role-meta .role-pay { color: #0B7A5E; }
   .opportunities .apply-btn {
-    align-self: flex-end; margin-top: auto; height: 40px; padding: 0 16px; border: 1px solid #2F8A8C; border-radius: 4px; background: transparent;
-    color: #1F6A6E; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    align-self: flex-end; margin-top: auto; height: 40px; padding: 0 16px; border: 1px solid #12876A; border-radius: 4px; background: transparent;
+    color: #0B7A5E; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
   }
   .opportunities .role-meta + .apply-btn, .opportunities .role-info + .apply-btn { margin-top: 18px; }
   .opportunities .role > .role-info { flex: 1 1 auto; display: flex; flex-direction: column; }
   .opportunities .apply-btn::after { content: none; }
-  .opportunities .apply-btn:hover { background: #1F6A6E; border-color: #1F6A6E; color: #FFFFFF; }
+  .opportunities .apply-btn:hover { background: #0B7A5E; border-color: #0B7A5E; color: #FFFFFF; }
   @media (max-width: 520px) { .opportunities .role { min-height: 0; padding: 20px 18px 18px; } }
   /* Browse jobs by function: a soft panel under the job list, every function with its count, three columns. */
-  .browse-functions { margin: 0 0 28px; padding: 22px 24px 18px; border: 1px solid var(--line-2); border-top: 3px solid #1F6A6E; border-radius: var(--r); background: linear-gradient(180deg, #EAF4F3 0, #FFFFFF 90px); box-shadow: var(--shadow); scroll-margin-top: 84px; }
+  .browse-functions { margin: 0 0 28px; padding: 22px 24px 18px; border: 1px solid var(--line-2); border-top: 3px solid #0B7A5E; border-radius: var(--r); background: linear-gradient(180deg, #EAF4F3 0, #FFFFFF 90px); box-shadow: var(--shadow); scroll-margin-top: 84px; }
   .browse-functions h2 { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
-  .browse-functions h2::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 2px; background: #1F6A6E; transform: rotate(45deg); }
+  .browse-functions h2::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 2px; background: #0B7A5E; transform: rotate(45deg); }
   .bf-list { list-style: none; margin: 14px 0 0; padding: 0; column-count: 3; column-gap: 28px; }
   .bf-list li { break-inside: avoid; }
   .bf-list a { display: inline-block; padding: 6px 0; color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
   .bf-count { margin-left: 7px; white-space: nowrap; }
-  .bf-list a:hover .bf-name, .bf-list a[aria-current="true"] .bf-name { color: #1F6A6E; text-decoration: underline; text-underline-offset: 3px; }
+  .bf-list a:hover .bf-name, .bf-list a[aria-current="true"] .bf-name { color: #0B7A5E; text-decoration: underline; text-underline-offset: 3px; }
   .bf-list a[aria-current="true"] .bf-name { font-weight: 600; }
   .bf-count { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); }
   .bf-count[data-zero] { color: #A9BCBC; }
@@ -345,7 +345,7 @@
   @media (max-width: 520px) { .bf-list { column-count: 1; } .browse-functions { padding: 18px 16px 14px; } }
   /* Jobs by location: six country cards, two across, each a flag beside the name and the number of roles. */
   .jobs-by-location {
-    --tone: #2F8A8C; --tone-soft: #E1F2F2; --tint: #F3FAFA;
+    --tone: #12876A; --tone-soft: #E1F2F2; --tint: #F3FAFA;
     padding: 20px 20px 18px; border: 1px solid var(--line-2); border-top: 3px solid var(--tone); border-radius: var(--r);
     background: linear-gradient(180deg, var(--tone-soft) 0, var(--tint) 110px); box-shadow: var(--shadow);
   }
@@ -360,7 +360,7 @@
   .jbl-card[aria-current="true"] { border-color: var(--tone); box-shadow: 0 0 0 2px rgba(47, 138, 140, 0.22); }
   .jbl-flag { flex: 0 0 36px; width: 36px; height: 24px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(14, 58, 67, 0.14); }
   .jbl-text { min-width: 0; }
-  .jbl-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.2; color: #1F6A6E; }
+  .jbl-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.2; color: #0B7A5E; }
   .jbl-count { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.2; color: var(--muted); }
   .jbl-count:empty { display: none; }
   @media (max-width: 860px) and (min-width: 521px) { .jbl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -387,18 +387,18 @@
   .top-jobs-list li { border-bottom-color: rgba(14, 58, 67, 0.07); }
   /* Filters: a mint wash; job tags in mint; the salary line in teal. */
   .job-search { border-color: #D6E8E6; background: linear-gradient(135deg, #F1F8F7 0%, #FFFFFF 70%); }
-  .opportunities .role-meta > span:not(.role-pay) { background: #E3F1F0; color: #1F6A6E; }
-  .opportunities .role-meta .role-pay { color: #1F6A6E; }
+  .opportunities .role-meta > span:not(.role-pay) { background: #E3F4EE; color: #0B7A5E; }
+  .opportunities .role-meta .role-pay { color: #0B7A5E; }
   .opportunities .role:hover { border-color: #9FD0D0; }
-  .opportunities .apply-btn { border-color: #1F6A6E; color: #1F6A6E; }
-  .opportunities .apply-btn:hover { background: #1F6A6E; color: #FFFFFF; }
-  .pager button[aria-current="page"] { background: #1F6A6E; border-color: #1F6A6E; }
+  .opportunities .apply-btn { border-color: #0B7A5E; color: #0B7A5E; }
+  .opportunities .apply-btn:hover { background: #0B7A5E; color: #FFFFFF; }
+  .pager button[aria-current="page"] { background: #0B7A5E; border-color: #0B7A5E; }
   /* ---- One card style for the whole page, matching the job cards: every block is a white card with a soft border
      and shadow, its heading in capitals with the teal accent line and dot underneath, and teal is the one accent colour
      (Top Jobs ranks, hovers, links). ---- */
   .page { --card-border: rgba(14, 58, 67, 0.07); --card-shadow: 0 1px 2px rgba(14, 58, 67, 0.04), 0 8px 22px -14px rgba(14, 58, 67, 0.22); }
   .jobs-by-location, .top-jobs, .resources-box, .browse-functions, .job-search {
-    --tone: #2F8A8C; --tone-soft: #E3F1F0; --tint: #FFFFFF;
+    --tone: #12876A; --tone-soft: #E3F4EE; --tint: #FFFFFF;
     border: 1px solid var(--card-border); border-radius: 12px; background: #FFFFFF; box-shadow: var(--card-shadow);
   }
   .jobs-by-location, .top-jobs, .resources-box, .browse-functions { padding: 22px 22px 16px; }
@@ -410,25 +410,25 @@
   .opportunities > h2 { font-size: 18px; }
   .jbl-grid, .bf-list, .resources-box .links { margin-top: 16px; }
   /* Top hiring companies: the same card and heading; two columns of names (with a chevron) over their job counts. */
-  .top-hiring { --tone: #2F8A8C; padding: 22px 22px 18px; border: 1px solid var(--card-border); border-radius: 12px; background: #FFFFFF; box-shadow: var(--card-shadow); }
+  .top-hiring { --tone: #12876A; padding: 22px 22px 18px; border: 1px solid var(--card-border); border-radius: 12px; background: #FFFFFF; box-shadow: var(--card-shadow); }
   .th-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
   .top-hiring h2 { position: relative; display: block; padding-bottom: 17px; font-size: 15.5px; font-weight: 600; line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); }
-  .th-all { flex-shrink: 0; margin-top: 1px; font-size: 13.5px; font-weight: 600; color: #1F6A6E; text-decoration: none; white-space: nowrap; }
+  .th-all { flex-shrink: 0; margin-top: 1px; font-size: 13.5px; font-weight: 600; color: #0B7A5E; text-decoration: none; white-space: nowrap; }
   .th-all::after, .th-name::after { content: " \203A"; font-weight: 600; }
   .th-all:hover { text-decoration: underline; text-underline-offset: 3px; }
   .th-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
   .th-list a { display: block; color: var(--ink); text-decoration: none; }
   .th-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
   .th-count { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
-  .th-list a:hover .th-name { color: #1F6A6E; text-decoration: underline; text-underline-offset: 3px; }
+  .th-list a:hover .th-name { color: #0B7A5E; text-decoration: underline; text-underline-offset: 3px; }
   .th-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   .top-jobs-list { margin-top: 10px; }
   /* Top Jobs rows: like a job card's lines, title in ink, company and place in grey, teal rank badges (top three filled). */
   .top-jobs .top-jobs-list li { border-bottom-color: rgba(14, 58, 67, 0.07); }
   .top-jobs .tj-title { font-size: 14.5px; color: var(--ink); }
   .top-jobs .tj-co { font-size: 12.5px; color: var(--muted); }
-  .top-jobs .top-jobs-all { color: #1F6A6E; }
-  .top-jobs-list a:hover .tj-title { color: #1F6A6E; }
+  .top-jobs .top-jobs-all { color: #0B7A5E; }
+  .top-jobs-list a:hover .tj-title { color: #0B7A5E; }
   .jbl-card { border-color: var(--card-border); }
   .jbl-card:hover, .bf-list a:hover .bf-name { border-color: rgba(47, 138, 140, 0.35); }
   .fx-careers-top, .gf-promo { border-radius: 12px; box-shadow: var(--card-shadow); }
@@ -436,9 +436,9 @@
   /* The role count under Current Opportunities (no filter menus): plain text, with Clear filter while one is on. */
   .opportunities .job-search { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 12px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .opportunities .job-search-status { margin: 0; font-size: 13.5px; color: var(--muted); }
-  .jf-clear { padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: #1F6A6E; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .jf-clear { padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: #0B7A5E; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .jf-clear[hidden] { display: none; }
-  .pager button[aria-current="page"] { background: #1F6A6E; border-color: #1F6A6E; }
+  .pager button[aria-current="page"] { background: #0B7A5E; border-color: #0B7A5E; }
   /* ---- The home page look (site.css), last so it wins: white boxes with a thin border, the 2px ink rule on top and
      4px corners, no shadows or lift; box headings in small capitals with no gold line; Current Opportunities as a
      home section heading; flat job cards. ---- */
@@ -462,7 +462,7 @@
 <div class="fxb-top"><div class="fxb-in"><span data-fundsae-date data-fundsae-badge></span><span class="fxb-tagline">Real estate, funds and private capital intelligence</span></div></div>
 <header class="fxb">
   <div class="fxb-in">
-    <a href="this.html" class="fxb-brand" aria-label="Funds.ae home"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62.83" fill="none" stroke="#0E3A43" stroke-width="10"/><circle cx="53.03" cy="86.97" r="38.83" fill="none" stroke="#0E3A43" stroke-width="10"/><circle cx="42.54" cy="97.46" r="29" fill="#4FB3B8"/></svg><span class="fxb-word">Funds<span class="dot">.</span>ae</span></a>
+    <a href="this.html" class="fxb-brand" aria-label="Funds.ae home"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="53.03" cy="86.97" r="38.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="42.54" cy="97.46" r="29" fill="#1FA37C"/></svg><span class="fxb-word">Funds<span class="dot">.</span>ae</span></a>
     <nav class="fx-catbar fxb-nav" aria-label="News categories">
       <div class="fx-catbar-row">
         <details class="fx-news-menu">
@@ -753,12 +753,12 @@
   <section class="resources-box">
     <h2>Career Resources</h2>
     <div class="links" data-fundsae-slot="career-resources">
-      <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #0E3A43, #4FB3B8)">LIC</div><span class="label">Financial services licensing guide (demo)</span></a>
+      <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #0B2540, #1FA37C)">LIC</div><span class="label">Financial services licensing guide (demo)</span></a>
       <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #B58B52, #6B4E32)">REG</div><span class="label">Fund manager registration guide (demo)</span></a>
-      <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #7F9A97, #164B55)">FZ</div><span class="label">Free zone employment basics (demo)</span></a>
+      <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #7A8A9A, #123A5E)">FZ</div><span class="label">Free zone employment basics (demo)</span></a>
       <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #C9A9A0, #874E4B)">PAY</div><span class="label">Salary benchmarks for finance roles (demo)</span></a>
-      <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #6F8E8D, #2B6A74)">CV</div><span class="label">CV guide for finance roles (demo)</span></a>
-      <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #4F8A8B, #1C5965)">INT</div><span class="label">Interview preparation checklist (demo)</span></a>
+      <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #6A7C8E, #2B6A74)">CV</div><span class="label">CV guide for finance roles (demo)</span></a>
+      <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #3E8A72, #163F66)">INT</div><span class="label">Interview preparation checklist (demo)</span></a>
       <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #D3B46A, #8A6330)">CERT</div><span class="label">Professional certifications overview (demo)</span></a>
       <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #9EB9A5, #416C56)">VISA</div><span class="label">Residence visa guide for professionals (demo)</span></a>
       <a href="#"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #B4A4C9, #5B4675)">GRAD</div><span class="label">Graduate programmes directory (demo)</span></a>
@@ -777,20 +777,20 @@
   <div class="partners-viewport">
     <div class="partners-track">
       <div class="partners-list" data-fundsae-slot="sponsor-companies">
-        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #0E3A43, #4FB3B8)">LAW</div><span><span class="name">Meydan Legal Advisors</span><span class="site">www.meydanlegal-dummy.ae</span></span></a>
+        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #0B2540, #1FA37C)">LAW</div><span><span class="name">Meydan Legal Advisors</span><span class="site">www.meydanlegal-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #B58B52, #6B4E32)">AUD</div><span><span class="name">Atlas Fund Auditors</span><span class="site">www.atlasauditors-dummy.ae</span></span></a>
-        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #7F9A97, #164B55)">TAX</div><span><span class="name">Oasis Tax Advisory</span><span class="site">www.oasistax-dummy.ae</span></span></a>
+        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #7A8A9A, #123A5E)">TAX</div><span><span class="name">Oasis Tax Advisory</span><span class="site">www.oasistax-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #C9A9A0, #874E4B)">ADM</div><span><span class="name">Palm Gate Fund Administration</span><span class="site">www.palmgateadmin-dummy.ae</span></span></a>
-        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #6F8E8D, #2B6A74)">CON</div><span><span class="name">Namaa Strategy Consulting</span><span class="site">www.namaaconsulting-dummy.ae</span></span></a>
-        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #4F8A8B, #1C5965)">IT</div><span><span class="name">Vertex Fund Tech Services</span><span class="site">www.vertexfundtech-dummy.ae</span></span></a>
+        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #6A7C8E, #2B6A74)">CON</div><span><span class="name">Namaa Strategy Consulting</span><span class="site">www.namaaconsulting-dummy.ae</span></span></a>
+        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #3E8A72, #163F66)">IT</div><span><span class="name">Vertex Fund Tech Services</span><span class="site">www.vertexfundtech-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #31556D, #8BA9C1)">CMP</div><span><span class="name">Crescent Compliance Partners</span><span class="site">www.crescentcompliance-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #5B4675, #B4A4C9)">ACT</div><span><span class="name">Gulf Actuarial Group</span><span class="site">www.gulfactuarial-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #416C56, #9EB9A5)">CUS</div><span><span class="name">Emirates Custody Services</span><span class="site">www.emiratescustody-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #8A6330, #D3B46A)">CF</div><span><span class="name">Noor Corporate Finance</span><span class="site">www.noorcorpfin-dummy.ae</span></span></a>
-        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #134A50, #2F8A8C)">TRU</div><span><span class="name">Sahra Legal &amp; Trust</span><span class="site">www.sahratrust-dummy.ae</span></span></a>
+        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #134A50, #12876A)">TRU</div><span><span class="name">Sahra Legal &amp; Trust</span><span class="site">www.sahratrust-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #874E4B, #C6A59B)">RSK</div><span><span class="name">Desert Risk Analytics</span><span class="site">www.desertrisk-dummy.ae</span></span></a>
-        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #1F5560, #4FB3B8)">FT</div><span><span class="name">Marina Fund Tech</span><span class="site">www.marinafundtech-dummy.ae</span></span></a>
-        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #31556D, #6F8E8D)">INV</div><span><span class="name">Harbor Investor Services</span><span class="site">www.harborinvestor-dummy.ae</span></span></a>
+        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #12355A, #1FA37C)">FT</div><span><span class="name">Marina Fund Tech</span><span class="site">www.marinafundtech-dummy.ae</span></span></a>
+        <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #31556D, #6A7C8E)">INV</div><span><span class="name">Harbor Investor Services</span><span class="site">www.harborinvestor-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #8A6330, #B58B52)">ADV</div><span><span class="name">Falcon Advisory Partners</span><span class="site">www.falconadvisory-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #31556D, #8BA9C1)">SWA</div><span><span class="name">Summit Wealth Advisory</span><span class="site">www.summit-dummy.ae</span></span></a>
         <a href="#" class="partner"><div class="logo" aria-hidden="true" style="background: linear-gradient(145deg, #416C56, #9EB9A5)">BCM</div><span><span class="name">Bayan Capital Markets</span><span class="site">www.bayan-dummy.ae</span></span></a>
@@ -804,7 +804,7 @@
 <footer class="site-footer">
   <div class="foot-inner">
     <a href="this.html" class="foot-brand" aria-label="Funds.ae home">
-      <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62.83" fill="none" stroke="#0E3A43" stroke-width="10"/><circle cx="53.03" cy="86.97" r="38.83" fill="none" stroke="#0E3A43" stroke-width="10"/><circle cx="42.54" cy="97.46" r="29" fill="#2F8A8C"/></svg>
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="53.03" cy="86.97" r="38.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="42.54" cy="97.46" r="29" fill="#12876A"/></svg>
       <span>Funds<span class="dot">.</span>ae</span>
     </a>
     <span class="foot-note">Discover. Connect. Grow.</span>
@@ -847,8 +847,8 @@
 
   /* Card: a dummy logo (the company's initials on a colour picked from its name) and an empty meta line the
      connector fills with the function and posted date. js/fundsae-connector.js redraws the logo for live roles. */
-  var LOGO_COLOURS = ['#0E3A43, #2F8A8C', '#B58B52, #6B4E32', '#1F5560, #4FB3B8', '#5B4675, #B4A4C9', '#31556D, #8BA9C1',
-    '#416C56, #9EB9A5', '#874E4B, #C9A9A0', '#8A6330, #D3B46A', '#4F8A8B, #1C5965', '#7F9A97, #164B55'];
+  var LOGO_COLOURS = ['#0B2540, #12876A', '#B58B52, #6B4E32', '#12355A, #1FA37C', '#5B4675, #B4A4C9', '#31556D, #8BA9C1',
+    '#416C56, #9EB9A5', '#874E4B, #C9A9A0', '#8A6330, #D3B46A', '#3E8A72, #163F66', '#7A8A9A, #123A5E'];
   function logoFor(company) {
     var words = String(company || '').replace(/\([^)]*\)/g, ' ').split(/\s+/).filter(Boolean);
     var hash = 0;

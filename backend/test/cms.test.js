@@ -61,9 +61,9 @@ const fixture = () => ({
       label: 'left over from another slot', logoText: null, website: null, url: 'https://gulfhorizon.example/', colorFrom: '#137A72', colorTo: null,
       image: { url: 'https://cdn.sanity.io/images/ab12cd34/production/abc123-200x200.png', mimeType: 'image/png', size: 20480 }
     },
-    { id: 'sandhaven-capital', slot: 'platinum', title: 'Sandhaven Capital', blurb: 'not used by platinum', url: null, colorFrom: '#0E3A43', colorTo: '#4FB3B8', image: null },
+    { id: 'sandhaven-capital', slot: 'platinum', title: 'Sandhaven Capital', blurb: 'not used by platinum', url: null, colorFrom: '#0B2540', colorTo: '#1FA37C', image: null },
     {
-      id: 'cv-guide', slot: 'careerResources', title: 'Write a finance CV', logoText: 'CV', url: 'https://careers.example/cv', colorFrom: '#356A78', colorTo: '#1F6A6E',
+      id: 'cv-guide', slot: 'careerResources', title: 'Write a finance CV', logoText: 'CV', url: 'https://careers.example/cv', colorFrom: '#356A78', colorTo: '#0B7A5E',
       image: { url: 'https://cdn.sanity.io/images/ab12cd34/production/def456-100x100.png', mimeType: 'image/png', size: 900 }
     }
   ],

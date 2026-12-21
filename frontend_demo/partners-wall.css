@@ -10,7 +10,7 @@
   background: #0B2A30 radial-gradient(1100px 260px at 50% 0%, rgba(79, 179, 184, 0.12), transparent 70%);
 }
 .partners + .site-footer, .partners + footer { margin-top: 0 !important; }
-.partners-title { max-width: 1288px; margin: 0 auto; padding: 0 24px; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #9FD8DB; }
+.partners-title { max-width: 1288px; margin: 0 auto; padding: 0 24px; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #8FDDBE; }
 .partners-viewport {
   margin-top: 22px; overflow: hidden; direction: ltr;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 120px, #000 calc(100% - 120px), transparent);
@@ -26,7 +26,7 @@
 }
 .partners-viewport:hover .partner:not(:hover) { opacity: 0.5; }
 .partner:hover, .partner:focus-visible { color: #FFFFFF; }
-.partner:focus-visible { outline: 2px solid #9FD8DB; outline-offset: -6px; border-radius: 10px; }
+.partner:focus-visible { outline: 2px solid #8FDDBE; outline-offset: -6px; border-radius: 10px; }
 .partner .logo {
   flex: 0 0 32px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px;
   font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; color: inherit;

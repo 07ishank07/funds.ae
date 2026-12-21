@@ -6,14 +6,14 @@
  * No search box and no share icons. Self-contained: the tokens are repeated here.
  */
 .fxb-top, .fxb {
-  --h-ink: #0E3A43; --h-ink-2: #3D5A5F; --h-ink-3: #587176; --h-line: #D3DFDF; --h-line-2: #E4ECEB; --h-accent: #1F6A6E; --h-mint: #4FB3B8;
+  --h-ink: #0B2540; --h-ink-2: #34495E; --h-ink-3: #5a6b7b; --h-line: #DCE4EC; --h-line-2: #E9EEF3; --h-accent: #0B7A5E; --h-mint: #1FA37C;
 }
 .fxb-top *, .fxb * { box-sizing: border-box; }
 .fxb-in { display: flex; align-items: center; max-width: 1288px; margin: 0 auto; padding: 0 24px; }
 .fxb-sr, .fxh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---- date line ---- */
-.fxb-top { flex-shrink: 0; background: #F2F5F4; border-bottom: 1px solid var(--h-line-2); color: var(--h-ink-3); font-size: 11px; letter-spacing: 0.04em; }
+.fxb-top { flex-shrink: 0; background: var(--h-ink); color: #B9C7D6; font-size: 11px; letter-spacing: 0.04em; }
 .fxb-top .fxb-in { justify-content: space-between; gap: 12px; min-height: 30px; }
 .fxb-top [data-fundsae-date] { display: inline-flex; align-items: center; gap: 8px; }
 
@@ -26,7 +26,7 @@
 .fxb > .fxb-in { gap: 24px; min-height: 64px; }
 .fxb-brand { display: flex; flex-shrink: 0; align-items: center; gap: 10px; color: var(--h-ink); text-decoration: none; }
 .fxb-brand svg { width: 32px; height: 32px; }
-.fxb-word { font-size: 25px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+.fxb-word { font-size: 25px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
 .fxb-word .dot {
   display: inline-block; width: 0.18em; height: 0.18em; margin: 0 0.05em 0 0.065em; border-radius: 50%; background: var(--h-mint);
   overflow: hidden; color: transparent; vertical-align: baseline;
@@ -67,8 +67,8 @@
   display: flex; justify-content: space-between; align-items: center; gap: 10px; height: auto; padding: 10px 16px;
   font-size: 14px; font-weight: 500; color: var(--h-ink); white-space: normal;
 }
-.fx-catbar .fx-news-panel a:hover { background: #F2F7F6; color: var(--h-accent); }
-.fx-catbar .fx-news-panel a[aria-current] { background: #F2F7F6; font-weight: 600; }
+.fx-catbar .fx-news-panel a:hover { background: #F4F7FA; color: var(--h-accent); }
+.fx-catbar .fx-news-panel a[aria-current] { background: #F4F7FA; font-weight: 600; }
 .fx-catbar .fx-news-panel a[aria-current]::after { display: none; }
 .fx-catbar .fx-news-panel a.fx-news-all { margin-top: 4px; border-top: 1px solid var(--h-line-2); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-accent); }
 .fx-news-flag { flex-shrink: 0; padding: 2px 7px; border-radius: 4px; background: #C9A961; color: var(--h-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
@@ -76,12 +76,12 @@ html[dir="rtl"] .fx-news-panel { left: auto; right: -16px; }
 /* Pillar label on Sponsored Posts, Videos and Podcasts, and Events (js/fundsae-connector.js pillarTag). */
 .fx-pillar-tag {
   display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid #C9A961; border-radius: 3px; vertical-align: middle;
-  font-size: 10.5px; font-weight: 600; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: #0E3A43;
+  font-size: 10.5px; font-weight: 600; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: #0B2540;
 }
 /* Pillar partner line at the top of a pillar's page: "In partnership with" and the partner, or an invitation to become one. */
-.fx-pillar-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; font-size: 14px; color: #587176; }
+.fx-pillar-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; font-size: 14px; color: #5a6b7b; }
 .fx-pillar-partner > span { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A7240; }
-.fx-pillar-partner a { font-weight: 600; color: #1F6A6E; text-decoration: none; }
+.fx-pillar-partner a { font-weight: 600; color: #0B7A5E; text-decoration: none; }
 .fx-pillar-partner a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .fx-pillar-partner img { display: block; max-height: 30px; width: auto; }
 @media (min-width: 981px) { .fx-catbar-row { overflow: visible; } }
@@ -91,10 +91,10 @@ html[lang="ar"] .fx-catbar a { font-family: inherit; }
 .fxb-tools { display: flex; flex-shrink: 0; align-items: center; gap: 16px; }
 .fxb-lang .fx-lang { font-size: 13px; color: var(--h-ink-2); }
 .fxb-cta {
-  display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 4px; background: var(--h-ink); color: #FFFFFF;
-  font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none;
+  display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 6px; background: var(--h-accent); color: #FFFFFF;
+  font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; text-decoration: none;
 }
-.fxb-cta:hover, .fxb-cta[aria-current] { background: var(--h-accent); }
+.fxb-cta:hover, .fxb-cta[aria-current] { background: #08654E; }
 .fxb-cta:focus-visible { outline: 2px solid var(--h-accent); outline-offset: 2px; }
 .fxb-menu { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--h-ink); cursor: pointer; }
 .fxb-menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }

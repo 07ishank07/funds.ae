@@ -5,47 +5,48 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --ink: #0E3A43;
-  --ink-2: #3D5A5F;
-  --muted: #587176;
-  --ghost: #62797D;
-  --line: #D3DFDF;
-  --line-2: #E4ECEB;
-  --mint: #4FB3B8;
-  --accent: #1F6A6E;
-  --accent-2: #1F6A6E;
+  --ink: #0B2540;
+  --ink-2: #34495E;
+  --muted: #5a6b7b;
+  --ghost: #6A7B8A;
+  --line: #DCE4EC;
+  --line-2: #E9EEF3;
+  --mint: #1FA37C;
+  --accent: #0B7A5E;
+  --accent-2: #0B7A5E;
   --surface: #FFFFFF;
-  --panel: #E8F0EF;
-  --wash: #FAFBFA;
-  --paper: #F5F8F7;
+  --panel: #EEF3F7;
+  --wash: #F6F8FB;
+  --paper: #F4F7FA;
   --gold: #C9A961;
-  --news: #1F6A6E;
+  --news: #0B7A5E;
   --intel: #6A4FA3;
-  --opp: #A0661F;
-  --serif: 'Jost', 'Futura', 'Century Gothic', sans-serif;
-  --mono: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+  --opp: #0B7A5E;
+  --serif: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Inter', 'Segoe UI', system-ui, sans-serif;
 }
 html { scroll-padding-top: 84px; }
-body { min-height: 100vh; display: flex; flex-direction: column; font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; background: #FFFFFF; color: var(--ink); line-height: 1.5; }
+body { min-height: 100vh; display: flex; flex-direction: column; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: #FFFFFF; color: var(--ink); line-height: 1.5; }
 body > main, body > .page { width: 100%; flex: 1 0 auto; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
 .hm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Form spam trap: clipped, never moved off-screen (an element moved far to the left widens Arabic pages). */
 .fx-hp { position: absolute !important; left: 0 !important; top: 0 !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
-/* One typeface across the site: Jost. Skipped in Arabic mode, where i18n.js sets its own font. */
-html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif !important; }
+/* One typeface across the site: Inter. Skipped in Arabic mode, where i18n.js sets its own font. */
+html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important; }
 
 /* Content width: the home page's 1288px column. */
 .hm-in { max-width: 1288px; margin: 0 auto; padding: 0 24px; }
 
-/* Section heading: a 2px ink rule, the title, the label(s) and a link. */
-.hm-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 16px; margin-bottom: 20px; padding-top: 12px; border-top: 2px solid var(--ink); }
-.hm-head h2 { font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+/* Section heading: an emerald square, the title, the label(s) and a link. */
+.hm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 20px; }
+.hm-head h2 { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+.hm-head h2::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 3px; background: var(--accent); }
 /* The same heading as a page title (h1 and its lead), on pages without a hero. */
 .hm-title { padding-top: 14px; border-top: 2px solid var(--ink); }
 .hm-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.hm-title h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); }
+.hm-title h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); }
 .hm-type { display: inline-block; padding: 3px 8px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; color: #FFFFFF; vertical-align: middle; }
 .hm-type--news { background: var(--news); }
 .hm-type--intel { background: var(--intel); }
@@ -54,7 +55,7 @@ html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Jost', 'Futura'
 /* Small labels, meta lines, links, notes and empty states. */
 .hm-ey { margin-bottom: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .hm-meta { font-size: 12.5px; color: var(--muted); }
-.hm-cat { font-weight: 600; color: var(--accent); }
+.hm-cat { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #E3F4EE; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.5; text-transform: uppercase; color: var(--accent); }
 .hm-more { font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .hm-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hm-note { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--ghost); }
@@ -69,9 +70,9 @@ html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Jost', 'Futura'
 
 /* Chips: buttons (filters) or links. aria-pressed="true" (or aria-current) is the chosen one. */
 .hm-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.hm-chip { padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--ink-2); cursor: pointer; text-decoration: none !important; }
+.hm-chip { padding: 3px 12px; border: 1px solid var(--line); border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--ink-2); cursor: pointer; text-decoration: none !important; }
 .hm-chip:hover { border-color: var(--accent); color: var(--accent); }
-.hm-chip[aria-pressed="true"], .hm-chip[aria-current] { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
+.hm-chip[aria-pressed="true"], .hm-chip[aria-current] { border-color: var(--accent); background: var(--accent); color: #FFFFFF; }
 .hm-chip-sep { width: 1px; height: 18px; margin: 0 4px; background: var(--line); }
 
 /* Headline lists. */
@@ -91,18 +92,19 @@ html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Jost', 'Futura'
 .hm-btn--line:hover { background: var(--ink); color: #FFFFFF; }
 
 /* Footer: double rule, brand, tagline, links. Pinned to the bottom on short pages. */
-.site-footer { flex-shrink: 0; margin-top: 40px; background: var(--wash); border-top: 3px double var(--ink); }
+.site-footer { flex-shrink: 0; margin-top: 40px; background: #0A1C2E; }
 .foot-inner { max-width: 1288px; margin: 0 auto; padding: 26px 24px 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
-.foot-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.foot-brand { display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; }
+.foot-brand svg circle[stroke] { stroke: #FFFFFF; }
 .foot-brand svg { width: 26px; height: 26px; flex-shrink: 0; }
-.foot-brand span { font-size: 20px; font-weight: 500; line-height: 1; letter-spacing: -0.015em; }
+.foot-brand span { font-size: 20px; font-weight: 700; line-height: 1; letter-spacing: -0.015em; }
 .foot-brand .dot { display: inline-block; width: 0.18em; height: 0.18em; margin: 0 0.05em 0 0.065em; border-radius: 50%; background: var(--mint); overflow: hidden; color: transparent; }
-.foot-note { font-size: 14px; color: var(--muted); }
+.foot-note { font-size: 14px; color: #A9B8C8; }
 .foot-nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-.foot-nav a { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
-.foot-nav a:hover { color: var(--accent); }
-.foot-bottom { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-.foot-bottom .foot-note { font-size: 13px; color: var(--ghost); }
+.foot-nav a { font-size: 13.5px; font-weight: 600; color: #E4EBF2; text-decoration: none; }
+.foot-nav a:hover { color: #7FD9B5; }
+.foot-bottom { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 8px; padding-top: 16px; border-top: 1px solid #22374D; }
+.foot-bottom .foot-note { font-size: 13px; color: #8FA1B4; }
 
 @media (max-width: 720px) {
   .foot-nav { margin-left: 0; }

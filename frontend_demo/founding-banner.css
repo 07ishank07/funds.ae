@@ -6,15 +6,15 @@
  * Self-contained: the tokens below match the shared palette, so it looks the same on every page.
  */
 .fx-founding {
-  --fb-ink: #0E3A43; --fb-ink-2: #3D5A5F; --fb-ink-3: #62797D; --fb-line: #D3DFDF;
-  --fb-accent: #1F6A6E; --fb-mint: #4FB3B8; --fb-raise: #FFFFFF;
+  --fb-ink: #0B2540; --fb-ink-2: #34495E; --fb-ink-3: #6A7B8A; --fb-line: #DCE4EC;
+  --fb-accent: #0B7A5E; --fb-mint: #1FA37C; --fb-raise: #FFFFFF;
   flex-shrink: 0; box-sizing: border-box; width: calc(100% - 48px); max-width: 1240px;
   margin: 20px auto 0; padding: 4px; border: 1px solid var(--fb-ink); background: var(--fb-raise);
 }
 .fx-founding *, .fx-founding *::before { box-sizing: border-box; }
 /* One typeface, like the rest of the site. Arabic mode keeps the font i18n.js sets. */
 html:not([lang="ar"]) .fx-founding, html:not([lang="ar"]) .fx-founding *:not(svg):not(svg *) {
-  font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif !important;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
 }
 .fx-founding-frame {
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 11px 16px;

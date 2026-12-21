@@ -88,7 +88,7 @@
     var note = document.createElement(container.tagName === 'UL' || container.tagName === 'OL' ? 'li' : 'p');
     note.textContent = EMPTY_TEXT;
     note.setAttribute('data-fundsae-row', '');
-    note.style.cssText = 'list-style: none; margin: 8px 0; font-size: 14px; color: #62797D';
+    note.style.cssText = 'list-style: none; margin: 8px 0; font-size: 14px; color: #6A7B8A';
     return note;
   }
 
@@ -189,7 +189,7 @@
       badge.setAttribute('data-fundsae-demo', '');
       badge.title = 'Sample content. Switch backend/config/settings.json to live mode for real data.';
       badge.textContent = 'Demo data';
-      badge.style.cssText = 'display: inline-block; margin-inline-start: 10px; padding: 1px 8px; border: 1px solid #4FB3B8; border-radius: 999px; font-size: 11px; font-weight: 500; line-height: 1.6; letter-spacing: 0.04em; color: #1F6A6E; vertical-align: middle; text-transform: none';
+      badge.style.cssText = 'display: inline-block; margin-inline-start: 10px; padding: 1px 8px; border: 1px solid #1FA37C; border-radius: 999px; font-size: 11px; font-weight: 500; line-height: 1.6; letter-spacing: 0.04em; color: #0B7A5E; vertical-align: middle; text-transform: none';
       node.appendChild(badge);
     });
   }
@@ -487,7 +487,7 @@
     var name = employer ? employer.name : 'this employer';
     var note = document.createElement('p');
     note.setAttribute('role', 'status');
-    note.style.cssText = 'margin: 12px 0 0; font-size: 14px; color: #3D5A5F';
+    note.style.cssText = 'margin: 12px 0 0; font-size: 14px; color: #34495E';
     note.textContent = matches
       ? 'Showing ' + matches + (matches === 1 ? ' role' : ' roles') + ' at ' + name + '. '
       : 'No open roles at ' + name + ' right now. ';
@@ -689,7 +689,7 @@
           if (!kind) {
             kind = document.createElement('small');
             kind.className = 'kind';
-            kind.style.cssText = 'display:block;margin-top:2px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#62797D';
+            kind.style.cssText = 'display:block;margin-top:2px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#6A7B8A';
             (label || a).appendChild(kind);
           }
           kind.textContent = item.resourceType;

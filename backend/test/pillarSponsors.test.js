@@ -108,7 +108,7 @@ test('Spotlight: sponsored cards with the sponsor name (label), a large headline
   const cards = [...home.matchAll(/<a href="#" class="fx-platinum-tile" aria-label="Sponsored: [^"]+"><span class="fx-platinum-img" aria-hidden="true" data-partner="[a-z-]+" style="[^"]+"><\/span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">[^<]+<\/span><span class="fx-platinum-name">[^<]+<\/span><span class="fx-platinum-tag">Sponsored<\/span><\/span><\/a>/g)];
   assert.equal(cards.length, 5, 'five cards: picture, then sponsor name, headline and "Sponsored"');
   const css = readFileSync(path.join(repo, 'frontend_demo', 'home.css'), 'utf8');
-  assert.ok(css.includes('.fx-platinum-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; background: #0E3A43;') &&
+  assert.ok(css.includes('.fx-platinum-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; background: #0B2540;') &&
     css.includes('.fx-platinum-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));'), 'dark panels, five across under the news');
   const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const fill = js.slice(js.indexOf("slots('sponsor-platinum')"), js.indexOf("slots('sponsor-posts')"));

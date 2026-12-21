@@ -37,8 +37,8 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=3"') && home.includes('href="hero-banner.css?v=4"') && home.includes('<link rel="stylesheet" href="site.css?v=1">\n<link rel="stylesheet" href="home.css?v=5">'), 'shared header, hero, site and home styles');
-  assert.ok(home.includes('family=Jost:wght@400;500;600&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Jost from the font link, no embedded fonts');
+  assert.ok(home.includes('href="site-header.css?v=4"') && home.includes('href="hero-banner.css?v=5"') && home.includes('<link rel="stylesheet" href="site.css?v=2">\n<link rel="stylesheet" href="home.css?v=6">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(scripts, ['../i18n.js', '../js/fundsae-api.js', '../js/fundsae-media.js', '../js/fundsae-connector.js', '../js/fundsae-forms.js', '../js/fundsae-header.js'], 'site scripts, the API first');
@@ -145,7 +145,7 @@ test('05 GCC Economy: the IMF table, markets headlines and Featured Partners (no
 test("06 Discover & Connect: a wider band with eight Industry Events and Who's Hiring (twenty roles, each opening the employer's own site)", () => {
   const discover = section('discover');
   assert.ok(home.includes('<section class="hm-sec hm-sec--band" id="discover"') && discover.includes('<div class="hm-in hm-in--wide">'), 'wider band');
-  assert.ok(css.includes('.hm-in--wide { max-width: 1448px; }') && css.includes('.hm-sec--band { background: var(--paper); }'), 'band styles');
+  assert.ok(css.includes('.hm-in--wide { max-width: 1448px; }'), 'band styles');
   assert.ok(!discover.includes('Finance Careers') && !discover.includes('top-jobs') && !css.includes('.hm-jobs'), 'no Finance Careers box');
   assert.ok(css.includes('.hm-dc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }'), 'events and hiring share the width');
   // Industry Events: eight demo cards in two columns, filters kept.

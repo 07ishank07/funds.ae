@@ -556,10 +556,10 @@
 
   var CSS =
     /* Toggle button: quiet mono text, like the rest of the masthead strip */
-    '.fx-lang{font:500 14px/1 "IBM Plex Sans Arabic","Segoe UI",Tahoma,"Jost",sans-serif;letter-spacing:0;text-transform:none;background:none;border:0;padding:2px 0;margin:0;color:#0E3A43;cursor:pointer;justify-self:end;white-space:nowrap}' +
-    '.fx-lang:hover{color:#1F6A6E;text-decoration:underline;text-underline-offset:3px}' +
-    '.fx-lang:focus-visible{outline:2px solid #1F6A6E;outline-offset:2px}' +
-    '.fx-lang-m{font:600 14px/1 "Jost",sans-serif;background:none;border:0;color:#F1F5F4;height:44px;padding:0 10px;cursor:pointer}' +
+    '.fx-lang{font:500 14px/1 "IBM Plex Sans Arabic","Segoe UI",Tahoma,"Inter",sans-serif;letter-spacing:0;text-transform:none;background:none;border:0;padding:2px 0;margin:0;color:#0B2540;cursor:pointer;justify-self:end;white-space:nowrap}' +
+    '.fx-lang:hover{color:#0B7A5E;text-decoration:underline;text-underline-offset:3px}' +
+    '.fx-lang:focus-visible{outline:2px solid #0B7A5E;outline-offset:2px}' +
+    '.fx-lang-m{font:600 14px/1 "Inter",sans-serif;background:none;border:0;color:#F3F6F9;height:44px;padding:0 10px;cursor:pointer}' +
     /* Arabic mode: font, no forced caps or letter-spacing (both break Arabic letter joining) */
     'html[lang="ar"] body,html[lang="ar"] body *:not(svg):not(svg *):not(a[aria-label="Funds.ae home"] *):not(.foot-brand *){font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;letter-spacing:0!important;text-transform:none!important}' +
     'html[lang="ar"] body{line-height:1.7}' +

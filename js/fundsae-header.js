@@ -23,9 +23,9 @@
     var style = document.createElement('style');
     style.id = 'fxh-panels-style';
     style.textContent =
-      '.fxh-panel{position:relative;z-index:59;background:#0E3A43;color:#F1F5F4;padding:4px 16px 16px;box-shadow:0 8px 18px rgba(14,58,67,.18)}' +
+      '.fxh-panel{position:relative;z-index:59;background:#0B2540;color:#F3F6F9;padding:4px 16px 16px;box-shadow:0 8px 18px rgba(14,58,67,.18)}' +
       '.fxh-panel[hidden]{display:none}' +
-      '.fxh-panel a{display:block;padding:12px 0;border-bottom:1px solid rgba(241,245,244,.16);color:#F1F5F4;font-size:15px;font-weight:500;text-decoration:none}' +
+      '.fxh-panel a{display:block;padding:12px 0;border-bottom:1px solid rgba(241,245,244,.16);color:#F3F6F9;font-size:15px;font-weight:500;text-decoration:none}' +
       '.fxh-panel a:last-child{border-bottom:0}' +
       '@media (min-width:981px){.fxh-panel{display:none!important}}';
     document.head.appendChild(style);
