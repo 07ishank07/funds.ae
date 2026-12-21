@@ -582,7 +582,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 - The home page section **GCC Fund Intelligence** is built from these funds:
   - **Figures**: funds tracked; raising now (Raising, First close, Interim close); launched in the last 90 days (the first step of the history); target capital tracked and capital raised (disclosed), in US dollars for USD, AED, SAR, QAR, BHD and OMR at their fixed pegs. Funds in other currencies, such as KWD, stay out of the dollar totals. In live mode the figures show once at least 15 funds are published; below that the table shows alone.
   - **Fund table**: country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman; a country with no funds is hidden), ten rows, then *All N funds* opens the rest. Columns: fund and manager (linked to the announcement), country, asset class, target, raised, status, launched (the first step) and updated (the newest step), newest first.
-- With nothing published, demo mode shows sample figures and rows; live mode hides the whole section. The fund history still sets the Launched and Updated columns and the 90-day figure.
+- With nothing published, demo mode shows sample figures and rows; live mode hides the figures and table, leaving the heading and Spotlight. The fund history still sets the Launched and Updated columns and the 90-day figure.
 
 #### Fund tracker queue (Home page → Fund tracker queue)
 
@@ -604,11 +604,11 @@ Claude can propose funds and updates from the news, so the tracker does not have
 |---|---|
 | Hero banner | Home page hero banner |
 | 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
-| 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories); Spotlight underneath |
-| 03 GCC Fund Intelligence | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the Funds & Private Capital news page it links to |
-| 04 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |
+| 02 GCC Fund Intelligence | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the Funds & Private Capital news page it links to. Spotlight (five sponsored cards) ends the section |
+| 03 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |
+| 04 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories) |
 | 05 GCC Economy | IMF figures (`npm run economy`), news sections GCC economy and Banking & markets, Featured Partners (paid) |
-| 06 Discover & Connect | Events (the next eight), Who's Hiring (twenty roles). On a wider, tinted band |
+| 06 Discover & Connect | Events (the next eight), Who's Hiring (twenty roles) |
 | 07 Watch & Learn | Videos & Podcasts library and the sponsored Videos and Podcasts |
 
 ### 12.4c Who's Hiring

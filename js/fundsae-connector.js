@@ -1702,7 +1702,7 @@
     });
   }
 
-  /* 03 GCC Fund Intelligence: the figures and the fund table with its country tabs.
+  /* 02 GCC Fund Intelligence: the figures and the fund table with its country tabs.
      Amounts are in millions. Everything is worked out here from the published funds; nothing is stored. */
   // Withdrawn funds never reach the API; one that did would fail this check and stay off the page.
   var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];
@@ -1897,15 +1897,16 @@
     }
     slots('fund-tracker').forEach(function (box) {
       bindFundTracker(box);
-      // Live mode with no funds published hides the whole section.
+      // Live mode with no funds published hides the figures, the table and the intro line; Spotlight stays.
       var section = box.closest ? box.closest('.hm-sec') : null;
+      var lead = section ? section.querySelector('.hm-fi-lead') : null;
       if (funds === null) {
         if (state.mode === 'live') box.hidden = true; else applyFundFilter(box);
-        if (section) section.hidden = box.hidden;
+        if (lead) lead.hidden = box.hidden;
         return;
       }
       box.hidden = !funds.length;
-      if (section) section.hidden = box.hidden;
+      if (lead) lead.hidden = box.hidden;
       fundFigures(box, funds);
       var rows = box.querySelector('[data-hm-tracker-rows]');
       if (!rows) return;
@@ -2156,7 +2157,7 @@
         ]).then(function (docs) { renderRoles(docs[0], docs[1]); renderTopJobs(docs[0], docs[2]); }));
       }
       if (hasSlot('events')) guard('Events', load('events.json', 'events').then(renderEvents));
-      // Home page (this.html): sections 01, 02, 03, 05 and 06.
+      // Home page (this.html): sections 01, 02, 04, 05 and 06.
       if (hasSlot('home-latest') || hasSlot('home-editors-pick') || hasSlot('home-top-stories')) guard('Home news', load('news.json', 'news').then(renderHomeNews));
       slots('home-re').forEach(function (box) { guard('Real estate column', renderHomeRealEstate(box)); });
       slots('home-markets').forEach(function (list) { guard('Markets headlines', renderHomeMarkets(list)); });

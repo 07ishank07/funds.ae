@@ -1,5 +1,5 @@
 // The home page (frontend_demo/this.html): plain HTML like every other page, the shared header and the slim hero
-// strip, then seven sections (03 is GCC Fund Intelligence: figures, fund table, activity), filled by js/fundsae-connector.js with
+// strip, then seven sections (02 is GCC Fund Intelligence: figures, fund table, Spotlight), filled by js/fundsae-connector.js with
 // textContent only. Styles in frontend_demo/site.css (shared) and home.css (home layout). WebP photos, loaded lazily below the fold.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,9 +17,9 @@ const homeJs = connector.slice(connector.indexOf('/* ---------------------------
 
 const SECTIONS = [
   ['top-news', '01', 'Top News'],
-  ['real-estate', '02', 'Real Estate &amp; Infrastructure'],
-  ['funds', '03', 'GCC Fund Intelligence'],
-  ['grants', '04', 'Business Grants &amp; Funding Resources'],
+  ['funds', '02', 'GCC Fund Intelligence'],
+  ['grants', '03', 'Business Grants &amp; Funding Resources'],
+  ['real-estate', '04', 'Real Estate &amp; Infrastructure'],
   ['markets', '05', 'GCC Economy'],
   ['discover', '06', 'Discover &amp; Connect'],
   ['watch', '07', 'Watch &amp; Learn']
@@ -68,8 +68,8 @@ test('seven sections in order, with no labels, numbers or intro lines', () => {
 test('every section has its data hooks, and the connector fills each one', () => {
   const slotsOn = (id) => [...section(id).matchAll(/data-fundsae-slot="([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(slotsOn('top-news'), ['home-editors-pick', 'home-top-stories', 'home-latest', 'sponsor-posts']);
-  assert.deepEqual(slotsOn('real-estate'), ['home-re', 'home-re', 'home-re', 'home-re', 'sponsor-platinum']);
-  assert.deepEqual(slotsOn('funds'), ['fund-tracker']);
+  assert.deepEqual(slotsOn('real-estate'), ['home-re', 'home-re', 'home-re', 'home-re']);
+  assert.deepEqual(slotsOn('funds'), ['fund-tracker', 'sponsor-platinum']);
   assert.deepEqual(slotsOn('grants'), ['grants-directory']);
   assert.deepEqual(slotsOn('markets'), ['economy', 'home-markets', 'sponsor-companies']);
   assert.deepEqual(slotsOn('discover'), ['home-events', 'whos-hiring']);
@@ -116,18 +116,20 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
   // Every headline names its publisher; the source links come from the API's URL checks.
   assert.ok(homeJs.includes("meta.appendChild(document.createTextNode(story.source + (age ? ' \\u00b7 ' + age : '')));"), 'source on every row');
   assert.ok(homeJs.includes('api.setLink(a, story.url);') && homeJs.includes("a.href = 'news/' + story.slug + '.html';"), 'a story page, else the original article');
-  // Paid places: every Sponsored Post (eight at most) down the column beside the news, and five Spotlight cards, both marked.
+  // Paid places: Sponsored Posts carry the Paid placement label; each Spotlight card says Sponsored, with no label on the heading.
   assert.equal((latest.match(/<span class="hm-paid">Paid placement<\/span>/g) || []).length, 1, 'Sponsored Posts say Paid placement');
-  assert.ok(section('real-estate').includes('<span class="hm-paid">Paid placement</span>'), 'so does Spotlight');
+  const spot = section('funds').slice(section('funds').indexOf('class="hm-spot"'));
+  assert.ok(spot.includes('<div class="hm-rail-head"><h3 id="platinum-sponsors-title">Spotlight</h3></div>') && !spot.includes('Paid placement'), 'Spotlight has no Paid placement label');
+  assert.equal((spot.match(/<span class="fx-platinum-tag">Sponsored<\/span>/g) || []).length, 5, 'every Spotlight card says Sponsored');
   assert.ok(!/class="hm-no"/.test(home) && !css.includes('.hm-no {') && !css.includes('.hm-head p {'), 'no section numbers or intro lines');
-  const re = section('real-estate');
-  assert.ok(!latest.includes('class="hm-spot"') && re.indexOf('class="hm-spot"') > re.lastIndexOf('class="hm-re-col"'), 'Spotlight runs under Real Estate & Infrastructure, above Funds & Private Capital');
+  const fi = section('funds');
+  assert.ok(!latest.includes('class="hm-spot"') && !section('real-estate').includes('class="hm-spot"') && fi.indexOf('class="hm-spot"') > fi.indexOf('data-hm-tracker-more'), 'Spotlight ends GCC Fund Intelligence, under the fund table');
   // The newsletter form posts the API's field names (contract.test.js checks them against the schema).
   assert.ok(latest.includes('<form method="post" data-fundsae-form="newsletter">') && latest.includes('name="email" required maxlength="254"') &&
     latest.includes('<input type="hidden" name="placement" value="home">') && latest.includes('name="website" tabindex="-1"'), 'Subscribe is a real form');
 });
 
-test('03 GCC Fund Intelligence: figures, country tabs and a full-width fund table, nothing under it', () => {
+test('02 GCC Fund Intelligence: figures, country tabs and a full-width fund table, then Spotlight', () => {
   const funds = section('funds');
   assert.ok(funds.includes('<p class="hm-fi-lead">Fund launches, closes and capital targets across the GCC, from public announcements.</p>'), 'lead line');
   // Figures: five, each filled by the connector; the sample label shows in demo mode only.
@@ -147,8 +149,8 @@ test('03 GCC Fund Intelligence: figures, country tabs and a full-width fund tabl
   // Styles.
   assert.ok(css.includes('.hm-fi-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));') && css.includes('.hm-fi-tab[aria-pressed="true"] { border-bottom-color: var(--accent);'), 'figures and tabs');
   for (const st of ['launched', 'raising', 'first-close', 'interim-close', 'final-close']) assert.ok(css.includes(`.hm-st--${st} {`), `status ${st} styled`);
-  // The connector: live mode with no funds hides the section; every link is https; figures from 15 funds.
-  assert.ok(homeJs.includes("if (state.mode === 'live') box.hidden = true; else applyFundFilter(box);") && homeJs.includes('if (section) section.hidden = box.hidden;'), 'live mode with no funds hides the whole section');
+  // The connector: live mode with no funds hides the figures and table (Spotlight stays); every link is https; figures from 15 funds.
+  assert.ok(homeJs.includes("if (state.mode === 'live') box.hidden = true; else applyFundFilter(box);") && homeJs.includes('if (lead) lead.hidden = box.hidden;') && !homeJs.includes('section.hidden = box.hidden'), 'live mode with no funds hides the figures and table, and keeps Spotlight');
   assert.ok(homeJs.includes('api.setLink(a, f.sourceUrl, { httpsOnly: true })'), 'funds link to their sources over https');
   assert.ok(homeJs.includes('var FUND_SHOWN = 10;') && homeJs.includes('var FUND_FIGURES_FROM = 15;'), 'limits');
   assert.ok(homeJs.includes('var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 };'), 'fixed pegs; KWD stays out');
@@ -208,7 +210,7 @@ test("06 Discover & Connect: the same width as the other sections, eight Industr
   assert.ok(read('i18n.js').includes("'Who’s Hiring in Private Capital?': ") && read('i18n.js').includes("'List your event →': ") && read('i18n.js').includes("'GCC Economy': "), 'Arabic text');
 });
 
-test('04: five programme cards with the details editors fill in, and no type chips', () => {
+test('03 Grants: five programme cards with the details editors fill in, and no type chips', () => {
   const grants = section('grants');
   assert.ok(!grants.includes('data-fund-type') && !grants.includes('Funding: money for your business') && !grants.includes('Each programme is checked'), 'no type chips or note');
   assert.equal((grants.match(/<article class="hm-card">/g) || []).length, 5, 'five demo cards');
