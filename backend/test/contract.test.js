@@ -402,7 +402,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   // Built-in hero: the Photo style (full-bleed Dubai photo), with no buttons and no figures row.
   for (const s of ['>The future of capital</p>', '<h1 id="fx-hero-title" class="fx-hero-title">Capital. Markets. Opportunity.</h1>',
     '<img src="img/hero-dubai.webp" alt="', '<section class="fx-hero fx-hero--photo" aria-labelledby="fx-hero-title" data-fundsae-slot="home-hero">',
-    'href="hero-banner.css?v=5"']) {
+    'href="hero-banner.css?v=6"']) {
     assert.ok(home.includes(s), `hero: ${s}`);
   }
   assert.ok(!home.includes('fx-hero-form') && !home.includes('fx-hero-links'), 'the hero has no form or link list');
@@ -441,7 +441,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
     for (const label of ['Top news', 'Careers', 'Events', 'Partner with us']) assert.ok(!footNav.includes(`>${label}</a>`), `${page} footer has no ${label}`);
     // Header (option B): a date line, then one sticky row with the logo, the sections, the language slot, the
     // Partner with us button and the phone menu button. No search box and no share icons.
-    assert.ok(html.includes('href="site-header.css?v=5"') && html.includes('src="../js/fundsae-header.js"'), `${page} uses the shared header`);
+    assert.ok(html.includes('href="site-header.css?v=6"') && html.includes('src="../js/fundsae-header.js"'), `${page} uses the shared header`);
     assert.ok(html.includes('<div class="fxb-top">') && html.includes('<header class="fxb">') && html.includes('<nav class="fx-catbar fxb-nav" aria-label="News categories">'), `${page} has the option B header`);
     assert.ok(html.includes('data-fundsae-date') && html.includes('<span class="fxb-lang"></span>') && html.includes('aria-label="Open menu"'), `${page} header has the date, language slot and menu button`);
     assert.ok(/<a class="fxb-cta" href="PartnerWithUs\.dc\.html"( aria-current="page")?>Partner with us<\/a>/.test(html), `${page} header has the Partner with us button`);
@@ -511,7 +511,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(!careers.includes('View finance jobs') && !careers.includes('fx-cb-acts') && !careers.includes('post-job-btn'), 'the Careers banner has no buttons');
   assert.ok(!careers.includes('Financial Services Jobs') && careers.indexOf('fx-careers-top') < careers.indexOf('id="opportunities"'), 'banner replaces the old heading, above the listings');
   // Grants & Funding banner (the Grants page hero: photo, label, headline) in column 2, directly above Career Resources.
-  assert.ok(careers.includes('href="grants-promo.css?v=2"'), 'banner styles');
+  assert.ok(careers.includes('href="grants-promo.css?v=3"'), 'banner styles');
   assert.ok(careers.includes('<a class="gf-promo" href="GrantsFunding.dc.html" aria-labelledby="gf-promo-title" data-fundsae-slot="banner-grants">') &&
     careers.includes('<img class="gf-promo-img" src="img/grants-hero.jpg" alt="" loading="lazy">') &&
     careers.includes('id="gf-promo-title">Capital for every stage of your business.</span>'), 'Grants & Funding banner on Careers');

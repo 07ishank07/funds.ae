@@ -6,27 +6,26 @@
  * No search box and no share icons. Self-contained: the tokens are repeated here.
  */
 .fxb-top, .fxb {
-  --h-ink: #0B2540; --h-ink-2: #34495E; --h-ink-3: #5a6b7b; --h-line: #DCE4EC; --h-line-2: #E9EEF3; --h-accent: #0B7A5E; --h-mint: #1FA37C;
+  --h-ink: #0B2540; --h-ink-2: #34495E; --h-ink-3: #4b5b6c; --h-line: #DCE4EC; --h-line-2: #E9EEF3; --h-accent: #0B7A5E; --h-mint: #1FA37C;
 }
 .fxb-top *, .fxb * { box-sizing: border-box; }
 .fxb-in { display: flex; align-items: center; max-width: 1288px; margin: 0 auto; padding: 0 24px; }
 .fxb-sr, .fxh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---- date line ---- */
-.fxb-top { flex-shrink: 0; background: var(--h-ink); color: #B9C7D6; font-size: 11px; letter-spacing: 0.04em; }
+.fxb-top { flex-shrink: 0; background: var(--h-ink); color: #B9C7D6; font-size: 12px; letter-spacing: 0.04em; }
 .fxb-top .fxb-in { justify-content: space-between; gap: 12px; min-height: 30px; }
 .fxb-top [data-fundsae-date] { display: inline-flex; align-items: center; gap: 8px; }
 
 /* ---- the row ---- */
 .fxb {
   position: sticky; top: 0; z-index: 60; flex-shrink: 0; width: 100%;
-  background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--h-line); color: var(--h-ink);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  background: #FFFFFF; border-bottom: 1px solid var(--h-line); color: var(--h-ink);
 }
 .fxb > .fxb-in { gap: 24px; min-height: 64px; }
 .fxb-brand { display: flex; flex-shrink: 0; align-items: center; gap: 10px; color: var(--h-ink); text-decoration: none; }
 .fxb-brand svg { width: 32px; height: 32px; }
-.fxb-word { font-size: 25px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.fxb-word { font-size: 25px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
 .fxb-word .dot {
   display: inline-block; width: 0.18em; height: 0.18em; margin: 0 0.05em 0 0.065em; border-radius: 50%; background: var(--h-mint);
   overflow: hidden; color: transparent; vertical-align: baseline;
@@ -71,16 +70,16 @@
 .fx-catbar .fx-news-panel a[aria-current] { background: #F4F7FA; font-weight: 600; }
 .fx-catbar .fx-news-panel a[aria-current]::after { display: none; }
 .fx-catbar .fx-news-panel a.fx-news-all { margin-top: 4px; border-top: 1px solid var(--h-line-2); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-accent); }
-.fx-news-flag { flex-shrink: 0; padding: 2px 7px; border-radius: 4px; background: #C9A961; color: var(--h-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+.fx-news-flag { flex-shrink: 0; padding: 2px 7px; border-radius: 4px; background: #C9A961; color: var(--h-ink); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
 html[dir="rtl"] .fx-news-panel { left: auto; right: -16px; }
 /* Pillar label on Sponsored Posts, Videos and Podcasts, and Events (js/fundsae-connector.js pillarTag). */
 .fx-pillar-tag {
   display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid #C9A961; border-radius: 3px; vertical-align: middle;
-  font-size: 10.5px; font-weight: 600; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: #0B2540;
+  font-size: 12px; font-weight: 600; line-height: 1.6; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: #0B2540;
 }
 /* Pillar partner line at the top of a pillar's page: "In partnership with" and the partner, or an invitation to become one. */
-.fx-pillar-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; font-size: 14px; color: #5a6b7b; }
-.fx-pillar-partner > span { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A7240; }
+.fx-pillar-partner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; font-size: 14px; color: #4b5b6c; }
+.fx-pillar-partner > span { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A7240; }
 .fx-pillar-partner a { font-weight: 600; color: #0B7A5E; text-decoration: none; }
 .fx-pillar-partner a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .fx-pillar-partner img { display: block; max-height: 30px; width: auto; }

@@ -7,8 +7,8 @@
 :root {
   --ink: #0B2540;
   --ink-2: #34495E;
-  --muted: #5a6b7b;
-  --ghost: #6A7B8A;
+  --muted: #4b5b6c;
+  --ghost: #5A6878;
   --line: #DCE4EC;
   --line-2: #E9EEF3;
   --mint: #1FA37C;
@@ -41,30 +41,30 @@ html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Inter', 'Segoe 
 
 /* Section heading: an emerald square, the title, the label(s) and a link. */
 .hm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 20px; }
-.hm-head h2 { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+.hm-head h2 { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
 .hm-head h2::before { content: ''; flex: none; width: 14px; height: 14px; border-radius: 3px; background: var(--accent); }
 /* The same heading as a page title (h1 and its lead), on pages without a hero. */
 .hm-title { padding-top: 14px; border-top: 2px solid var(--ink); }
 .hm-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .hm-title h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); }
-.hm-type { display: inline-block; padding: 3px 8px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; color: #FFFFFF; vertical-align: middle; }
+.hm-type { display: inline-block; padding: 3px 8px; border-radius: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; color: #FFFFFF; vertical-align: middle; }
 .hm-type--news { background: var(--news); }
 .hm-type--intel { background: var(--intel); }
 .hm-type--opp { background: var(--opp); }
 
 /* Small labels, meta lines, links, notes and empty states. */
-.hm-ey { margin-bottom: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.hm-ey { margin-bottom: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .hm-meta { font-size: 12.5px; color: var(--muted); }
-.hm-cat { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #E3F4EE; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.5; text-transform: uppercase; color: var(--accent); }
+.hm-cat { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #E3F4EE; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.5; text-transform: uppercase; color: var(--accent); }
 .hm-more { font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .hm-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hm-note { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--ghost); }
 .hm-empty { padding: 12px 0; font-size: 14px; color: var(--ghost); }
 /* Paid places: "Paid placement" / "Sponsored". The --dark variant sits on a photo or a dark panel. */
-.hm-paid { display: inline-block; padding: 1px 6px; border: 1px solid #E7CFA9; border-radius: 2px; background: #FFFFFF; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.5; text-transform: uppercase; color: var(--opp); }
+.hm-paid { display: inline-block; padding: 1px 6px; border: 1px solid #E7CFA9; border-radius: 2px; background: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.5; text-transform: uppercase; color: var(--opp); }
 .hm-paid--dark { border-color: rgba(231, 207, 169, 0.7); background: rgba(4, 22, 26, 0.55); color: #F1DDB8; }
 /* The pillar partner line on the news pages (styled in site-header.css): its label takes the paid pill. */
-.fx-pillar-partner > span { padding: 1px 6px; border: 1px solid #E7CFA9; border-radius: 2px; background: #FFFFFF; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.5; color: var(--opp); }
+.fx-pillar-partner > span { padding: 1px 6px; border: 1px solid #E7CFA9; border-radius: 2px; background: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.5; color: var(--opp); }
 .hm-link-btn { margin-top: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--accent); cursor: pointer; }
 .hm-link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 

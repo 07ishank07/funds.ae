@@ -30,10 +30,10 @@ test('site.css holds the shared look: colours, a white page, the heading, labels
 test('every page and story/job template links site.css once, after the header styles, and drops the copies', () => {
   for (const [name, html] of [...PAGES, ...TEMPLATES]) {
     const pre = name.startsWith('templates/') ? '../' : '';
-    const link = `<link rel="stylesheet" href="${pre}site.css?v=2">`;
+    const link = `<link rel="stylesheet" href="${pre}site.css?v=3">`;
     assert.equal(html.split('site.css?v=').length, 2, `${name} links site.css once`);
     const at = html.indexOf(link);
-    assert.ok(at > html.indexOf(`href="${pre}site-header.css?v=5"`) && at < html.indexOf('<style>'), `${name}: after site-header.css, before the page styles`);
+    assert.ok(at > html.indexOf(`href="${pre}site-header.css?v=6"`) && at < html.indexOf('<style>'), `${name}: after site-header.css, before the page styles`);
     const css = inlineStyle(html);
     assert.ok(!/\n {2}:root \{/.test(css), `${name}: no repeated tokens`);
     assert.ok(!css.includes('.foot-inner {') && !css.includes('.foot-brand {'), `${name}: no repeated footer`);
@@ -42,7 +42,7 @@ test('every page and story/job template links site.css once, after the header st
     assert.ok(!css.includes('-10000px'), `${name}: no off-screen elements`);
   }
   const home = read('frontend_demo', 'this.html');
-  assert.ok(home.includes('<link rel="stylesheet" href="site.css?v=2">\n<link rel="stylesheet" href="home.css?v=7">'), 'the home page loads site.css then home.css');
+  assert.ok(home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=8">'), 'the home page loads site.css then home.css');
   assert.ok(!read('frontend_demo', 'home.css').includes(':root {'), 'home.css has no copy of the tokens');
 });
 
