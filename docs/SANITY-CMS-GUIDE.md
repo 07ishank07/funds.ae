@@ -576,10 +576,24 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 ### 12.4a GCC Fund Tracker
 
-- One document per fund (Home page → GCC Fund Tracker), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Final close), the announcement date, and the **source name and https link** (required: each fund in the table links to it).
-- Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund.
-- The home table shows the six newest announcements first (Show all opens the rest). The three figures beside the IMF table are worked out from it: money raised by funds announced in the last 90 days (in US dollars; AED, SAR and QAR at their dollar pegs; EUR and GBP are left out), fund closes announced in that time, and funds raising now (Raising or First close).
+- One document per fund (Home page → GCC Fund Tracker), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Interim close, Final close, Withdrawn), the announcement date, and the **source name and https link** (required: each fund in the table links to it). Optional: the main GCC country, themes (Climate) and the **fundraising history** (one milestone per announcement, oldest first).
+- Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund. A **Withdrawn** fund keeps its history in Sanity but never shows on the site.
+- The home table shows the six newest announcements first (Show all opens the rest). The three figures beside the IMF table are worked out from it: money raised in the last 90 days (in US dollars; AED, SAR, QAR, BHD and OMR at their dollar pegs; KWD, EUR and GBP are left out), fund closes (first, interim or final) announced in that time, and funds raising now (Raising, First close or Interim close). With a history, each announcement counts only the money added since the one before, so a first close and then a final close are never counted twice.
 - With nothing published, demo mode shows sample rows and live mode hides the table and the figures.
+
+#### Fund tracker queue (Home page → Fund tracker queue)
+
+Claude can propose funds and updates from the news, so the tracker does not have to be typed in by hand. Nothing it proposes reaches the site until an approver applies it.
+
+- **How proposals arrive.** During each news import, stories from sources cleared to publish (public sector, wire, terms reviewed or permission granted) that report a fund launch, target or close are read by Claude: the **headline and the publisher's excerpt only** (280 characters at most). Claude returns the fund, its manager, the figures and the exact words each figure comes from. Code then clears any figure whose quote is not in the story, matches the fund against the tracker ("Fund II" = "Fund 2" = "Second Fund"; Ltd, LP and the like ignored) and flags **conflicts**: target or raised more than 5% away from the tracker, another currency, or an earlier status. Each proposal is one *Pending review* document under a private id.
+- **What you see.** *What Claude found* (New fund, Update, or Possible match), *Matching fund*, the *Proposed fund details*, *Where each figure comes from*, *Conflicts with the tracker*, Claude's note and the story with its link. Open the link and check the announcement.
+- **Correct, then decide.** You can edit the proposed details and the matching fund (Save changes). Then, as an approver:
+  - **Add to tracker** (no matching fund): creates the tracked fund with its first milestone. A new fund needs its target.
+  - **Apply update** (a matching fund): adds the announcement to the fund's history, and updates the row when the announcement is newer than the row's. A fund typed in by hand gets its current row as the first milestone.
+  - **Dismiss**, with an optional reason (a company round, a deal, a duplicate).
+  - Apply is refused when the source's licence is not cleared, when the fund has unsaved edits, when the announcement is already in its history, or when a figure has no quote or a conflict is open and *I checked this against the announcement* is not ticked.
+- Applied and dismissed proposals are deleted after 90 days; undecided ones after the news queue's pending TTL. Firms only: never a person's name.
+- **Turning it on.** It is off by default. Set `news.fundExtract.enabled` to true in `backend/config/settings.json` (`maxPerRun` caps the stories read per run, for cost) and make sure the **ANTHROPIC_API_KEY** secret is set for the News ingest workflow. The Studio must be deployed for the queue to appear.
 
 ### 12.4b The home page, section by section
 

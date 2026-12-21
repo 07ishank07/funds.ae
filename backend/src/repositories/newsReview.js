@@ -7,7 +7,8 @@
 import { ConfigError } from '../config.js';
 import { sanityConfigFromEnv } from '../cms/sanity.js';
 import { createSanityNewsReview } from './newsReview.sanity.js';
-import { assertImporterMutation, pruneMatches, STATE_DOC_ID } from '../news/importerMutations.js';
+import { assertImporterMutation, FUND_PRUNE_QUERY, fundPruneMatches, pruneMatches, STATE_DOC_ID } from '../news/importerMutations.js';
+import { FUND_CANDIDATE_TYPE, isFundCandidateId } from '../funds/rules.js';
 import { isReviewId } from '../news/reviewDocs.js';
 
 export const REVIEW_FILE = 'news-review.json';
@@ -23,6 +24,8 @@ const DEFAULTS = { docs: [], state: null };
  * @property {(storyIds:string[]) => Promise<{_id:string, storyId:string, status:string}[]>} findByStoryIds  any status (the safety stop)
  * @property {() => Promise<number>} count                     documents held (the Sanity plan's budget)
  * @property {() => Promise<object|null>} loadState            the importer's own state (source health, last run)
+ * @property {() => Promise<{funds:object[], open:object[]}>} loadFundContext  published tracked funds and open fund
+ *   proposals, for matching new proposals (the file queue has no tracked funds: those live in Sanity)
  */
 
 const time = (value) => (value ? new Date(value).getTime() : 0);
@@ -92,8 +95,9 @@ export function createFileNewsReview(store, { editorialWrites = false } = {}) {
           applyPatch(doc, m.patch);
           counts.patched++;
         } else if (m.delete) {
+          const matches = m.delete.query === FUND_PRUNE_QUERY ? fundPruneMatches : pruneMatches;
           for (const [id, doc] of byId) {
-            if (pruneMatches(doc, m.delete.params)) {
+            if (matches(doc, m.delete.params)) {
               byId.delete(id);
               counts.deleted++;
             }
@@ -121,6 +125,11 @@ export function createFileNewsReview(store, { editorialWrites = false } = {}) {
 
     async loadState() {
       return load().state;
+    },
+
+    async loadFundContext() {
+      const open = load().docs.filter((d) => d._type === FUND_CANDIDATE_TYPE && isFundCandidateId(d._id) && d.status === 'pending_review');
+      return { funds: [], open };
     }
   };
 

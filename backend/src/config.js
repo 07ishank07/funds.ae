@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { EMAIL_RE } from './validation/validate.js';
 import { AI_DEFAULTS, AI_EFFORTS } from './ai/enrich.js';
+import { FUND_AI_DEFAULTS } from './funds/rules.js';
 import {
   AI_SUMMARY_LICENSE_STATUSES, NEWS_GEOGRAPHIES, NEWS_HOME_SECTIONS, NEWS_LICENSE_STATUSES, NEWS_LIMITS, NEWS_PILLARS, NEWS_SOURCE_FOCUSES, NEWS_SOURCE_REGIONS,
   NEWS_SOURCE_TIERS, NEWS_SOURCE_TYPES, NEWS_TRANSACTION_TYPES
@@ -357,7 +358,9 @@ const NEWS_SETTINGS_DEFAULTS = {
   registry: { source: 'file' },
   publish: { maxStories: 200, maxPerCategory: 100, maxArchive: 2000, maxDropPercent: 50 },
   // Optional Claude suggestions for new stories (src/ai/enrich.js); off unless enabled and ANTHROPIC_API_KEY is set.
-  ai: AI_DEFAULTS
+  ai: AI_DEFAULTS,
+  // Optional Fund tracker proposals from new fund stories (src/ai/fundExtract.js); same switch rules.
+  fundExtract: FUND_AI_DEFAULTS
 };
 const SANITY_USER_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$/;
 const isWhole = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
@@ -396,6 +399,11 @@ export function applyNewsSettings(settings) {
   if (typeof ai.model !== 'string' || !/^claude-[a-z0-9-]{2,60}$/.test(ai.model)) errors.push('"news.ai.model" must be a Claude model id such as "claude-opus-5-5".');
   if (!AI_EFFORTS.includes(ai.effort)) errors.push(`"news.ai.effort" must be one of ${AI_EFFORTS.join(', ')}.`);
   if (!isWhole(ai.maxPerRun, 1, 500)) errors.push('"news.ai.maxPerRun" must be a whole number from 1 to 500.');
+  const fx = news.fundExtract;
+  if (typeof fx.enabled !== 'boolean') errors.push('"news.fundExtract.enabled" must be true or false.');
+  if (typeof fx.model !== 'string' || !/^claude-[a-z0-9-]{2,60}$/.test(fx.model)) errors.push('"news.fundExtract.model" must be a Claude model id such as "claude-opus-5-5".');
+  if (!AI_EFFORTS.includes(fx.effort)) errors.push(`"news.fundExtract.effort" must be one of ${AI_EFFORTS.join(', ')}.`);
+  if (!isWhole(fx.maxPerRun, 1, 200)) errors.push('"news.fundExtract.maxPerRun" must be a whole number from 1 to 200.');
   if (errors.length) throw new ConfigError('settings.json: ' + errors.join(' '));
 }
 

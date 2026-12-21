@@ -6,7 +6,7 @@
 
 import { querySanity, mutateSanity } from '../cms/sanity.js';
 import {
-  AGGREGATOR_STATE_QUERY, DOCUMENT_COUNT_QUERY, NEWS_BY_STORY_QUERY, NEWS_DRAFTS_QUERY, NEWS_PUBLISHED_QUERY, NEWS_RECENT_QUERY
+  AGGREGATOR_STATE_QUERY, DOCUMENT_COUNT_QUERY, FUND_CONTEXT_QUERY, NEWS_BY_STORY_QUERY, NEWS_DRAFTS_QUERY, NEWS_PUBLISHED_QUERY, NEWS_RECENT_QUERY
 } from '../cms/queries.js';
 import { feedStateFromSanity, fromSanityNewsDoc, stateFieldsFromFeedState } from '../cms/mapping.js';
 import { assertImporterMutation, stateMutation } from '../news/importerMutations.js';
@@ -65,6 +65,11 @@ export function createSanityNewsReview(sanity, { userAgent, http = {} } = {}) {
 
     async loadState() {
       return query(AGGREGATOR_STATE_QUERY, 'state');
+    },
+
+    async loadFundContext() {
+      const r = await query(FUND_CONTEXT_QUERY, 'fund-context');
+      return { funds: Array.isArray(r?.funds) ? r.funds : [], open: Array.isArray(r?.open) ? r.open : [] };
     }
   };
 }

@@ -30,6 +30,7 @@ import { createSanityNewsHealth } from './repositories/newsReview.sanity.js';
 import { applyDemoDecisions } from './news/demoDecisions.js';
 import { pruneMutation } from './news/importerMutations.js';
 import { aiEnabled, createEnricher } from './ai/enrich.js';
+import { createFundExtractor, fundAiEnabled } from './ai/fundExtract.js';
 import { log } from './lib/logger.js';
 import { resetState } from './lib/sourceHealth.js';
 import { runNews } from './pipeline/news.js';
@@ -273,6 +274,14 @@ async function main() {
           ctx.enricher = await createEnricher({ settings: cfg.settings, newsTaxonomy: cfg.newsTaxonomy });
         } catch (err) {
           log.warn('news.ai.unavailable', { detail: String(err?.message || err).slice(0, 200) });
+        }
+      }
+      // Optional Fund tracker proposals (settings news.fundExtract + ANTHROPIC_API_KEY); without them the tracker is typed in by hand.
+      if (fundAiEnabled(cfg.settings)) {
+        try {
+          ctx.fundExtractor = await createFundExtractor({ settings: cfg.settings });
+        } catch (err) {
+          log.warn('funds.ai.unavailable', { detail: String(err?.message || err).slice(0, 200) });
         }
       }
       const r = await runNews({ ...ctx, demo: cfg.newsDemo });

@@ -1,6 +1,7 @@
 // News pipeline: fetch -> normalise -> quality filter -> deduplicate (this run and the
 // review queue) -> classify (topics, Capital Types, Asset Classes) -> relevance filter ->
-// link check -> group into stories -> write to the review queue -> prune.
+// link check -> group into stories -> write to the review queue -> prune. With news.fundExtract on, new fund stories
+// from cleared sources also become Fund tracker proposals (pending, for an approver; src/funds/candidates.js).
 //
 // Nothing here publishes. New stories enter the queue as pending_review and reach the
 // site only after an approver publishes them in the Studio (docs/NEWS-REVIEW-GUIDE.md);
@@ -18,7 +19,8 @@ import { fingerprint, findStory, storyIdFor } from '../lib/grouping.js';
 import { stateFor, isPaused, recordSuccess, recordFailure } from '../lib/sourceHealth.js';
 import { buildTaxonomyIndex, newReviewDoc, otherSourceEntry, withAiSuggestion } from '../news/reviewDocs.js';
 import { AI_SUMMARY_LICENSE_STATUSES } from '../news/rules.js';
-import { createMutation, ingestPatchMutations, pruneMutation } from '../news/importerMutations.js';
+import { createMutation, fundCandidateMutation, fundPruneMutation, ingestPatchMutations, pruneMutation } from '../news/importerMutations.js';
+import { buildCandidate, isFundStory } from '../funds/candidates.js';
 import { PUBLISHABLE_LICENSE_STATUSES } from '../news/rules.js';
 
 const DAY = 86_400_000;
@@ -337,6 +339,32 @@ export async function runNews(ctx) {
     stats.ai = ctx.enricher.stats;
   }
 
+  /* 6c. Optional Fund tracker proposals (settings.json news.fundExtract): new fund stories from cleared sources only,
+         most relevant first. Claude reads the headline and excerpt; code checks every figure against them, matches
+         the fund and flags conflicts. Proposals only: the tracker changes when an approver applies one. */
+  const fundCandidates = [];
+  if (ctx.fundExtractor && creates.length) {
+    const licenseOf = new Map(allNewsSources.map((src) => [src.id, src.licenseStatus]));
+    const wanted = creates.filter((doc) => isFundStory(doc, licenseOf.get(doc.sourceId))).sort((a, b) => (b.priority || 0) - (a.priority || 0));
+    if (wanted.length) {
+      const { funds, open } = await review.loadFundContext();
+      const seen = new Set();
+      for (const doc of wanted) {
+        const story = { storyId: doc.storyId, headline: doc.originalHeadline, excerpt: doc.excerpt || '', sourceName: doc.sourceName, publishedAt: doc.sourcePublishedAt };
+        const extraction = await ctx.fundExtractor.extract(story, funds);
+        if (!extraction) continue;
+        const candidate = buildCandidate({ story: doc, extraction, funds, open, licenseStatus: licenseOf.get(doc.sourceId), model: ctx.fundExtractor.model, now });
+        if (seen.has(candidate._id)) continue;
+        seen.add(candidate._id);
+        fundCandidates.push(candidate);
+        open.push(candidate);
+      }
+    }
+    const roomForFunds = Math.max(0, stopCreatesAt - documents - creates.length);
+    if (fundCandidates.length > roomForFunds) fundCandidates.length = roomForFunds;
+    stats.fundAi = { ...ctx.fundExtractor.stats, queued: fundCandidates.length };
+  }
+
   /* 7. Write: creates, patches (also on open drafts), then prune. */
   const patchIds = [...patches.keys()].filter((id) => {
     const p = patches.get(id);
@@ -346,7 +374,9 @@ export async function runNews(ctx) {
   const mutations = [
     ...creates.map(createMutation),
     ...patchIds.flatMap((id) => ingestPatchMutations(id, patches.get(id), { hasDraft: drafts.has(id) })),
-    pruneMutation({ now, pendingTtlDays: queueCfg.pendingTtlDays, rejectedTtlDays: queueCfg.rejectedTtlDays })
+    pruneMutation({ now, pendingTtlDays: queueCfg.pendingTtlDays, rejectedTtlDays: queueCfg.rejectedTtlDays }),
+    ...fundCandidates.map(fundCandidateMutation),
+    ...(ctx.fundExtractor ? [fundPruneMutation({ now, pendingTtlDays: queueCfg.pendingTtlDays })] : [])
   ];
   const written = await review.commit(mutations);
   await newsHealth.save(feedState);

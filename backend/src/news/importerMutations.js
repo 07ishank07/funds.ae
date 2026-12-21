@@ -3,11 +3,14 @@
 // The importer creates pending stories, refreshes a few ingest-owned fields, prunes
 // stale stories and records its own run state. It can never set a status other than
 // pending_review, never write approval or publication fields, and never edit what
-// editors own (src/news/rules.js). Every mutation passes assertImporterMutation()
+// editors own (src/news/rules.js). It may also create pending Fund tracker proposals (fundCandidate, private
+// fundqueue.* ids; src/funds/candidates.js) and prune old ones, but never write a trackedFund: only an approver's
+// Apply in the Studio does that. Every mutation passes assertImporterMutation()
 // before it is sent to Sanity or applied to the file queue; tests check every request.
 
 import { NEWS_INGEST_FIELDS, NEWS_INGEST_PATCH_FIELDS, NEWS_LIMITS, NEWS_PREFILL_FIELDS } from './rules.js';
 import { NEWS_DOC_TYPE, draftIdFor, isReviewId } from './reviewDocs.js';
+import { FUND_CANDIDATE_CREATE_FIELDS, FUND_CANDIDATE_LIMITS, FUND_CANDIDATE_TYPE, FUND_DECIDED_TTL_DAYS, isFundCandidateId } from '../funds/rules.js';
 
 export class ImporterMutationError extends Error {}
 
@@ -42,6 +45,29 @@ export function pruneMatches(doc, { pendingBefore, rejectedBefore }) {
   return false;
 }
 
+/**
+ * Fund tracker proposals nobody decided on after the pending TTL, and decided ones FUND_DECIDED_TTL_DAYS after the
+ * decision. fundPruneMatches() is the same rule in JavaScript (the file queue).
+ */
+export const FUND_PRUNE_QUERY =
+  '*[_type == "fundCandidate" && (_id in path("fundqueue.*") || _id in path("drafts.fundqueue.*")) && ' +
+  '((status == "pending_review" && dateTime(extractedAt) < dateTime($pendingBefore)) || ' +
+  '(status in ["applied", "dismissed"] && dateTime(coalesce(decidedAt, extractedAt)) < dateTime($decidedBefore)))]';
+
+export function fundPruneParams({ now, pendingTtlDays }) {
+  const daysAgo = (days) => new Date(now.getTime() - days * 86_400_000).toISOString();
+  return { pendingBefore: daysAgo(pendingTtlDays), decidedBefore: daysAgo(FUND_DECIDED_TTL_DAYS) };
+}
+
+export function fundPruneMatches(doc, { pendingBefore, decidedBefore }) {
+  const id = String(doc?._id || '').replace(/^drafts\./, '');
+  if (doc?._type !== FUND_CANDIDATE_TYPE || !isFundCandidateId(id)) return false;
+  const before = (value, limit) => typeof value === 'string' && new Date(value) < new Date(limit);
+  if (doc.status === 'pending_review') return before(doc.extractedAt, pendingBefore);
+  if (doc.status === 'applied' || doc.status === 'dismissed') return before(doc.decidedAt || doc.extractedAt, decidedBefore);
+  return false;
+}
+
 const fail = (message) => {
   throw new ImporterMutationError(`Refused importer mutation: ${message}`);
 };
@@ -56,8 +82,22 @@ function assertShortText(fields) {
   }
 }
 
+/** A new Fund tracker proposal: pending, private id, importer fields only, short publisher text. */
+function assertFundCandidate(doc) {
+  if (!isFundCandidateId(doc._id)) fail(`"${doc._id}" is not a fund queue id (fundqueue.f_<16 hex>).`);
+  if (doc.status !== 'pending_review') fail(`a new fund proposal must be pending_review, not "${doc.status}".`);
+  for (const key of Object.keys(doc)) if (!FUND_CANDIDATE_CREATE_FIELDS.includes(key)) fail(`the importer may not write "${key}" on a fund proposal.`);
+  if (doc.checked !== undefined && doc.checked !== false) fail('only an editor can tick "checked".');
+  const max = FUND_CANDIDATE_LIMITS.excerpt[1];
+  if (doc.story?.excerpt !== undefined && (typeof doc.story.excerpt !== 'string' || doc.story.excerpt.length > max)) fail(`the story excerpt must be text of at most ${max} characters.`);
+  for (const e of doc.evidence || []) {
+    if (typeof e?.quote !== 'string' || e.quote.length > FUND_CANDIDATE_LIMITS.quote[1]) fail(`an evidence quote must be text of at most ${FUND_CANDIDATE_LIMITS.quote[1]} characters.`);
+  }
+}
+
 function assertCreate(doc) {
   if (!doc || typeof doc !== 'object') fail('createIfNotExists needs a document.');
+  if (doc._type === FUND_CANDIDATE_TYPE) return assertFundCandidate(doc);
   if (!isReviewId(doc._id)) fail(`"${doc._id}" is not a queue id (queue.a_<16 hex>).`);
   if (doc._type !== NEWS_DOC_TYPE) fail(`type must be ${NEWS_DOC_TYPE}.`);
   if (doc.status !== 'pending_review') fail(`a new story must be pending_review, not "${doc.status}".`);
@@ -91,6 +131,10 @@ export function assertImporterMutation(mutation) {
   if (kind === 'createIfNotExists') return assertCreate(body);
   if (kind === 'patch') return assertPatch(body);
   if (kind === 'delete') {
+    if (body?.query === FUND_PRUNE_QUERY) {
+      if (!body.params?.pendingBefore || !body.params?.decidedBefore) fail('the fund prune needs both dates.');
+      return undefined;
+    }
     if (body?.query !== PRUNE_QUERY || !body.params?.pendingBefore || !body.params?.rejectedBefore) {
       fail('deletes are only allowed through the prune query.');
     }
@@ -126,5 +170,8 @@ export function ingestPatchMutations(id, { set, setIfMissing } = {}, { hasDraft 
 }
 
 export const pruneMutation = (opts) => checked({ delete: { query: PRUNE_QUERY, params: pruneParams(opts) } });
+
+export const fundCandidateMutation = (doc) => checked({ createIfNotExists: doc });
+export const fundPruneMutation = (opts) => checked({ delete: { query: FUND_PRUNE_QUERY, params: fundPruneParams(opts) } });
 
 export const stateMutation = (state) => checked({ createOrReplace: { _id: STATE_DOC_ID, _type: STATE_DOC_TYPE, ...state } });

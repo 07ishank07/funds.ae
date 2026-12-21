@@ -48,6 +48,11 @@ Items marked "(Phase N)" below do not exist yet.
   fields; nothing automated ever changes a status. Only the news publisher writes api/v1/news*, and only
   stories that are published, due, approved by an id in settings news.review.approverIds, unchanged
   since approval (content hash) and from a source whose licence is cleared.
+- The GCC Fund Tracker follows the same idea: with settings news.fundExtract on, the news importer may create only
+  pending fundCandidate proposals under private `fundqueue.*` ids (src/funds/candidates.js; Claude reads the headline and
+  excerpt, code clears any figure without a quote from them). A trackedFund changes only by an approver's Add to
+  tracker / Apply update (studio/schemaTypes/fundWorkflow.js) or an editor's own edit; withdrawn funds never reach the
+  site.
 - Posted jobs follow the same gate: their rules and workflow are studio/schemaTypes/jobRules.js and
   jobWorkflow.js, mirrored in backend/src/jobs/. The submissions server may only create pending_review
   jobs (src/jobs/submissionMutations.js); a job reaches api/v1/jobs.json only if published, approved by a
