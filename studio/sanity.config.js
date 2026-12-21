@@ -12,13 +12,14 @@ import {schemaTypes} from './schemaTypes/index.js'
 import {pageTemplates, sponsorTemplates, structure} from './structure.js'
 import {FetchNewsNowAction, newsWorkflowActions, withNewsSave} from './actions/newsActions.jsx'
 import {jobWorkflowActions, withJobSave} from './actions/jobActions.jsx'
+import {fundWorkflowActions} from './actions/fundActions.jsx'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 const SINGLETON_TYPES = new Set(['page', 'careersPage', 'homeHero', 'partnerPage'])
 // Created by the importer, the submissions server or the seed, never from the "create" menu.
 // Jobs are created only with Careers > "Add a job", which gives them a private "jobs.<id>" id.
-const NO_CREATE_TYPES = new Set(['newsArticle', 'newsAggregator', 'newsAggregatorState', 'newsPublishSignal', 'careersPage', 'jobPosting', 'homeHero', 'partnerPage'])
+const NO_CREATE_TYPES = new Set(['newsArticle', 'fundCandidate', 'newsAggregator', 'newsAggregatorState', 'newsPublishSignal', 'careersPage', 'jobPosting', 'homeHero', 'partnerPage'])
 // Written only by the importer or by the workflow actions.
 const READ_ONLY_TYPES = new Set(['newsAggregatorState', 'newsPublishSignal'])
 
@@ -62,6 +63,13 @@ export default defineConfig({
         const publish = previous.find(({action}) => action === 'publish')
         const keep = previous.filter(({action}) => action === 'discardChanges' || action === 'delete')
         return [publish && withJobSave(publish), ...jobWorkflowActions, ...keep].filter(Boolean)
+      }
+      // Fund tracker proposals: "Save changes" (an editor's corrections), Add to tracker / Apply update, Dismiss.
+      // No delete or duplicate: the importer prunes decided proposals after 90 days.
+      if (schemaType === 'fundCandidate') {
+        const publish = previous.find(({action}) => action === 'publish')
+        const discard = previous.find(({action}) => action === 'discardChanges')
+        return [...fundWorkflowActions, publish && {...publish, label: 'Save changes'}, discard].filter(Boolean)
       }
       if (schemaType === 'careersPage' || schemaType === 'homeHero' || schemaType === 'partnerPage') return previous.filter(({action}) => !['duplicate', 'delete'].includes(action))
       if (schemaType === 'newsAggregator') return [FetchNewsNowAction]

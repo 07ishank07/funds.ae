@@ -16,6 +16,7 @@ import {socialHighlight} from './socialHighlight.js'
 import {sponsorItem} from './sponsorItem.js'
 import {thoughtLeader} from './thoughtLeader.js'
 import {trackedFund} from './trackedFund.js'
+import {fundCandidate} from './fundCandidate.js'
 
 export const schemaTypes = [
   newsArticle,
@@ -39,6 +40,7 @@ export const schemaTypes = [
   thoughtLeader,
   mediaItem,
   trackedFund,
+  fundCandidate,
   partnerPage,
   advertiseTier,
   page,
