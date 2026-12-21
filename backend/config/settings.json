@@ -60,7 +60,7 @@
     },
     "fundExtract": {
       "_help": "Optional Fund tracker proposals: Claude reads each new fund story (a launch, target or close) from a source cleared to publish, using the headline and the publisher's excerpt only, and proposes a new fund or an update for the home page GCC Fund Tracker. Every figure must quote the story; code matches the fund and flags conflicts. Proposals wait in the Studio's Fund tracker queue until an approver adds them or dismisses them (docs/SANITY-CMS-GUIDE.md). Off by default. Needs ANTHROPIC_API_KEY (a GitHub secret for the News ingest workflow). maxPerRun caps the stories read per run (cost control).",
-      "enabled": false,
+      "enabled": true,
       "model": "claude-opus-5-5",
       "effort": "low",
       "maxPerRun": 20
