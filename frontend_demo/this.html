@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="site-header.css?v=6">
 <link rel="stylesheet" href="hero-banner.css?v=6">
 <link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="home.css?v=8">
+<link rel="stylesheet" href="home.css?v=9">
 </head>
 <body>
 <!-- The home page in seven sections (01 Top News ... 07 Watch & Learn). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
@@ -103,28 +103,29 @@
         <div class="hm-latest" data-fundsae-slot="home-latest">
           <div class="hm-latest-head">
             <h3>Latest news</h3>
-            <label class="hm-search"><span class="hm-sr">Search the headlines</span><input type="search" maxlength="100" placeholder="Search headlines" data-hm-search></label>
           </div>
-          <div class="hm-chips" role="group" aria-label="Filter the headlines">
-            <button type="button" class="hm-chip" data-hm-region="" aria-pressed="true">All</button>
-            <button type="button" class="hm-chip" data-hm-region="News" aria-pressed="false">UAE</button>
-            <button type="button" class="hm-chip" data-hm-region="GCC" aria-pressed="false">GCC</button>
-            <button type="button" class="hm-chip" data-hm-region="Global" aria-pressed="false">International</button>
-            <span class="hm-chip-sep" aria-hidden="true"></span>
-            <button type="button" class="hm-chip" data-hm-topic="real-estate" aria-pressed="false">Real Estate</button>
-            <button type="button" class="hm-chip" data-hm-topic="funds" aria-pressed="false">Funds &amp; Private Capital</button>
-            <button type="button" class="hm-chip" data-hm-topic="business-funding" aria-pressed="false">SME Funding</button>
-            <button type="button" class="hm-chip" data-hm-topic="markets" aria-pressed="false">Markets</button>
+          <div class="hm-tabs" role="group" aria-label="Filter the headlines by country">
+            <button type="button" class="hm-tab" data-hm-country="" aria-pressed="true">All</button>
+            <button type="button" class="hm-tab" data-hm-country="AE" aria-pressed="false">UAE</button>
+            <button type="button" class="hm-tab" data-hm-country="SA" aria-pressed="false">Saudi Arabia</button>
+            <button type="button" class="hm-tab" data-hm-country="QA" aria-pressed="false">Qatar</button>
+            <button type="button" class="hm-tab" data-hm-country="KW" aria-pressed="false">Kuwait</button>
+            <button type="button" class="hm-tab" data-hm-country="BH" aria-pressed="false">Bahrain</button>
+            <button type="button" class="hm-tab" data-hm-country="OM" aria-pressed="false">Oman</button>
           </div>
           <p class="hm-note">Gathered from our checked news sources and sorted by our editors. Every story links to its original publisher.</p>
           <p class="hm-status" role="status" aria-live="polite" data-hm-status></p>
           <ul class="hm-feed">
-            <li data-region="News" data-topic="real-estate"><a href="#">Tidewell REIT raises AED 300m to buy logistics warehouses</a><span class="hm-meta"><span class="hm-cat">Commercial</span> · Demo Property Wire · 2h</span></li>
-            <li data-region="News" data-topic="funds"><a href="#">Falcon Ridge Capital closes $750m second private credit fund</a><span class="hm-meta"><span class="hm-cat">Private Credit</span> · Demo Gulf Wire · 5h</span></li>
-            <li data-region="News" data-topic="business-funding"><a href="#">Emirati SME grant scheme opens AED 100m programme</a><span class="hm-meta"><span class="hm-cat">SME Funding</span> · Demo Emirates Markets · 3h</span></li>
-            <li data-region="News" data-topic="funds"><a href="#">Dubai fintech Qirsh raises $45 million Series B</a><span class="hm-meta"><span class="hm-cat">Venture Capital</span> · Demo Private Capital Daily · 6h</span></li>
-            <li data-region="GCC" data-topic="markets"><a href="#">Saudi central bank keeps its policy rate on hold</a><span class="hm-meta"><span class="hm-cat">Markets</span> · Demo Gulf Wire · 8h</span></li>
-            <li data-region="News" data-topic="real-estate"><a href="#">Sharjah infrastructure fund backs new solar and water projects</a><span class="hm-meta"><span class="hm-cat">Infrastructure</span> · Demo Emirates Markets · 9h</span></li>
+            <li data-country="AE"><a href="#">Tidewell REIT raises AED 300m to buy logistics warehouses</a><span class="hm-meta"><span class="hm-cat">Commercial</span> · Demo Property Wire · 2h</span></li>
+            <li data-country="AE"><a href="#">Falcon Ridge Capital closes $750m second private credit fund</a><span class="hm-meta"><span class="hm-cat">Private Credit</span> · Demo Gulf Wire · 5h</span></li>
+            <li data-country="SA"><a href="#">Saudi central bank keeps its policy rate on hold</a><span class="hm-meta"><span class="hm-cat">Markets</span> · Demo Gulf Wire · 8h</span></li>
+            <li data-country="QA"><a href="#">Doha-based Al Bidda Ventures closes $100m technology fund</a><span class="hm-meta"><span class="hm-cat">Venture Capital</span> · Demo Gulf Wire · 9h</span></li>
+            <li data-country="AE"><a href="#">Emirati SME grant scheme opens AED 100m programme</a><span class="hm-meta"><span class="hm-cat">SME Funding</span> · Demo Emirates Markets · 3h</span></li>
+            <li data-country="KW"><a href="#">Kuwait’s Liwan Investments launches KWD 60m credit fund</a><span class="hm-meta"><span class="hm-cat">Private Credit</span> · Demo Private Capital Daily · 10h</span></li>
+            <li data-country="BH"><a href="#">Bahrain fintech Manama Pay raises $12m Series A</a><span class="hm-meta"><span class="hm-cat">Venture Capital</span> · Demo Venture Ledger · 11h</span></li>
+            <li data-country="OM"><a href="#">Muscat logistics group agrees OMR 20m growth investment</a><span class="hm-meta"><span class="hm-cat">Private Equity</span> · Demo Gulf Wire · 12h</span></li>
+            <li data-country="AE"><a href="#">Dubai fintech Qirsh raises $45 million Series B</a><span class="hm-meta"><span class="hm-cat">Venture Capital</span> · Demo Private Capital Daily · 6h</span></li>
+            <li data-country="AE"><a href="#">Sharjah infrastructure fund backs new solar and water projects</a><span class="hm-meta"><span class="hm-cat">Infrastructure</span> · Demo Emirates Markets · 9h</span></li>
           </ul>
           <button type="button" class="hm-btn-more" data-hm-more hidden>More news</button>
         </div>

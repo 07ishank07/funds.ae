@@ -497,7 +497,7 @@ test('every page but the home page and Careers shows the same Elite Founding Spo
   assert.ok(!home.includes('Tech and Data Centre News') && !connector.includes('tiles-ai-technology'), 'home has no Tech and Data Centre box');
   assert.ok(existsSync(path.join(repo, 'frontend_demo', 'img', 'events', 'featured-event.png')), 'dummy event picture');
   assert.ok(home.includes('>Featured Partners <span') && !home.includes('>Featured Companies<'), 'Featured Companies is now Featured Partners');
-  assert.ok(connector.includes("var REGIONS = { uae: 'News', world: 'Global' };") && connector.includes("li.setAttribute('data-region', regionOf(story));"), 'connector regions: every Latest News row gets one region');
+  assert.ok(connector.includes("var REGIONS = { uae: 'News', world: 'Global' };") && connector.includes("li.setAttribute('data-country', countriesOf(story).join(' '));"), 'connector regions, and every Latest News row gets its GCC countries');
   // (Business Funding was once a news tab; it is now a pillar, so only the old tab markup is checked.)
   assert.ok(!/'(UAE News|Global News)'/.test(home + connector) && !/data-news-region="Business Funding"|\['Business Funding', /.test(home), 'old tab names are gone');
   assert.ok(home.includes('<a href="Events.dc.html">Industry Events</a>') && home.includes('href="Events.dc.html">All events'), 'home links to the Events page');

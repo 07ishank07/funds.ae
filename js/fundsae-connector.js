@@ -1442,12 +1442,20 @@
     'private-capital': 'img/pillars/pc-private-equity.jpg', 'business-funding': 'img/pillars/business-finance.jpg',
     wealth: 'img/pillars/wealth-management.jpg', markets: 'img/pillars/markets-economy.jpg'
   };
-  // Latest news topic chips: a chip's pillars (Funds & Private Capital includes Wealth).
-  var HOME_TOPIC_PILLARS = { 'real-estate': ['real-estate'], funds: ['funds', 'private-capital', 'wealth'], 'business-funding': ['business-funding'], markets: ['markets'] };
   var HOME_TOP_STORIES = 5;
   var HOME_LATEST_STEP = 6;
   var HOME_LATEST_MAX = 60;
-  var homeNews = { stories: null, region: '', topic: '', query: '', shown: HOME_LATEST_STEP, wired: false };
+  var homeNews = { stories: null, country: '', shown: HOME_LATEST_STEP, wired: false };
+  // Latest news country tabs. UAE and Saudi Arabia come from the story's geography; every country also from the place
+  // names in its headline and summary (the taxonomy has no separate Qatar, Kuwait, Bahrain or Oman).
+  var HOME_COUNTRY_WORDS = {
+    AE: /\b(uae|emirates?|emirati|dubai|abu dhabi|sharjah|ajman|ras al khaimah|fujairah|umm al quwain|difc|adgm)\b/i,
+    SA: /\b(saudi|ksa|riyadh|jeddah|dammam|neom)\b/i,
+    QA: /\b(qatar|qatari|doha)\b/i,
+    KW: /\b(kuwait|kuwaiti)\b/i,
+    BH: /\b(bahrain|bahraini|manama)\b/i,
+    OM: /\b(oman|omani|muscat)\b/i
+  };
 
   /** A story's own page on the site when it has one, else the original article. */
   function storyLink(a, story) {
@@ -1556,40 +1564,38 @@
     });
   }
 
-  /** Latest news: the chips (region, topic) and the search box filter the rows; "More news" shows six more. */
+  /** The GCC countries a story is about, as codes ("AE SA"). */
+  function countriesOf(story) {
+    var geo = (Array.isArray(story.geography) ? story.geography : []).map(function (g) { return g && g.id; });
+    var text = (story.headline || '') + ' ' + (story.summary || '');
+    return Object.keys(HOME_COUNTRY_WORDS).filter(function (code) {
+      return (code === 'AE' && (geo.indexOf('uae') !== -1 || story.category === 'uae')) || (code === 'SA' && geo.indexOf('saudi-arabia') !== -1) ||
+        HOME_COUNTRY_WORDS[code].test(text);
+    });
+  }
+
+  /** Latest news: the country tabs filter the rows; "More news" shows six more. */
   function applyHomeLatest(box) {
-    var rows = children(box.querySelector('.hm-feed'), ':scope > li[data-region]');
+    var rows = children(box.querySelector('.hm-feed'), ':scope > li[data-country]');
     var matches = rows.filter(function (li) {
-      var topic = li.getAttribute('data-topic');
-      var text = li.getAttribute('data-text') || li.textContent.toLowerCase();
-      return (!homeNews.region || li.getAttribute('data-region') === homeNews.region) &&
-        (!homeNews.topic || topic === homeNews.topic) &&
-        (!homeNews.query || text.indexOf(homeNews.query) !== -1);
+      return !homeNews.country || li.getAttribute('data-country').split(' ').indexOf(homeNews.country) !== -1;
     });
     rows.forEach(function (li) { li.hidden = true; });
     matches.slice(0, homeNews.shown).forEach(function (li) { li.hidden = false; });
+    children(box, 'button[data-hm-country]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-country') === homeNews.country)); });
     var more = box.querySelector('[data-hm-more]');
     if (more) more.hidden = matches.length <= homeNews.shown;
     var status = box.querySelector('[data-hm-status]');
-    var filtered = homeNews.region || homeNews.topic || homeNews.query;
-    if (status) {
-      status.textContent = !filtered ? '' : matches.length
-        ? matches.length + (matches.length === 1 ? ' story' : ' stories') + (homeNews.query ? ' match "' + homeNews.query + '".' : '.')
-        : 'No stories match. Try another filter.';
-    }
+    if (status) status.textContent = homeNews.country && !matches.length ? 'No stories from this country yet. Check back soon.' : '';
   }
 
   function bindHomeLatest(box) {
     if (homeNews.wired) return;
     homeNews.wired = true;
     box.addEventListener('click', function (event) {
-      var chip = event.target.closest ? event.target.closest('button.hm-chip') : null;
-      if (chip) {
-        var key = chip.hasAttribute('data-hm-region') ? 'data-hm-region' : 'data-hm-topic';
-        // A topic chip clicked again switches off (regions have their own All chip).
-        var off = key === 'data-hm-topic' && chip.getAttribute('aria-pressed') === 'true';
-        homeNews[key === 'data-hm-region' ? 'region' : 'topic'] = off ? '' : chip.getAttribute(key);
-        children(box, 'button[' + key + ']').forEach(function (b) { b.setAttribute('aria-pressed', String(!off && b === chip)); });
+      var tab = event.target.closest ? event.target.closest('button[data-hm-country]') : null;
+      if (tab) {
+        homeNews.country = tab.getAttribute('data-hm-country');
         homeNews.shown = HOME_LATEST_STEP;
         applyHomeLatest(box);
         return;
@@ -1599,27 +1605,6 @@
         applyHomeLatest(box);
       }
     });
-    var input = box.querySelector('[data-hm-search]');
-    if (input) {
-      var timer = null;
-      var search = function () {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          homeNews.query = input.value.replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 100);
-          homeNews.shown = HOME_LATEST_STEP;
-          applyHomeLatest(box);
-        }, 150);
-      };
-      input.addEventListener('input', search);
-      input.addEventListener('search', search);
-      input.addEventListener('keydown', function (event) { if (event.key === 'Enter') event.preventDefault(); });
-    }
-  }
-
-  function homeTopicOf(story) {
-    var keys = Object.keys(HOME_TOPIC_PILLARS);
-    for (var i = 0; i < keys.length; i++) if (HOME_TOPIC_PILLARS[keys[i]].indexOf(story.pillar) !== -1) return keys[i];
-    return '';
   }
 
   function renderHomeLatest(box, stories) {
@@ -1629,9 +1614,7 @@
     if (!stories.length) feed.appendChild(emptyRow(EMPTY_TEXT));
     stories.slice(0, HOME_LATEST_MAX).forEach(function (story) {
       var li = headlineRow(story, storyTag(story));
-      li.setAttribute('data-region', regionOf(story));
-      li.setAttribute('data-topic', homeTopicOf(story));
-      li.setAttribute('data-text', (story.headline + ' ' + story.source).toLowerCase());
+      li.setAttribute('data-country', countriesOf(story).join(' '));
       feed.appendChild(li);
     });
     applyHomeLatest(box);

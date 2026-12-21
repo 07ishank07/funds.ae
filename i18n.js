@@ -439,6 +439,8 @@
     'Editor\'s selection': 'اختيار المحرر',
     'Top stories': 'أهم القصص',
     'Latest news': 'آخر الأخبار',
+    'Filter the headlines by country': 'تصفية العناوين حسب الدولة',
+    'No stories from this country yet. Check back soon.': 'لا توجد أخبار من هذه الدولة بعد. عد قريبًا.',
     'More news': 'المزيد من الأخبار',
     'Paid placement': 'مساحة مدفوعة',
     'Intelligence': 'تحليلات',

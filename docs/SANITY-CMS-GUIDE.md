@@ -604,7 +604,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 | Section | Where its content comes from |
 |---|---|
 | Hero banner | Home page hero banner |
-| 01 Top News | Published news (the pin, then featured, then newest); Subscribe; Sponsored Posts |
+| 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
 | 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories); Spotlight underneath |
 | 03 GCC Fund Intelligence | GCC Fund Tracker (figures, fund table with country tabs, Fundraising activity); Private capital news: the four newest headlines from private equity, venture, private credit, family offices, asset managers, institutional investors and wealth |
 | 04 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |

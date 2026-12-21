@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=6"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=8">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=6"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=9">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -100,12 +100,19 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
     homeJs.includes('return pinned || stories.filter(function (s) { return s.featured; })[0] || stories[0] || null;'), 'pick order');
   assert.ok(connector.includes('if (homeNews.stories) renderHomeNews(homeNews.stories);'), 'the pin, arriving with content.json, redraws the pick');
   assert.ok(homeJs.includes('var HOME_TOP_STORIES = 5;') && homeJs.includes('var HOME_LATEST_STEP = 6;'), 'five top stories, then six latest at a time');
-  // Region and topic chips; the topic chips are the pillars (Funds & Private Capital includes Wealth).
+  // Latest news: country tabs, no search box and no region or topic chips; each row carries its countries.
   const latest = section('top-news');
-  assert.deepEqual([...latest.matchAll(/data-hm-region="([A-Za-z]*)"/g)].map((m) => m[1]), ['', 'News', 'GCC', 'Global']);
-  assert.deepEqual([...latest.matchAll(/data-hm-topic="([a-z-]+)"/g)].map((m) => m[1]), ['real-estate', 'funds', 'business-funding', 'markets']);
-  assert.ok(homeJs.includes("funds: ['funds', 'private-capital', 'wealth']") && homeJs.includes("li.setAttribute('data-region', regionOf(story));"), 'rows carry their region and topic');
-  assert.ok(latest.includes('<input type="search" maxlength="100"') && homeJs.includes('.slice(0, 100)'), 'search box, 100 characters at most');
+  assert.deepEqual([...latest.matchAll(/data-hm-country="([A-Z]*)"/g)].map((m) => m[1]), ['', 'AE', 'SA', 'QA', 'KW', 'BH', 'OM']);
+  assert.ok(latest.includes('<div class="hm-tabs" role="group" aria-label="Filter the headlines by country">'), 'tabs');
+  assert.ok(!latest.includes('data-hm-search') && !latest.includes('data-hm-region') && !latest.includes('data-hm-topic') && !homeJs.includes('data-hm-search'), 'no search box or chips');
+  assert.ok(homeJs.includes("li.setAttribute('data-country', countriesOf(story).join(' '));"), 'rows carry their countries');
+  for (const c of ['AE', 'SA', 'QA', 'KW', 'BH', 'OM']) assert.ok(latest.includes(`<li data-country="${c}">`), `a sample row for ${c}`);
+  const countriesOf = new Function(`${homeJs.slice(homeJs.indexOf('var HOME_COUNTRY_WORDS'), homeJs.indexOf('/** Latest news: the country tabs'))}; return countriesOf;`)();
+  assert.deepEqual(countriesOf({ headline: 'Falcon Ridge closes fund', geography: [{ id: 'uae' }] }), ['AE']);
+  assert.deepEqual(countriesOf({ headline: 'Riyadh developer and Doha fund agree deal', summary: 'The Kuwaiti and Omani partners join.' }), ['SA', 'QA', 'KW', 'OM']);
+  assert.deepEqual(countriesOf({ headline: 'Manama fintech raises $12m', geography: [{ id: 'gcc' }] }), ['BH']);
+  assert.deepEqual(countriesOf({ headline: 'London property fund raises $400m', geography: [{ id: 'uk' }] }), []);
+  assert.ok(read('i18n.js').includes("'No stories from this country yet. Check back soon.':") && css.includes('.hm-tab[aria-pressed="true"]'), 'Arabic and styles');
   // Every headline names its publisher; the source links come from the API's URL checks.
   assert.ok(homeJs.includes("meta.appendChild(document.createTextNode(story.source + (age ? ' \\u00b7 ' + age : '')));"), 'source on every row');
   assert.ok(homeJs.includes('api.setLink(a, story.url);') && homeJs.includes("a.href = 'news/' + story.slug + '.html';"), 'a story page, else the original article');

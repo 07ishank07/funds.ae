@@ -36,8 +36,6 @@ main.hm { width: 100%; flex: 1 0 auto; padding: 18px 0 8px; }
 .hm-latest { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
 .hm-latest-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 12px; }
 .hm-latest-head h3 { font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-.hm-search input { width: 240px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 3px; background: #FFFFFF; font-size: 14px; }
-.hm-search input::placeholder { color: #4B5B6C; }
 .hm-status { margin-top: 8px; font-size: 14px; color: var(--accent); }
 .hm-status:empty { display: none; }
 .hm-feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 6px; }
@@ -109,10 +107,11 @@ main.hm { width: 100%; flex: 1 0 auto; padding: 18px 0 8px; }
 .hm-fi-how summary { font-weight: 600; color: var(--accent); cursor: pointer; }
 .hm-fi-how[open] { flex-basis: 100%; }
 .hm-fi-how p { max-width: 860px; margin-top: 6px; line-height: 1.5; }
-.hm-fi-tabs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 22px 0 0; border-bottom: 1px solid var(--line); }
-.hm-fi-tab { margin-bottom: -1px; padding: 8px 10px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-.hm-fi-tab:hover { color: var(--accent); }
-.hm-fi-tab[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--ink); }
+.hm-tabs, .hm-fi-tabs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 22px 0 0; border-bottom: 1px solid var(--line); }
+.hm-tabs { margin: 0 0 4px; }
+.hm-tab, .hm-fi-tab { margin-bottom: -1px; padding: 8px 10px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.hm-tab:hover, .hm-fi-tab:hover { color: var(--accent); }
+.hm-tab[aria-pressed="true"], .hm-fi-tab[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--ink); }
 .hm-fi-n { margin-left: 2px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .hm-tracker { background: #FFFFFF; }
 .hm-tracker td em { font-style: italic; color: var(--muted); }
@@ -289,5 +288,4 @@ a.fx-vs-card:hover .fx-vs-title { text-decoration: underline; text-underline-off
   .hm-fi-kpi b { font-size: 24px; }
   .hm-events li:nth-child(n+5), .hm-wh-list li:nth-child(n+11) { display: none; }
   .hm-wh-list { columns: 1; }
-  .hm-search, .hm-search input { width: 100%; }
 }
