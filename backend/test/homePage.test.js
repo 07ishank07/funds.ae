@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=7"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=10">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=11">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -71,8 +71,8 @@ test('every section has its data hooks, and the connector fills each one', () =>
   assert.deepEqual(slotsOn('real-estate'), ['home-re', 'home-re', 'home-re', 'home-re']);
   assert.deepEqual(slotsOn('funds'), ['fund-tracker', 'sponsor-platinum']);
   assert.deepEqual(slotsOn('grants'), ['grants-directory']);
-  assert.deepEqual(slotsOn('markets'), ['economy', 'home-markets', 'sponsor-companies']);
-  assert.deepEqual(slotsOn('discover'), ['home-events', 'whos-hiring']);
+  assert.deepEqual(slotsOn('markets'), ['economy', 'whos-hiring']);
+  assert.deepEqual(slotsOn('discover'), ['home-events']);
   assert.ok(section('watch').includes('data-vp-strip hidden') && section('watch').includes('data-vp-strip-row'), 'Watch & Learn is the media strip');
   // Real estate columns read their own sections; Infrastructure and Alternative are separate now.
   assert.deepEqual([...home.matchAll(/data-fundsae-slot="home-re" data-fundsae-sections="([a-z-]+)">\s*<h3>([^<]+)<\/h3>/g)].map((m) => [m[1], m[2]]), [
@@ -80,7 +80,7 @@ test('every section has its data hooks, and the connector fills each one', () =>
   ]);
   const sections = new Set(JSON.parse(read('api', 'v1', 'taxonomy.json')).sections.map((s) => s.id));
   for (const m of home.matchAll(/data-fundsae-sections="([a-z,-]+)"/g)) for (const id of m[1].split(',')) assert.ok(sections.has(id), `section ${id} exists`);
-  for (const slot of ['home-editors-pick', 'home-top-stories', 'home-latest', 'home-re', 'fund-tracker', 'grants-directory', 'home-markets', 'home-events', 'whos-hiring']) {
+  for (const slot of ['home-editors-pick', 'home-top-stories', 'home-latest', 'home-re', 'fund-tracker', 'grants-directory', 'home-events', 'whos-hiring']) {
     assert.ok(connector.includes(`slots('${slot}')`), `connector fills ${slot}`);
   }
 });
@@ -172,34 +172,33 @@ test('02 GCC Fund Intelligence: figures, country tabs and a full-width fund tabl
   for (const k of ['GCC Fund Intelligence', 'Funds tracked', 'Not disclosed', 'Saudi Arabia']) assert.ok(i18n.includes(`    '${k}': '`), `Arabic for ${k}`);
 });
 
-test('05 GCC Economy: the IMF table, markets headlines and Featured Partners (no investment figures)', () => {
+test("05 GCC Economy: the IMF table and Who's Hiring; no markets headlines or Featured Partners", () => {
   const markets = section('markets');
   assert.ok(markets.includes('<h2 id="hm-05-title">GCC Economy</h2>'), 'renamed');
-  assert.ok(markets.includes('<div class="hm-mk-partners">') && markets.includes('<p class="hm-ey" id="professional-services-title">Featured Partners <span class="hm-paid">Sponsored</span></p>') &&
-    markets.includes('href="PartnerWithUs.dc.html">Become a featured partner →'), 'Featured Partners, marked as paid');
-  assert.ok(!markets.includes('hm-kpi') && !section('discover').includes('sponsor-companies'), 'no figures here, no partners in Discover');
-  assert.ok(css.includes('.hm-mk { display: grid; grid-template-columns: 450px minmax(0, 1fr) 300px;'), 'three columns');
-  assert.ok(css.includes('.hm-mk-partners { grid-column: 1 / -1; }'), 'partners take a full row on smaller screens');
+  assert.ok(!markets.includes('Markets &amp; regulation') && !markets.includes('home-markets') && !markets.includes('Featured Partners') && !markets.includes('sponsor-companies'), 'no markets headlines or Featured Partners');
+  assert.ok(markets.indexOf('data-fundsae-slot="economy"') < markets.indexOf('data-fundsae-slot="whos-hiring"'), 'the table, then Who\'s Hiring');
+  assert.ok(!homeJs.includes('renderHomeMarkets') && !css.includes('hm-mk-partners') && !css.includes('.hm-partners'), 'their code and styles are gone');
+  assert.ok(css.includes('.hm-mk { display: grid; grid-template-columns: 450px minmax(0, 1fr); gap: 48px;'), 'two columns');
 });
 
-test("06 Discover & Connect: the same width as the other sections, eight Industry Events and Who's Hiring (twenty roles, each opening the employer's own site)", () => {
+test("06 Discover & Connect: eight Industry Events across the section; Who's Hiring (twenty roles, each opening the employer's own site) sits in GCC Economy", () => {
   const discover = section('discover');
+  const hiring = section('markets');
   assert.ok(home.includes('<section class="hm-sec" id="discover"') && discover.includes('<div class="hm-in">') && !home.includes('hm-in--wide') && !css.includes('.hm-in--wide'), 'the same width as the other sections');
   assert.ok(!discover.includes('Finance Careers') && !discover.includes('top-jobs') && !css.includes('.hm-jobs'), 'no Finance Careers box');
-  assert.ok(css.includes('.hm-dc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }'), 'events and hiring share the width');
-  // Industry Events: eight demo cards in two columns, filters kept.
+  assert.ok(discover.includes('<div class="hm-dc hm-dc--events">') && !discover.includes('whos-hiring') && css.includes('.hm-dc--events .hm-events { grid-template-columns: repeat(4, minmax(0, 1fr)); }'), 'events alone, four cards a row');
+  // Industry Events: eight demo cards, filters kept.
   const events = [...discover.matchAll(/<li><span class="hm-ev-date"><b>[0-9-]+<\/b>[A-Z][a-z]{2}<\/span><div><a href="Events.dc.html">([^<]+)<\/a><span class="hm-meta">[^<]+<\/span><span class="hm-ev-tag">[^<]+<\/span><\/div><\/li>/g)];
   assert.equal(events.length, 8, 'eight demo events');
   for (const [, title] of events) assert.ok(title.endsWith(' (demo)'), `${title} is marked demo`);
   assert.ok(['city', 'month', 'pillar'].every((k) => discover.includes(`data-hm-ev="${k}"`)), 'Location, Date and Industry filters');
-  assert.ok(css.includes('.hm-events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'), 'two columns of event cards');
   assert.ok(homeJs.includes('var HOME_EVENTS = 8;') && homeJs.includes("tag.textContent = PILLAR_SHORT[ev.pillar] || ev.eventType;") && homeJs.includes("meta.textContent = [ev.city, ev.venue].filter(Boolean).join(' \\u00b7 ');"), 'eight events, with venue and industry');
   assert.ok(discover.includes('href="Events.dc.html#submit-event">List your event →'), 'events can be sent in');
   // Who's Hiring: twenty demo roles, two lists of ten read down each column.
-  const rows = [...discover.matchAll(/<li><span class="hm-wh-logo" style="background:#[0-9A-F]{6}" aria-hidden="true">[A-Z]{2}<\/span><a href="#"><span class="hm-wh-role">[^<]+<\/span><span class="hm-wh-out" aria-hidden="true">↗<\/span><span class="hm-wh-firm">([^<]+) <span class="hm-wh-city">· [^<]+<\/span><\/span><\/a><\/li>/g)];
+  const rows = [...hiring.matchAll(/<li><span class="hm-wh-logo" style="background:#[0-9A-F]{6}" aria-hidden="true">[A-Z]{2}<\/span><a href="#"><span class="hm-wh-role">[^<]+<\/span><span class="hm-wh-out" aria-hidden="true">↗<\/span><span class="hm-wh-firm">([^<]+) <span class="hm-wh-city">· [^<]+<\/span><\/span><\/a><\/li>/g)];
   assert.equal(rows.length, 20, 'twenty demo roles');
   for (const [, employer] of rows) assert.ok(employer.endsWith(' (demo)'), `${employer} is marked demo`);
-  assert.ok(discover.includes('<h3 id="whos-hiring-title">Who’s Hiring in Private Capital?</h3><a class="hm-more" href="Careers.dc.html">All jobs →</a>') && discover.includes('Each role opens on the employer’s own site.') && discover.includes('href="PostJob.dc.html">Post a job →'), 'heading, note, jobs links');
+  assert.ok(hiring.includes('<h3 id="whos-hiring-title">Who’s Hiring in Private Capital?</h3><a class="hm-more" href="Careers.dc.html">All jobs →</a>') && hiring.includes('Each role opens on the employer’s own site.') && hiring.includes('href="PostJob.dc.html">Post a job →'), 'heading, note, jobs links');
   assert.ok(css.includes('.hm-wh-list { columns: 2; column-gap: 28px;') && css.includes('break-inside: avoid;'), 'two lists, read down each column');
   const phone = css.slice(css.indexOf('@media (max-width: 560px)'));
   assert.ok(phone.includes('.hm-events li:nth-child(n+5), .hm-wh-list li:nth-child(n+11) { display: none; }') && phone.includes('.hm-wh-list { columns: 1; }'), 'phones: four events and ten roles');

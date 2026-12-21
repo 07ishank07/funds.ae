@@ -195,7 +195,7 @@ Query parameters are validated against an allow-list (`v` is always allowed for 
 | `gold` | Not shown on the website (the home page "Gold Sponsors" box was removed); still published | 10 | title, label, url, image, colorFrom/To | yes |
 | `sponsoredPosts` | Home "Sponsored Posts" | 20 | title, blurb, logoText, url, image, colorFrom/To | yes |
 | `sponsoredMedia` | Home "Videos and Podcasts" | 15 | title, label, blurb, url, image | yes |
-| `professionalServices` | Home "Featured Partners" (names only) and the scrolling strip at the bottom of the Careers page (logo or initials, name, website) | 20 | title, website, logoText, url, image, colorFrom/To | yes |
+| `professionalServices` | The scrolling strip at the bottom of the Careers page (logo or initials, name, website) | 20 | title, website, logoText, url, image, colorFrom/To | yes |
 | `careerResources` | Home and Careers "Career Resources" | 12 | title, logoText, url, colorFrom/To | no (editorial) |
 
 Unknown fields and old names (`headline`, `name`, `logo`, `thumbnail`, `logoBackground`, the `banners` group) are rejected with a message saying what they are now called.
@@ -226,7 +226,7 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | Slot | Where | Data |
 |---|---|---|
 | `home-editors-pick`, `home-top-stories`, `home-latest` | Home 01 Top News & Latest News: the Editor's selection (the pin from site settings, else the first featured story, else the newest), five Top stories, and Latest news with region chips (UAE `News`, GCC, International `Global`), topic chips (the pillars), a search box and "More news" | `news.json`, `content.json` `settings` |
-| `home-re` (four, each with `data-fundsae-sections`), `home-funds`, `home-markets` | Home 04 Real Estate & Infrastructure (Residential, Commercial, Infrastructure, Alternative Assets: UAE stories, a photo lead and two headlines) and 05 Markets & regulation headlines | `news/sections/*.json` |
+| `home-re` (four, each with `data-fundsae-sections`) | Home 04 Real Estate & Infrastructure (Residential, Commercial, Infrastructure, Alternative Assets: UAE stories, a photo lead and two headlines) | `news/sections/*.json` |
 | `fund-tracker`, `market-figures` | Home GCC Fund Tracker table (6, then Show all) and the three figures worked out from it (money raised by funds announced in the last 90 days, fund closes, funds raising now). Live mode hides both with nothing published | `content.json` `fundTracker` |
 | `grants-types-home`, `grants-directory` | Home 04: the funding-type chips in two groups and three programme cards (featured first) with amount, who can apply, where, deadline and "Checked" date | `content.json` `grants` |
 | `home-events`, `home-voice` | Home 06: the next three events with Location, Date and Industry filters; Industry Voices (the first Thought Leader) | `events.json`, `content.json` `thoughtLeaders` |

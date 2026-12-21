@@ -29,14 +29,15 @@
   /* Grants & Funding: intro, filters, a grid of opportunity cards (the first one featured), how it works, a provider call. */
   .gf { max-width: 1288px; margin: 0 auto; padding: 40px 24px 72px; }
   /* Hero (Option B): full-bleed photo, dark overlay on the left, gold eyebrow and rule, white headline. */
-  .gf-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 440px; background: #081A2E; color: #FFFFFF; }
-  .gf-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  /* The banner: a full-width container sized like the home page hero (4.5:1 up to 320 px; 3:2 up to 500 px on phones). */
+  .gf-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(calc(100vw / 4.5), 320px); background: #081A2E; color: #FFFFFF; }
+  .gf-hero-img, .gf-hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   .gf-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(6, 24, 30, 0.92) 0%, rgba(6, 24, 30, 0.7) 45%, rgba(6, 24, 30, 0.15) 80%); }
-  .gf-hero-in { position: relative; z-index: 2; width: 100%; max-width: 1288px; margin: 0 auto; padding: 60px 24px; }
+  .gf-hero-in { position: relative; z-index: 2; width: 100%; max-width: 1288px; margin: 0 auto; padding: 30px 24px 28px; }
   .gf-hero-eb { font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #C9A961; }
   .gf-hero-eb .hm-type { margin-left: 10px; letter-spacing: 0.1em; }
-  .gf-hero h1 { margin-top: 14px; max-width: 680px; font-size: clamp(2.3rem, 4.6vw, 3.4rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.025em; color: #FFFFFF; }
-  .gf-hero-rule { display: block; width: 64px; height: 3px; margin-top: 26px; background: #C9A961; }
+  .gf-hero h1 { margin-top: 10px; max-width: 680px; font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.025em; color: #FFFFFF; }
+  .gf-hero-rule { display: block; width: 64px; height: 3px; margin-top: 18px; background: #C9A961; }
 
   /* Browse by type: tiles like the reference (icon, title, short description, count); a tile filters the list. */
   .gf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -117,10 +118,9 @@
   @media (max-width: 1024px) { .gf-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-featured { grid-column: 1 / -1; } }
   @media (max-width: 720px) {
     .gf { padding: 28px 16px 56px; }
-    .gf-hero { min-height: 360px; }
+    .gf-hero { align-items: flex-end; min-height: min(calc(100vw * 2 / 3), 500px); }
     .gf-hero::before { background: linear-gradient(0deg, rgba(6, 24, 30, 0.9) 0%, rgba(6, 24, 30, 0.6) 60%, rgba(6, 24, 30, 0.35) 100%); }
-    .gf-hero-in { padding: 40px 16px; }
-    .gf-hero-img { object-position: 40% 60%; }
+    .gf-hero-in { padding: 22px 16px 20px; }
     .gf-featured { grid-column: auto; }
     .gf-list, .gf-type-grid { grid-template-columns: minmax(0, 1fr); }
   }
@@ -164,7 +164,7 @@
 </header>
 <!-- Hero: a full-bleed Downtown Dubai photo (Unsplash, free licence; see img/CREDITS.md), darkened on the left. -->
 <section class="gf-hero" aria-labelledby="gf-hero-title">
-  <img class="gf-hero-img" src="img/grants-hero.jpg" alt="Downtown Dubai and the Burj Khalifa above a highway interchange at sunrise" width="1920" height="1280" fetchpriority="high" decoding="async">
+  <picture class="gf-hero-img"><source media="(max-width: 720px)" srcset="img/grants-hero-750x500.webp" width="750" height="500"><img src="img/grants-hero-1440x320.webp" alt="Downtown Dubai and the Burj Khalifa above a highway interchange at sunrise" width="1440" height="320" fetchpriority="high" decoding="async"></picture>
   <div class="gf-hero-in">
     <p class="gf-hero-eb">Grants &amp; Funding <span class="hm-type hm-type--opp">Opportunities</span></p>
     <h1 id="gf-hero-title">Capital for every stage of your business.</h1>

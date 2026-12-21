@@ -34,7 +34,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
-| **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (and the Partners logo strip), Career Resources, each news pillar's partner. Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner. Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, Post a Job, every story page and every job page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Industry Events" (the next eight, as cards, with Location, Date and Industry filters), Events page | `event` | `config/events.json` → `api/v1/events.json` |
 | **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
@@ -427,7 +427,7 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   - **Home page placements:** add Sponsored Posts, Videos and Podcasts, Events and Expos, Thought Leaders and Influencers or Top Tweets (X posts) once each, switch each on or off for this package, and describe what the partner gets ("One slot, rotating weekly"). Only placements that are switched on appear on the card. A package needs at least one placement switched on or one other inclusion.
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
   - The package with id `exclusive` is the dark Elite Partner card (id `elite-partner` on the page). The id `silver` is the Gold Partner card: ids stay fixed when titles change.
-- **Home page hero banner** (in the Studio menu; it shows on the home page and, with the headline as a plain line, on About, Privacy, Terms, Post a Job and every story and job page). The banner is **1440 × 320 px (4.5:1)** on wide screens and **750 × 500 px** on phones: choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB; best as WebP under 250 KB, landscape, at least 1440 px wide with the subject in the middle) with a description. The site cuts it to 1440 × 320 and, for phones, 750 × 500 (WebP) through Sanity's image service, so keep the subject away from the top and bottom edges. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo at both sizes, img/hero-1440x320.webp and img/hero-750x500.webp, credited in frontend_demo/img/CREDITS.md).
+- **Home page hero banner** (in the Studio menu; it shows on the home page and, with the headline as a plain line, on About, Privacy, Terms, Post a Job and every story and job page). The banner fills the screen width; its height follows **1440 × 320 (4.5:1)** up to 320 px, and **750 × 500 (3:2)** up to 500 px on phones: choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB; best as WebP under 250 KB, landscape, at least 1440 px wide with the subject in the middle) with a description. The site cuts it to 1440 × 320 and, for phones, 750 × 500 (WebP) through Sanity's image service, so keep the subject away from the top and bottom edges. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo at both sizes, img/hero-1440x320.webp and img/hero-750x500.webp, credited in frontend_demo/img/CREDITS.md).
 - **Spotlight** (Sponsors → Spotlight (home page); home page, a row of five cards under the news in section 01): each of the 5 cards is a picture over a dark panel showing **Small label or sponsor name** (small, for example Malaysia Airlines), **Name or headline** (large, for example Book now, pay later; up to 60 characters) and the word "Sponsored". Leave the sponsor name empty and the card shows the headline alone. Add an **Image** (16:9); a dummy picture shows until you do.
 - **Sponsored Posts** (Sponsors → Sponsored Posts; home page, the right column of section 01; three show and "See all" opens up to eight): each post shows **Small label or sponsor name**
   as "Zoho:" above the headline (up to 40 characters; left empty, the line is hidden), the logo image (or the
@@ -540,7 +540,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 | Menu group | What you edit there |
 |---|---|
-| **Home page** | Hero banner, UAE Top Story (pin: the Editor's selection), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), Featured Partners, GCC Fund Tracker, Who's Hiring, Top Tweets (not shown), Thought Leaders (not shown) |
+| **Home page** | Hero banner, UAE Top Story (pin: the Editor's selection), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), GCC Fund Tracker, Who's Hiring, Top Tweets (not shown), Thought Leaders (not shown) |
 | **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each pillar page |
 | **Grants & Funding** | Programmes (the opportunity cards; the home page shows three, featured first) and Types of funding (the twelve tiles; on the home page, chips in two groups) |
 | **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
@@ -602,13 +602,13 @@ Claude can propose funds and updates from the news, so the tracker does not have
 
 | Section | Where its content comes from |
 |---|---|
-| Hero banner | Home page hero banner: 1440 × 320, 750 × 500 on phones (also on About, Privacy, Terms, Post a Job, story and job pages) |
+| Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, Post a Job, story and job pages. The Funding Opportunities and Careers banners take the same shape |
 | 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
 | 02 GCC Fund Intelligence | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the Funds & Private Capital news page it links to. Spotlight (five sponsored cards) ends the section |
 | 03 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |
 | 04 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories) |
-| 05 GCC Economy | IMF figures (`npm run economy`), news sections GCC economy and Banking & markets, Featured Partners (paid) |
-| 06 Discover & Connect | Events (the next eight), Who's Hiring (twenty roles) |
+| 05 GCC Economy | IMF figures (`npm run economy`), Who's Hiring (twenty roles) |
+| 06 Discover & Connect | Events (the next eight, four a row) |
 | 07 Watch & Learn | Videos & Podcasts library and the sponsored Videos and Podcasts |
 
 ### 12.4c Who's Hiring

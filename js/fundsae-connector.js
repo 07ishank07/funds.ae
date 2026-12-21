@@ -1669,18 +1669,6 @@
     });
   }
 
-  /** 05: markets and regulation headlines, UAE and GCC first. */
-  function renderHomeMarkets(list) {
-    return loadSections(list).then(function (stories) {
-      if (!stories.length && !state.newsLive) return;
-      var near = stories.filter(function (s) { var r = regionOf(s); return r === 'News' || r === 'GCC'; });
-      var picked = near.concat(stories.filter(function (s) { return near.indexOf(s) === -1; })).slice(0, 5);
-      list.textContent = '';
-      if (!picked.length) list.appendChild(emptyRow(EMPTY_TEXT));
-      picked.forEach(function (story) { list.appendChild(headlineRow(story, story.topicLabel || '')); });
-    });
-  }
-
   /* 02 GCC Fund Intelligence: the figures and the fund table with its country tabs.
      Amounts are in millions. Everything is worked out here from the published funds; nothing is stored. */
   // Withdrawn funds never reach the API; one that did would fail this check and stay off the page.
@@ -2136,10 +2124,9 @@
         ]).then(function (docs) { renderRoles(docs[0], docs[1]); renderTopJobs(docs[0], docs[2]); }));
       }
       if (hasSlot('events')) guard('Events', load('events.json', 'events').then(renderEvents));
-      // Home page (this.html): sections 01, 02, 04, 05 and 06.
+      // Home page (this.html): sections 01, 02, 04 and 06.
       if (hasSlot('home-latest') || hasSlot('home-editors-pick') || hasSlot('home-top-stories')) guard('Home news', load('news.json', 'news').then(renderHomeNews));
       slots('home-re').forEach(function (box) { guard('Real estate column', renderHomeRealEstate(box)); });
-      slots('home-markets').forEach(function (list) { guard('Markets headlines', renderHomeMarkets(list)); });
       if (hasSlot('home-events')) guard('Home events', load('events.json', 'events').then(renderHomeEvents));
       slots('news-column').forEach(function (box) {
         var sections = columnSections(box);

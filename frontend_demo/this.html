@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-header.css?v=6">
-<link rel="stylesheet" href="hero-banner.css?v=7">
+<link rel="stylesheet" href="hero-banner.css?v=8">
 <link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="home.css?v=10">
+<link rel="stylesheet" href="home.css?v=11">
 </head>
 <body>
 <!-- The home page in seven sections (01 Top News ... 07 Watch & Learn). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
@@ -305,8 +305,8 @@
   </div>
 </section>
 
-<!-- 05 GCC Economy: the IMF's figures (api/v1/economy.json), markets and regulation headlines (gcc-economy and
-     banking-markets sections) and Featured Partners (paid). -->
+<!-- 05 GCC Economy: the IMF's figures (api/v1/economy.json) and Who's Hiring in Private Capital (twenty roles from the
+     Studio, each opening the employer's own page in a new tab). -->
 <section class="hm-sec" id="markets" aria-labelledby="hm-05-title">
   <div class="hm-in">
     <div class="hm-head"><h2 id="hm-05-title">GCC Economy</h2><a class="hm-more" href="MarketsNews.dc.html">Markets →</a></div>
@@ -325,56 +325,6 @@
           </tbody>
         </table>
         <p class="hm-meta">Source: <a data-econ-source href="https://www.imf.org/external/datamapper/datasets/WEO" target="_blank" rel="noopener noreferrer">International Monetary Fund, World Economic Outlook</a></p>
-      </div>
-      <div>
-        <p class="hm-ey">Markets &amp; regulation</p>
-        <ul class="hm-fl" data-fundsae-slot="home-markets" data-fundsae-sections="gcc-economy,banking-markets">
-          <li><a href="#">Saudi central bank keeps its policy rate on hold</a><span class="hm-meta"><span class="hm-cat">Rates</span> · Demo Gulf Wire · 8h</span></li>
-          <li><a href="#">DFSA consults on new rules for private credit funds</a><span class="hm-meta"><span class="hm-cat">Regulation</span> · Demo Emirates Markets · 1d</span></li>
-          <li><a href="#">Abu Dhabi bourse lists its third REIT this year</a><span class="hm-meta"><span class="hm-cat">Listings</span> · Demo Gulf Wire · 1d</span></li>
-          <li><a href="#">Qatar sovereign fund raises its Gulf equity target</a><span class="hm-meta"><span class="hm-cat">Sovereign wealth</span> · Demo Private Capital Daily · 2d</span></li>
-        </ul>
-      </div>
-      <div class="hm-mk-partners">
-        <p class="hm-ey" id="professional-services-title">Featured Partners <span class="hm-paid">Sponsored</span></p>
-        <div class="hm-partners" data-fundsae-slot="sponsor-companies">
-          <a href="#"><div aria-hidden="true">CF</div><span><span>Creekside Fund Services (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">AL</div><span><span>Almira Legal (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">SA</div><span><span>Saltmarsh Audit (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">QT</div><span><span>Qamar Tax (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">DA</div><span><span>Dune Admin (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">MR</div><span><span>Marina Recruit (demo)</span><span></span></span></a>
-        </div>
-        <p><a class="hm-more" href="PartnerWithUs.dc.html">Become a featured partner →</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 Discover & Connect: the next eight Industry Events (with filters) and Who's Hiring in
-     Private Capital (twenty roles from the Studio, each opening the employer's own page in a new tab). -->
-<section class="hm-sec" id="discover" aria-labelledby="hm-06-title">
-  <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-06-title">Discover &amp; Connect</h2></div>
-    <div class="hm-dc">
-      <div class="hm-dc-col" data-fundsae-slot="home-events">
-        <div class="hm-dc-head"><h3 id="home-events-title">Industry Events</h3><a class="hm-more" href="Events.dc.html">All events →</a></div>
-        <div class="hm-ev-filters">
-          <label><span class="hm-sr">Location</span><select data-hm-ev="city"><option value="">Location</option></select></label>
-          <label><span class="hm-sr">Month</span><select data-hm-ev="month"><option value="">Date</option></select></label>
-          <label><span class="hm-sr">Industry</span><select data-hm-ev="pillar"><option value="">Industry</option></select></label>
-        </div>
-        <ul class="hm-events" data-hm-ev-list aria-labelledby="home-events-title">
-          <li><span class="hm-ev-date"><b>14</b>Jan</span><div><a href="Events.dc.html">GCC Private Credit Forum (demo)</a><span class="hm-meta">Dubai · Jumeirah Emirates Towers</span><span class="hm-ev-tag">Funds</span></div></li>
-          <li><span class="hm-ev-date"><b>28</b>Jan</span><div><a href="Events.dc.html">Abu Dhabi Real Estate Investment Summit (demo)</a><span class="hm-meta">Abu Dhabi · ADNEC</span><span class="hm-ev-tag">Real Estate</span></div></li>
-          <li><span class="hm-ev-date"><b>2-3</b>Feb</span><div><a href="Events.dc.html">Gulf Fintech Summit (demo)</a><span class="hm-meta">Dubai · DIFC</span><span class="hm-ev-tag">Private Capital</span></div></li>
-          <li><span class="hm-ev-date"><b>10</b>Feb</span><div><a href="Events.dc.html">SME Funding Expo (demo)</a><span class="hm-meta">Sharjah · Expo Centre</span><span class="hm-ev-tag">SME Funding</span></div></li>
-          <li><span class="hm-ev-date"><b>24</b>Feb</span><div><a href="Events.dc.html">Family Office Gathering (demo)</a><span class="hm-meta">Riyadh · KAFD</span><span class="hm-ev-tag">Wealth</span></div></li>
-          <li><span class="hm-ev-date"><b>9-13</b>Mar</span><div><a href="Events.dc.html">Capital Markets Week (demo)</a><span class="hm-meta">Abu Dhabi · ADGM</span><span class="hm-ev-tag">Markets</span></div></li>
-          <li><span class="hm-ev-date"><b>18</b>Mar</span><div><a href="Events.dc.html">Venture Capital Week (demo)</a><span class="hm-meta">Doha · QFC</span><span class="hm-ev-tag">Private Capital</span></div></li>
-          <li><span class="hm-ev-date"><b>26-27</b>Mar</span><div><a href="Events.dc.html">Infrastructure Investors Gulf (demo)</a><span class="hm-meta">Dubai · Expo City</span><span class="hm-ev-tag">Funds</span></div></li>
-        </ul>
-        <p class="hm-dc-foot"><span>Conferences, forums and summits across the GCC.</span><a class="hm-more" href="Events.dc.html#submit-event">List your event →</a></p>
       </div>
       <div class="hm-dc-col hm-wh" data-fundsae-slot="whos-hiring">
         <div class="hm-dc-head"><h3 id="whos-hiring-title">Who’s Hiring in Private Capital?</h3><a class="hm-more" href="Careers.dc.html">All jobs →</a></div>
@@ -401,6 +351,34 @@
           <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AT</span><a href="#"><span class="hm-wh-role">Associate, Fund Investments</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Atlas Analytics (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a></li>
         </ul>
         <p class="hm-dc-foot"><span>Each role opens on the employer’s own site.</span><a class="hm-more" href="PostJob.dc.html">Post a job →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Discover & Connect: the next eight Industry Events (with filters), across the section. -->
+<section class="hm-sec" id="discover" aria-labelledby="hm-06-title">
+  <div class="hm-in">
+    <div class="hm-head"><h2 id="hm-06-title">Discover &amp; Connect</h2></div>
+    <div class="hm-dc hm-dc--events">
+      <div class="hm-dc-col" data-fundsae-slot="home-events">
+        <div class="hm-dc-head"><h3 id="home-events-title">Industry Events</h3><a class="hm-more" href="Events.dc.html">All events →</a></div>
+        <div class="hm-ev-filters">
+          <label><span class="hm-sr">Location</span><select data-hm-ev="city"><option value="">Location</option></select></label>
+          <label><span class="hm-sr">Month</span><select data-hm-ev="month"><option value="">Date</option></select></label>
+          <label><span class="hm-sr">Industry</span><select data-hm-ev="pillar"><option value="">Industry</option></select></label>
+        </div>
+        <ul class="hm-events" data-hm-ev-list aria-labelledby="home-events-title">
+          <li><span class="hm-ev-date"><b>14</b>Jan</span><div><a href="Events.dc.html">GCC Private Credit Forum (demo)</a><span class="hm-meta">Dubai · Jumeirah Emirates Towers</span><span class="hm-ev-tag">Funds</span></div></li>
+          <li><span class="hm-ev-date"><b>28</b>Jan</span><div><a href="Events.dc.html">Abu Dhabi Real Estate Investment Summit (demo)</a><span class="hm-meta">Abu Dhabi · ADNEC</span><span class="hm-ev-tag">Real Estate</span></div></li>
+          <li><span class="hm-ev-date"><b>2-3</b>Feb</span><div><a href="Events.dc.html">Gulf Fintech Summit (demo)</a><span class="hm-meta">Dubai · DIFC</span><span class="hm-ev-tag">Private Capital</span></div></li>
+          <li><span class="hm-ev-date"><b>10</b>Feb</span><div><a href="Events.dc.html">SME Funding Expo (demo)</a><span class="hm-meta">Sharjah · Expo Centre</span><span class="hm-ev-tag">SME Funding</span></div></li>
+          <li><span class="hm-ev-date"><b>24</b>Feb</span><div><a href="Events.dc.html">Family Office Gathering (demo)</a><span class="hm-meta">Riyadh · KAFD</span><span class="hm-ev-tag">Wealth</span></div></li>
+          <li><span class="hm-ev-date"><b>9-13</b>Mar</span><div><a href="Events.dc.html">Capital Markets Week (demo)</a><span class="hm-meta">Abu Dhabi · ADGM</span><span class="hm-ev-tag">Markets</span></div></li>
+          <li><span class="hm-ev-date"><b>18</b>Mar</span><div><a href="Events.dc.html">Venture Capital Week (demo)</a><span class="hm-meta">Doha · QFC</span><span class="hm-ev-tag">Private Capital</span></div></li>
+          <li><span class="hm-ev-date"><b>26-27</b>Mar</span><div><a href="Events.dc.html">Infrastructure Investors Gulf (demo)</a><span class="hm-meta">Dubai · Expo City</span><span class="hm-ev-tag">Funds</span></div></li>
+        </ul>
+        <p class="hm-dc-foot"><span>Conferences, forums and summits across the GCC.</span><a class="hm-more" href="Events.dc.html#submit-event">List your event →</a></p>
       </div>
     </div>
   </div>

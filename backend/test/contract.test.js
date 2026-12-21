@@ -379,7 +379,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   assert.ok(!connectorJs.includes('sponsor-founding') && !connectorJs.includes('fx-founding'), 'the connector no longer fills a founding banner');
   const heroAt = (p) => [
     '<section class="fx-hero fx-hero--photo" aria-label="Funds.ae" data-fundsae-slot="home-hero">', '<p class="fx-hero-title">Capital. Markets. Opportunity.</p>',
-    `<source media="(max-width: 760px)" srcset="${p}img/hero-750x500.webp" width="750" height="500">`, `<img src="${p}img/hero-1440x320.webp" alt="`, `href="${p}hero-banner.css?v=7"`
+    `<source media="(max-width: 760px)" srcset="${p}img/hero-750x500.webp" width="750" height="500">`, `<img src="${p}img/hero-1440x320.webp" alt="`, `href="${p}hero-banner.css?v=8"`
   ];
   const inner = ['About.dc.html', 'PostJob.dc.html', 'Privacy.dc.html', 'Terms.dc.html'];
   for (const file of pages) {
@@ -401,17 +401,21 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     const html = readFileSync(path.join(repo, 'frontend_demo', 'news', f), 'utf8');
     assert.ok(html.includes('data-fundsae-slot="home-hero"') && !html.includes('fx-founding'), `news/${f}: hero, no founding banner`);
   }
-  // The banner size: 1440 × 320 (4.5:1), 750 × 500 on phones.
+  // The banner: a full-width responsive container, 4.5:1 up to 320 px high, and 3:2 up to 500 px on phones.
   const heroCss = readFileSync(path.join(repo, 'frontend_demo', 'hero-banner.css'), 'utf8').replace(/\r\n/g, '\n');
-  assert.ok(heroCss.includes('.fx-hero--photo { display: flex; width: 100%; max-width: 1440px; margin: 0 auto; aspect-ratio: 1440 / 320; }') &&
-    heroCss.includes('@media (max-width: 760px) {\n  .fx-hero--photo { aspect-ratio: 750 / 500; }'), 'banner sizes');
+  assert.ok(heroCss.includes('.fx-hero--photo { display: flex; width: 100%; min-height: min(calc(100vw / 4.5), 320px); }') && !heroCss.includes('max-width: 1440px') &&
+    heroCss.includes('@media (max-width: 760px) {\n  .fx-hero--photo { min-height: min(calc(100vw * 2 / 3), 500px); }'), 'banner sizes');
+  // Funding Opportunities and Careers: their top banners take the same shape.
+  assert.ok(read('GrantsFunding.dc.html').includes('.gf-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(calc(100vw / 4.5), 320px);') && read('GrantsFunding.dc.html').includes('min-height: min(calc(100vw * 2 / 3), 500px)'), 'Funding Opportunities banner');
+  assert.ok(read('Careers.dc.html').includes('.fx-careers-top { margin-bottom: 36px; border-radius: var(--r); min-height: auto; aspect-ratio: 1440 / 320; }'), 'Careers banner');
+  for (const f of ['grants-hero-1440x320.webp', 'grants-hero-750x500.webp']) assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', f)).size < 250 * 1024, `${f} under 250 KB`);
   const home = read('this.html');
   // Home: a hero banner (headline and an original illustration, no form or links) in place of the Elite Founding Sponsor banner.
   assert.ok(!home.includes('fx-founding') && !home.includes('Your firm here'), 'no Elite Founding Sponsor banner on the home page');
   // Built-in hero: the Photo style (full-bleed Dubai photo), with no buttons and no figures row.
   for (const s of ['>The future of capital</p>', '<h1 id="fx-hero-title" class="fx-hero-title">Capital. Markets. Opportunity.</h1>',
     '<img src="img/hero-1440x320.webp" alt="', '<section class="fx-hero fx-hero--photo" aria-labelledby="fx-hero-title" data-fundsae-slot="home-hero">',
-    'href="hero-banner.css?v=7"']) {
+    'href="hero-banner.css?v=8"']) {
     assert.ok(home.includes(s), `hero: ${s}`);
   }
   assert.ok(!home.includes('fx-hero-form') && !home.includes('fx-hero-links'), 'the hero has no form or link list');
@@ -505,7 +509,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   assert.ok(!connector.includes('renderCatbar') && !connector.includes('fx-catbar'), 'the connector does not touch the category bar');
   assert.ok(!home.includes('Tech and Data Centre News') && !connector.includes('tiles-ai-technology'), 'home has no Tech and Data Centre box');
   assert.ok(existsSync(path.join(repo, 'frontend_demo', 'img', 'events', 'featured-event.png')), 'dummy event picture');
-  assert.ok(home.includes('>Featured Partners <span') && !home.includes('>Featured Companies<'), 'Featured Companies is now Featured Partners');
+  assert.ok(!home.includes('Featured Partners') && !home.includes('>Featured Companies<'), 'the home page has no Featured Partners box (Who\'s Hiring took its place in GCC Economy)');
   assert.ok(connector.includes("var REGIONS = { uae: 'News', world: 'Global' };") && connector.includes("li.setAttribute('data-country', countriesOf(story).join(' '));"), 'connector regions, and every Latest News row gets its GCC countries');
   // (Business Funding was once a news tab; it is now a pillar, so only the old tab markup is checked.)
   assert.ok(!/'(UAE News|Global News)'/.test(home + connector) && !/data-news-region="Business Funding"|\['Business Funding', /.test(home), 'old tab names are gone');
@@ -793,7 +797,7 @@ test('Grants & Funding page: dummy funding, loan and grant opportunities, browse
   // Hero (Option B): the licensed Dubai photo and the headline only, between the header bar and the page; the old
   // intro text and the subtitle are gone.
   const hero = page.slice(page.indexOf('<section class="gf-hero"'), page.indexOf('</section>', page.indexOf('<section class="gf-hero"')));
-  assert.ok(hero.includes('<img class="gf-hero-img" src="img/grants-hero.jpg" alt="') && hero.includes('<h1 id="gf-hero-title">Capital for every stage of your business.</h1>'), 'hero photo and headline');
+  assert.ok(hero.includes('<picture class="gf-hero-img"><source media="(max-width: 720px)" srcset="img/grants-hero-750x500.webp" width="750" height="500"><img src="img/grants-hero-1440x320.webp" alt="') && hero.includes('<h1 id="gf-hero-title">Capital for every stage of your business.</h1>'), 'hero photo and headline');
   assert.ok(page.indexOf('<nav class="fx-catbar"') < page.indexOf('<section class="gf-hero"') && page.indexOf('<section class="gf-hero"') < page.indexOf('<main'), 'hero sits under the header bar');
   assert.ok(!/Every type of UAE business funding|From first-time founders|class="gf-intro"/.test(page), 'no intro text or subtitle');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'grants-hero.jpg')).size < 600 * 1024, 'hero photo under 600 KB');

@@ -158,7 +158,7 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .hm-apply:hover { background: #7E4F14; text-decoration: none; }
 
 /* ------------------------------ 05 GCC Economy ------------------------------ */
-.hm-mk { display: grid; grid-template-columns: 450px minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+.hm-mk { display: grid; grid-template-columns: 450px minmax(0, 1fr); gap: 48px; align-items: start; }
 .hm-econ td { text-align: right; font-variant-numeric: tabular-nums; }
 .hm-econ th[scope="row"] { white-space: nowrap; }
 .hm-econ th[data-econ-col] { white-space: normal; text-align: right; }
@@ -167,12 +167,13 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .fx-econ-code { display: inline-block; min-width: 24px; margin-right: 8px; padding: 1px 4px; border-radius: 3px; background: #EEF3F7; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-align: center; color: #0B7A5E; }
 .fx-econ-neg { color: #B0413E; }
 .fx-econ-note { text-align: left !important; color: var(--ghost); }
-/* Featured Partners (paid), beside the markets headlines. */
-.hm-mk-partners .hm-ey .hm-paid { margin-left: 8px; }
-.hm-mk-partners > p:last-child { margin-top: 12px; }
 
 /* ------------------------------ 06 Discover ------------------------------ */
 .hm-dc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+/* Industry Events alone across the section: four cards a row, the filters at a readable width. */
+.hm-dc--events { grid-template-columns: minmax(0, 1fr); }
+.hm-dc--events .hm-events { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hm-dc--events .hm-ev-filters { max-width: 640px; }
 .hm-dc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
 .hm-dc-head h3 { font-size: 18px; font-weight: 600; }
 .hm-dc-head .hm-more { font-size: 13px; }
@@ -196,13 +197,6 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .hm-wh-out { margin-left: 4px; font-size: 12px; color: var(--muted); }
 .hm-wh-firm { display: block; font-size: 12.5px; color: var(--accent); }
 .hm-wh-city { color: var(--muted); }
-/* Featured Partners: the first six, one per row (the website line is left to the Partner page). */
-.hm-partners { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
-.hm-partners > a:nth-child(n+7) { display: none; }
-.hm-partners > a { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; font-size: 13px; font-weight: 500; line-height: 1.25; }
-.hm-partners > a > div { display: flex; flex: none; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 3px; background: var(--accent); font-size: 12px; font-weight: 600; color: #FFFFFF; }
-.hm-partners > a > span { min-width: 0; overflow-wrap: anywhere; }
-.hm-partners > a > span > span:last-child { display: none; }
 /* Who's Hiring in Private Capital: across the last two columns, ten roles in two lists of five. */
 
 /* ----------------------------- 07 Watch & Learn ----------------------------- */
@@ -238,9 +232,8 @@ a.fx-vs-card:hover .fx-vs-title { text-decoration: underline; text-underline-off
 @media (max-width: 1180px) {
   .hm-ed { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
   .hm-top { grid-template-columns: minmax(0, 1fr); }
-  .hm-mk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hm-mk-partners { grid-column: 1 / -1; }
-  .hm-mk-partners .hm-partners { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hm-mk { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hm-dc--events .hm-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-dir { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fx-vs-row { grid-auto-columns: calc((100% - 3 * 18px) / 4); }
   .fx-platinum-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -265,7 +258,6 @@ a.fx-vs-card:hover .fx-vs-title { text-decoration: underline; text-underline-off
 @media (max-width: 720px) {
   .hm-rail, .hm-mk, .hm-dir { grid-template-columns: minmax(0, 1fr); }
   .hm-feed { grid-template-columns: minmax(0, 1fr); }
-  .hm-mk-partners .hm-partners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fx-vs-row { grid-auto-columns: 70%; }
   .fx-platinum-list { grid-auto-columns: 75%; }
 }
@@ -275,8 +267,7 @@ a.fx-vs-card:hover .fx-vs-title { text-decoration: underline; text-underline-off
   .hm-re, .hm-dc { grid-template-columns: minmax(0, 1fr); }
   .hm-def { min-height: 0; }
   .hm-pick-title { font-size: 21px; }
-  .hm-mk-partners .hm-partners { grid-template-columns: minmax(0, 1fr); }
-  .hm-events { grid-template-columns: minmax(0, 1fr); }
+  .hm-events, .hm-dc--events .hm-events { grid-template-columns: minmax(0, 1fr); }
   .hm-fi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-fi-kpi { padding: 12px 10px; }
   .hm-fi-kpi:nth-child(odd) { border-left: 0; }

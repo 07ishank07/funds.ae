@@ -237,7 +237,9 @@
     --shadow-up: 0 2px 6px rgba(14, 58, 67, 0.06), 0 18px 36px -14px rgba(14, 58, 67, 0.28);
     padding-top: 32px; gap: 0 32px;
   }
-  .fx-careers-top { margin-bottom: 36px; border-radius: var(--r); }
+  /* Shaped like the home page hero, from its own column's width: 4.5:1, and 3:2 on phones (text that needs more makes it taller). */
+  .fx-careers-top { margin-bottom: 36px; border-radius: var(--r); min-height: auto; aspect-ratio: 1440 / 320; }
+  @media (max-width: 760px) { .fx-careers-top { align-items: flex-end; aspect-ratio: 750 / 500; } }
   .fx-careers-top .fx-cb-btn { padding: 11px 20px; border-radius: 999px; }
   /* Current Opportunities: a clear title, the filters in one soft panel, then the job cards */
   .opportunities { padding-top: 0; border-top: 0; }

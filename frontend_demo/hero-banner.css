@@ -110,13 +110,14 @@
   .fx-hero .fx-hero-sub, .fx-hero--minimal .fx-hero-sub { display: none; }
 }
 
-/* Banner size (home page and inner pages): 1440 × 320 (4.5:1), and 750 × 500 (3:2) on phones. The pictures are WebP
-   (img/hero-1440x320.webp, img/hero-750x500.webp), under 250 KB. Longer text makes the box taller rather than spill. */
-.fx-hero--photo { display: flex; width: 100%; max-width: 1440px; margin: 0 auto; aspect-ratio: 1440 / 320; }
+/* Banner size (home page and inner pages): a responsive container, the full width of the screen. Its height follows
+   the 1440 × 320 shape (4.5:1) up to 320 px, and on phones the 750 × 500 shape (3:2) up to 500 px; longer text makes
+   it taller rather than spill. The photo covers it. Pictures: WebP (img/hero-1440x320.webp, img/hero-750x500.webp),
+   under 250 KB. */
+.fx-hero--photo { display: flex; width: 100%; min-height: min(calc(100vw / 4.5), 320px); }
 .fx-hero--photo .fx-hero-inner { flex: 1 1 auto; width: 100%; }
-.fx-hero--photo .fx-hero-art img { position: absolute; inset: 0; }
 @media (max-width: 760px) {
-  .fx-hero--photo { aspect-ratio: 750 / 500; }
+  .fx-hero--photo { min-height: min(calc(100vw * 2 / 3), 500px); }
   .fx-hero--photo .fx-hero-inner { justify-content: flex-end; }
   .fx-hero--photo .fx-hero-art img { object-position: 50% 50%; }
 }
