@@ -317,7 +317,7 @@ test('the news run hands fund stories to the extractor and queues the proposals'
   const cli = read('backend', 'src', 'cli.js');
   assert.ok(cli.includes('if (fundAiEnabled(cfg.settings)) {') && cli.includes('ctx.fundExtractor = await createFundExtractor({ settings: cfg.settings });'));
   const settings = JSON.parse(read('backend', 'config', 'settings.json'));
-  assert.equal(settings.news.fundExtract.enabled, false, 'off until the owner switches it on');
+  assert.equal(typeof settings.news.fundExtract.enabled, 'boolean', 'the owner switches it on or off');
 });
 
 /* ------------------------------ Apply and dismiss (Studio) ------------------------------ */

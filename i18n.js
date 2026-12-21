@@ -173,6 +173,7 @@
     'Commercial Real Estate News': 'أخبار العقارات التجارية',
     'Infrastructure News': 'أخبار البنية التحتية',
     'Alternative Real Estate News': 'أخبار العقارات البديلة',
+    'Infrastructure & Alternatives': 'البنية التحتية والأصول البديلة',
     // Real Estate News page (frontend_demo/RealEstateNews.dc.html) and story pages
     'Real Estate News': 'أخبار العقارات',
     'Real Estate Capital News': 'أخبار رأس المال العقاري',

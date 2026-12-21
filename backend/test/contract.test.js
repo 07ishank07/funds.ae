@@ -243,7 +243,7 @@ test('Real Estate News: one landing page with three parallel columns, opened by 
   assert.deepEqual(cols, [
     ['residential', 'residential-real-estate', 'Residential Real Estate'],
     ['commercial', 'commercial-real-estate', 'Commercial Real Estate'],
-    ['alternative', 'special-alternative-real-estate,infrastructure', 'Alternative Real Estate']
+    ['alternative', 'special-alternative-real-estate,infrastructure', 'Infrastructure &amp; Alternatives']
   ], 'three columns in order; Alternative carries Infrastructure');
   // Every section a column names is a real page section (published as news/sections/<id>.json).
   const sections = new Set(api('taxonomy.json').sections.map((s) => s.id));
