@@ -165,7 +165,7 @@ export const MEDIA_LIMITS = { maxItems: 200, series: [2, 60], title: [8, 140], d
 export const PARTNER_PAGE_LIMITS = { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] };
 
 /** GCC Fund Tracker (equal to CONTENT_LIMITS.fundTracker and the FUND_* lists in the backend). Amounts in millions. */
-export const FUND_TRACKER_LIMITS = { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000] };
+export const FUND_TRACKER_LIMITS = { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000], historyItems: 30 };
 export const FUND_STRATEGIES = [
   {value: 'private-equity', title: 'Private equity'},
   {value: 'venture-capital', title: 'Venture capital'},
@@ -181,9 +181,41 @@ export const FUND_STATUSES = [
   {value: 'launched', title: 'Launched'},
   {value: 'raising', title: 'Raising'},
   {value: 'first-close', title: 'First close'},
+  {value: 'interim-close', title: 'Interim close'},
   {value: 'final-close', title: 'Final close'},
+  // Kept in Sanity with its history; the website leaves a withdrawn fund out.
+  {value: 'withdrawn', title: 'Withdrawn'},
 ];
-export const FUND_CURRENCIES = ['USD', 'AED', 'SAR', 'QAR', 'EUR', 'GBP'].map((value) => ({value, title: value}));
+export const FUND_CURRENCIES = ['USD', 'AED', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR', 'EUR', 'GBP'].map((value) => ({value, title: value}));
+/** The fund's main GCC country: where the manager is based, the fund is domiciled or it mainly invests. */
+export const FUND_COUNTRIES = [
+  {value: 'AE', title: 'UAE'},
+  {value: 'SA', title: 'Saudi Arabia'},
+  {value: 'QA', title: 'Qatar'},
+  {value: 'KW', title: 'Kuwait'},
+  {value: 'BH', title: 'Bahrain'},
+  {value: 'OM', title: 'Oman'},
+];
+/** Themes are tags on top of the strategy (a climate fund is usually infrastructure or private equity). */
+export const FUND_THEMES = [{value: 'climate', title: 'Climate'}];
+
+/**
+ * Fund tracker queue (Sanity "fundCandidate", under private fundqueue.* ids): what Claude proposed from a news
+ * story, for an approver to apply or dismiss. Equal to FUND_CANDIDATE_LIMITS in backend/src/funds/rules.js.
+ * conflictTolerance: a target or raised figure more than 5% away from the tracker's is a conflict.
+ */
+export const FUND_CANDIDATE_STATUSES = [
+  {value: 'pending_review', title: 'Pending review'},
+  {value: 'applied', title: 'Applied'},
+  {value: 'dismissed', title: 'Dismissed'},
+];
+export const FUND_CANDIDATE_RESULTS = [
+  {value: 'new_fund', title: 'New fund'},
+  {value: 'update', title: 'Update to a tracked fund'},
+  {value: 'possible_match', title: 'Possible match: check which fund'},
+];
+export const FUND_EVIDENCE_FIELDS = ['name', 'manager', 'target', 'raised', 'status'];
+export const FUND_CANDIDATE_LIMITS = { quote: [3, 280], note: [0, 300], headline: [1, 300], excerpt: [0, 280], reason: [0, 200], evidence: 10, conflictTolerance: 0.05 };
 
 /** Site settings (equal to CONTENT_LIMITS.settings in the backend). */
 export const SETTINGS_LIMITS = { footerTagline: [2, 60] };

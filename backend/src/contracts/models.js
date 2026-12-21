@@ -70,9 +70,15 @@ export const PAGE_SLUGS = ['about', 'privacy', 'terms'];
 // of the fund's currency. Equal to studio/schemaTypes/rules.js.
 export const FUND_STRATEGIES = ['private-equity', 'venture-capital', 'private-credit', 'real-estate', 'infrastructure', 'secondaries', 'hedge-fund', 'fund-of-funds', 'other'];
 export const FUND_STRATEGY_LABELS = { 'private-equity': 'Private equity', 'venture-capital': 'Venture capital', 'private-credit': 'Private credit', 'real-estate': 'Real estate', infrastructure: 'Infrastructure', secondaries: 'Secondaries', 'hedge-fund': 'Hedge fund', 'fund-of-funds': 'Fund of funds', other: 'Other' };
-export const FUND_STATUSES = ['launched', 'raising', 'first-close', 'final-close'];
-export const FUND_STATUS_LABELS = { launched: 'Launched', raising: 'Raising', 'first-close': 'First close', 'final-close': 'Final close' };
-export const FUND_CURRENCIES = ['USD', 'AED', 'SAR', 'QAR', 'EUR', 'GBP'];
+export const FUND_STATUSES = ['launched', 'raising', 'first-close', 'interim-close', 'final-close', 'withdrawn'];
+export const FUND_STATUS_LABELS = { launched: 'Launched', raising: 'Raising', 'first-close': 'First close', 'interim-close': 'Interim close', 'final-close': 'Final close', withdrawn: 'Withdrawn' };
+// Withdrawn funds stay in Sanity but never reach the website (src/cms/queries.js leaves them out).
+export const FUND_PUBLIC_STATUSES = FUND_STATUSES.filter((s) => s !== 'withdrawn');
+export const FUND_CURRENCIES = ['USD', 'AED', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR', 'EUR', 'GBP'];
+export const FUND_COUNTRIES = ['AE', 'SA', 'QA', 'KW', 'BH', 'OM'];
+export const FUND_COUNTRY_LABELS = { AE: 'UAE', SA: 'Saudi Arabia', QA: 'Qatar', KW: 'Kuwait', BH: 'Bahrain', OM: 'Oman' };
+export const FUND_THEMES = ['climate'];
+export const FUND_THEME_LABELS = { climate: 'Climate' };
 // Watch & Learn (content.json "media", Sanity "mediaItem"): the tab an item appears in. Equal to studio/schemaTypes/rules.js.
 export const MEDIA_KINDS = ['video', 'podcast', 'interview', 'event'];
 export const PAGE_BLOCK_TYPES = ['p', 'h2', 'h3', 'li'];
@@ -284,6 +290,10 @@ export { NEWS_STATUSES, NEWS_GEOGRAPHIES, NEWS_TRANSACTION_TYPES, NEWS_HOME_SECT
  * @property {string} announcedAt   YYYY-MM-DD of the latest announcement
  * @property {string} sourceName    who announced or reported it
  * @property {string} sourceUrl     https link to that announcement
+ * @property {string|null} [country]  one of FUND_COUNTRIES
+ * @property {string[]} [themes]     FUND_THEMES
+ * @property {{date:string, status:string, target?:number, raised?:number, sourceName:string, sourceUrl:string}[]} [history]
+ *   the fundraising milestones, oldest first (added by an approver's Apply in the fund tracker queue)
  */
 
 /**
@@ -421,7 +431,7 @@ export const DB_MODELS = {
   // GCC Fund Tracker (Sanity "trackedFund"): public facts from public announcements, each with its source link.
   trackedFunds: {
     table: 'tracked_funds',
-    fields: ['id', 'name', 'manager', 'strategy', 'currency', 'target', 'raised', 'status', 'announcedAt', 'sourceName', 'sourceUrl', 'enabled']
+    fields: ['id', 'name', 'manager', 'strategy', 'currency', 'target', 'raised', 'status', 'announcedAt', 'sourceName', 'sourceUrl', 'country', 'themes', 'history', 'enabled']
   },
   // Reusable banners (Sanity "banner"): public content, a photo carries its credit and licence.
   siteBanners: {
@@ -491,8 +501,9 @@ export const DTO_FIELDS = {
   // editor last checked it against the provider's page.
   fundingProgramme: ['id', 'provider', 'kind', 'place', 'types', 'description', 'url', 'amount', 'eligibility', 'deadline', 'rolling', 'lastChecked', 'featured'],
   // content.json fundTracker (null: the home page keeps its sample rows in demo mode), newest announcement first.
-  // target/raised: millions of currency (raised null = not announced).
-  trackedFund: ['id', 'name', 'manager', 'strategy', 'strategyLabel', 'currency', 'target', 'raised', 'status', 'statusLabel', 'announcedAt', 'sourceName', 'sourceUrl'],
+  // target/raised: millions of currency (raised null = not announced). country: null when not set. history: the
+  // milestones as { date, status, raised (null = not announced) }, oldest first, so the site counts only new money.
+  trackedFund: ['id', 'name', 'manager', 'strategy', 'strategyLabel', 'currency', 'target', 'raised', 'status', 'statusLabel', 'announcedAt', 'sourceName', 'sourceUrl', 'country', 'themes', 'history'],
   // content.json banners.<placement> (null: the built-in banner shows). Dates are checked by the website on the day.
   // content.json settings (null: today's defaults: featured or newest UAE story, built-in footer tagline).
   siteSettings: ['topUaeStoryId', 'footerTagline'],

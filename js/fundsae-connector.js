@@ -1789,15 +1789,46 @@
   }
 
   /* GCC Fund Tracker (03) and the investment figures worked out from it (05). Amounts are in millions. */
-  var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'final-close'];
+  // Withdrawn funds never reach the API; one that did would fail this check and stay off the page.
+  var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];
+  var FUND_CLOSES = ['first-close', 'interim-close', 'final-close'];
   var FUND_SHOWN = 6;
-  // Gulf currencies at their US dollar pegs; EUR and GBP have no peg, so they stay out of the dollar total.
-  var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64 };
+  // Gulf currencies at their US dollar pegs. KWD is pegged to a basket, and EUR and GBP have no peg: all three stay
+  // out of the dollar total.
+  var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 };
 
   function validTrackedFund(f) {
     return !!f && typeof f.id === 'string' && typeof f.name === 'string' && f.name && typeof f.manager === 'string' &&
       typeof f.currency === 'string' && /^[A-Z]{3}$/.test(f.currency) && typeof f.target === 'number' && f.target > 0 &&
-      (f.raised === null || typeof f.raised === 'number') && FUND_STATUS_IDS.indexOf(f.status) !== -1 && typeof f.sourceUrl === 'string';
+      (f.raised === null || typeof f.raised === 'number') && FUND_STATUS_IDS.indexOf(f.status) !== -1 && typeof f.sourceUrl === 'string' &&
+      (f.history === undefined || Array.isArray(f.history));
+  }
+
+  /** A fund's announcements, oldest first: its history, or the row alone for a fund with none. */
+  function fundSteps(f) {
+    var steps = (f.history || []).filter(function (m) { return m && typeof m.date === 'string'; });
+    if (!steps.length) steps = [{ date: f.announcedAt, status: f.status, raised: f.raised }];
+    return steps.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+
+  /**
+   * Money a fund added since a time, in millions of its currency: each announcement counts only the rise over the
+   * one before, so a first close and then a final close are never counted twice.
+   */
+  function fundRaisedSince(f, since) {
+    var before = 0;
+    var added = 0;
+    fundSteps(f).forEach(function (m) {
+      if (typeof m.raised !== 'number') return;
+      if ((Date.parse(m.date) || 0) >= since) added += Math.max(0, m.raised - before);
+      before = Math.max(before, m.raised);
+    });
+    return added;
+  }
+
+  /** Closes (first, interim or final) announced since a time. */
+  function fundClosesSince(f, since) {
+    return fundSteps(f).filter(function (m) { return FUND_CLOSES.indexOf(m.status) !== -1 && (Date.parse(m.date) || 0) >= since; }).length;
   }
 
   /** 750 USD -> "$750m"; 1200 AED -> "AED 1.2bn". */
@@ -1874,14 +1905,14 @@
       if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }
       box.hidden = !funds.length;
       var since = Date.now() - 90 * 86400000;
-      var recent = funds.filter(function (f) { return (Date.parse(f.announcedAt) || 0) >= since; });
-      var raised = recent.reduce(function (sum, f) {
-        return f.raised !== null && USD_PEGS[f.currency] ? sum + f.raised / USD_PEGS[f.currency] : sum;
+      var raised = funds.reduce(function (sum, f) {
+        return USD_PEGS[f.currency] ? sum + fundRaisedSince(f, since) / USD_PEGS[f.currency] : sum;
       }, 0);
+      var closes = funds.reduce(function (sum, f) { return sum + fundClosesSince(f, since); }, 0);
       var set = function (key, text) { var b = box.querySelector('[data-hm-kpi="' + key + '"]'); if (b) b.textContent = text; };
       set('raised', fundAmount(raised, 'USD'));
-      set('closes', String(recent.filter(function (f) { return f.status === 'first-close' || f.status === 'final-close'; }).length));
-      set('raising', String(funds.filter(function (f) { return f.status === 'raising' || f.status === 'first-close'; }).length));
+      set('closes', String(closes));
+      set('raising', String(funds.filter(function (f) { return f.status === 'raising' || f.status === 'first-close' || f.status === 'interim-close'; }).length));
       var demo = box.querySelector('[data-hm-kpi-demo]');
       if (demo) demo.hidden = state.mode !== 'demo';
     });

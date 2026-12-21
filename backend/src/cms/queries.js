@@ -29,8 +29,9 @@ export const CONTENT_QUERY = `{
   "fundingProgrammes": *[_type == "fundingProgramme" && enabled != false && ${published}] | order(position asc, provider asc) {
     "id": id.current, provider, kind, place, types, description, url, amount, eligibility, deadline, rolling, lastChecked, featured, position
   },
-  "fundTracker": *[_type == "trackedFund" && enabled != false && ${published}] | order(announcedAt desc, name asc) {
-    "id": id.current, name, manager, strategy, currency, target, raised, status, announcedAt, sourceName, sourceUrl
+  "fundTracker": *[_type == "trackedFund" && enabled != false && status != "withdrawn" && ${published}] | order(announcedAt desc, name asc) {
+    "id": id.current, name, manager, strategy, currency, target, raised, status, announcedAt, sourceName, sourceUrl,
+    country, themes, history[]{ date, status, target, raised, sourceName, sourceUrl }
   },
   "banners": *[_type == "banner" && enabled != false && ${published}] | order(placement asc) {
     placement, eyebrow, title, text, buttonLabel, buttonTarget, imageAlt, credit, startDate, endDate,
@@ -96,4 +97,15 @@ export const REGISTRY_QUERY = `{
   "assetClasses": *[_type == "assetClass" && ${published}] | order(displayOrder asc, name asc) {
     _id, "id": id.current, name, description, displayOrder, homeSection, keywords[]{ term, weight }
   }
+}`;
+
+/**
+ * For the news importer's Fund tracker proposals: the published tracked funds (to match a story to a fund) and the
+ * open proposals (to flag two about the same fund). Withdrawn funds are included: a story may be about one.
+ */
+export const FUND_CONTEXT_QUERY = `{
+  "funds": *[_type == "trackedFund" && !(_id in path("drafts.**"))] | order(announcedAt desc) {
+    _id, "id": id.current, name, manager, currency, target, raised, status
+  },
+  "open": *[_type == "fundCandidate" && _id in path("fundqueue.*") && status == "pending_review"] { _id, fund{ name, manager } }
 }`;

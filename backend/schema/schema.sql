@@ -281,13 +281,17 @@ CREATE TABLE IF NOT EXISTS tracked_funds (
     name         TEXT NOT NULL CHECK (char_length(name) BETWEEN 2 AND 70),
     manager      TEXT NOT NULL CHECK (char_length(manager) BETWEEN 2 AND 70),
     strategy     TEXT NOT NULL CHECK (strategy IN ('private-equity', 'venture-capital', 'private-credit', 'real-estate', 'infrastructure', 'secondaries', 'hedge-fund', 'fund-of-funds', 'other')),
-    currency     TEXT NOT NULL CHECK (currency IN ('USD', 'AED', 'SAR', 'QAR', 'EUR', 'GBP')),
+    currency     TEXT NOT NULL CHECK (currency IN ('USD', 'AED', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR', 'EUR', 'GBP')),
     target       INTEGER NOT NULL CHECK (target BETWEEN 1 AND 1000000),
     raised       INTEGER CHECK (raised IS NULL OR raised BETWEEN 0 AND 1000000),
-    status       TEXT NOT NULL CHECK (status IN ('launched', 'raising', 'first-close', 'final-close')),
+    status       TEXT NOT NULL CHECK (status IN ('launched', 'raising', 'first-close', 'interim-close', 'final-close', 'withdrawn')),
     announced_at DATE NOT NULL,
     source_name  TEXT NOT NULL CHECK (char_length(source_name) BETWEEN 2 AND 60),
     source_url   TEXT NOT NULL CHECK (source_url ~ '^https://'),
+    country      TEXT CHECK (country IS NULL OR country IN ('AE', 'SA', 'QA', 'KW', 'BH', 'OM')),
+    themes       TEXT[] NOT NULL DEFAULT '{}',
+    -- Fundraising milestones, oldest first: [{date, status, target, raised, sourceName, sourceUrl}].
+    history      JSONB NOT NULL DEFAULT '[]'::jsonb,
     enabled      BOOLEAN NOT NULL DEFAULT TRUE
 );
 

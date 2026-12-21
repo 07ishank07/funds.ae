@@ -3,11 +3,15 @@
 // announcement it comes from. Published as backend/config/content.json -> api/v1/content.json (fundTracker); the
 // home page also works out its "Investment data" figures (section 05) from these rows.
 //
+// Rows come from two places: an editor types one here, or an approver applies a proposal from the Fund tracker
+// queue (fundCandidate, studio/schemaTypes/fundWorkflow.js), which also adds a milestone to the history. A withdrawn
+// fund stays here with its history but is left off the website.
+//
 // Privacy: everything here is public (the dataset is public and these documents have no dot in their id). Name firms
 // only; never a person's name, phone number or personal email.
 
 import {defineField, defineType} from 'sanity'
-import {FUND_CURRENCIES, FUND_STATUSES, FUND_STRATEGIES, FUND_TRACKER_LIMITS} from './rules.js'
+import {FUND_COUNTRIES, FUND_CURRENCIES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUND_TRACKER_LIMITS} from './rules.js'
 import {httpsRule, idRule, maxPerGroup, textRule} from './validators.js'
 
 const title = (list, value) => (list.find((o) => o.value === value) || {}).title || value
@@ -34,6 +38,35 @@ export const trackedFund = defineType({
     defineField({name: 'announcedAt', title: 'Date of the latest announcement', type: 'date', description: 'The newest rows show first.', validation: (rule) => rule.required()}),
     defineField({name: 'sourceName', title: 'Announced by', type: 'string', description: 'Who announced or reported it, for example "PR Newswire" or the manager\'s own name.', validation: (rule) => textRule(rule, FUND_TRACKER_LIMITS.sourceName)}),
     defineField({name: 'sourceUrl', title: 'Link to the announcement', type: 'url', description: 'The https page of the announcement. Required: every row links to its source.', validation: (rule) => httpsRule(rule, {required: true})}),
+    defineField({name: 'country', title: 'Main country', type: 'string', description: 'Where the manager is based, the fund is domiciled or it mainly invests. Optional.', options: {list: FUND_COUNTRIES}}),
+    defineField({name: 'themes', title: 'Themes', type: 'array', description: 'Tags on top of the strategy, for example Climate.', of: [{type: 'string'}], options: {list: FUND_THEMES}, validation: (rule) => rule.unique()}),
+    defineField({
+      name: 'history',
+      title: 'Fundraising history',
+      type: 'array',
+      description: 'Each announcement, oldest first. Added by "Add to tracker" or "Apply update" in the Fund tracker queue; you can also add one by hand. The website counts only the money added in each step.',
+      validation: (rule) => rule.max(FUND_TRACKER_LIMITS.historyItems),
+      of: [{
+        type: 'object',
+        name: 'fundMilestone',
+        title: 'Milestone',
+        fields: [
+          defineField({name: 'date', title: 'Date announced', type: 'date', validation: (rule) => rule.required()}),
+          defineField({name: 'status', title: 'Status', type: 'string', options: {list: FUND_STATUSES}, validation: (rule) => rule.required()}),
+          defineField({name: 'target', title: 'Target (millions)', type: 'number', validation: (rule) => amountRule(rule, {required: false})}),
+          defineField({name: 'raised', title: 'Raised so far (millions)', type: 'number', validation: (rule) => amountRule(rule, {required: false})}),
+          defineField({name: 'sourceName', title: 'Announced by', type: 'string', validation: (rule) => textRule(rule, FUND_TRACKER_LIMITS.sourceName)}),
+          defineField({name: 'sourceUrl', title: 'Link to the announcement', type: 'url', validation: (rule) => httpsRule(rule, {required: true})}),
+        ],
+        preview: {
+          select: {date: 'date', status: 'status', raised: 'raised', sourceName: 'sourceName'},
+          prepare: ({date, status, raised, sourceName}) => ({
+            title: `${date || '(no date)'} · ${title(FUND_STATUSES, status)}`,
+            subtitle: [raised ? `${raised}m raised` : null, sourceName].filter(Boolean).join(' · '),
+          }),
+        },
+      }],
+    }),
     defineField({name: 'enabled', title: 'Show on the site', type: 'boolean', initialValue: true}),
   ],
   orderings: [{title: 'Newest announcement first', name: 'announcedDesc', by: [{field: 'announcedAt', direction: 'desc'}]}],

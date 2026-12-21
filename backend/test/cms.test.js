@@ -706,7 +706,7 @@ test('GCC Fund Tracker documents hold public facts only (privacy), and only publ
   }
   assert.ok(schema.includes('readable by anyone') && schema.includes('no personal details'), 'editors are told the content is public');
   const query = readFileSync(path.join(here, '..', 'src', 'cms', 'queries.js'), 'utf8');
-  assert.ok(/trackedFund" && enabled != false && \$\{published\}/.test(query), 'only published, shown documents are pulled');
+  assert.ok(/trackedFund" && enabled != false && status != "withdrawn" && \$\{published\}/.test(query), 'only published, shown, not withdrawn documents are pulled');
 });
 
 /* ----------------------------------- Banners ----------------------------------- */

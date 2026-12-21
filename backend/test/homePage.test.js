@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=3"') && home.includes('href="hero-banner.css?v=4"') && home.includes('<link rel="stylesheet" href="site.css?v=1">\n<link rel="stylesheet" href="home.css?v=2">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=3"') && home.includes('href="hero-banner.css?v=4"') && home.includes('<link rel="stylesheet" href="site.css?v=1">\n<link rel="stylesheet" href="home.css?v=3">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Jost:wght@400;500;600&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Jost from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -124,9 +124,9 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
 test('03 and 05: the GCC Fund Tracker table and the figures worked out from it', () => {
   assert.ok(homeJs.includes("if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }"), 'live mode hides the tracker until funds are published');
   assert.ok(homeJs.includes('api.setLink(a, f.sourceUrl, { httpsOnly: true })'), 'each fund links to its announcement over https');
-  assert.ok(homeJs.includes('var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64 };'), 'dollar total uses the Gulf pegs only');
-  assert.ok(homeJs.includes("var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'final-close'];") && homeJs.includes('hm-st--'), 'status pills');
-  for (const s of ['launched', 'raising', 'first-close', 'final-close']) assert.ok(css.includes(`.hm-st--${s} {`), `status ${s} styled`);
+  assert.ok(homeJs.includes('var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 };'), 'dollar total uses the Gulf pegs only');
+  assert.ok(homeJs.includes("var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];") && homeJs.includes('hm-st--'), 'status pills');
+  for (const s of ['launched', 'raising', 'first-close', 'interim-close', 'final-close']) assert.ok(css.includes(`.hm-st--${s} {`), `status ${s} styled`);
   // fundAmount: 750 USD -> $750m; 1200 AED -> AED 1.2bn.
   const fn = homeJs.slice(homeJs.indexOf('function fundAmount('), homeJs.indexOf('function fundRow('));
   const fundAmount = new Function(`${fn}; return fundAmount;`)();

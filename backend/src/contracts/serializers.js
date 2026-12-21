@@ -266,7 +266,11 @@ export function toTrackedFundDto(f) {
     statusLabel: FUND_STATUS_LABELS[f.status] || f.status,
     announcedAt: f.announcedAt,
     sourceName: f.sourceName,
-    sourceUrl: f.sourceUrl
+    sourceUrl: f.sourceUrl,
+    country: f.country ?? null,
+    themes: Array.isArray(f.themes) ? f.themes : [],
+    // Only what the site needs to count new money per step; the sources stay in Sanity until fund pages use them.
+    history: (Array.isArray(f.history) ? f.history : []).map((m) => ({ date: m.date, status: m.status, raised: m.raised ?? null }))
   };
 }
 

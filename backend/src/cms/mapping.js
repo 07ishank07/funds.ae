@@ -168,7 +168,11 @@ export function toFundTracker(docs = []) {
   if (!docs.length) return undefined;
   return docs.map((f) => compact({
     id: f.id, name: f.name, manager: f.manager, strategy: f.strategy, currency: f.currency, target: f.target,
-    raised: f.raised, status: f.status, announcedAt: f.announcedAt, sourceName: f.sourceName, sourceUrl: f.sourceUrl
+    raised: f.raised, status: f.status, announcedAt: f.announcedAt, sourceName: f.sourceName, sourceUrl: f.sourceUrl, country: f.country,
+    themes: Array.isArray(f.themes) && f.themes.length ? f.themes : undefined,
+    history: Array.isArray(f.history) && f.history.length
+      ? f.history.map((m) => compact({ date: m?.date, status: m?.status, target: m?.target, raised: m?.raised, sourceName: m?.sourceName, sourceUrl: m?.sourceUrl }))
+      : undefined
   }));
 }
 

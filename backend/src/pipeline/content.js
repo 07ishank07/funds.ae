@@ -22,7 +22,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG_DIR, readJson } from '../config.js';
 import { log } from '../lib/logger.js';
-import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_CURRENCIES, FUND_STATUSES, FUND_STRATEGIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
+import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
 import { NEWS_PILLARS } from '../news/rules.js';
 import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto } from '../contracts/serializers.js';
 import { EMAIL_RE, cleanInline, cleanText, rules, validate } from '../validation/validate.js';
@@ -40,7 +40,7 @@ export const CONTENT_LIMITS = {
   settings: { footerTagline: [2, 60] },
   leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
   media: { maxItems: 200, series: [2, 60], title: [8, 140], duration: [1, 20], label: [2, 60], summary: [0, 600], topics: 8, topic: [2, 120], thumbs: 7 },
-  fundTracker: { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000] },
+  fundTracker: { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000], historyItems: 30 },
   partnerPage: { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] }
 };
 
@@ -262,7 +262,44 @@ const FUNDING_PROGRAMME_SCHEMA = {
   check: (v) => (v.rolling && v.deadline ? { deadline: 'and "Open all year" do not go together (choose one).' } : null)
 };
 
-// GCC Fund Tracker: public facts from a public announcement; amounts in millions of the fund's currency.
+// One step of a fund's fundraising history (added by an approver's Apply in the Fund tracker queue).
+const FUND_MILESTONE_SCHEMA = {
+  fields: {
+    date: isoDate({ minDays: -3650, maxDays: 1 }),
+    status: enumOf(FUND_STATUSES),
+    target: wholeNumber({ min: L.fundTracker.amount[0], max: L.fundTracker.amount[1], required: false }),
+    raised: wholeNumber({ min: L.fundTracker.amount[0], max: L.fundTracker.amount[1], required: false }),
+    sourceName: text({ min: L.fundTracker.sourceName[0], max: L.fundTracker.sourceName[1] }),
+    sourceUrl: httpsUrl()
+  }
+};
+
+/** Optional list of FUND_THEMES. */
+function fundThemes() {
+  return (raw) => {
+    if (raw === undefined || raw === null) return { value: [] };
+    if (!Array.isArray(raw) || raw.some((t) => !FUND_THEMES.includes(t))) return { error: `must list themes from: ${FUND_THEMES.join(', ')}.` };
+    return { value: [...new Set(raw)] };
+  };
+}
+
+/** Optional fundraising history, oldest first. */
+function fundHistory() {
+  return (raw, ctx) => {
+    if (raw === undefined || raw === null) return { value: [] };
+    if (!Array.isArray(raw) || raw.length > L.fundTracker.historyItems) return { error: `must be a list of at most ${L.fundTracker.historyItems} milestones.` };
+    const out = [];
+    for (const [i, m] of raw.entries()) {
+      const r = validate(FUND_MILESTONE_SCHEMA, m, ctx);
+      if (!r.ok) return { error: `milestone ${i + 1}: ${Object.entries(r.fields).map(([k, v]) => `${k} ${v}`).join('; ')}` };
+      out.push(r.value);
+    }
+    return { value: out.sort((a, b) => a.date.localeCompare(b.date)) };
+  };
+}
+
+// GCC Fund Tracker: public facts from a public announcement; amounts in millions of the fund's currency. A withdrawn
+// fund never reaches the site (the Sanity query leaves it out; this refuses one in a hand-edited file).
 const TRACKED_FUND_SCHEMA = {
   fields: {
     id: id(),
@@ -273,10 +310,13 @@ const TRACKED_FUND_SCHEMA = {
     currency: enumOf(FUND_CURRENCIES),
     target: wholeNumber({ min: L.fundTracker.amount[0], max: L.fundTracker.amount[1] }),
     raised: wholeNumber({ min: 0, max: L.fundTracker.amount[1], required: false }),
-    status: enumOf(FUND_STATUSES),
+    status: enumOf(FUND_PUBLIC_STATUSES),
     announcedAt: isoDate({ minDays: -3650, maxDays: 1 }),
     sourceName: text({ min: L.fundTracker.sourceName[0], max: L.fundTracker.sourceName[1] }),
-    sourceUrl: httpsUrl()
+    sourceUrl: httpsUrl(),
+    country: enumOf(FUND_COUNTRIES, { required: false }),
+    themes: fundThemes(),
+    history: fundHistory()
   },
   check: (v) => (v.status === 'final-close' && v.raised === null ? { raised: 'is needed for a final close (the amount closed).' } : null)
 };

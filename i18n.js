@@ -380,6 +380,12 @@
     'Choose one of the listed options.': 'اختر أحد الخيارات المتاحة.',
     // Home page sections (this.html)
     'Top News': 'أبرز الأخبار',
+    // GCC Fund Tracker status labels
+    'Launched': 'أُطلق',
+    'Raising': 'قيد جمع الأموال',
+    'First close': 'الإغلاق الأول',
+    'Interim close': 'إغلاق مرحلي',
+    'Final close': 'الإغلاق النهائي',
     'Real Estate & Infrastructure': 'العقارات والبنية التحتية',
     'Funds & Private Capital': 'الصناديق ورأس المال الخاص',
     'GCC Economy & Market Intelligence': 'اقتصاد الخليج ومعلومات الأسواق',
