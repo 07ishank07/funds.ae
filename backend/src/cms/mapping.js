@@ -224,6 +224,15 @@ export function toThoughtLeaders(docs = [], errors = []) {
   });
 }
 
+/** Who's Hiring (Sanity "hiringRole"), or undefined when none is published, so the home page keeps its demo roles. */
+export function toWhosHiring(docs = []) {
+  if (!docs.length) return undefined;
+  return docs.map((doc) => compact({
+    id: doc.id, role: doc.role, city: doc.city, employer: doc.employer, url: doc.url,
+    initials: doc.initials, color: doc.color, endDate: doc.endDate, position: doc.position
+  }));
+}
+
 /** Videos & Podcasts (Sanity "mediaItem"), or undefined when none is published. */
 export function toMedia(docs = []) {
   if (!docs.length) return undefined;
@@ -276,11 +285,12 @@ export function mapSanityContent(result) {
   const media = toMedia(r.media || []);
   const partnerPage = toPartnerPage(r.partnerPage);
   const fundTracker = toFundTracker(r.fundTracker || []);
+  const whosHiring = toWhosHiring(r.whosHiring || []);
   return {
     sponsors: sponsors.config,
     events: toEventsList(r.events),
     content: { socialHighlights: toHighlights(r.highlights), advertiseTiers: toTiers(r.tiers), pages: toPages(r.pages), ...(hero ? { hero } : {}), ...(grants ? { grants } : {}), ...(banners ? { banners } : {}), ...(siteSettings ? { settings: siteSettings } : {}),
-      ...(thoughtLeaders ? { thoughtLeaders } : {}), ...(media ? { media } : {}), ...(partnerPage ? { partnerPage } : {}), ...(fundTracker ? { fundTracker } : {}) },
+      ...(thoughtLeaders ? { thoughtLeaders } : {}), ...(media ? { media } : {}), ...(partnerPage ? { partnerPage } : {}), ...(fundTracker ? { fundTracker } : {}), ...(whosHiring ? { whosHiring } : {}) },
     errors
   };
 }

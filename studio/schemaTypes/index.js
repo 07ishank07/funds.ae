@@ -15,6 +15,7 @@ import {siteSettings} from './siteSettings.js'
 import {socialHighlight} from './socialHighlight.js'
 import {sponsorItem} from './sponsorItem.js'
 import {thoughtLeader} from './thoughtLeader.js'
+import {hiringRole} from './hiringRole.js'
 import {trackedFund} from './trackedFund.js'
 import {fundCandidate} from './fundCandidate.js'
 
@@ -38,6 +39,7 @@ export const schemaTypes = [
   event,
   socialHighlight,
   thoughtLeader,
+  hiringRole,
   mediaItem,
   trackedFund,
   fundCandidate,

@@ -20,7 +20,7 @@ const SECTIONS = [
   ['real-estate', '02', 'Real Estate &amp; Infrastructure'],
   ['funds', '03', 'Funds &amp; Private Capital'],
   ['grants', '04', 'Business Grants &amp; Funding Resources'],
-  ['markets', '05', 'GCC Economy &amp; Market Intelligence'],
+  ['markets', '05', 'GCC Economy'],
   ['discover', '06', 'Discover &amp; Connect'],
   ['watch', '07', 'Watch &amp; Learn']
 ];
@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=3"') && home.includes('href="hero-banner.css?v=4"') && home.includes('<link rel="stylesheet" href="site.css?v=1">\n<link rel="stylesheet" href="home.css?v=3">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=3"') && home.includes('href="hero-banner.css?v=4"') && home.includes('<link rel="stylesheet" href="site.css?v=1">\n<link rel="stylesheet" href="home.css?v=4">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Jost:wght@400;500;600&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Jost from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -71,8 +71,8 @@ test('every section has its data hooks, and the connector fills each one', () =>
   assert.deepEqual(slotsOn('real-estate'), ['home-re', 'home-re', 'home-re', 'home-re', 'sponsor-platinum']);
   assert.deepEqual(slotsOn('funds'), ['home-funds', 'fund-tracker']);
   assert.deepEqual(slotsOn('grants'), ['grants-directory']);
-  assert.deepEqual(slotsOn('markets'), ['economy', 'home-markets', 'market-figures']);
-  assert.deepEqual(slotsOn('discover'), ['top-jobs', 'home-events', 'sponsor-companies', 'home-voice']);
+  assert.deepEqual(slotsOn('markets'), ['economy', 'home-markets', 'sponsor-companies']);
+  assert.deepEqual(slotsOn('discover'), ['top-jobs', 'home-events', 'whos-hiring']);
   assert.ok(section('watch').includes('data-vp-strip hidden') && section('watch').includes('data-vp-strip-row'), 'Watch & Learn is the media strip');
   // Real estate columns read their own sections; Infrastructure and Alternative are separate now.
   assert.deepEqual([...home.matchAll(/data-fundsae-slot="home-re" data-fundsae-sections="([a-z-]+)">\s*<h3>([^<]+)<\/h3>/g)].map((m) => [m[1], m[2]]), [
@@ -80,17 +80,17 @@ test('every section has its data hooks, and the connector fills each one', () =>
   ]);
   const sections = new Set(JSON.parse(read('api', 'v1', 'taxonomy.json')).sections.map((s) => s.id));
   for (const m of home.matchAll(/data-fundsae-sections="([a-z,-]+)"/g)) for (const id of m[1].split(',')) assert.ok(sections.has(id), `section ${id} exists`);
-  for (const slot of ['home-editors-pick', 'home-top-stories', 'home-latest', 'home-re', 'home-funds', 'fund-tracker', 'market-figures', 'grants-directory', 'home-markets', 'home-events', 'home-voice']) {
+  for (const slot of ['home-editors-pick', 'home-top-stories', 'home-latest', 'home-re', 'home-funds', 'fund-tracker', 'grants-directory', 'home-markets', 'home-events', 'whos-hiring']) {
     assert.ok(connector.includes(`slots('${slot}')`), `connector fills ${slot}`);
   }
   assert.ok(home.includes('data-fundsae-slot="top-jobs" data-fundsae-limit="3"') && connector.includes("var limit = parseInt(ul.getAttribute('data-fundsae-limit'), 10);"), 'three Top Jobs on the home page');
 });
 
 test('the old home boxes are gone: Top Tweets, Careers and Grants banners, Partners strip, Beyond Real Estate', () => {
-  for (const gone of ['tweets-title', 'social-highlights', 'fx-careers-banner', 'gf-promo', 'data-fundsae-partners', 'fx-pillars', 'Beyond Real Estate', 'fx-founding', 'UAE Stories', 'thought-leaders']) {
+  for (const gone of ['tweets-title', 'social-highlights', 'fx-careers-banner', 'gf-promo', 'data-fundsae-partners', 'fx-pillars', 'Beyond Real Estate', 'fx-founding', 'UAE Stories', 'thought-leaders', 'home-voice', 'Industry Voices', 'market-figures', 'data-hm-kpi', 'Investment data']) {
     assert.ok(!home.includes(gone), `no ${gone}`);
   }
-  for (const fn of ['function renderNews(', 'function renderTiles(', 'function renderPillarTiles(', 'function renderGccEconomy(', 'function renderHighlights(', 'function renderThoughtLeaders(', "slots('events-feature')"]) {
+  for (const fn of ['function renderNews(', 'function renderTiles(', 'function renderPillarTiles(', 'function renderGccEconomy(', 'function renderHighlights(', 'function renderThoughtLeaders(', 'function renderHomeVoice(', "slots('events-feature')", "slots('market-figures')", 'var USD_PEGS']) {
     assert.ok(!connector.includes(fn), `connector no longer has ${fn}`);
   }
 });
@@ -121,10 +121,9 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
     latest.includes('<input type="hidden" name="placement" value="home">') && latest.includes('name="website" tabindex="-1"'), 'Subscribe is a real form');
 });
 
-test('03 and 05: the GCC Fund Tracker table and the figures worked out from it', () => {
+test('03: the GCC Fund Tracker table', () => {
   assert.ok(homeJs.includes("if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }"), 'live mode hides the tracker until funds are published');
   assert.ok(homeJs.includes('api.setLink(a, f.sourceUrl, { httpsOnly: true })'), 'each fund links to its announcement over https');
-  assert.ok(homeJs.includes('var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 };'), 'dollar total uses the Gulf pegs only');
   assert.ok(homeJs.includes("var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];") && homeJs.includes('hm-st--'), 'status pills');
   for (const s of ['launched', 'raising', 'first-close', 'interim-close', 'final-close']) assert.ok(css.includes(`.hm-st--${s} {`), `status ${s} styled`);
   // fundAmount: 750 USD -> $750m; 1200 AED -> AED 1.2bn.
@@ -132,8 +131,31 @@ test('03 and 05: the GCC Fund Tracker table and the figures worked out from it',
   const fundAmount = new Function(`${fn}; return fundAmount;`)();
   assert.equal(fundAmount(750, 'USD'), '$750m');
   assert.equal(fundAmount(1200, 'AED'), 'AED 1.2bn');
+});
+
+test('05 GCC Economy: the IMF table, markets headlines and Featured Partners (no investment figures)', () => {
   const markets = section('markets');
-  assert.ok(markets.includes('data-hm-kpi="raised"') && markets.includes('data-hm-kpi="closes"') && markets.includes('data-hm-kpi="raising"'), 'three figures');
+  assert.ok(markets.includes('<h2 id="hm-05-title">GCC Economy</h2>'), 'renamed');
+  assert.ok(markets.includes('<div class="hm-mk-partners">') && markets.includes('<p class="hm-ey" id="professional-services-title">Featured Partners <span class="hm-paid">Sponsored</span></p>') &&
+    markets.includes('href="PartnerWithUs.dc.html">Become a featured partner →'), 'Featured Partners, marked as paid');
+  assert.ok(!markets.includes('hm-kpi') && !section('discover').includes('sponsor-companies'), 'no figures here, no partners in Discover');
+  assert.ok(css.includes('.hm-mk { display: grid; grid-template-columns: 450px minmax(0, 1fr) 300px;'), 'three columns');
+  assert.ok(css.includes('.hm-mk-partners { grid-column: 1 / -1; }'), 'partners take a full row on smaller screens');
+});
+
+test("06 Discover & Connect: Who's Hiring across the last two columns, each role opening the employer's own site", () => {
+  const discover = section('discover');
+  const rows = [...discover.matchAll(/<li><span class="hm-wh-logo" style="background:#[0-9A-F]{6}" aria-hidden="true">[A-Z]{2}<\/span><a href="#">([^<]+) — <em>([^<]+)<\/em><span class="hm-wh-out" aria-hidden="true">↗<\/span><\/a><\/li>/g)];
+  assert.equal(rows.length, 10, 'ten demo roles');
+  for (const [, , employer] of rows) assert.ok(employer.endsWith(' (demo)'), `${employer} is marked demo`);
+  assert.ok(discover.includes('<h3 class="hm-col-head" id="whos-hiring-title">Who’s Hiring in Private Capital?</h3>') && discover.includes('Each role opens on the employer’s own site.'), 'heading and note');
+  assert.ok(css.includes('.hm-wh { grid-column: span 2; }') && css.includes('.hm-wh-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'), 'two columns wide, two lists');
+  assert.ok(css.includes('  .hm-wh { grid-column: auto; }'), 'one column on phones');
+  const fn = homeJs.slice(homeJs.indexOf('var WHOS_HIRING_SHOWN'), homeJs.length);
+  assert.ok(fn.includes('var WHOS_HIRING_SHOWN = 10;') && fn.includes("api.items(list, api.valid.hiringRole, \"Who's Hiring\")"), 'ten validated roles');
+  assert.ok(fn.includes('return !r.endDate || r.endDate >= today;'), 'a role leaves after its end date');
+  assert.ok(fn.includes('if (!api.setLink(a, r.url, { httpsOnly: true })) return null;'), 'https links to the employer, in a new tab');
+  assert.ok(read('i18n.js').includes("'Who’s Hiring in Private Capital?': ") && read('i18n.js').includes("'GCC Economy': "), 'Arabic headings');
 });
 
 test('04: five programme cards with the details editors fill in, and no type chips', () => {
@@ -150,7 +172,7 @@ test('04: five programme cards with the details editors fill in, and no type chi
 test('home fillers build with textContent and validated data only', () => {
   assert.ok(homeJs.length > 5000, 'home block found');
   assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write/.test(homeJs), 'no HTML strings');
-  for (const check of ['api.valid.story', 'api.valid.event', 'api.valid.thoughtLeader', 'validTrackedFund']) assert.ok(homeJs.includes(check), `validated: ${check}`);
+  for (const check of ['api.valid.story', 'api.valid.event', 'api.valid.hiringRole', 'validTrackedFund']) assert.ok(homeJs.includes(check), `validated: ${check}`);
   assert.ok(homeJs.includes('if (state.newsLive) box.hidden = true;'), 'live news hides an empty real estate column');
   assert.ok(css.includes('.hm-re { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));'), 'the other columns close up');
   // Watch & Learn cards say whose they are.

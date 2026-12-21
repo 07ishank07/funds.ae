@@ -169,6 +169,10 @@
       return !!p && str(p.id) && str(p.name) && str(p.role) && optStr(p.initials) && optStr(p.color) && optStr(p.url) &&
         optStr(p.photo) && optStr(p.photoAlt) && typeof p.sponsored === 'boolean';
     },
+    hiringRole: function (r) {
+      return !!r && str(r.id) && str(r.role) && str(r.city) && str(r.employer) && typeof r.url === 'string' && /^https:\/\//.test(r.url) &&
+        optStr(r.initials) && optStr(r.color) && (r.endDate === null || DATE.test(r.endDate));
+    },
     mediaItem: function (m) {
       return !!m && /^[a-z0-9][a-z0-9-]{1,60}$/.test(m.id) && /^(video|podcast|interview|event)$/.test(m.kind) && str(m.series) &&
         str(m.title) && DATE.test(m.date) && str(m.duration) && optStr(m.label) && optStr(m.summary) &&

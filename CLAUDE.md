@@ -59,7 +59,7 @@ Items marked "(Phase N)" below do not exist yet.
   review approver, unchanged since approval and unexpired (src/jobs/publicFilter.js). The filer's name and
   email never leave Sanity.
 - Sanity (studio/) holds hand-written content (sponsors, events, Top Tweets, Advertise packages,
-  About/Privacy/Terms copy, Thought Leaders, the Videos & Podcasts library, the Partner with us page copy), the news review queue (stories under private `queue.*` ids, news
+  About/Privacy/Terms copy, Thought Leaders, the home page's Who's Hiring roles, the Videos & Podcasts library, the Partner with us page copy), the news review queue (stories under private `queue.*` ids, news
   sources, Capital Types, Asset Classes) and the Careers section (posted jobs, submissions under private
   `jobs.*` ids, employers, the Top Employers/Top Jobs lists). Never jobs from job feeds. The dataset is
   public (Free plan): any document without a dot in its id is readable by anyone. Sanity data enters ONLY through src/cms/mapping.js and

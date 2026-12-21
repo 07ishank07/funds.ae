@@ -37,6 +37,9 @@ export const CONTENT_QUERY = `{
     placement, eyebrow, title, text, buttonLabel, buttonTarget, imageAlt, credit, startDate, endDate,
     "image": image.asset->{url, mimeType, size}
   },
+  "whosHiring": *[_type == "hiringRole" && enabled != false && ${published}] | order(position asc, employer asc) {
+    "id": id.current, role, city, employer, url, initials, color, endDate, position
+  },
   "thoughtLeaders": *[_type == "thoughtLeader" && enabled != false && ${published}] | order(position asc, name asc) {
     "id": id.current, name, role, initials, color, url, photoAlt, photoConsent, sponsored, position,
     "photo": photo.asset->{url, mimeType, size}

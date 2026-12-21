@@ -12,6 +12,7 @@
 //   media             the Watch & Learn library (Videos & Podcasts page and episode pages); items link out
 //   partnerPage       the Partner with us page copy (headline, readers, benefits, contact details, form subjects)
 //   fundTracker       the home page "GCC Fund Tracker": funds as publicly announced, each with its source link
+//   whosHiring        the home page "Who's Hiring in Private Capital?": open roles linking to the employers' own pages
 // `npm run cms:pull` writes it from Sanity; it can also be edited by hand.
 //
 // Invalid content fails the step with a plain-language message and the
@@ -24,7 +25,7 @@ import { CONFIG_DIR, readJson } from '../config.js';
 import { log } from '../lib/logger.js';
 import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
 import { NEWS_PILLARS } from '../news/rules.js';
-import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto } from '../contracts/serializers.js';
+import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto, toHiringRoleDto } from '../contracts/serializers.js';
 import { EMAIL_RE, cleanInline, cleanText, rules, validate } from '../validation/validate.js';
 import { isSafePublicUrl } from '../lib/http.js';
 
@@ -39,6 +40,7 @@ export const CONTENT_LIMITS = {
   banners: { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
   settings: { footerTagline: [2, 60] },
   leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
+  hiring: { maxItems: 30, shown: 10, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] },
   media: { maxItems: 200, series: [2, 60], title: [8, 140], duration: [1, 20], label: [2, 60], summary: [0, 600], topics: 8, topic: [2, 120], thumbs: 7 },
   fundTracker: { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000], historyItems: 30 },
   partnerPage: { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] }
@@ -401,6 +403,23 @@ const LEADER_SCHEMA = {
   }
 };
 
+// Who's Hiring: firms' open roles, each linking (https) to the employer's own page. endDate: the website hides the
+// role after that day.
+const HIRING_SCHEMA = {
+  fields: {
+    id: id(),
+    enabled: enabledFlag(),
+    role: text({ min: L.hiring.role[0], max: L.hiring.role[1] }),
+    city: text({ min: L.hiring.city[0], max: L.hiring.city[1] }),
+    employer: text({ min: L.hiring.employer[0], max: L.hiring.employer[1] }),
+    url: httpsUrl(),
+    initials: pattern(text({ min: L.hiring.initials[0], max: L.hiring.initials[1], required: false }), /^[A-Z0-9]+$/, 'Use capital letters or numbers.'),
+    color: hexColor(),
+    endDate: isoDate({ required: false, minDays: -3650, maxDays: 3650 }),
+    position: wholeNumber({ min: 0, max: 999, required: false })
+  }
+};
+
 // Videos & Podcasts: each item links out (https) to where it is hosted; no link shows "coming soon".
 const MEDIA_SCHEMA = {
   fields: {
@@ -468,7 +487,7 @@ function validateList(list, schema, label, { now, maxItems, key = 'id' }) {
  * @returns {{ errors: string[], content: { slots: object, pages: object } }}
  */
 // The groups content.json may hold (each optional).
-const CONTENT_GROUPS = ['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'settings', 'thoughtLeaders', 'media', 'partnerPage', 'fundTracker'];
+const CONTENT_GROUPS = ['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'settings', 'thoughtLeaders', 'media', 'partnerPage', 'fundTracker', 'whosHiring'];
 
 export function validateContent(config, { now = new Date() } = {}) {
   const errors = [];
@@ -521,6 +540,12 @@ export function validateContent(config, { now = new Date() } = {}) {
     errors.push(...result.errors);
     fundTracker = [...result.items].sort((a, b) => b.announcedAt.localeCompare(a.announcedAt) || a.name.localeCompare(b.name)).map(toTrackedFundDto);
   }
+  let whosHiring = null;
+  if (config?.whosHiring !== undefined && config?.whosHiring !== null) {
+    const result = validateList(config.whosHiring, HIRING_SCHEMA, 'whosHiring', { now, maxItems: L.hiring.maxItems });
+    errors.push(...result.errors);
+    whosHiring = [...result.items].sort((a, b) => order(a, b) || a.employer.localeCompare(b.employer)).map(toHiringRoleDto);
+  }
   let partnerPage = null;
   if (config?.partnerPage !== undefined && config?.partnerPage !== null) {
     const result = validate(PARTNER_PAGE_SCHEMA, config.partnerPage, { now });
@@ -542,7 +567,8 @@ export function validateContent(config, { now = new Date() } = {}) {
       thoughtLeaders,
       media,
       partnerPage,
-      fundTracker
+      fundTracker,
+      whosHiring
     }
   };
 }
@@ -568,7 +594,8 @@ export function runContent(ctx, config = loadContentConfig()) {
     fundingProgrammes: content.grants ? content.grants.programmes.length : 0,
     thoughtLeaders: content.thoughtLeaders ? content.thoughtLeaders.length : 0,
     media: content.media ? content.media.length : 0,
-    trackedFunds: content.fundTracker ? content.fundTracker.length : 0
+    trackedFunds: content.fundTracker ? content.fundTracker.length : 0,
+    hiringRoles: content.whosHiring ? content.whosHiring.length : 0
   });
   return { ok: true, content };
 }

@@ -275,6 +275,21 @@ export function toTrackedFundDto(f) {
 }
 
 /** One Thought Leader; initials fall back to the name's first letters. A photo comes with its description. */
+/** One Who's Hiring role (content.json whosHiring). initials: the given ones, else the employer's first letters. */
+export function toHiringRoleDto(r) {
+  const initials = r.initials || r.employer.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || null;
+  return {
+    id: r.id,
+    role: r.role,
+    city: r.city,
+    employer: r.employer,
+    url: r.url,
+    initials,
+    color: nullable(r.color),
+    endDate: nullable(r.endDate)
+  };
+}
+
 export function toThoughtLeaderDto(p) {
   const initials = p.initials || p.name.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || null;
   return {

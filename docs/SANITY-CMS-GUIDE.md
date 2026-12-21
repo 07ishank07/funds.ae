@@ -40,8 +40,9 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 | **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
-| **Thought Leaders** | Home "Industry Voices" in Discover & Connect (the first person in the order shows) | `thoughtLeader` | … `thoughtLeaders` |
-| **GCC Fund Tracker** | Home "GCC Fund Tracker" table (Funds & Private Capital) and the three investment figures in GCC Economy & Market Intelligence | `trackedFund` | … `fundTracker` |
+| **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
+| **Who's Hiring** | Home "Who's Hiring in Private Capital?" in Discover & Connect (the first ten in the order) | `hiringRole` | … `whosHiring` |
+| **GCC Fund Tracker** | Home "GCC Fund Tracker" table (Funds & Private Capital) | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
 
@@ -115,7 +116,7 @@ backend/
 
 js/fundsae-api.js                    valid.socialHighlight / advertiseTier / page, setCopyLink
 js/fundsae-connector.js              renderHighlights, renderTiers, renderPage (createElement + textContent)
-frontend_demo/                       Slots: this.html (fund-tracker, grants-directory, home-voice), PartnerWithUs (advertise-tiers),
+frontend_demo/                       Slots: this.html (fund-tracker, grants-directory, whos-hiring), PartnerWithUs (advertise-tiers),
                                      About/Privacy/Terms (page-body on <main>)
 .github/workflows/publish-content.yml  repository_dispatch "cms-publish" → cms:pull → publish → commit
 .github/workflows/ci.yml             "studio" job: schema validate + build
@@ -539,7 +540,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 | Menu group | What you edit there |
 |---|---|
-| **Home page** | Hero banner, UAE Top Story (pin: the Editor's selection), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), Featured Partners, GCC Fund Tracker, Top Tweets (not shown), Thought Leaders |
+| **Home page** | Hero banner, UAE Top Story (pin: the Editor's selection), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), Featured Partners, GCC Fund Tracker, Who's Hiring, Top Tweets (not shown), Thought Leaders (not shown) |
 | **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each pillar page |
 | **Grants & Funding** | Programmes (the opportunity cards; the home page shows three, featured first) and Types of funding (the twelve tiles; on the home page, chips in two groups) |
 | **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
@@ -572,13 +573,13 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 - One document per person (Home page → Thought Leaders): name, role or topic, an optional https link to their public profile, initials and avatar colour, the order (lowest first: the first is the **Top voice** and leads with a picture), and *Sponsored* for paid listings (the site labels them).
 - List only people who agreed to be listed. A **photo** (PNG, JPG or WebP up to 500 KB, with a description) is published only when *This person agreed to be listed and we may use this photo* is ticked: the Studio and the publisher both refuse it otherwise. Keep their written agreement on file. Only the Top voice shows the photo; the others show initials.
-- Up to 15 people. The home page's Industry Voices shows the first in the order. With nobody published, demo mode keeps the built-in dummy person and live mode hides the box.
+- Up to 15 people. Since December 2026 the home page no longer shows Industry Voices, so nothing here appears on the site; the list is kept for later use.
 
 ### 12.4a GCC Fund Tracker
 
 - One document per fund (Home page → GCC Fund Tracker), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Interim close, Final close, Withdrawn), the announcement date, and the **source name and https link** (required: each fund in the table links to it). Optional: the main GCC country, themes (Climate) and the **fundraising history** (one milestone per announcement, oldest first).
 - Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund. A **Withdrawn** fund keeps its history in Sanity but never shows on the site.
-- The home table shows the six newest announcements first (Show all opens the rest). The three figures beside the IMF table are worked out from it: money raised in the last 90 days (in US dollars; AED, SAR, QAR, BHD and OMR at their dollar pegs; KWD, EUR and GBP are left out), fund closes (first, interim or final) announced in that time, and funds raising now (Raising, First close or Interim close). With a history, each announcement counts only the money added since the one before, so a first close and then a final close are never counted twice.
+- The home table shows the six newest announcements first (Show all opens the rest).
 - With nothing published, demo mode shows sample rows and live mode hides the table and the figures.
 
 #### Fund tracker queue (Home page → Fund tracker queue)
@@ -604,9 +605,17 @@ Claude can propose funds and updates from the news, so the tracker does not have
 | 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories); Spotlight underneath |
 | 03 Funds & Private Capital | News sections for private equity, venture, private credit, family offices, asset managers, institutional investors and wealth; GCC Fund Tracker |
 | 04 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |
-| 05 GCC Economy & Market Intelligence | IMF figures (`npm run economy`), news sections GCC economy and Banking & markets, figures from the GCC Fund Tracker |
-| 06 Discover & Connect | Top Jobs, Events, Featured Partners, Thought Leaders |
+| 05 GCC Economy | IMF figures (`npm run economy`), news sections GCC economy and Banking & markets, Featured Partners (paid) |
+| 06 Discover & Connect | Top Jobs, Events, Who's Hiring |
 | 07 Watch & Learn | Videos & Podcasts library and the sponsored Videos and Podcasts |
+
+### 12.4c Who's Hiring
+
+- One document per open role (Home page → Who's Hiring): the role as the employer names it, the city, the employer, and the **link to the role** on the employer's own job or careers page (https, required). It opens in a new tab.
+- Type each role in from the employer's own page. Never copy roles from job boards or job feeds. Firms and roles only, never a person's name or email: the dataset is public.
+- Optional: *Logo initials* and *Square colour* for the small square in front of the role (empty: the employer's first letters on the site's teal), and *Take down after*, the closing date; the role leaves the site the day after.
+- The home page shows the first ten by *Order* (lowest first) in two lists of five, across the last two columns of Discover & Connect. Up to 30 can be shown or waiting. Untick *Show on the site* to hide one.
+- With nothing published, demo mode shows ten sample roles and live mode hides the box.
 
 ### 12.5 Videos & Podcasts
 

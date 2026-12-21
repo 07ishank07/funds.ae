@@ -430,19 +430,8 @@ test('the API carries country, themes and history, and never a withdrawn fund', 
   assert.ok(read('backend', 'src', 'cms', 'queries.js').includes('status != "withdrawn"'));
 });
 
-test('the home figures count only new money in each step, interim closes included, and the Bahraini and Omani pegs', () => {
+test('the home tracker shows interim closes and never a withdrawn fund', () => {
   const connector = read('js', 'fundsae-connector.js');
-  const fn = connector.slice(connector.indexOf('  var FUND_STATUS_IDS = '), connector.indexOf('  /** 750 USD -> "$750m"'));
-  const lib = new Function(`${fn.replace(/function validTrackedFund[\s\S]*?\n  }\n/, '')}; return { fundRaisedSince, fundClosesSince, USD_PEGS, FUND_STATUS_IDS };`)();
-  const since = Date.parse('2026-11-01');
-  const both = { announcedAt: '2026-12-14', status: 'final-close', raised: 750, history: [{ date: '2026-10-01', status: 'first-close', raised: 300 }, { date: '2026-12-14', status: 'final-close', raised: 750 }] };
-  assert.equal(lib.fundRaisedSince(both, since), 450, 'only the money added at the final close');
-  assert.equal(lib.fundRaisedSince(both, Date.parse('2026-09-01')), 750, 'both steps, counted once');
-  assert.equal(lib.fundClosesSince(both, since), 1);
-  const noHistory = { announcedAt: '2026-12-01', status: 'interim-close', raised: 200 };
-  assert.deepEqual([lib.fundRaisedSince(noHistory, since), lib.fundClosesSince(noHistory, since)], [200, 1], 'a row without history counts as one step');
-  assert.equal(lib.fundRaisedSince({ announcedAt: '2026-08-01', status: 'raising', raised: 90 }, since), 0, 'outside the window');
-  assert.deepEqual([lib.USD_PEGS.BHD, lib.USD_PEGS.OMR, lib.USD_PEGS.KWD], [0.376, 0.3845, undefined]);
-  assert.ok(lib.FUND_STATUS_IDS.includes('interim-close') && !lib.FUND_STATUS_IDS.includes('withdrawn'));
+  assert.ok(connector.includes("var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];"), 'interim close shown, withdrawn refused');
   assert.ok(read('frontend_demo', 'home.css').includes('.hm-st--interim-close {') && read('i18n.js').includes("'Interim close': 'إغلاق مرحلي'"));
 });

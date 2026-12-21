@@ -335,6 +335,20 @@ CREATE TABLE IF NOT EXISTS thought_leaders (
     enabled   BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+-- Who's Hiring (edited in Sanity: hiringRole). Public; firms' open roles, each linking to the employer's own page.
+CREATE TABLE IF NOT EXISTS hiring_roles (
+    id        TEXT PRIMARY KEY CHECK (id ~ '^[a-z0-9][a-z0-9-]{1,60}$'),
+    role      TEXT NOT NULL CHECK (char_length(role) BETWEEN 2 AND 80),
+    city      TEXT NOT NULL CHECK (char_length(city) BETWEEN 2 AND 40),
+    employer  TEXT NOT NULL CHECK (char_length(employer) BETWEEN 2 AND 60),
+    url       TEXT NOT NULL CHECK (url ~ '^https://'),
+    initials  TEXT CHECK (initials IS NULL OR initials ~ '^[A-Z0-9]{1,3}$'),
+    color     TEXT CHECK (color IS NULL OR color ~ '^#[0-9A-F]{6}$'),
+    end_date  DATE,
+    position  INTEGER NOT NULL DEFAULT 10,
+    enabled   BOOLEAN NOT NULL DEFAULT TRUE
+);
+
 -- Videos & Podcasts (edited in Sanity: mediaItem). Public; each item links out to where it is hosted.
 CREATE TABLE IF NOT EXISTS media_items (
     id        TEXT PRIMARY KEY CHECK (id ~ '^[a-z0-9][a-z0-9-]{1,60}$'),

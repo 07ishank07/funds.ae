@@ -158,9 +158,11 @@ export const structure = (S, context) =>
         sponsorArea(S, 'sponsoredMedia'),
         sponsorArea(S, 'professionalServices'),
         S.listItem().id('top-tweets').title('Top Tweets').child(S.documentTypeList('socialHighlight').title('Top Tweets').defaultOrdering(byPosition)),
-        // UAE Thought Leaders and Influencers: the first by order is the Top voice.
+        // Discover & Connect: Who's Hiring in Private Capital? (ten roles, each linking to the employer's own page).
+        S.listItem().id('whos-hiring').title("Who's Hiring").child(S.documentTypeList('hiringRole').title("Who's Hiring").defaultOrdering(byPosition)),
+        // Thought Leaders (no longer shown on the home page; kept for later use). The first by order is the Top voice.
         S.listItem().id('thought-leaders').title('Thought Leaders').child(S.documentTypeList('thoughtLeader').title('Thought Leaders').defaultOrdering(byPosition)),
-        // Section 03: funds as publicly announced, newest first; section 05 works out its figures from them.
+        // Section 03: funds as publicly announced, newest first.
         S.listItem().id('fund-tracker').title('GCC Fund Tracker').child(S.documentTypeList('trackedFund').title('GCC Fund Tracker').defaultOrdering([{field: 'announcedAt', direction: 'desc'}])),
         // What Claude proposed from fund news (private fundqueue.* ids): an approver adds it to the tracker or dismisses it.
         S.listItem().id('fund-queue').title('Fund tracker queue').child(

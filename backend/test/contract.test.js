@@ -130,10 +130,10 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
   assert.ok('partnerPage' in doc, 'content.json carries partnerPage');
   if (doc.partnerPage !== null) sameKeys(doc.partnerPage, DTO_FIELDS.partnerPage, 'partnerPage');
   const cmsJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
-  const cmsFn = cmsJs.slice(cmsJs.indexOf('function sponsoredTag('), cmsJs.indexOf('function renderContent(')) +
-    cmsJs.slice(cmsJs.indexOf('function renderHomeVoice('), cmsJs.indexOf('/* ------------------------------------ main'));
-  assert.ok(cmsFn.includes('textContent') && !/innerHTML/.test(cmsFn) && cmsFn.includes('api.imageUrl(p.photo)') && cmsFn.includes("{ httpsOnly: true, sponsored: p.sponsored }"), 'Thought Leaders and Partner copy: textContent, https links and photos');
-  assert.ok(cmsFn.includes("if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }"), 'live mode hides Industry Voices until people are published');
+  const cmsFn = cmsJs.slice(cmsJs.indexOf('function fillLines('), cmsJs.indexOf('function renderContent(')) +
+    cmsJs.slice(cmsJs.indexOf('function hiringRow('), cmsJs.indexOf('/* ------------------------------------ main'));
+  assert.ok(cmsFn.includes('textContent') && !/innerHTML/.test(cmsFn) && cmsFn.includes('api.setLink(a, r.url, { httpsOnly: true })'), "Partner copy and Who's Hiring: textContent, https links");
+  assert.ok(cmsFn.includes("if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }"), "live mode hides Who's Hiring until roles are published");
   const mediaJs = readFileSync(path.join(repo, 'js', 'fundsae-media.js'), 'utf8');
   assert.ok(mediaJs.includes("api.get('content.json', 'content')") && mediaJs.includes('api.valid.mediaItem') && mediaJs.includes("'New videos and podcasts are coming soon.'") &&
     mediaJs.includes("u.protocol === 'https:'") && !/<iframe|innerHTML/.test(mediaJs), 'media: Sanity library, https links out, no embeds');
@@ -221,7 +221,7 @@ test('economy.json: IMF figures with the IMF credit, exactly the contract fields
   assert.ok(api('meta.json').versions.economy, 'meta.json versions economy.json');
 });
 
-test('home page: the IMF table in GCC Economy & Market Intelligence is filled with textContent', () => {
+test('home page: the IMF table in GCC Economy is filled with textContent', () => {
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
   // Headed as on imf.org: "<year> Projected Real GDP (% Change)", "<year> Projected Consumer Prices (% Change)".
   assert.ok(home.includes('<div class="hm-econ" data-fundsae-slot="economy">') && home.includes('<p class="hm-ey" id="gulf-economy-title">Economy at a glance</p>'), 'the table is the economy slot');

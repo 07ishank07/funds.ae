@@ -448,6 +448,11 @@ export const DB_MODELS = {
     table: 'thought_leaders',
     fields: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored', 'position', 'enabled']
   },
+  // Who's Hiring (Sanity "hiringRole"): public; firms' open roles linking to the employers' own pages.
+  hiringRoles: {
+    table: 'hiring_roles',
+    fields: ['id', 'role', 'city', 'employer', 'url', 'initials', 'color', 'endDate', 'position', 'enabled']
+  },
   // Videos & Podcasts (Sanity "mediaItem"): public; items link out to where they are hosted.
   mediaItems: {
     table: 'media_items',
@@ -509,6 +514,9 @@ export const DTO_FIELDS = {
   siteSettings: ['topUaeStoryId', 'footerTagline'],
   // content.json thoughtLeaders (null: built-in demo list, or the box hidden in live mode); the first is the Top voice.
   thoughtLeader: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored'],
+  // content.json whosHiring (null: built-in demo roles, or the box hidden in live mode), lowest order first. endDate
+  // YYYY-MM-DD or null: the website hides the role after that day.
+  hiringRole: ['id', 'role', 'city', 'employer', 'url', 'initials', 'color', 'endDate'],
   // content.json media (null: built-in demo library, or "coming soon" in live mode), newest first; url null = coming soon.
   mediaItem: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'thumb'],
   // content.json partnerPage (null: the page keeps its built-in copy).

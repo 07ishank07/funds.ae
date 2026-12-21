@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="site-header.css?v=3">
 <link rel="stylesheet" href="hero-banner.css?v=4">
 <link rel="stylesheet" href="site.css?v=1">
-<link rel="stylesheet" href="home.css?v=3">
+<link rel="stylesheet" href="home.css?v=4">
 </head>
 <body>
 <!-- The home page in seven sections (01 Top News ... 07 Watch & Learn). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
@@ -293,11 +293,11 @@
   </div>
 </section>
 
-<!-- 05 GCC Economy & Market Intelligence: the IMF's figures (api/v1/economy.json), markets and regulation
-     headlines (gcc-economy and banking-markets sections) and three figures worked out from the GCC Fund Tracker. -->
+<!-- 05 GCC Economy: the IMF's figures (api/v1/economy.json), markets and regulation headlines (gcc-economy and
+     banking-markets sections) and Featured Partners (paid). -->
 <section class="hm-sec" id="markets" aria-labelledby="hm-05-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-05-title">GCC Economy &amp; Market Intelligence</h2><a class="hm-more" href="MarketsNews.dc.html">Markets →</a></div>
+    <div class="hm-head"><h2 id="hm-05-title">GCC Economy</h2><a class="hm-more" href="MarketsNews.dc.html">Markets →</a></div>
     <div class="hm-mk">
       <div class="hm-econ" data-fundsae-slot="economy">
         <p class="hm-ey" id="gulf-economy-title">Economy at a glance</p>
@@ -323,19 +323,24 @@
           <li><a href="#">Qatar sovereign fund raises its Gulf equity target</a><span class="hm-meta"><span class="hm-cat">Sovereign wealth</span> · Demo Private Capital Daily · 2d</span></li>
         </ul>
       </div>
-      <div class="hm-kpis" data-fundsae-slot="market-figures">
-        <p class="hm-ey">Investment data · last 90 days</p>
-        <div class="hm-kpi"><b data-hm-kpi="raised">$1.1bn</b><span>raised by tracked GCC funds (US$, Gulf currencies at their dollar pegs)</span></div>
-        <div class="hm-kpi"><b data-hm-kpi="closes">2</b><span>fund closes announced</span></div>
-        <div class="hm-kpi"><b data-hm-kpi="raising">3</b><span>funds raising now</span></div>
-        <p class="hm-meta">From the GCC Fund Tracker<span data-hm-kpi-demo> (demo data)</span>.</p>
+      <div class="hm-mk-partners">
+        <p class="hm-ey" id="professional-services-title">Featured Partners <span class="hm-paid">Sponsored</span></p>
+        <div class="hm-partners" data-fundsae-slot="sponsor-companies">
+          <a href="#"><div aria-hidden="true">CF</div><span><span>Creekside Fund Services (demo)</span><span></span></span></a>
+          <a href="#"><div aria-hidden="true">AL</div><span><span>Almira Legal (demo)</span><span></span></span></a>
+          <a href="#"><div aria-hidden="true">SA</div><span><span>Saltmarsh Audit (demo)</span><span></span></span></a>
+          <a href="#"><div aria-hidden="true">QT</div><span><span>Qamar Tax (demo)</span><span></span></span></a>
+          <a href="#"><div aria-hidden="true">DA</div><span><span>Dune Admin (demo)</span><span></span></span></a>
+          <a href="#"><div aria-hidden="true">MR</div><span><span>Marina Recruit (demo)</span><span></span></span></a>
+        </div>
+        <p><a class="hm-more" href="PartnerWithUs.dc.html">Become a featured partner →</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 06 Discover & Connect: the Top Jobs picked in the Studio, the next events (with filters), Featured
-     Partners (paid) and one Thought Leader. -->
+<!-- 06 Discover & Connect: the Top Jobs picked in the Studio, the next events (with filters) and Who's Hiring in
+     Private Capital (ten roles from the Studio, each opening the employer's own page in a new tab). -->
 <section class="hm-sec" id="discover" aria-labelledby="hm-06-title">
   <div class="hm-in">
     <div class="hm-head"><h2 id="hm-06-title">Discover &amp; Connect</h2></div>
@@ -362,25 +367,21 @@
           <li><span class="hm-ev-date"><b>10</b>Feb</span><div><a href="Events.dc.html">SME Funding Expo (demo)</a><span class="hm-meta">Sharjah · SME Funding</span></div></li>
         </ul>
       </div>
-      <div>
-        <h3 class="hm-col-head" id="professional-services-title">Featured Partners <span class="hm-paid">Sponsored</span></h3>
-        <div class="hm-partners" data-fundsae-slot="sponsor-companies">
-          <a href="#"><div aria-hidden="true">CF</div><span><span>Creekside Fund Services (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">AL</div><span><span>Almira Legal (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">SA</div><span><span>Saltmarsh Audit (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">QT</div><span><span>Qamar Tax (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">DA</div><span><span>Dune Admin (demo)</span><span></span></span></a>
-          <a href="#"><div aria-hidden="true">MR</div><span><span>Marina Recruit (demo)</span><span></span></span></a>
-        </div>
-        <p><a class="hm-more" href="PartnerWithUs.dc.html">Become a featured partner →</a></p>
-      </div>
-      <div data-fundsae-slot="home-voice">
-        <h3 class="hm-col-head">Industry Voices</h3>
-        <a class="hm-voice" href="#">
-          <span class="hm-voice-img" aria-hidden="true"><img src="img/influencers/top-voice.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="hm-voice-init"></span></span>
-          <span class="hm-voice-text"><span class="hm-voice-name">Layla Haddad (demo)</span><span class="hm-voice-role">Head of Research, Demo Capital</span></span>
-        </a>
-        <p class="hm-note">The people shaping Gulf finance conversations, chosen by our editors.</p>
+      <div class="hm-wh" data-fundsae-slot="whos-hiring">
+        <h3 class="hm-col-head" id="whos-hiring-title">Who’s Hiring in Private Capital?</h3>
+        <ul class="hm-wh-list" aria-labelledby="whos-hiring-title">
+          <li><span class="hm-wh-logo" style="background:#0B3D5C" aria-hidden="true">FR</span><a href="#">Vice President, Private Credit, Abu Dhabi — <em>Falcon Ridge Capital (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#1F6A6E" aria-hidden="true">CP</span><a href="#">Associate, Secondaries, Dubai — <em>Crescent Peak (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0E5C3A" aria-hidden="true">DV</span><a href="#">Investment Associate, Seed, Dubai — <em>Dune Ventures (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#7A1F2B" aria-hidden="true">QR</span><a href="#">Director, Infrastructure, Riyadh — <em>Qamar Ridge (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#5B2A6E" aria-hidden="true">TH</span><a href="#">Real Estate Investment Analyst, Dubai — <em>Tidewell Holdings (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#2F4E6D" aria-hidden="true">CF</span><a href="#">Fund Accountant, DIFC — <em>Creekside Fund Services (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#1E1E1E" aria-hidden="true">SH</span><a href="#">Head of Fund Finance, Abu Dhabi — <em>Sandhaven (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#8A5A17" aria-hidden="true">MP</span><a href="#">Investor Relations Manager, Dubai — <em>Marina Private Markets (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#C2410C" aria-hidden="true">GG</span><a href="#">Principal, Growth Equity, Doha — <em>Gulf Growth Capital (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+          <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AA</span><a href="#">Data Analyst, Portfolio, Bahrain — <em>Atlas Analytics (demo)</em><span class="hm-wh-out" aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="hm-wh-foot">Each role opens on the employer’s own site.</p>
       </div>
     </div>
   </div>

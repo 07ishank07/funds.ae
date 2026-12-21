@@ -960,17 +960,6 @@
     });
   }
 
-  /* ------------------------------- Sponsored tag ------------------------------- */
-  // A paid Thought Leader (home Industry Voices) says "Sponsored".
-
-  function sponsoredTag() {
-    var tag = document.createElement('span');
-    tag.className = 'fx-sponsored';
-    tag.textContent = 'Sponsored';
-    tag.style.cssText = 'margin-left: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A6330';
-    return tag;
-  }
-
   /* --------------------------- Partner with us copy --------------------------- */
   // PartnerWithUs.dc.html (content.json partnerPage, edited in Sanity): the headline (its highlight in the accent
   // colour), "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu.
@@ -1038,7 +1027,7 @@
     renderGrants(doc.grants);
     renderBanners(doc.banners);
     renderSettings(doc.settings);
-    renderHomeVoice(doc.thoughtLeaders);
+    renderWhosHiring(doc.whosHiring);
     renderFundTracker(doc.fundTracker);
     renderPartnerPage(doc.partnerPage);
     var s = doc.slots || {};
@@ -1788,47 +1777,16 @@
     });
   }
 
-  /* GCC Fund Tracker (03) and the investment figures worked out from it (05). Amounts are in millions. */
+  /* GCC Fund Tracker (03). Amounts are in millions. */
   // Withdrawn funds never reach the API; one that did would fail this check and stay off the page.
   var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];
-  var FUND_CLOSES = ['first-close', 'interim-close', 'final-close'];
   var FUND_SHOWN = 6;
-  // Gulf currencies at their US dollar pegs. KWD is pegged to a basket, and EUR and GBP have no peg: all three stay
-  // out of the dollar total.
-  var USD_PEGS = { USD: 1, AED: 3.6725, SAR: 3.75, QAR: 3.64, BHD: 0.376, OMR: 0.3845 };
 
   function validTrackedFund(f) {
     return !!f && typeof f.id === 'string' && typeof f.name === 'string' && f.name && typeof f.manager === 'string' &&
       typeof f.currency === 'string' && /^[A-Z]{3}$/.test(f.currency) && typeof f.target === 'number' && f.target > 0 &&
       (f.raised === null || typeof f.raised === 'number') && FUND_STATUS_IDS.indexOf(f.status) !== -1 && typeof f.sourceUrl === 'string' &&
       (f.history === undefined || Array.isArray(f.history));
-  }
-
-  /** A fund's announcements, oldest first: its history, or the row alone for a fund with none. */
-  function fundSteps(f) {
-    var steps = (f.history || []).filter(function (m) { return m && typeof m.date === 'string'; });
-    if (!steps.length) steps = [{ date: f.announcedAt, status: f.status, raised: f.raised }];
-    return steps.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-  }
-
-  /**
-   * Money a fund added since a time, in millions of its currency: each announcement counts only the rise over the
-   * one before, so a first close and then a final close are never counted twice.
-   */
-  function fundRaisedSince(f, since) {
-    var before = 0;
-    var added = 0;
-    fundSteps(f).forEach(function (m) {
-      if (typeof m.raised !== 'number') return;
-      if ((Date.parse(m.date) || 0) >= since) added += Math.max(0, m.raised - before);
-      before = Math.max(before, m.raised);
-    });
-    return added;
-  }
-
-  /** Closes (first, interim or final) announced since a time. */
-  function fundClosesSince(f, since) {
-    return fundSteps(f).filter(function (m) { return FUND_CLOSES.indexOf(m.status) !== -1 && (Date.parse(m.date) || 0) >= since; }).length;
   }
 
   /** 750 USD -> "$750m"; 1200 AED -> "AED 1.2bn". */
@@ -1900,21 +1858,6 @@
         more.hidden = funds.length <= FUND_SHOWN;
         more.onclick = function () { children(rows, ':scope > tr').forEach(function (tr) { tr.hidden = false; }); more.hidden = true; };
       }
-    });
-    slots('market-figures').forEach(function (box) {
-      if (funds === null) { if (state.mode === 'live') box.hidden = true; return; }
-      box.hidden = !funds.length;
-      var since = Date.now() - 90 * 86400000;
-      var raised = funds.reduce(function (sum, f) {
-        return USD_PEGS[f.currency] ? sum + fundRaisedSince(f, since) / USD_PEGS[f.currency] : sum;
-      }, 0);
-      var closes = funds.reduce(function (sum, f) { return sum + fundClosesSince(f, since); }, 0);
-      var set = function (key, text) { var b = box.querySelector('[data-hm-kpi="' + key + '"]'); if (b) b.textContent = text; };
-      set('raised', fundAmount(raised, 'USD'));
-      set('closes', String(closes));
-      set('raising', String(funds.filter(function (f) { return f.status === 'raising' || f.status === 'first-close' || f.status === 'interim-close'; }).length));
-      var demo = box.querySelector('[data-hm-kpi-demo]');
-      if (demo) demo.hidden = state.mode !== 'demo';
     });
   }
 
@@ -2072,34 +2015,46 @@
     });
   }
 
-  /* 06: Industry Voices, the first Thought Leader in the Studio's order. */
-  function renderHomeVoice(list) {
-    slots('home-voice').forEach(function (box) {
+  /* 06: Who's Hiring in Private Capital: the first ten roles in the Studio's order, each opening the employer's own
+     page in a new tab. A role leaves the site the day after its endDate. */
+  var WHOS_HIRING_SHOWN = 10;
+
+  function hiringRow(r) {
+    var a = document.createElement('a');
+    if (!api.setLink(a, r.url, { httpsOnly: true })) return null;
+    var li = document.createElement('li');
+    var logo = document.createElement('span');
+    logo.className = 'hm-wh-logo';
+    logo.setAttribute('aria-hidden', 'true');
+    logo.textContent = r.initials || initials(r.employer);
+    var color = api.hex(r.color);
+    if (color) logo.style.background = color;
+    a.appendChild(document.createTextNode(r.role + ', ' + r.city + ' — '));
+    var employer = document.createElement('em');
+    employer.textContent = r.employer;
+    a.appendChild(employer);
+    var out = document.createElement('span');
+    out.className = 'hm-wh-out';
+    out.setAttribute('aria-hidden', 'true');
+    out.textContent = '↗';
+    a.appendChild(out);
+    li.appendChild(logo);
+    li.appendChild(a);
+    return li;
+  }
+
+  function renderWhosHiring(list) {
+    slots('whos-hiring').forEach(function (box) {
       if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }
-      var p = api.items(list, api.valid.thoughtLeader, 'Thought Leaders')[0];
-      if (!p) { if (state.mode === 'live') box.hidden = true; return; }
-      var a = box.querySelector('.hm-voice');
-      if (!a) return;
-      var picture = a.querySelector('.hm-voice-img');
-      if (picture) {
-        var img = picture.querySelector('img');
-        var photo = api.imageUrl(p.photo);
-        if (img && photo) { img.src = photo; img.alt = p.photoAlt || p.name; picture.removeAttribute('aria-hidden'); }
-        else if (img) img.remove();
-        var init = picture.querySelector('.hm-voice-init');
-        if (init) init.textContent = photo ? '' : (p.initials || initials(p.name));
-        var color = api.hex(p.color);
-        if (color) picture.style.background = color;
-      }
-      var name = a.querySelector('.hm-voice-name');
-      if (name) name.textContent = p.name;
-      var role = a.querySelector('.hm-voice-role');
-      if (role) {
-        role.textContent = p.role;
-        if (p.sponsored) role.appendChild(sponsoredTag());
-      }
-      a.setAttribute('aria-label', p.name + ', ' + p.role + (p.sponsored ? ' (sponsored)' : ''));
-      if (!api.setLink(a, p.url, { httpsOnly: true, sponsored: p.sponsored })) a.removeAttribute('href');
+      var today = new Date().toISOString().slice(0, 10);
+      var rows = api.items(list, api.valid.hiringRole, "Who's Hiring")
+        .filter(function (r) { return !r.endDate || r.endDate >= today; })
+        .map(hiringRow).filter(Boolean).slice(0, WHOS_HIRING_SHOWN);
+      box.hidden = !rows.length;
+      var ul = box.querySelector('.hm-wh-list');
+      if (!ul) return;
+      ul.textContent = '';
+      rows.forEach(function (li) { ul.appendChild(li); });
     });
   }
 
@@ -2152,7 +2107,7 @@
       }
       var sponsorSlots = ['sponsor-founding', 'sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
-      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('home-voice') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
+      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }
     }).catch(function (err) {

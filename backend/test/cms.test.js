@@ -709,6 +709,30 @@ test('GCC Fund Tracker documents hold public facts only (privacy), and only publ
   assert.ok(/trackedFund" && enabled != false && status != "withdrawn" && \$\{published\}/.test(query), 'only published, shown, not withdrawn documents are pulled');
 });
 
+/* -------------------------------- Who's Hiring -------------------------------- */
+
+test("Who's Hiring from Sanity: roles in order, each linking to the employer over https; firms only", () => {
+  const role = (over) => ({ id: 'falcon-vp-credit', role: 'Vice President, Private Credit', city: 'Abu Dhabi', employer: 'Falcon Ridge Capital', url: 'https://careers.example.com/vp-credit', position: 2, ...over });
+  const mapped = mapSanityContent({ whosHiring: [role(), role({ id: 'dune-associate', role: 'Investment Associate', city: 'Dubai', employer: 'Dune Ventures', initials: 'DV', color: '#0B3D5C', endDate: '2026-12-31', position: 1 })] });
+  assert.deepEqual(mapped.errors, []);
+  const { errors, content } = validateContent(mapped.content, { now: NOW });
+  assert.deepEqual(errors, []);
+  assert.deepEqual(content.whosHiring.map((r) => r.id), ['dune-associate', 'falcon-vp-credit'], 'lowest order first');
+  for (const r of content.whosHiring) sameKeys(r, DTO_FIELDS.hiringRole, r.id);
+  assert.deepEqual([content.whosHiring[1].initials, content.whosHiring[1].color, content.whosHiring[1].endDate, content.whosHiring[0].initials], ['FR', null, null, 'DV'], 'initials from the employer when none are given');
+  const bad = validateContent({ whosHiring: [role({ url: 'http://careers.example.com/x' }), role({ id: 'x2', role: 'X' }), role({ id: 'x3', endDate: '31/12/2026' })] }, { now: NOW });
+  assert.equal(bad.errors.length, 3, 'https link, a real role and a YYYY-MM-DD date');
+  assert.equal(mapSanityContent({ whosHiring: [] }).content.whosHiring, undefined, 'nothing published: the home page keeps its demo roles');
+  const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
+  const schema = readFileSync(path.join(here, '..', '..', 'studio', 'schemaTypes', 'hiringRole.js'), 'utf8');
+  const fieldNames = [...schema.matchAll(/name: '([a-zA-Z]+)'/g)].map((m) => m[1]);
+  for (const personal of ['email', 'phone', 'contactName', 'firstName', 'lastName', 'personName', 'recruiter']) assert.ok(!fieldNames.includes(personal), `no ${personal} field`);
+  assert.ok(schema.includes('readable by anyone') && schema.includes('never copied from job boards or job feeds'), 'editors are told it is public and typed by hand');
+  const query = readFileSync(path.join(here, '..', 'src', 'cms', 'queries.js'), 'utf8');
+  assert.ok(/hiringRole" && enabled != false && \$\{published\}/.test(query), 'only published, shown roles are pulled');
+  assert.ok(readFileSync(path.join(here, '..', '..', 'studio', 'structure.js'), 'utf8').includes("S.listItem().id('whos-hiring').title(\"Who's Hiring\")"), 'listed in the Studio');
+});
+
 /* ----------------------------------- Banners ----------------------------------- */
 
 test('the Studio enforces the same banner rules as the backend', async () => {
@@ -801,6 +825,7 @@ const testDir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z
 test('the Studio enforces the same Thought Leaders, media and Partner page limits as the backend', async () => {
   const models = await import('../src/contracts/models.js');
   assert.deepEqual(studio.LEADER_LIMITS, CONTENT_LIMITS.leaders);
+  assert.deepEqual(studio.HIRING_LIMITS, CONTENT_LIMITS.hiring);
   assert.deepEqual(studio.MEDIA_LIMITS, CONTENT_LIMITS.media);
   assert.deepEqual(studio.MEDIA_KINDS.map((k) => k.value), models.MEDIA_KINDS);
   assert.deepEqual(studio.PARTNER_PAGE_LIMITS, CONTENT_LIMITS.partnerPage);
