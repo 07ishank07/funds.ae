@@ -141,21 +141,45 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .hm-tracker-foot .hm-link-btn { margin: 0 0 0 auto; font-size: 13px; }
 
 /* ------------------------------- 03 Grants ------------------------------- */
-.hm-dir { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-.hm-card { display: flex; flex-direction: column; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: #FFFFFF; }
-.hm-card-k { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.hm-kind { padding: 2px 7px; border-radius: 2px; background: #E3F4EE; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-.hm-kind--support { background: #ECE7F6; color: #5B4391; }
-.hm-card h4 { margin: 8px 0 2px; font-size: 16.5px; font-weight: 600; line-height: 1.25; }
-.hm-card dl { display: grid; grid-template-columns: 84px minmax(0, 1fr); row-gap: 6px; margin: 12px 0; font-size: 13px; }
-.hm-card dl > div { display: contents; }
-.hm-card dt { color: var(--muted); }
-.hm-card dd { font-weight: 500; }
-.hm-card-brief { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
-.hm-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line-2); }
-.hm-checked { font-size: 12.5px; font-weight: 500; color: #2C7A4B; }
-.hm-apply { padding: 6px 12px; border-radius: 6px; background: var(--opp); font-size: 12.5px; font-weight: 600; color: #FFFFFF; white-space: nowrap; }
-.hm-apply:hover { background: #7E4F14; text-decoration: none; }
+/* Tabs by kind of funding (the Latest news tab look), then a grid: the featured card two columns wide and two rows
+   tall, two smaller cards stacked beside it, then rows of three. */
+.hm-gx-lead { max-width: 680px; margin: -12px 0 20px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.hm-gx .hm-tabs { margin-bottom: 18px; }
+.hm-tab-n { margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: #EEF3F7; font-size: 12px; font-weight: 600; color: var(--muted); }
+.hm-tab[aria-pressed="true"] .hm-tab-n { background: #E3F4EE; color: var(--accent); }
+.hm-gx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hm-gx-card { display: flex; flex-direction: column; padding: 20px 22px; border: 1px solid var(--line); border-radius: 8px; background: #FFFFFF; transition: box-shadow 0.15s; }
+.hm-gx-card:hover { box-shadow: 0 8px 22px rgba(11, 37, 64, 0.08); }
+.hm-gx-k { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.hm-gx-k--equity { color: #5B4391; }
+.hm-gx-k--trade { color: #1F5F8B; }
+.hm-gx-pick { color: #9A6B12; }
+.hm-gx-card h3 { margin: 8px 0 6px; font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.hm-gx-brief { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.hm-gx-tags { margin-top: 12px; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--accent); }
+.hm-gx-tags:empty { display: none; }
+.hm-gx-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 16px; }
+.hm-gx-more { font-size: 14px; font-weight: 600; color: var(--ink); }
+.hm-gx-apply { padding: 9px 16px; border-radius: 6px; background: var(--accent); font-size: 14px; font-weight: 700; color: #FFFFFF; }
+.hm-gx-apply:hover { background: #08654E; text-decoration: none; }
+.hm-gx-card--feat { grid-column: span 2; grid-row: span 2; padding: 28px 30px; border-color: #E6D2A8; background: #FBF6EC; }
+.hm-gx-card--feat .hm-gx-k { color: #9A6B12; }
+.hm-gx-card--feat h3 { margin-top: 10px; font-size: 28px; }
+.hm-gx-card--feat .hm-gx-brief { max-width: 620px; font-size: 16.5px; }
+.hm-gx-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hm-gx-facts div { padding: 10px 14px; border: 1px solid #E6D2A8; border-radius: 8px; background: #FFFFFF; }
+.hm-gx-facts span { display: block; font-size: 12px; color: var(--muted); }
+.hm-gx-facts b { font-size: 16px; font-weight: 700; color: var(--ink); }
+.hm-gx-card--feat + .hm-gx-card, .hm-gx-card--feat + .hm-gx-card + .hm-gx-card { padding: 16px 20px; }
+.hm-gx-card--feat + .hm-gx-card h3, .hm-gx-card--feat + .hm-gx-card + .hm-gx-card h3 { margin: 6px 0 4px; font-size: 17px; }
+.hm-gx-card--feat + .hm-gx-card .hm-gx-tags, .hm-gx-card--feat + .hm-gx-card + .hm-gx-card .hm-gx-tags { margin-top: 8px; }
+.hm-gx-card--feat + .hm-gx-card .hm-gx-foot, .hm-gx-card--feat + .hm-gx-card + .hm-gx-card .hm-gx-foot { padding-top: 10px; }
+.hm-gx-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.hm-gx-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.hm-gx-btn { padding: 11px 20px; border-radius: 6px; background: var(--ink); font-size: 14px; font-weight: 700; color: #FFFFFF; }
+.hm-gx-btn:hover { background: var(--accent); text-decoration: none; }
+.hm-gx-btn2 { padding: 10px 18px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.hm-gx-btn2:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
 /* ------------------------------ 05 GCC Economy ------------------------------ */
 .hm-mk { display: grid; grid-template-columns: 450px minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -234,7 +258,6 @@ a.fx-vs-card:hover .fx-vs-title { text-decoration: underline; text-underline-off
   .hm-top { grid-template-columns: minmax(0, 1fr); }
   .hm-mk { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .hm-dc--events .hm-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hm-dir { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fx-vs-row { grid-auto-columns: calc((100% - 3 * 18px) / 4); }
   .fx-platinum-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -249,14 +272,17 @@ a.fx-vs-card:hover .fx-vs-title { text-decoration: underline; text-underline-off
   .hm-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .hm-rail > section + section { margin-top: 0; }
   .hm-sub { grid-column: 1 / -1; }
-  .hm-dir { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-gx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-gx-card--feat { grid-row: auto; }
   .fx-vs-row { grid-auto-columns: calc((100% - 2 * 18px) / 3); }
   .hm-arrow { display: none; }
   .fx-platinum-list { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(240px, 45%); overflow-x: auto; scroll-snap-type: x mandatory; }
   .fx-platinum-tile { scroll-snap-align: start; }
 }
 @media (max-width: 720px) {
-  .hm-rail, .hm-mk, .hm-dir { grid-template-columns: minmax(0, 1fr); }
+  .hm-rail, .hm-mk, .hm-gx-grid { grid-template-columns: minmax(0, 1fr); }
+  .hm-gx-card--feat { grid-column: auto; padding: 22px 20px; }
+  .hm-gx-card--feat h3 { font-size: 22px; }
   .hm-feed { grid-template-columns: minmax(0, 1fr); }
   .fx-vs-row { grid-auto-columns: 70%; }
   .fx-platinum-list { grid-auto-columns: 75%; }

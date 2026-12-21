@@ -605,7 +605,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 | Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, Post a Job, story and job pages. The Funding Opportunities and Careers banners take the same shape |
 | 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
 | 02 GCC Fund Intelligence | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the Funds & Private Capital news page it links to. Spotlight (five sponsored cards) ends the section |
-| 03 Business Grants & Funding Resources | Grants & Funding: Programmes (five, featured first) |
+| 03 Business Grants & Funding | Grants & Funding: Programmes. Tabs by kind (All, Grants, Loans, Equity, Trade finance, with counts; an empty kind is hidden) and six cards, the featured one large with Apply when it has a link |
 | 04 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories) |
 | 05 GCC Economy | IMF figures (`npm run economy`), Who's Hiring (twenty roles) |
 | 06 Discover & Connect | Events (the next eight, four a row) |

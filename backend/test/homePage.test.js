@@ -18,7 +18,7 @@ const homeJs = connector.slice(connector.indexOf('/* ---------------------------
 const SECTIONS = [
   ['top-news', '01', 'Top News'],
   ['funds', '02', 'GCC Fund Intelligence'],
-  ['grants', '03', 'Business Grants &amp; Funding Resources'],
+  ['grants', '03', 'Business Grants &amp; Funding'],
   ['real-estate', '04', 'Real Estate &amp; Infrastructure'],
   ['markets', '05', 'GCC Economy'],
   ['discover', '06', 'Discover &amp; Connect'],
@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=11">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=12">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -209,15 +209,23 @@ test("06 Discover & Connect: eight Industry Events across the section; Who's Hir
   assert.ok(read('i18n.js').includes("'Who’s Hiring in Private Capital?': ") && read('i18n.js').includes("'List your event →': ") && read('i18n.js').includes("'GCC Economy': "), 'Arabic text');
 });
 
-test('03 Grants: five programme cards with the details editors fill in, and no type chips', () => {
+test('03 Business Grants & Funding: a lead line, tabs by kind with counts, six cards with the featured one large', () => {
   const grants = section('grants');
-  assert.ok(!grants.includes('data-fund-type') && !grants.includes('Funding: money for your business') && !grants.includes('Each programme is checked'), 'no type chips or note');
-  assert.equal((grants.match(/<article class="hm-card">/g) || []).length, 5, 'five demo cards');
-  assert.ok(homeJs.includes('var HOME_PROGRAMMES = 5;') && !connector.includes('grants-types-home'), 'five programmes, featured first');
-  assert.ok(css.includes('.hm-dir { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));'), 'five across');
-  assert.ok(homeJs.includes("row('Deadline', p.rolling === true ? 'Open all year' : grantDate(p.deadline));") && homeJs.includes("'\\u2713 Checked ' + when"), 'deadline or Open all year, and when we checked');
+  assert.ok(grants.includes('<p class="hm-gx-lead">Grants, loans, investment and trade finance for UAE businesses'), 'lead line');
+  assert.deepEqual([...grants.matchAll(/data-hm-kind="([a-z]*)"/g)].map((m) => m[1]), ['', 'grant', 'loan', 'equity', 'trade'], 'tabs: All and the four kinds');
+  assert.ok(!grants.includes('gx-find') && !grants.includes('gx-stats') && !/<select/.test(grants), 'no finder bar or figures');
+  assert.equal((grants.match(/<article class="hm-gx-card/g) || []).length, 6, 'six built-in cards');
+  assert.equal((grants.match(/hm-gx-card--feat/g) || []).length, 1, 'one large featured card');
+  assert.ok(grants.includes('href="PartnerWithUs.dc.html">List your programme</a>') && grants.includes('<span>See all</span> <span data-hm-gx-all>15</span> <span>programmes →</span>'), 'list your programme, see all');
+  assert.ok(css.includes('.hm-gx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));') && css.includes('.hm-gx-card--feat { grid-column: span 2; grid-row: span 2;'), 'three columns, the featured card two by two');
+  assert.ok(!css.includes('.hm-dir') && !css.includes('.hm-card ') && !homeJs.includes("'\\u2713 Checked '"), 'the old five-across cards are gone');
+  assert.ok(homeJs.includes('var HOME_PROGRAMMES = 6;') && homeJs.includes('picked.forEach(function (p, i) { grid.appendChild(homeProgrammeCard(p, homeGrants.titles, i === 0 && p.featured)); });'), 'six, featured first and large');
   assert.ok(homeJs.includes('if (api.setLink(apply, p.url, { httpsOnly: true })) {'), 'Apply opens the provider over https');
-  assert.ok(homeJs.includes("if (!picked.length) { if (state.mode === 'live') box.hidden = true; return; }"), 'live mode hides the directory without programmes');
+  assert.ok(homeJs.includes("if (!programmes.length) { if (state.mode === 'live') box.hidden = true; return; }"), 'live mode hides the cards without programmes');
+  // The built-in cards are the published programmes in the order the connector shows them.
+  const content = JSON.parse(readFileSync(path.join(repo, 'backend', 'config', 'content.json'), 'utf8')).grants.programmes;
+  const order = content.filter((p) => p.featured).concat(content.filter((p) => !p.featured)).slice(0, 6).map((p) => p.provider);
+  assert.deepEqual([...grants.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1].replace(/&amp;/g, '&')), order, 'built-in cards match the published programmes');
 });
 
 test('home fillers build with textContent and validated data only', () => {

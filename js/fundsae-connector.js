@@ -1249,7 +1249,7 @@
       fillTypeTiles(grid, children(grid, '[data-gf-cat]'), function (tile) { return tile.getAttribute('data-gf-cat'); }, types,
         { title: 'strong', description: '.gf-type-text > span', count: 'small' });
     });
-    renderHomeProgrammes(programmes);
+    renderHomeProgrammes(programmes, titles);
     slots('grants-programmes').forEach(function (list) {
       list.textContent = '';
       programmes.forEach(function (p) { list.appendChild(programmeCard(p, titles)); });
@@ -1883,80 +1883,125 @@
     });
   }
 
-  /* 04: the grant type chips (two groups) and the programme cards. */
-  var GRANT_DATE = typeof Intl !== 'undefined' ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : null;
-  var HOME_PROGRAMMES = 5;
+  /* 03 Business Grants & Funding: tabs by kind of funding (with counts) and six programme cards, featured first; the
+     featured card is the large one. A tab shows the first six of that kind. Without programmes the built-in cards stay
+     (demo) and the tabs filter them; live mode hides the cards. */
+  var HOME_PROGRAMMES = 6;
+  var homeGrants = { list: null, titles: {}, kind: '', wired: false };
 
-  function grantDate(iso) {
-    var t = Date.parse(String(iso || '').slice(0, 10) + 'T00:00:00Z');
-    return isNaN(t) || !GRANT_DATE ? '' : GRANT_DATE.format(new Date(t));
-  }
-
-  function homeProgrammeCard(p) {
+  function homeProgrammeCard(p, titles, big) {
     var art = document.createElement('article');
-    art.className = 'hm-card';
+    art.className = 'hm-gx-card' + (big ? ' hm-gx-card--feat' : '');
+    art.setAttribute('data-kind', p.kind);
     var k = document.createElement('p');
-    k.className = 'hm-card-k';
-    var kind = document.createElement('span');
-    kind.className = 'hm-kind';
-    kind.textContent = GRANT_KINDS[p.kind];
-    var place = document.createElement('span');
-    place.className = 'hm-meta';
-    place.textContent = p.featured ? 'Featured' : GRANT_PLACES[p.place];
-    k.appendChild(kind);
-    k.appendChild(place);
-    var h4 = document.createElement('h4');
-    h4.textContent = p.provider;
-    var brief = document.createElement('p');
-    brief.className = 'hm-card-brief';
-    brief.textContent = truncate(p.description, 140);
-    art.appendChild(k);
-    art.appendChild(h4);
-    art.appendChild(brief);
-    var dl = document.createElement('dl');
-    var row = function (term, value) {
-      if (!value) return;
-      var div = document.createElement('div');
-      var dt = document.createElement('dt');
-      dt.textContent = term;
-      var dd = document.createElement('dd');
-      dd.textContent = value;
-      div.appendChild(dt);
-      div.appendChild(dd);
-      dl.appendChild(div);
-    };
-    row('Amount', typeof p.amount === 'string' ? p.amount : '');
-    row('Who can apply', typeof p.eligibility === 'string' ? p.eligibility : '');
-    row('Available in', GRANT_PLACES[p.place]);
-    row('Deadline', p.rolling === true ? 'Open all year' : grantDate(p.deadline));
-    art.appendChild(dl);
-    var foot = document.createElement('p');
-    foot.className = 'hm-card-foot';
-    var checked = document.createElement('span');
-    checked.className = 'hm-checked';
-    var when = grantDate(p.lastChecked);
-    checked.textContent = when ? '\u2713 Checked ' + when : '';
-    var apply = document.createElement('a');
-    apply.className = 'hm-apply';
-    if (api.setLink(apply, p.url, { httpsOnly: true })) {
-      apply.textContent = 'Apply \u2197';
-      apply.setAttribute('aria-label', 'Apply: ' + p.provider + ' (opens the provider\'s site)');
-    } else {
-      apply.textContent = 'Details';
-      apply.href = 'GrantsFunding.dc.html';
+    k.className = 'hm-gx-k hm-gx-k--' + p.kind;
+    k.textContent = GRANT_KINDS[p.kind] + ' \u00b7 ' + GRANT_PLACES[p.place];
+    if (p.featured) {
+      k.appendChild(document.createTextNode(' \u00b7 '));
+      var pick = document.createElement('span');
+      pick.className = 'hm-gx-pick';
+      pick.textContent = 'Featured';
+      k.appendChild(pick);
     }
-    foot.appendChild(checked);
-    foot.appendChild(apply);
+    var h3 = document.createElement('h3');
+    h3.textContent = p.provider;
+    var brief = document.createElement('p');
+    brief.className = 'hm-gx-brief';
+    brief.textContent = truncate(p.description, big ? 240 : 140);
+    [k, h3, brief].forEach(function (el) { art.appendChild(el); });
+    if (big) {
+      // The large card: what the editor filled in (amount, who can apply), where, and the kind.
+      var facts = document.createElement('div');
+      facts.className = 'hm-gx-facts';
+      var fact = function (term, value) {
+        if (!value) return;
+        var box = document.createElement('div');
+        var t = document.createElement('span');
+        t.textContent = term;
+        var v = document.createElement('b');
+        v.textContent = value;
+        box.appendChild(t);
+        box.appendChild(v);
+        facts.appendChild(box);
+      };
+      fact('Amount', typeof p.amount === 'string' ? p.amount : '');
+      fact('Who can apply', typeof p.eligibility === 'string' ? p.eligibility : '');
+      fact('Available in', GRANT_PLACES[p.place]);
+      fact('Type', GRANT_KINDS[p.kind]);
+      art.appendChild(facts);
+    }
+    var tags = document.createElement('p');
+    tags.className = 'hm-gx-tags';
+    tags.textContent = p.types.map(function (t) { return titles[t]; }).filter(Boolean).join(' \u00b7 ');
+    art.appendChild(tags);
+    var foot = document.createElement('p');
+    foot.className = 'hm-gx-foot';
+    var more = document.createElement('a');
+    more.className = 'hm-gx-more';
+    more.href = 'GrantsFunding.dc.html#funding-programmes';
+    more.textContent = 'View details ';
+    var arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '\u2192';
+    more.appendChild(arrow);
+    foot.appendChild(more);
+    if (big) {
+      var apply = document.createElement('a');
+      apply.className = 'hm-gx-apply';
+      if (api.setLink(apply, p.url, { httpsOnly: true })) {
+        apply.textContent = 'Apply \u2197';
+        apply.setAttribute('aria-label', 'Apply: ' + p.provider + ' (opens the provider\'s site)');
+        foot.appendChild(apply);
+      }
+    }
     art.appendChild(foot);
     return art;
   }
 
-  function renderHomeProgrammes(programmes) {
-    var picked = programmes.filter(function (p) { return p.featured; }).concat(programmes.filter(function (p) { return !p.featured; })).slice(0, HOME_PROGRAMMES);
+  /** Shows the cards for the chosen tab: from the programmes when published, else by hiding built-in cards. */
+  function applyHomeGrants(box) {
+    var grid = box.querySelector('[data-hm-gx-cards]');
+    if (!grid) return;
+    var kind = homeGrants.kind;
+    children(box, 'button[data-hm-kind]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-kind') === kind)); });
+    if (!homeGrants.list) {
+      children(grid, ':scope > [data-kind]').forEach(function (card) { card.hidden = !!kind && card.getAttribute('data-kind') !== kind; });
+      return;
+    }
+    var list = homeGrants.list.filter(function (p) { return !kind || p.kind === kind; });
+    var picked = list.filter(function (p) { return p.featured; }).concat(list.filter(function (p) { return !p.featured; })).slice(0, HOME_PROGRAMMES);
+    grid.textContent = '';
+    picked.forEach(function (p, i) { grid.appendChild(homeProgrammeCard(p, homeGrants.titles, i === 0 && p.featured)); });
+  }
+
+  function bindHomeGrants(box) {
+    if (homeGrants.wired) return;
+    homeGrants.wired = true;
+    box.addEventListener('click', function (event) {
+      var tab = event.target.closest ? event.target.closest('button[data-hm-kind]') : null;
+      if (!tab) return;
+      homeGrants.kind = tab.getAttribute('data-hm-kind');
+      applyHomeGrants(box);
+    });
+  }
+
+  function renderHomeProgrammes(programmes, titles) {
     slots('grants-directory').forEach(function (box) {
-      if (!picked.length) { if (state.mode === 'live') box.hidden = true; return; }
-      box.textContent = '';
-      picked.forEach(function (p) { box.appendChild(homeProgrammeCard(p)); });
+      bindHomeGrants(box);
+      if (!programmes.length) { if (state.mode === 'live') box.hidden = true; return; }
+      homeGrants.list = programmes;
+      homeGrants.titles = titles;
+      // Tab counts, and a tab with nothing in it is hidden.
+      children(box, 'button[data-hm-kind]').forEach(function (b) {
+        var k = b.getAttribute('data-hm-kind');
+        var n = programmes.filter(function (p) { return !k || p.kind === k; }).length;
+        var count = b.querySelector('.hm-tab-n');
+        if (count) count.textContent = String(n);
+        b.hidden = !n;
+      });
+      var all = box.querySelector('[data-hm-gx-all]');
+      if (all) all.textContent = String(programmes.length);
+      applyHomeGrants(box);
     });
   }
 
