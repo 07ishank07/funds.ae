@@ -249,9 +249,9 @@ test('All News: one page with every news topic, in four groups of parallel colum
   assert.deepEqual([...ids].sort(), taxonomy.pillars.flatMap((p) => p.sections).sort(), 'every pillar section, once');
   for (const id of ids) assert.ok(existsSync(path.join(apiDir, 'news', 'sections', `${id}.json`)), `${id} has a file`);
   assert.ok(page.includes('<h1>All News</h1>') && page.includes('<a href="News.dc.html" aria-current="page">All News</a>') && (page.match(/aria-current="page"/g) || []).length === 1, 'title and the current header link');
-  // The links at the top open every group and every column.
+  // The tabs at the top open the first two groups and their columns; Private Capital and Markets have sections but no tabs.
   const jump = page.slice(page.indexOf('<nav class="an-jump"'), page.indexOf('</nav>', page.indexOf('<nav class="an-jump"')));
-  assert.deepEqual([...jump.matchAll(/href="#([a-z-]+)"/g)].map((m) => m[1]), groups.flatMap(([id, list]) => [id, ...list.map((c) => c[0])]), 'one link per group and column');
+  assert.deepEqual([...jump.matchAll(/href="#([a-z-]+)"/g)].map((m) => m[1]), groups.slice(0, 2).flatMap(([id, list]) => [id, ...list.map((c) => c[0])]), 'tabs for Real Estate and for Funds and Wealth only');
   // Each column has its own More button (hidden until there is more to show); no page-wide Load more.
   assert.equal((page.match(/<button type="button" class="an-more" data-fundsae-column-more hidden>More [^<]+ news<\/button>\n {6}<\/section>/g) || []).length, cols.length, 'a More button per column');
   assert.ok(!page.includes('data-fundsae-news-more') && page.includes('src="../js/fundsae-connector.js"'), 'no Load more; the page loads the connector');
