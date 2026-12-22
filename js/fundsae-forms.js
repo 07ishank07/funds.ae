@@ -221,7 +221,7 @@
     });
   }
 
-  /** Careers page: #post-a-role and #submit-event open the matching <details> form. */
+  /** #submit-event opens the matching <details> form. */
   function openFromHash() {
     var id = location.hash.slice(1);
     if (!/^[a-z0-9-]{1,40}$/.test(id)) return;

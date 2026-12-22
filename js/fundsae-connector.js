@@ -23,8 +23,7 @@
     return;
   }
 
-  var LIMITS = { tileHeadline: 110, eventsPerList: 10, eventsMax: 100, topJobs: 20, topHiring: 10 };
-  var ROLES_DEMO_TOTAL = 120; // Careers page, demo mode: live roles are topped up with dummy roles to this many (6 pages of PER_PAGE = 20 in Careers.dc.html)
+  var LIMITS = { tileHeadline: 110, eventsPerList: 10, eventsMax: 100 };
   // The six news pillars (backend/config/taxonomy.json "pillars"): short labels for source lines, events and tags.
   var PILLAR_SHORT = { 'real-estate': 'Real Estate', funds: 'Funds', 'private-capital': 'Private Capital', 'business-funding': 'SME Funding', wealth: 'Wealth', markets: 'Markets' };
   var SPONSORED_POSTS_SHOWN = 8; // home Sponsored Posts box (the page CSS hides any ninth row as well)
@@ -159,10 +158,6 @@
     return api.setLink(a, item.url, { sponsored: item.sponsored, httpsOnly: true });
   }
 
-  function jobCount(n) {
-    return n === 1 ? api.tr('1 job') : api.tr('{n} jobs').replace('{n}', String(n));
-  }
-
   /* ------------------------------ masthead: date, badge ------------------------ */
 
   function renderDate() {
@@ -209,8 +204,6 @@
     return { items: items };
   }
 
-  /* ------------------------------------ jobs ----------------------------------- */
-
   /** "2h", "3d", "2w" from an ISO date (news lists). */
   function newsAge(iso) {
     var t = Date.parse(iso);
@@ -219,283 +212,6 @@
     if (hours < 24) return hours < 1 ? 'now' : hours + 'h';
     var days = Math.floor(hours / 24);
     return days < 14 ? days + 'd' : Math.floor(days / 7) + 'w';
-  }
-
-  /** "Today", "3 days ago", "2 weeks ago", "1 month ago" from an ISO date. */
-  function postedAgo(iso) {
-    var t = Date.parse(iso);
-    if (isNaN(t)) return '';
-    var days = Math.max(0, Math.floor((Date.now() - t) / 86400000));
-    if (days < 1) return api.tr('Posted today');
-    if (days < 14) return api.tr('Posted {n} days ago').replace('{n}', String(days));
-    if (days < 60) return api.tr('Posted {n} weeks ago').replace('{n}', String(Math.floor(days / 7)));
-    return api.tr('Posted {n} months ago').replace('{n}', String(Math.floor(days / 30)));
-  }
-
-  // Main Gulf cities for the Careers Location filter: [pattern in the free-form location text, city, country code].
-  var GULF_CITIES = [
-    [/abu dhabi|adgm/, 'Abu Dhabi', 'AE'], [/dubai|difc/, 'Dubai', 'AE'], [/sharjah/, 'Sharjah', 'AE'], [/ajman/, 'Ajman', 'AE'],
-    [/ras al[ -]khaimah|\brak\b/, 'Ras Al Khaimah', 'AE'], [/fujairah/, 'Fujairah', 'AE'], [/umm al[ -]quwain/, 'Umm Al Quwain', 'AE'],
-    [/riyadh/, 'Riyadh', 'SA'], [/jeddah|jiddah/, 'Jeddah', 'SA'], [/dammam|khobar|dhahran/, 'Dammam', 'SA'],
-    [/doha|qatar/, 'Doha', 'QA'], [/kuwait/, 'Kuwait City', 'KW'], [/manama|bahrain/, 'Manama', 'BH'], [/muscat|oman/, 'Muscat', 'OM']
-  ];
-  var GULF_COUNTRIES = [[/\buae\b|emirates/, 'AE'], [/saudi|\bksa\b/, 'SA']];
-
-  // Finance job functions for the Careers Function filter: [pattern in "department | title", label], first match wins
-  // (so "Credit Risk Analyst" is Risk Management). Labels equal FUNCTIONS in Careers.dc.html.
-  // Finance job functions for the Careers Function filter (first match wins). They cover the usual finance job families:
-  // banking, trading, sales trading, brokerage and execution, portfolio, investment, fund and asset management, asset
-  // allocation, quantitative investment, wealth, actuarial, assurance, capital management, structured and trade finance.
-  var JOB_FUNCTIONS = [
-    [/\besg\b|sustainab|impact invest|climate/, 'ESG & Sustainable Finance'],
-    [/complian|regulat|\baml\b|\bkyc\b|financial crime/, 'Compliance & Regulatory'],
-    [/legal|counsel|lawyer|paralegal/, 'Legal'],
-    [/actuar|insurance|underwrit|reinsur/, 'Actuarial & Insurance'],
-    [/\brisk\b/, 'Risk Management'],
-    [/treasur|capital management|capital manager|\balm\b|liquidity/, 'Treasury & Capital Management'],
-    [/\btax/, 'Tax'],
-    [/audit|assurance/, 'Audit & Assurance'],
-    [/investor relations|fundrais|capital raising/, 'Investor Relations & Fundraising'],
-    [/fund admin|fund account|operations|onboarding|settlement|middle office|back office|custody/, 'Fund Administration & Operations'],
-    [/private equity|buyout/, 'Private Equity'],
-    [/venture|\bvc\b/, 'Venture Capital'],
-    [/structured finance|trade finance|trading finance|project finance|development finance|export finance|supply chain finance/, 'Structured & Trade Finance'],
-    [/credit|debt|lending|\bloans?\b/, 'Private Credit & Debt'],
-    [/real estate|property|infrastructure|\breits?\b/, 'Real Estate & Infrastructure'],
-    [/quantitative|\bquant\b|systematic/, 'Quantitative Research & Investing'],
-    [/sales trad|broker|execution trad|execution desk|\bexecution\b/, 'Sales Trading & Brokerage'],
-    [/trading|trader|hedge fund|multi-strategy|derivative|\boptions\b|\bfx\b|currenc|crypto|commodit/, 'Hedge Funds & Trading'],
-    [/corporate development|corporate finance|m&a|mergers|investment bank|capital markets/, 'Investment Banking & Corporate Finance'],
-    [/wealth|private bank|client advisory|family office/, 'Wealth & Private Banking'],
-    [/commercial bank|corporate bank|retail bank|transaction bank|relationship manager|\bbanker\b|banking/, 'Corporate & Commercial Banking'],
-    [/research|economist|strategist/, 'Research & Analysis'],
-    [/fintech|platform|product|engineer|developer|\bdata\b|technology|digital|\bit\b/, 'Fintech & Technology'],
-    [/business development|\bsales\b|distribution/, 'Sales & Business Development'],
-    [/\bfinance\b|account|controller|\bcfo\b|financial report|fp&a/, 'Finance & Accounting'],
-    [/invest|portfolio|asset management|asset allocation|fund manag|\bcio\b|analyst|associate/, 'Investments & Portfolio Management']
-  ];
-
-  /** Finance function for the Careers Function filter, from the job's department and title ('' when none fits). */
-  function functionOf(department, title) {
-    var text = (String(department || '') + ' | ' + String(title || '')).toLowerCase();
-    for (var i = 0; i < JOB_FUNCTIONS.length; i++) if (JOB_FUNCTIONS[i][0].test(text)) return JOB_FUNCTIONS[i][1];
-    return '';
-  }
-
-  /** City for the Location filter: the API's location text is free-form ("DIFC, Dubai", "Riyadh, KSA", "Remote - UAE"). */
-  function cityOf(location) {
-    var l = String(location || '').toLowerCase();
-    if (/remote/.test(l)) return 'Remote';
-    for (var i = 0; i < GULF_CITIES.length; i++) if (GULF_CITIES[i][0].test(l)) return GULF_CITIES[i][1];
-    return '';
-  }
-
-  /** Gulf country code (AE, SA, QA, KW, BH, OM) for the Location filter's "All <country>" choices, or ''. */
-  function countryOf(location) {
-    var l = String(location || '').toLowerCase();
-    for (var i = 0; i < GULF_CITIES.length; i++) if (GULF_CITIES[i][0].test(l)) return GULF_CITIES[i][2];
-    for (var j = 0; j < GULF_COUNTRIES.length; j++) if (GULF_COUNTRIES[j][0].test(l)) return GULF_COUNTRIES[j][1];
-    return '';
-  }
-
-  var JOB_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-  var salaryFmt = new Intl.NumberFormat('en-US');
-  /** The job's own page, for jobs posted through Sanity (frontend_demo/jobs/<slug>.html). */
-  function jobPageHref(job) {
-    return job.slug && JOB_SLUG.test(job.slug) ? 'jobs/' + job.slug + '.html' : null;
-  }
-  /** "AED 25,000–35,000 / month" */
-  function salaryText(s) {
-    if (!s || typeof s.from !== 'number') return '';
-    var range = typeof s.to === 'number' && s.to !== s.from ? salaryFmt.format(s.from) + '–' + salaryFmt.format(s.to) : salaryFmt.format(s.from);
-    return [s.currency, range].filter(Boolean).join(' ') + (s.period ? ' / ' + s.period : '');
-  }
-  /** Puts the employer's logo (https only, never sending the page address) into a logo tile. False when there is none. */
-  function setLogoImage(tile, url, name) {
-    var src = api.httpUrl(url, true);
-    if (!src) return false;
-    tile.textContent = '';
-    var img = document.createElement('img');
-    img.src = src;
-    img.alt = name + ' logo';
-    img.loading = 'lazy';
-    img.referrerPolicy = 'no-referrer';
-    img.style.cssText = 'width:100%;height:100%;object-fit:contain;background:#fff;border-radius:inherit';
-    tile.style.background = '#fff';
-    tile.appendChild(img);
-    return true;
-  }
-  /** The editors' order (careers.json) when they picked one, otherwise the automatic order. */
-  function pickedOrder(list, ids) {
-    if (!Array.isArray(ids) || !ids.length) return list;
-    var byId = {};
-    list.forEach(function (item) { byId[item.id] = item; });
-    return ids.map(function (id) { return byId[id]; }).filter(Boolean);
-  }
-
-  function renderRoles(jobsDoc, employersDoc) {
-    var list = slots('roles')[0];
-    if (!list) return;
-    var jobs = api.items(jobsDoc.items, api.valid.job, 'jobs');
-    // Demo mode only: the live demo roles are topped up with the page's own dummy roles to ROLES_DEMO_TOTAL.
-    var dummies = children(list, ':scope > .role').filter(function (r) { return !r.hasAttribute('data-fundsae-row'); }).map(function (r) { return r.cloneNode(true); });
-    var filled = fillList(list, ':scope > .role', jobs, function (row, job) {
-      row.id = job.id;
-      row.setAttribute('data-employer', job.employerId);
-      row.setAttribute('data-city', cityOf(job.location));
-      row.setAttribute('data-country', countryOf(job.location));
-      row.setAttribute('data-department', job.department || '');
-      row.setAttribute('data-function', functionOf(job.department, job.title));
-      row.setAttribute('data-posted', job.postedAt || '');
-      row.setAttribute('data-featured', job.featured ? '1' : '0');
-      // Jobs posted through Sanity have their own page (jobs/<slug>.html); the title links to it.
-      var heading = row.querySelector('h2');
-      heading.textContent = '';
-      var page = jobPageHref(job);
-      if (page) {
-        var titleLink = document.createElement('a');
-        titleLink.href = page;
-        titleLink.textContent = job.title;
-        heading.appendChild(titleLink);
-      } else {
-        heading.textContent = job.title;
-      }
-      row.querySelector('.company').textContent = job.company;
-      // The employer's logo from Sanity, or a dummy logo: initials on a colour from the company name
-      // (window.__fundsRoleLogo, Careers.dc.html).
-      var logo = row.querySelector('.role-logo');
-      if (logo) {
-        var look = typeof window.__fundsRoleLogo === 'function' ? window.__fundsRoleLogo(job.company) : { text: initials(job.company) };
-        if (!setLogoImage(logo, job.logoUrl, job.company)) {
-          logo.textContent = look.text;
-          if (look.colours) logo.style.background = 'linear-gradient(145deg, ' + look.colours + ')';
-        }
-      }
-      // Careers cards have fact rows (Careers.dc.html): location, salary and job type each on their own line.
-      var salaryEl = row.querySelector('.role-salary');
-      var typeEl = row.querySelector('.role-type');
-      row.querySelector('.location').textContent = salaryEl ? job.location : [job.location, job.employmentType].filter(Boolean).join(' · ');
-      if (salaryEl) salaryEl.textContent = salaryText(job.salary) || 'Competitive';
-      if (typeEl) typeEl.textContent = job.employmentType || 'Full-time';
-      var meta = row.querySelector('.role-meta');
-      if (meta) {
-        meta.textContent = '';
-        var pay = salaryEl ? (job.visa || '') : [salaryText(job.salary), job.visa].filter(Boolean).join(' · ');
-        if (pay) {
-          var payLine = document.createElement('span');
-          payLine.className = 'role-pay';
-          payLine.textContent = pay;
-          meta.appendChild(payLine);
-        }
-        var bits = [job.department, postedAgo(job.postedAt)].filter(Boolean).join(' · ');
-        if (bits) {
-          var text = document.createElement('span');
-          text.textContent = bits;
-          meta.appendChild(text);
-        }
-      }
-      var apply = row.querySelector('.apply-btn');
-      apply.textContent = 'Apply';
-      api.setLink(apply, job.url);
-      apply.setAttribute('aria-label', 'Apply for ' + job.title + ' at ' + job.company + " (opens the employer's site)");
-    });
-    if (!filled) return;
-    if (state.mode === 'demo' && jobs.length) {
-      dummies.slice(jobs.length, ROLES_DEMO_TOTAL).forEach(function (row) {
-        // Demo roles carry their place in the location line ("Family office, Abu Dhabi"): tag them for the Location filter.
-        var where = row.querySelector('.location');
-        if (where && !row.hasAttribute('data-city')) {
-          row.setAttribute('data-city', cityOf(where.textContent));
-          row.setAttribute('data-country', countryOf(where.textContent));
-        }
-        var titleEl = row.querySelector('h2');
-        if (titleEl && !row.hasAttribute('data-function')) row.setAttribute('data-function', functionOf('', titleEl.textContent));
-        list.appendChild(row);
-      });
-    }
-    applyEmployerFilter(list, employersDoc ? api.items(employersDoc.items, api.valid.employer, 'employers') : []);
-    if (typeof window.__fundsInitFilters === 'function') window.__fundsInitFilters();
-    if (typeof window.__fundsPaginateRoles === 'function') {
-      var hash = decodeURIComponent(location.hash.slice(1));
-      window.__fundsPaginateRoles(/^j_[a-f0-9]{8,32}$/.test(hash) ? hash : null);
-    }
-  }
-
-  /** Careers page, column 2: the twenty best roles, featured first then newest. Rows link to the employer's own posting. */
-  /** Careers page, column 2: Top hiring companies, 10 employers (name, open jobs) in the order picked in the Studio
-   *  (careers.json topEmployers), else employers.json's order (featured first, then most open roles). Each opens the page
-   *  filtered to that employer's roles (see applyEmployerFilter). */
-  function renderTopHiring(doc, careersDoc) {
-    var employers = pickedOrder(api.items(doc.items, api.valid.employer, 'employers'), careersDoc && careersDoc.topEmployers).slice(0, LIMITS.topHiring);
-    slots('top-hiring').forEach(function (list) {
-      fillList(list, ':scope > li', employers, function (li, employer) {
-        var a = li.querySelector('a');
-        a.setAttribute('href', '?employer=' + encodeURIComponent(employer.id) + '#opportunities-title');
-        a.title = 'Open roles at ' + employer.name;
-        li.querySelector('.th-name').textContent = employer.name;
-        li.querySelector('.th-count').textContent = jobCount(employer.openJobs);
-      });
-    });
-  }
-
-  function renderTopJobs(jobsDoc, careersDoc) {
-    var all = api.items(jobsDoc.items, api.valid.job, 'jobs');
-    var automatic = all.slice().sort(function (a, b) {
-      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.postedAt || '').localeCompare(String(a.postedAt || ''));
-    });
-    // Hand-picked in the Studio (careers.json), in the editors' order; otherwise featured first, then newest.
-    var jobs = pickedOrder(automatic, careersDoc && careersDoc.topJobs).slice(0, LIMITS.topJobs);
-    slots('top-jobs').forEach(function (ul) {
-      // data-fundsae-limit: fewer rows (the home page shows three).
-      var limit = parseInt(ul.getAttribute('data-fundsae-limit'), 10);
-      fillList(ul, ':scope > li', limit > 0 ? jobs.slice(0, limit) : jobs, function (li, job) {
-        var a = li.querySelector('a');
-        a.querySelector('.tj-title').textContent = job.title;
-        a.querySelector('.tj-co').textContent = [job.company, job.location].filter(Boolean).join(' · ');
-        a.title = job.title + ' at ' + job.company;
-        var page = jobPageHref(job);
-        if (page) {
-          a.href = page;
-          a.removeAttribute('target');
-          a.removeAttribute('rel');
-        } else {
-          api.setLink(a, job.url);
-        }
-      });
-      Array.prototype.forEach.call(ul.querySelectorAll(':scope > li'), function (li, i) {
-        var rank = li.querySelector('.tj-rank');
-        if (rank) rank.textContent = String(i + 1);
-      });
-    });
-  }
-
-  /** ?employer=emp_... (from a Top Employers row) shows only that employer's roles. */
-  function applyEmployerFilter(list, employers) {
-    var id = new URLSearchParams(location.search).get('employer');
-    if (!id || !/^emp_[a-f0-9]{16}$/.test(id)) return;
-    var matches = 0;
-    children(list, ':scope > [data-fundsae-row]').forEach(function (row) {
-      if (row.getAttribute('data-employer') === id) {
-        matches++;
-        row.removeAttribute('data-fundsae-filtered');
-      } else {
-        row.setAttribute('data-fundsae-filtered', '');
-        row.hidden = true;
-      }
-    });
-    var employer = employers.filter(function (e) { return e.id === id; })[0];
-    var name = employer ? employer.name : 'this employer';
-    var note = document.createElement('p');
-    note.setAttribute('role', 'status');
-    note.style.cssText = 'margin: 12px 0 0; font-size: 14px; color: #34495E';
-    note.textContent = matches
-      ? 'Showing ' + matches + (matches === 1 ? ' role' : ' roles') + ' at ' + name + '. '
-      : 'No open roles at ' + name + ' right now. ';
-    var all = document.createElement('a');
-    all.href = location.pathname + '#opportunities-title';
-    all.textContent = 'Show all roles';
-    note.appendChild(all);
-    list.parentNode.insertBefore(note, list);
   }
 
   /* ----------------------------------- events ---------------------------------- */
@@ -640,28 +356,6 @@
         var lines = a.querySelectorAll(':scope > span > span');
         if (lines[0]) lines[0].textContent = item.title;
         if (lines[1]) lines[1].textContent = item.website || '';
-        sponsorLink(a, item);
-      });
-    });
-
-    slots('career-resources').forEach(function (list) {
-      fillList(list, ':scope > a', pick('careerResources'), function (a, item) {
-        logoBox(a.querySelector(':scope > div, .logo'), item, true);
-        var label = a.querySelector('.label') || a.querySelector(':scope > span');
-        if (label) label.textContent = item.title;
-        // The kind of resource (Article, Guide, Career tip, External link), as a small label under the title.
-        var kind = a.querySelector('.kind');
-        if (item.resourceType) {
-          if (!kind) {
-            kind = document.createElement('small');
-            kind.className = 'kind';
-            kind.style.cssText = 'display:block;margin-top:2px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5A6878';
-            (label || a).appendChild(kind);
-          }
-          kind.textContent = item.resourceType;
-        } else if (kind) {
-          kind.remove();
-        }
         sponsorLink(a, item);
       });
     });
@@ -854,7 +548,7 @@
   /** Home page hero banner (content.json "hero", the Studio's "Home page hero banner"). With none published the
    *  page keeps its built-in banner. The gold word is a span; everything goes in with textContent. */
   // The pages the hero's button may open (HERO_BUTTON_TARGETS in backend/src/contracts/models.js).
-  var HERO_PAGES = ['RealEstateNews.dc.html', 'Videos.dc.html', 'Events.dc.html', 'Careers.dc.html', 'PartnerWithUs.dc.html'];
+  var HERO_PAGES = ['RealEstateNews.dc.html', 'Videos.dc.html', 'Events.dc.html', 'this.html#jobs', 'PartnerWithUs.dc.html'];
   // Built-in pictures, beside the page's own (img/ or ../img/). Photo keeps the page's 1440 × 320 and 750 × 500 pair.
   var HERO_ART = { photo: 'hero-1440x320.webp', minimal: 'hero-skyline-warm.svg', classic: 'hero-skyline.svg' };
   /** A Sanity picture cut to the banner sizes, or null for any other address. */
@@ -1004,7 +698,6 @@
   function renderContent(doc) {
     renderHero(doc.hero);
     renderGrants(doc.grants);
-    renderBanners(doc.banners);
     renderSettings(doc.settings);
     renderWhosHiring(doc.whosHiring);
     renderFundTracker(doc.fundTracker);
@@ -1367,59 +1060,6 @@
     });
   }
 
-  /* ------------------------------ Reusable banners ----------------------------- */
-  // content.json banners (edited in Sanity): the Finance Careers banner and the Grants & Funding card. Each fills the
-  // banners already on the page (textContent; the photo only from an https address). Missing, hidden or outside its
-  // dates (checked here, on the visitor's day in the UAE), the built-in banner stays.
-
-  var BANNER_HREF = /^[A-Za-z]+\.dc\.html$/;
-
-  function validBanner(b) {
-    return !!b && typeof b.title === 'string' && b.title && typeof b.eyebrow === 'string' && (b.text === null || typeof b.text === 'string') &&
-      (b.buttonHref === null || BANNER_HREF.test(b.buttonHref)) && (b.buttonLabel === null || typeof b.buttonLabel === 'string');
-  }
-
-  function bannerShowing(b) {
-    var today = api.dubaiToday();
-    return (!b.startDate || b.startDate <= today) && (!b.endDate || b.endDate >= today);
-  }
-
-  function fillBanner(slotName, b, parts) {
-    if (!validBanner(b) || !bannerShowing(b)) return;
-    slots(slotName).forEach(function (box) {
-      var set = function (selector, value) {
-        var el = selector && box.querySelector(selector);
-        if (!el) return;
-        if (value) { el.textContent = value; el.hidden = false; } else el.hidden = true;
-      };
-      set(parts.eyebrow, b.eyebrow);
-      set(parts.title, b.title);
-      if (parts.text) set(parts.text, b.text);
-      var photo = api.imageUrl(b.image);
-      var img = photo && box.querySelector(parts.image);
-      if (img) { img.src = photo; img.alt = ''; }
-      if (parts.button) {
-        var button = box.querySelector(parts.button);
-        if (button && b.buttonLabel && b.buttonHref) {
-          button.textContent = b.buttonLabel;
-          // A button that jumps within its own page (Careers: "#opportunities") keeps its place.
-          if ((button.getAttribute('href') || '').charAt(0) !== '#') button.setAttribute('href', b.buttonHref);
-        }
-      }
-      if (parts.cta && b.buttonLabel && b.buttonHref) {
-        var cta = box.querySelector(parts.cta);
-        if (cta) {
-          cta.textContent = b.buttonLabel + ' ';
-          var arrow = document.createElement('span');
-          arrow.setAttribute('aria-hidden', 'true');
-          arrow.textContent = '\u2192';
-          cta.appendChild(arrow);
-        }
-        box.setAttribute('href', b.buttonHref);
-      }
-    });
-  }
-
   /* ------------------------------- Site settings ------------------------------- */
   // content.json settings (edited in Sanity): the story pinned as the home page's Editor's selection, and the footer tagline.
 
@@ -1439,12 +1079,6 @@
         if (!el.children.length && el.textContent.trim() === FOOTER_TAGLINE) el.textContent = tagline;
       });
     }
-  }
-
-  function renderBanners(banners) {
-    if (!banners || typeof banners !== 'object') return;
-    fillBanner('banner-careers', banners.careers, { eyebrow: '.fx-cb-eyebrow', title: '.fx-cb-title', text: '.fx-cb-sub', image: '.fx-cb-photo', button: '.fx-cb-btn:not(.fx-cb-btn--ghost)' });
-    fillBanner('banner-grants', banners.grants, { eyebrow: '.gf-promo-eb', title: '.gf-promo-title', image: '.gf-promo-img', cta: '.gf-promo-cta' });
   }
 
   /* ------------------------------- Gulf Economy ------------------------------- */
@@ -2261,18 +1895,6 @@
       renderDate();
       renderBadge();
 
-      // careers.json: the Top Jobs picked in the Studio (missing on older data: automatic order).
-      var careersDoc = (hasSlot('top-jobs') || hasSlot('top-hiring')) ? load('careers.json', 'careers').catch(function () { return null; }) : null;
-      if (hasSlot('top-hiring')) {
-        guard('Top hiring companies', Promise.all([load('employers.json', 'employers'), careersDoc]).then(function (docs) { renderTopHiring(docs[0], docs[1]); }));
-      }
-      if (hasSlot('roles') || hasSlot('top-jobs')) {
-        guard('Roles', Promise.all([
-          load('jobs.json', 'jobs'),
-          load('employers.json', 'employers').catch(function () { return null; }),
-          careersDoc
-        ]).then(function (docs) { renderRoles(docs[0], docs[1]); renderTopJobs(docs[0], docs[2]); }));
-      }
       if (hasSlot('events')) guard('Events', load('events.json', 'events').then(renderEvents));
       // Home page (this.html): 01 Top News, 02 Real Estate & Infrastructure and 07 Events.
       if (hasSlot('home-latest') || hasSlot('home-editors-pick') || hasSlot('home-top-stories')) guard('Home news', load('news.json', 'news').then(renderHomeNews));
@@ -2287,9 +1909,9 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'career-resources', 'pillar-partner'];
+      var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'pillar-partner'];
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
-      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('funding-directory') || hasSlot('banner-careers') || hasSlot('banner-grants') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
+      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('funding-directory') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }
     }).catch(function (err) {
@@ -2303,9 +1925,6 @@
     renderDate();
     if (fundList) renderFundTracker(fundList);
     else slots('fund-tracker').forEach(applyFundFilter);
-    document.querySelectorAll('[data-fundsae-count]').forEach(function (node) {
-      node.textContent = jobCount(Number(node.getAttribute('data-fundsae-count')));
-    });
   });
 
   api.ready(run);

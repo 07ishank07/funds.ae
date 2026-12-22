@@ -1,6 +1,5 @@
-// Reusable banners: the Finance Careers banner (home page under the funding tiles, top of the Careers page, Events
-// page column 2) and the Grants & Funding card (home page column 2, Careers page column 2). One document per
-// placement. Published as backend/config/content.json -> api/v1/content.json (banners), which js/fundsae-connector.js
+// Reusable banners: the Finance Careers banner and the Grants & Funding card. No page shows either since the Finance
+// Careers page was removed; the documents are kept in case one returns. One document per placement. Published as backend/config/content.json -> api/v1/content.json (banners), which js/fundsae-connector.js
 // puts into each banner. Unpublished, hidden or outside its dates, the built-in banner shows.
 // Limits: BANNER_LIMITS, BANNER_PLACEMENTS and BANNER_TARGETS in rules.js (equal to the backend's).
 //

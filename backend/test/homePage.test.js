@@ -196,8 +196,9 @@ test("05 Jobs & Internships: twenty jobs and ten graduate roles and internships,
   const earlyRows = [...early.matchAll(row('<span class="hm-wh-kind(?: hm-wh-kind--grad)?">(Internship|Graduate)</span>'))];
   assert.deepEqual([rows.length, earlyRows.length], [20, 10], 'twenty demo jobs, ten demo graduate roles and internships');
   for (const [, employer] of [...rows, ...earlyRows]) assert.ok(employer.endsWith(' (demo)'), `${employer} is marked demo`);
-  assert.ok(hiring.includes('<h3 id="whos-hiring-title">Who’s Hiring in Private Capital?</h3><a class="hm-more" href="Careers.dc.html">All jobs →</a>') && hiring.includes('Each role opens on the employer’s own site.') && hiring.includes('href="PostJob.dc.html">Post a job →'), 'heading, note, jobs links');
-  assert.ok(early.includes('Graduate &amp; Internship Opportunities</h3>') && early.includes('For students and recent graduates.') && early.includes('href="PostJob.dc.html">Post an internship →'), 'graduate list heading, note, link');
+  assert.ok(hiring.includes('<h3 id="whos-hiring-title">Who’s Hiring in Private Capital?</h3></div>') && hiring.includes('Each role opens on the employer’s own site.'), 'heading and note');
+  assert.ok(early.includes('Graduate &amp; Internship Opportunities</h3>') && early.includes('For students and recent graduates.'), 'graduate list heading and note');
+  assert.ok(!/All jobs|View all|Post a job|Post an internship/.test(jobs), 'no links to the removed Careers and Post a Job pages');
   assert.ok(css.includes('.hm-wh-list { columns: 2; column-gap: 28px;') && css.includes('.hm-wh--early .hm-wh-list { columns: 1; }') && css.includes('break-inside: avoid;'), 'two lists of ten, then one of ten');
   const phone = css.slice(css.indexOf('@media (max-width: 560px)'));
   assert.ok(phone.includes('.hm-wh:not(.is-all) .hm-wh-list li:nth-child(n+11), .hm-wh--early:not(.is-all) .hm-wh-list li:nth-child(n+6) { display: none; }') && phone.includes('.hm-wh:not(.is-all) .hm-showall { display: block; }') && homeJs.includes("box.classList.add('is-all')"), 'phones: ten and five, with Show all');

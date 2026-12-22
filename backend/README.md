@@ -195,8 +195,8 @@ Query parameters are validated against an allow-list (`v` is always allowed for 
 | `gold` | Not shown on the website (the home page "Gold Sponsors" box was removed); still published | 10 | title, label, url, image, colorFrom/To | yes |
 | `sponsoredPosts` | Home "Sponsored Posts" | 20 | title, blurb, logoText, url, image, colorFrom/To | yes |
 | `sponsoredMedia` | Home "Videos and Podcasts" | 15 | title, label, blurb, url, image | yes |
-| `professionalServices` | The scrolling strip at the bottom of the Careers page (logo or initials, name, website) | 20 | title, website, logoText, url, image, colorFrom/To | yes |
-| `careerResources` | Home and Careers "Career Resources" | 12 | title, logoText, url, colorFrom/To | no (editorial) |
+| `professionalServices` | The scrolling Partners strip at the bottom of the Events and Videos & Podcasts pages (logo or initials, name, website) | 20 | title, website, logoText, url, image, colorFrom/To | yes |
+| `careerResources` | Not shown on the website (the Finance Careers page was removed); still published | 12 | title, logoText, url, colorFrom/To | no (editorial) |
 
 Unknown fields and old names (`headline`, `name`, `logo`, `thumbnail`, `logoBackground`, the `banners` group) are rejected with a message saying what they are now called.
 
@@ -231,10 +231,8 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | `grants-types-home`, `grants-directory` | Home 04: the funding-type chips in two groups and three programme cards (featured first) with amount, who can apply, where, deadline and "Checked" date | `content.json` `grants` |
 | `home-events` | Home 07 Events: the next eight events | `events.json` |
 | `whos-hiring`, `graduate-roles` | Home 05 Jobs & Internships: twenty jobs, and ten graduate roles and internships (`level`) | `content.json` `whosHiring` |
-| `top-jobs` | Careers page column 2, "Top Jobs" (20 roles; the home page shows 3, set by `data-fundsae-limit`) (featured first, then newest; links to the employer posting) | `jobs.json` |
-| `roles`, `employers` | Careers page: roles in column 1 (pager, `?employer=` filter, `#jobId` deep link); "Top Employers" in column 2 (top 20 with initials logos, each linking to the `?employer=` filter) | `jobs.json`, `employers.json` |
 | `events` | The Events page `Events.dc.html` (up to `data-fundsae-limit`, with event names); upcoming only | `events.json` |
-| `sponsor-platinum`, `sponsor-gold`, `sponsor-posts`, `sponsor-media`, `sponsor-companies`, `career-resources` | Sponsor areas on both pages | `sponsors.json` slots |
+| `sponsor-platinum`, `sponsor-gold`, `sponsor-posts`, `sponsor-media`, `sponsor-companies` | Sponsor areas on both pages | `sponsors.json` slots |
 | `sponsor-founding` | Banner under the masthead on every page except Careers (styles in `frontend_demo/founding-banner.css`). With no `founding` sponsor it keeps its "Your firm here" advert in every mode (never "Nothing to show yet") | `sponsors.json` `founding` |
 | `economy` | Home "GCC Economy" at the end of 02 Real Estate & Infrastructure: a box per country (badge, name, Real GDP and Consumer prices, e.g. -15.6% and 3.6%), the year and the IMF credit link. If the file can't be loaded: "Figures unavailable right now." | `economy.json` |
 | `advertise-tiers` | Advertise page package cards, managed in Sanity (up to 4; defaults Featured Partner `silver`, Gold Partner `gold`, Elite Exclusive Partner `exclusive` = the dark card with `id="elite-partner"`). Each card: badge, title, price (if `showPrice`), duration, home page placements switched on, other inclusions, CTA (`ctaLabel`, `ctaUrl` or the enquiry form with `data-fundsae-tier` preselected). The enquiry form's package list is filled from the same packages, and the server accepts only published package ids. With no packages published the built-in cards stay | `content.json` `slots.advertiseTiers` |

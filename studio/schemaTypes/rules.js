@@ -35,7 +35,7 @@ export const SPONSOR_SLOTS = {
   },
   professionalServices: {
     label: 'Featured Partners',
-    where: 'Home page "Featured Partners" and the scrolling strip at the foot of the Careers page.',
+    where: 'The scrolling Partners strip at the foot of the Events and Videos & Podcasts pages.',
     maxItems: 20, sponsored: true, text: { title: 70, website: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
   },
   eliteExclusive: {
@@ -45,7 +45,7 @@ export const SPONSOR_SLOTS = {
   },
   careerResources: {
     label: 'Career Resources (editorial)',
-    where: 'Home and Careers "Career Resources". Editorial links, not paid placements.',
+    where: 'Not shown on the site at present: the Finance Careers page was removed. Editorial links, not paid placements.',
     maxItems: 12, sponsored: false, text: { title: 70, logoText: 5 }, required: ['title'], images: [], colors: ['colorFrom', 'colorTo'],
     // The kind of resource shown as a label (equals CAREER_RESOURCE_TYPES in jobRules.js).
     kinds: ['Article', 'Guide', 'Career tip', 'External link']
@@ -99,7 +99,7 @@ export const HERO_BUTTON_TARGETS = {
   news: {page: 'RealEstateNews.dc.html', title: 'Real estate news'},
   videos: {page: 'Videos.dc.html', title: 'Videos & Podcasts'},
   events: {page: 'Events.dc.html', title: 'Events and Expos'},
-  careers: {page: 'Careers.dc.html', title: 'Careers'},
+  careers: {page: 'this.html#jobs', title: 'Jobs & Internships (home page)'},
   partner: {page: 'PartnerWithUs.dc.html', title: 'Partner with us'},
 }
 export const HERO_LIMITS = { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 };
@@ -167,8 +167,8 @@ export const FUNDING_PLACES = [
 /** Reusable banners (equal to CONTENT_LIMITS.banners, BANNER_PLACEMENTS and BANNER_TARGETS in the backend). */
 export const BANNER_LIMITS = { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 };
 export const BANNER_PLACEMENTS = [
-  {value: 'careers', title: 'Finance Careers banner (home, Careers and Events pages)'},
-  {value: 'grants', title: 'Grants & Funding card (home and Careers pages)'},
+  {value: 'careers', title: 'Finance Careers banner (not shown on the site)'},
+  {value: 'grants', title: 'Grants & Funding card (not shown on the site)'},
 ];
 export const BANNER_TARGETS = {
   ...HERO_BUTTON_TARGETS,

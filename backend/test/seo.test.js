@@ -13,7 +13,7 @@ const { SEO_PAGES, applySeo, seoBlock, sitemapXml, robotsTxt, writeSeo, pageTitl
 const BASE = 'https://funds.example/';
 
 test('every public page is covered, and each shipped page carries its block', () => {
-  const moved = ['Advertise.dc.html', 'News.dc.html', 'Contact.dc.html', 'BusinessFundingNews.dc.html'];
+  const moved = ['Advertise.dc.html', 'News.dc.html', 'Contact.dc.html', 'BusinessFundingNews.dc.html', 'Careers.dc.html', 'PostJob.dc.html'];
   const pages = readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !moved.includes(f));
   assert.deepEqual(SEO_PAGES.map((p) => p.file).sort(), pages.sort(), 'one entry per public page');
   const settings = JSON.parse(readFileSync(path.join(repo, 'backend', 'config', 'settings.json'), 'utf8'));

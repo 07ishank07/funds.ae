@@ -78,7 +78,6 @@ test('the website uses newsLive for news boxes and the site mode for everything 
   // Home sections 01 and 02 are news: with news live they never fall back to built-in stories.
   assert.equal((js.match(/if \(!stories\.length && !state\.newsLive\) return;/g) || []).length, 1, 'latest news keeps the built-in rows only before news is live');
   assert.ok(js.includes("var live = opts.live !== undefined ? opts.live : state.mode === 'live';"), 'other lists follow the site mode');
-  assert.ok(js.includes("if (state.mode === 'demo' && jobs.length) {"), 'jobs keep following the site mode');
 });
 
 test('News ingest runs on the queue setting alone and clears stale stories after each fetch', () => {

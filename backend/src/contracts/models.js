@@ -50,7 +50,7 @@ export const HERO_BUTTON_TARGETS = {
   news: 'RealEstateNews.dc.html',
   videos: 'Videos.dc.html',
   events: 'Events.dc.html',
-  careers: 'Careers.dc.html',
+  careers: 'this.html#jobs', // Jobs & Internships on the home page (the Finance Careers page was removed)
   partner: 'PartnerWithUs.dc.html'
 };
 // Reusable banners (Sanity "banner", content.json banners): one per placement; the button opens a site page.

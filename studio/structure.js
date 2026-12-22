@@ -189,7 +189,9 @@ export const structure = (S, context) =>
       pageGroup(S, 'page-events', 'Events', [
         S.listItem().id('events').title('Events').child(S.documentTypeList('event').title('Events').defaultOrdering([{field: 'startDate', direction: 'desc'}])),
       ]),
-      pageGroup(S, 'page-careers', 'Finance Careers', [careers(S, context), sponsorArea(S, 'careerResources')]),
+      // The Finance Careers and Post a Job pages were removed: these documents are kept, but nothing here shows on the site.
+      // Roles for the home page's Jobs & Internships go in Home page > Who's Hiring.
+      pageGroup(S, 'page-careers', 'Finance Careers (page removed)', [careers(S, context), sponsorArea(S, 'careerResources')]),
       pageGroup(S, 'page-partner', 'Partner with us', [
         S.listItem().id('packages').title('Packages').child(S.documentTypeList('advertiseTier').title('Partner with us packages').defaultOrdering(byPosition)),
         // One fixed document: the headline, readers, benefits, contact details and form subjects around the packages.
@@ -197,7 +199,7 @@ export const structure = (S, context) =>
       ]),
       S.divider(),
       pageGroup(S, 'banners', 'Banners', [
-        S.listItem().id('banners-list').title('Finance Careers banner and Grants & Funding card').child(S.documentTypeList('banner').title('Banners')),
+        S.listItem().id('banners-list').title('Finance Careers banner and Grants & Funding card (not shown)').child(S.documentTypeList('banner').title('Banners')),
       ]),
       pageGroup(S, 'site-wide', 'Site-wide', [
         // One fixed document: the pinned Top UAE Story and the footer tagline.

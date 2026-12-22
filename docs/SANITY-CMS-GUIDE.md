@@ -440,12 +440,14 @@ keeps its last good content while a run is failing. Add a new unattended workflo
 
 ## 10. Careers: jobs, employers and Post a Job
 
-The Careers page's jobs, employers, Top Employers, Top Jobs and Career Resources are edited in the Studio. Jobs from automatic job feeds (`config/sources.jobs.json`, all switched off today) never go into Sanity.
+> **The Finance Careers and Post a Job pages were removed (December 2026).** Their addresses forward to **Jobs & Internships** on the home page, whose roles are edited under **Home page → Who's Hiring** (section 12.4c). The jobs, employers and lists below stay in Sanity, and the review workflow still works, but nothing here shows on the site. This part is kept in case the page returns.
+
+The jobs, employers, Top Employers, Top Jobs and Career Resources of the Careers page are edited in the Studio. Jobs from automatic job feeds (`config/sources.jobs.json`, all switched off today) never go into Sanity.
 
 ### 10.1 How it works
 
 ```
- Post a Job form (frontend_demo/PostJob.dc.html)
+ Post a Job form (page removed; the API remains)
    │  POST to the funds.ae server (settings submissions.endpoint when the site is on GitHub Pages)
    ▼
  funds.ae server: origin check → rate limit → validation → spam trap
@@ -545,9 +547,9 @@ The Studio's menu is organised like the website. Open the page you want to chang
 | **Grants & Funding** | Programmes (the opportunity cards; the home page shows three, featured first) and Types of funding (the twelve tiles; on the home page, chips in two groups) |
 | **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
 | **Events** | Events and Expos |
-| **Finance Careers** | Jobs, employers, Top Employers and Top Jobs, Career Resources |
+| **Finance Careers (page removed)** | Jobs, employers, Top Employers and Top Jobs, Career Resources: kept, not shown on the site |
 | **Partner with us** | The packages and the Page copy (headline, readers, benefits, contact details, form subjects) |
-| **Banners** | The Finance Careers banner (Careers, Events) and the Grants & Funding card (Careers) |
+| **Banners** | The Finance Careers banner and the Grants & Funding card (neither is shown on the site) |
 | **Site-wide** | Site settings (Top UAE Story pin, footer tagline); About, Privacy and Terms; sponsor areas not shown on the site |
 
 ### 12.1 Grants & Funding
@@ -573,7 +575,7 @@ Each card links to the provider's own https page ("Official site ↗") and has i
 
 ### 12.2 Banners
 
-- Two banners, one document each: the **Finance Careers banner** (top of the Careers page, Events page) and the **Grants & Funding card** (Careers page column 2). The home page no longer shows either. Change it once; every page that shows it updates.
+- Two banners, one document each: the **Finance Careers banner** and the **Grants & Funding card**. No page shows either since the Finance Careers page was removed; the documents are kept.
 - Fields: small label, heading, one line of text (the Grants & Funding card does not show it), button text and the site page it opens, a photo with its description and its **credit and licence**, and optional *Show from* / *Show until* dates for campaigns.
 - Unpublished, hidden or outside its dates, the built-in banner shows. Photos: PNG, JPG or WebP up to 1.5 MB, only photos you are licensed to use.
 
@@ -616,7 +618,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 
 | Section | Where its content comes from |
 |---|---|
-| Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, Post a Job, story and job pages. The Funding Opportunities and Careers banners take the same shape |
+| Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, story and job pages. The Funding Opportunities banner takes the same shape |
 | 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
 | 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories). It ends with GCC Economy: IMF figures for six countries (`npm run economy`) |
 | 03 Business Grants & Funding | Grants & Funding: Programmes. Tabs by kind (All, Grants, Loans, Equity, Trade finance, with counts; an empty kind is hidden) and six cards, the featured one large with Apply when it has a link |

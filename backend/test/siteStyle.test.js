@@ -11,8 +11,8 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const read = (...f) => readFileSync(path.join(repo, ...f), 'utf8').replace(/\r\n/g, '\n');
 const site = read('frontend_demo', 'site.css');
 
-const PAGES = ['RealEstateNews', 'FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews', 'GrantsFunding', 'Events', 'Careers',
-  'Videos', 'PodcastEpisode', 'PartnerWithUs', 'PostJob', 'About', 'Privacy', 'Terms'].map((p) => [`${p}.dc.html`, read('frontend_demo', `${p}.dc.html`)]);
+const PAGES = ['RealEstateNews', 'FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews', 'GrantsFunding', 'Events',
+  'Videos', 'PodcastEpisode', 'PartnerWithUs', 'About', 'Privacy', 'Terms'].map((p) => [`${p}.dc.html`, read('frontend_demo', `${p}.dc.html`)]);
 const TEMPLATES = ['story.html', 'job.html'].map((t) => [`templates/${t}`, read('backend', 'templates', t)]);
 const inlineStyle = (html) => html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
 
@@ -55,7 +55,6 @@ test('page titles sit under the home heading rule, with the home topic labels', 
   assert.ok(page('Events.dc.html').includes('<div class="intro hm-title">') && page('Events.dc.html').includes('<span class="hm-type hm-type--opp">Opportunities</span>'), 'Events: title and Opportunities label');
   assert.ok(page('GrantsFunding.dc.html').includes('<span class="hm-type hm-type--opp">Opportunities</span>'), 'Grants: Opportunities label');
   for (const n of ['About', 'Privacy', 'Terms']) assert.ok(page(`${n}.dc.html`).includes('.intro { padding-top: 14px; border-top: 2px solid var(--ink); }'), `${n}: title under the ink rule`);
-  assert.ok(page('PostJob.dc.html').includes('.pj-intro { padding-top: 14px; border-top: 2px solid var(--ink); border-bottom: 0; }'), 'Post a Job: title under the ink rule');
 });
 
 test('filters are home chips, and paid places carry the home paid label', () => {
@@ -67,7 +66,6 @@ test('filters are home chips, and paid places carry the home paid label', () => 
   for (const n of ['Events.dc.html', 'Videos.dc.html']) {
     assert.ok(/\.ad-label \{ position: absolute; z-index: 2; top: (14|16)px; (left|right): (14|16)px; padding: 1px 6px; border: 1px solid rgba\(231, 207, 169, 0\.7\);/.test(page(n)), `${n}: advert labelled like a paid place`);
   }
-  assert.ok(page('Careers.dc.html').includes('<span class="hm-paid hm-paid--dark" aria-hidden="true">Sponsored</span>'), 'Careers Partners wall: Sponsored');
   const partners = read('js', 'fundsae-partners.js');
   assert.ok(partners.includes("var paid = el('span', 'hm-paid hm-paid--dark', 'Sponsored');") && partners.includes("paid.setAttribute('aria-hidden', 'true');"), 'Partners wall on other pages: Sponsored');
   assert.ok(site.includes('.fx-pillar-partner > span { padding: 1px 6px; border: 1px solid #E7CFA9;'), 'Pillar partner label is the paid pill');

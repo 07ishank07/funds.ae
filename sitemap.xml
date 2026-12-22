@@ -56,16 +56,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://07ishank07.github.io/funds.ae/frontend_demo/Careers.dc.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://07ishank07.github.io/funds.ae/frontend_demo/PostJob.dc.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
     <loc>https://07ishank07.github.io/funds.ae/frontend_demo/PartnerWithUs.dc.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

@@ -63,7 +63,7 @@ export const SUBMISSION_SCHEMAS = {
     check: (v) => (v.endDate && v.endDate < v.startDate ? { endDate: 'The end date must be on or after the start date.' } : null)
   },
 
-  // "Post a job" (frontend_demo/PostJob.dc.html). The company's website is "companyUrl" because "website" is the
+  // "Post a job" (its page was removed with Finance Careers; the API stays). The company's website is "companyUrl" because "website" is the
   // bot trap. An editor reviews every role; approved ones are copied into config/jobs.manual.json.
   job: {
     fields: {

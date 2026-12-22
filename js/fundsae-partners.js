@@ -1,5 +1,5 @@
 /*
- * Partners logo wall (frontend_demo/partners-wall.css), shown at the foot of the home, Careers, Events & Expos and
+ * Partners logo wall (frontend_demo/partners-wall.css), shown at the foot of the Events & Expos and
  * Videos & Podcasts pages, just above the footer.
  *
  * 1. A page that only has the empty mount <section class="partners" aria-labelledby="partners-title"
@@ -33,7 +33,7 @@
     return node;
   }
 
-  /** Fills an empty mount with the heading and the placeholder partners (the same markup as Careers.dc.html). */
+  /** Fills an empty mount with the heading and the placeholder partners. */
   function build(section) {
     if (section.querySelector('.partners-list')) return;
     var title = el('h2', 'partners-title', 'Partners');

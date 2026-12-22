@@ -1,5 +1,5 @@
 /*
- * Partners: a dark logo wall at the foot of the home, Careers, Events & Expos and Videos & Podcasts pages, just above
+ * Partners: a dark logo wall at the foot of the Events & Expos and Videos & Podcasts pages, just above
  * the footer. Two rows of logos glide right to left in an endless loop over two identical lists (js/fundsae-partners.js
  * builds the wall where a page has only the mount, and adds the aria-hidden copy the loop needs). Each logo is the
  * sponsor's mark (its image, or its initials in an outlined tile) beside its name, in white. The strip pauses on hover

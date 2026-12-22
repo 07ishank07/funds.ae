@@ -764,7 +764,7 @@ test('banners from Sanity: checked, then published by placement with a site page
   const { errors, content } = validateContent(mapped.content, { now: NOW });
   assert.deepEqual(errors, []);
   sameKeys(content.banners.careers, DTO_FIELDS.banner, 'careers banner');
-  assert.equal(content.banners.careers.buttonHref, 'Careers.dc.html');
+  assert.equal(content.banners.careers.buttonHref, 'this.html#jobs', 'Jobs & Internships on the home page');
   assert.equal(content.banners.grants, null, 'no grants banner: the built-in card shows');
   assert.ok(mapSanityContent({ ...base, banners: [{ ...doc, image: { ...doc.image, mimeType: 'image/svg+xml' } }] }).errors.some((e) => /PNG, JPG or WebP/.test(e)), 'no SVG photos');
   assert.ok(mapSanityContent({ ...base, banners: [{ ...doc, image: { ...doc.image, size: 3000000 } }] }).errors.some((e) => /limit/.test(e)), 'photo size limit');
