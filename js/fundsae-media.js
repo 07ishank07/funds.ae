@@ -332,12 +332,6 @@
     row.textContent = '';
     cards.forEach(function (v, i) { row.appendChild(topCard(v, i)); });
     root.hidden = !cards.length;
-    // The career band's number: what "All videos & podcasts" opens.
-    document.querySelectorAll('[data-hm-count="videos"]').forEach(function (n) {
-      n.textContent = String(library.length);
-      var link = n.closest('a');
-      if (link) link.hidden = !library.length;
-    });
   }
 
   function draw() {

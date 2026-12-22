@@ -133,7 +133,7 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
   const cmsFn = cmsJs.slice(cmsJs.indexOf('function fillLines('), cmsJs.indexOf('function renderContent(')) +
     cmsJs.slice(cmsJs.indexOf('function hiringRow('), cmsJs.indexOf('/* ------------------------------------ main'));
   assert.ok(cmsFn.includes('textContent') && !/innerHTML/.test(cmsFn) && cmsFn.includes('api.setLink(a, r.url, { httpsOnly: true })'), "Partner copy and Who's Hiring: textContent, https links");
-  assert.ok(cmsFn.includes("if (list === null || list === undefined) { if (state.mode === 'live') { box.hidden = true; setHomeCount(count, 0); } return; }"), "live mode hides Who's Hiring until roles are published");
+  assert.ok(cmsFn.includes("if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }"), "live mode hides Who's Hiring until roles are published");
   const mediaJs = readFileSync(path.join(repo, 'js', 'fundsae-media.js'), 'utf8');
   assert.ok(mediaJs.includes("api.get('content.json', 'content')") && mediaJs.includes('api.valid.mediaItem') && mediaJs.includes("'New videos and podcasts are coming soon.'") &&
     mediaJs.includes("u.protocol === 'https:'") && !/<iframe|innerHTML/.test(mediaJs), 'media: Sanity library, https links out, no embeds');
@@ -431,7 +431,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   for (const p of heroPages) assert.ok(existsSync(path.join(repo, 'frontend_demo', p)), `${p} exists`);
   // The connector (the home page news regions are checked in homePage.test.js).
   const connector = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
-  assert.ok(home.includes('<h3 id="platinum-sponsors-title">Spotlight</h3>') && home.includes("url('img/partners/"), 'Spotlight box with dummy pictures');
+  assert.ok(home.includes('<h2 id="platinum-sponsors-title">Spotlight</h2>') && home.includes("url('img/partners/"), 'Spotlight box with dummy pictures');
   assert.ok(!home.includes('gold-sponsors-title') && !home.includes("'sponsor-gold'"), 'home has no Gold Sponsors box');
   // Every Gold Partner in sponsors.json has its own dummy picture, and the page lists the same ids.
   const partnerIds = JSON.parse(readFileSync(path.join(backend, 'config', 'sponsors.json'), 'utf8')).platinum.map((p) => p.id);

@@ -36,13 +36,13 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 |---|---|---|---|
 | **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner. Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, Post a Job, every story page and every job page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
-| **Events** | Home "Events" (the next eight, as cards, with city tabs and Date and Industry filters), Events page | `event` | `config/events.json` → `api/v1/events.json` |
+| **Events** | Home "Events" (the next eight, as cards), Events page | `event` | `config/events.json` → `api/v1/events.json` |
 | **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
 | **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
 | **Who's Hiring** | Home Jobs & Internships: jobs under "Who's Hiring in Private Capital?" (the first twenty in the order), graduate roles and internships under "Graduate & Internship Opportunities" (the first ten) | `hiringRole` | … `whosHiring` |
-| **GCC Fund Tracker** | Home "Find Funding": figures and fund table | `trackedFund` | … `fundTracker` |
+| **GCC Fund Tracker** | Home "Funds Update": figures and fund table | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
 
@@ -428,7 +428,7 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
   - The package with id `exclusive` is the dark Elite Partner card (id `elite-partner` on the page). The id `silver` is the Gold Partner card: ids stay fixed when titles change.
 - **Home page hero banner** (in the Studio menu; it shows on the home page and, with the headline as a plain line, on About, Privacy, Terms, Post a Job and every story and job page). The banner fills the screen width; its height follows **1440 × 320 (4.5:1)** up to 320 px, and **750 × 500 (3:2)** up to 500 px on phones: choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB; best as WebP under 250 KB, landscape, at least 1440 px wide with the subject in the middle) with a description. The site cuts it to 1440 × 320 and, for phones, 750 × 500 (WebP) through Sanity's image service, so keep the subject away from the top and bottom edges. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo at both sizes, img/hero-1440x320.webp and img/hero-750x500.webp, credited in frontend_demo/img/CREDITS.md).
-- **Spotlight** (Sponsors → Spotlight (home page); home page, a row of five cards under the news in section 01): each of the 5 cards is a picture over a dark panel showing **Small label or sponsor name** (small, for example Malaysia Airlines), **Name or headline** (large, for example Book now, pay later; up to 60 characters) and the word "Sponsored". Leave the sponsor name empty and the card shows the headline alone. Add an **Image** (16:9); a dummy picture shows until you do.
+- **Spotlight** (Sponsors → Spotlight (home page); home page, a row of five cards between Business Grants & Funding and Funds Update): each of the 5 cards is a picture over a dark panel showing **Small label or sponsor name** (small, for example Malaysia Airlines), **Name or headline** (large, for example Book now, pay later; up to 60 characters) and the word "Sponsored". Leave the sponsor name empty and the card shows the headline alone. Add an **Image** (16:9); a dummy picture shows until you do.
 - **Sponsored Posts** (Sponsors → Sponsored Posts; home page, the right column of section 01; three show and "See all" opens up to eight): each post shows **Small label or sponsor name**
   as "Zoho:" above the headline (up to 40 characters; left empty, the line is hidden), the logo image (or the
   **Logo text** initials on the tile colour) on the right, and **Name or headline** followed by " — **One-line message**".
@@ -593,10 +593,10 @@ Each card links to the provider's own https page ("Official site ↗") and has i
 
 - One document per fund (Home page → GCC Fund Tracker), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Interim close, Final close, Withdrawn), the announcement date, and the **source name and https link** (required: each fund in the table links to it). Optional: the main GCC country, themes (Climate) and the **fundraising history** (one milestone per announcement, oldest first).
 - Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund. A **Withdrawn** fund keeps its history in Sanity but never shows on the site.
-- The home page section **Find Funding** is built from these funds:
+- The home page section **Funds Update** is built from these funds:
   - **Figures**: funds tracked; raising now (Raising, First close, Interim close); launched in the last 90 days (the first step of the history); target capital tracked and capital raised (disclosed), in US dollars for USD, AED, SAR, QAR, BHD and OMR at their fixed pegs. Funds in other currencies, such as KWD, stay out of the dollar totals. In live mode the figures show once at least 15 funds are published; below that the table shows alone.
   - **Fund table**: country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman; a country with no funds is hidden), ten rows, then *All N funds* opens the rest. Columns: fund and manager (linked to the announcement), country, asset class, target, raised, status, launched (the first step) and updated (the newest step), newest first.
-- With nothing published, demo mode shows sample figures and rows; live mode hides the figures and table, leaving the heading and Spotlight. The fund history still sets the Launched and Updated columns and the 90-day figure.
+- With nothing published, demo mode shows sample figures and rows; live mode hides the section. The fund history still sets the Launched and Updated columns and the 90-day figure.
 
 #### Fund tracker queue (Home page → Fund tracker queue)
 
@@ -620,11 +620,11 @@ Claude can propose funds and updates from the news, so the tracker does not have
 | 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
 | 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories). It ends with GCC Economy: IMF figures for six countries (`npm run economy`) |
 | 03 Business Grants & Funding | Grants & Funding: Programmes. Tabs by kind (All, Grants, Loans, Equity, Trade finance, with counts; an empty kind is hidden) and six cards, the featured one large with Apply when it has a link |
-| 04 Find Funding | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the page its link opens (All private capital news). Spotlight (five sponsored cards) ends the section |
-| Career band | Four links to the sections below; the numbers are counted from what those sections have, and a link with nothing behind it is hidden |
+| Spotlight | Sponsors: Spotlight (five sponsored cards), in its own section between 03 and 04 |
+| 04 Funds Update | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the page its link opens (All private capital news). |
 | 05 Jobs & Internships | Who's Hiring: twenty jobs, and ten graduate roles and internships |
 | 06 Top Videos | Our newest video large, then up to four sponsored Videos and Podcasts, then more of the Videos & Podcasts library (five in all) |
-| 07 Events | Events: the next eight, four a row, with city tabs and Date and Industry filters |
+| 07 Events | Events: the next eight, four a row |
 
 ### 12.4c Who's Hiring
 

@@ -229,7 +229,7 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | `home-re` (four, each with `data-fundsae-sections`) | Home 02 Real Estate & Infrastructure (Residential, Commercial, Infrastructure, Alternative Assets: UAE stories, a photo lead and two headlines) | `news/sections/*.json` |
 | `fund-tracker`, `market-figures` | Home GCC Fund Tracker table (6, then Show all) and the three figures worked out from it (money raised by funds announced in the last 90 days, fund closes, funds raising now). Live mode hides both with nothing published | `content.json` `fundTracker` |
 | `grants-types-home`, `grants-directory` | Home 04: the funding-type chips in two groups and three programme cards (featured first) with amount, who can apply, where, deadline and "Checked" date | `content.json` `grants` |
-| `home-events` | Home 07 Events: the next eight events with city tabs (and counts) and Date and Industry filters | `events.json` |
+| `home-events` | Home 07 Events: the next eight events | `events.json` |
 | `whos-hiring`, `graduate-roles` | Home 05 Jobs & Internships: twenty jobs, and ten graduate roles and internships (`level`) | `content.json` `whosHiring` |
 | `top-jobs` | Careers page column 2, "Top Jobs" (20 roles; the home page shows 3, set by `data-fundsae-limit`) (featured first, then newest; links to the employer posting) | `jobs.json` |
 | `roles`, `employers` | Careers page: roles in column 1 (pager, `?employer=` filter, `#jobId` deep link); "Top Employers" in column 2 (top 20 with initials logos, each linking to the `?employer=` filter) | `jobs.json`, `employers.json` |

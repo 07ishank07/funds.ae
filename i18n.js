@@ -454,8 +454,8 @@
     'Funds & Private Capital': 'الصناديق ورأس المال الخاص',
     'GCC Economy & Market Intelligence': 'اقتصاد الخليج ومعلومات الأسواق',
     'GCC Economy': 'اقتصاد الخليج',
-    // 04 Find Funding (this.html and fundsae-connector.js)
-    'Find Funding': 'اعثر على التمويل',
+    // 04 Funds Update (this.html and fundsae-connector.js)
+    'Funds Update': 'مستجدات الصناديق',
     'All private capital news →': 'كل أخبار رأس المال الخاص ←',
     'Fund launches, closes and capital targets across the GCC, from public announcements.': 'إطلاق الصناديق وإغلاقاتها وأهدافها الرأسمالية في دول الخليج، من الإعلانات العامة.',
     'Funds tracked': 'صناديق نتابعها',
@@ -567,16 +567,6 @@
     'IMF projections for': 'توقعات صندوق النقد الدولي لعام',
     'Real GDP': 'الناتج المحلي الحقيقي',
     'Consumer prices': 'أسعار المستهلك',
-    'Grow your career in private capital': 'طوّر مسيرتك المهنية في رأس المال الخاص',
-    'Find your next role, meet the people behind the deals and build the skills to move up.': 'اعثر على وظيفتك التالية، وتعرّف على صنّاع الصفقات، واكتسب المهارات التي تدفعك إلى الأمام.',
-    'open roles': 'وظيفة شاغرة',
-    'graduate and intern roles': 'فرص للخريجين والمتدربين',
-    'videos and podcasts': 'فيديو وبودكاست',
-    'upcoming events': 'فعاليات قادمة',
-    'Find a role →': 'ابحث عن وظيفة ←',
-    'Start your career →': 'ابدأ مسيرتك ←',
-    'Build your skills →': 'طوّر مهاراتك ←',
-    'Grow your network →': 'وسّع شبكتك ←',
     'Jobs & Internships': 'الوظائف والتدريب',
     'Find your next role, or your first one, at the Gulf’s funds, managers and advisers.': 'اعثر على وظيفتك التالية، أو الأولى، لدى صناديق الخليج ومديريها ومستشاريها.',
     'Graduate & Internship Opportunities': 'فرص الخريجين والتدريب',
@@ -596,14 +586,11 @@
     'Podcast': 'بودكاست',
     'Interview': 'مقابلة',
     'Grow your network at industry events across the GCC.': 'وسّع شبكة علاقاتك في فعاليات القطاع في أنحاء دول الخليج.',
-    'Filter the events by city': 'تصفية الفعاليات حسب المدينة',
     'Riyadh': 'الرياض',
     'Doha': 'الدوحة',
     'Manama': 'المنامة',
     'Muscat': 'مسقط',
     'Kuwait City': 'مدينة الكويت',
-    'Any date': 'أي تاريخ',
-    'All industries': 'كل القطاعات',
   };
 
   // aria-label values such as "Sections", "Footer" and "Funds.ae home" are used as CSS/JS selectors, so they are never translated.

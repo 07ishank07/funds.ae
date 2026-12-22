@@ -1,4 +1,4 @@
-/* Funds.ae home page (this.html): seven full-width sections and the career band under the hero banner. Shared pieces come from
+/* Funds.ae home page (this.html): seven full-width sections and Spotlight under the hero banner. Shared pieces come from
    site-header.css (header, menu), site.css (colours, headings, chips, labels, footer) and hero-banner.css (the hero). Bump ?v= in this.html when this file changes.
    Section labels: News (what happened), Intelligence (what it means), Opportunities (what you can act on). */
 
@@ -74,8 +74,7 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .fx-pillar-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; vertical-align: 2px; color: var(--muted); }
 
 /* Spotlight: five sponsored cards, a picture over a dark panel. */
-/* Spotlight: five sponsored cards at the end of Find Funding. */
-.hm-spot { margin-top: 40px; }
+/* Spotlight: five sponsored cards in their own section between 03 and 04. */
 .fx-platinum-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
 .fx-platinum-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; background: #0B2540; color: #FFFFFF; text-decoration: none !important; }
 .fx-platinum-img { display: block; aspect-ratio: 2 / 1; background: #EEF3F7 center / cover no-repeat; }
@@ -102,7 +101,7 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .hm-re-list a { display: block; font-size: 15px; font-weight: 500; line-height: 1.4; }
 
 /* ------------------------------- 04 Funds ------------------------------- */
-/* 04 Find Funding: figures, country tabs and a full-width fund table. */
+/* 04 Funds Update: figures, country tabs and a full-width fund table. */
 .hm-fi-lead { margin: -8px 0 18px; font-size: 14.5px; color: var(--ink-2); }
 .hm-fi-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .hm-fi-kpi { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; }
@@ -199,24 +198,13 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .hm-eco .hm-meta a { text-decoration: underline; text-underline-offset: 2px; }
 .fx-econ-code { display: inline-block; min-width: 24px; margin-inline-end: 8px; padding: 1px 4px; border-radius: 3px; background: #EEF3F7; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-align: center; color: #0B7A5E; }
 
-/* ------------- Career band, and the headings of the three sections under it ------------- */
+/* ------------- The headings of 05, 06 and 07: an icon and one line ------------- */
 .hm-ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px; background: #E3F4EE; color: var(--accent); }
 .hm-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .hm-chead { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .hm-chead h2 { font-size: 24px; font-weight: 700; line-height: 1.2; }
 .hm-chead p { margin-top: 3px; font-size: 14.5px; color: var(--ink-2); }
 .hm-chead .hm-more { margin-inline-start: auto; white-space: nowrap; }
-.hm-band-in { width: calc(100% - 48px); max-width: 1288px; margin: 0 auto; padding: 30px 36px; border-radius: 12px; background: linear-gradient(105deg, #0B2540 0%, #0D3A4E 60%, #0B6A55 100%); color: #FFFFFF; }
-.hm-band h2 { font-size: 27px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
-.hm-band p { margin-top: 8px; font-size: 15px; color: #D5E3EA; }
-.hm-band nav { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; }
-.hm-band nav a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; background: rgba(255, 255, 255, 0.07); font-size: 13.5px; color: #E6EFF3; text-decoration: none; }
-.hm-band nav a:hover, .hm-band nav a:focus-visible { background: rgba(255, 255, 255, 0.14); }
-.hm-band nav b { font-size: 18px; font-weight: 800; color: #FFFFFF; }
-.hm-band nav em { display: block; margin-top: 2px; font-style: normal; font-weight: 700; color: #8FE3C6; }
-.hm-band .hm-ic { width: 40px; height: 40px; background: rgba(143, 227, 198, 0.16); color: #8FE3C6; }
-/* Nothing to link to (live mode with no roles, videos or events): no band. */
-.hm-band:not(:has(nav a:not([hidden]))) { display: none; }
 
 /* --------------------------- 05 Jobs & Internships --------------------------- */
 .hm-roles { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 44px; align-items: start; }
@@ -270,11 +258,6 @@ a.hm-vd-card:hover .hm-vd-title { text-decoration: underline; text-underline-off
 .hm-vd + .hm-dc-foot { margin-top: 26px; }
 
 /* --------------------------------- 07 Events --------------------------------- */
-.hm-ev-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
-.hm-ev-bar .hm-tabs { margin: 0; border-bottom: 0; }
-.hm-ev-n { font-weight: 500; color: var(--ghost); }
-.hm-ev-filters { display: flex; flex: none; gap: 8px; padding-bottom: 8px; }
-.hm-ev-filters select { max-width: 170px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #FFFFFF; font-size: 13px; color: var(--ink-2); }
 .hm-events { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; }
 .hm-events li.hm-empty { grid-column: 1 / -1; }
 .hm-ev { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 13px; height: 100%; min-height: 104px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; text-decoration: none !important; }
@@ -303,11 +286,8 @@ html[dir="rtl"] .hm-ev-go { transform: scaleX(-1); }
 }
 @media (max-width: 1100px) {
   .hm-roles { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .hm-band nav { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 980px) {
-  /* The band's links stop below the header, which is two rows high here. */
-  .hm-sec[id], #graduates { scroll-margin-top: 46px; }
   .hm-ed { grid-template-columns: minmax(0, 1fr); }
   .hm-fi-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hm-fi-kpi:nth-child(4) { border-left: 0; }
@@ -329,7 +309,6 @@ html[dir="rtl"] .hm-ev-go { transform: scaleX(-1); }
   .hm-gx-card--feat { grid-column: auto; padding: 22px 20px; }
   .hm-gx-card--feat h3 { font-size: 22px; }
   .hm-feed { grid-template-columns: minmax(0, 1fr); }
-  .hm-ev-bar { flex-direction: column; align-items: stretch; }
   .fx-platinum-list { grid-auto-columns: 75%; }
 }
 @media (max-width: 560px) {
@@ -338,9 +317,6 @@ html[dir="rtl"] .hm-ev-go { transform: scaleX(-1); }
   .hm-re { grid-template-columns: minmax(0, 1fr); }
   .hm-eco-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .hm-eco-row li { padding: 11px; }
-  .hm-band-in { width: calc(100% - 16px); padding: 22px 18px; border-radius: 10px; }
-  .hm-band h2 { font-size: 23px; }
-  .hm-band nav { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .hm-chead { flex-wrap: wrap; align-items: flex-start; gap: 12px; }
   .hm-chead > div { flex: 1; min-width: 0; }
   .hm-chead h2 { font-size: 21px; }

@@ -1783,7 +1783,7 @@
     });
   }
 
-  /* 04 Find Funding: the figures and the fund table with its country tabs.
+  /* 04 Funds Update: the figures and the fund table with its country tabs.
      Amounts are in millions. Everything is worked out here from the published funds; nothing is stored. */
   // Withdrawn funds never reach the API; one that did would fail this check and stay off the page.
   var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];
@@ -1978,16 +1978,13 @@
     }
     slots('fund-tracker').forEach(function (box) {
       bindFundTracker(box);
-      // Live mode with no funds published hides the figures, the table and the intro line; Spotlight stays.
-      var section = box.closest ? box.closest('.hm-sec') : null;
-      var lead = section ? section.querySelector('.hm-fi-lead') : null;
+      // Live mode with no funds published hides the whole section.
+      var section = box.closest('.hm-sec') || box;
       if (funds === null) {
-        if (state.mode === 'live') box.hidden = true; else applyFundFilter(box);
-        if (lead) lead.hidden = box.hidden;
+        if (state.mode === 'live') section.hidden = true; else applyFundFilter(box);
         return;
       }
-      box.hidden = !funds.length;
-      if (lead) lead.hidden = box.hidden;
+      section.hidden = !funds.length;
       fundFigures(box, funds);
       var rows = box.querySelector('[data-hm-tracker-rows]');
       if (!rows) return;
@@ -2119,18 +2116,8 @@
     });
   }
 
-  /** The career band's number for one link; a link with nothing behind it is hidden. */
-  function setHomeCount(key, n) {
-    document.querySelectorAll('[data-hm-count="' + key + '"]').forEach(function (el) {
-      el.textContent = String(n);
-      var link = el.closest('a');
-      if (link) link.hidden = !n;
-    });
-  }
-
-  /* 07 Events: city tabs with counts (most events first), Date (month) and Industry filters; the next eight that match. */
+  /* 07 Events: the next eight. */
   var HOME_EVENTS = 8;
-  var monthNameFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   function homeEventRow(ev) {
     var li = document.createElement('li');
@@ -2168,85 +2155,16 @@
     return li;
   }
 
-  /** One city tab: its name (translated by i18n.js) and how many upcoming events it has. */
-  function eventCityTab(city, n) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'hm-tab';
-    b.setAttribute('data-hm-city', city);
-    var name = document.createElement('span');
-    name.textContent = city || 'All';
-    var count = document.createElement('span');
-    count.className = 'hm-ev-n';
-    count.textContent = String(n);
-    b.appendChild(name);
-    b.appendChild(document.createTextNode(' '));
-    b.appendChild(count);
-    return b;
-  }
-
   function renderHomeEvents(doc) {
     var today = api.dubaiToday();
     var upcoming = api.items(doc.items, api.valid.event, 'events').filter(function (ev) { return (ev.endDate || ev.startDate) >= today; });
     if (!upcoming.length && state.mode !== 'live') return;
-    setHomeCount('events', upcoming.length);
     slots('home-events').forEach(function (box) {
       var list = box.querySelector('[data-hm-ev-list]');
-      var tabs = box.querySelector('[data-hm-ev-cities]');
-      if (!list || !tabs) return;
-      var chosen = '';
-      var perCity = {};
-      upcoming.forEach(function (ev) { if (ev.city) perCity[ev.city] = (perCity[ev.city] || 0) + 1; });
-      tabs.textContent = '';
-      tabs.appendChild(eventCityTab('', upcoming.length));
-      Object.keys(perCity).sort(function (a, b) { return perCity[b] - perCity[a] || a.localeCompare(b); })
-        .forEach(function (city) { tabs.appendChild(eventCityTab(city, perCity[city])); });
-      var selects = {};
-      children(box, 'select[data-hm-ev]').forEach(function (s) { selects[s.getAttribute('data-hm-ev')] = s; });
-      var keyOf = {
-        month: function (ev) { return String(ev.startDate).slice(0, 7); },
-        pillar: function (ev) { return PILLAR_SHORT[ev.pillar] ? ev.pillar : ''; }
-      };
-      var labelOf = {
-        month: function (v) { return monthNameFmt.format(new Date(v + '-01T00:00:00Z')); },
-        pillar: function (v) { return PILLAR_SHORT[v]; }
-      };
-      Object.keys(selects).forEach(function (key) {
-        var select = selects[key];
-        if (!keyOf[key]) return;
-        children(select, 'option').slice(1).forEach(function (o) { o.remove(); });
-        var seen = {};
-        upcoming.map(keyOf[key]).forEach(function (v) {
-          if (!v || seen[v]) return;
-          seen[v] = true;
-          var option = document.createElement('option');
-          option.value = v;
-          option.textContent = labelOf[key](v);
-          select.appendChild(option);
-        });
-        select.disabled = Object.keys(seen).length < 2;
-      });
-      var draw = function () {
-        children(tabs, 'button[data-hm-city]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-city') === chosen)); });
-        var rows = upcoming.filter(function (ev) {
-          return (!chosen || ev.city === chosen) &&
-            Object.keys(selects).every(function (key) { return !selects[key].value || keyOf[key](ev) === selects[key].value; });
-        }).slice(0, HOME_EVENTS);
-        list.textContent = '';
-        if (!rows.length) list.appendChild(emptyRow(upcoming.length ? 'No events match. Try another filter.' : 'No upcoming events yet. Check back soon.'));
-        rows.forEach(function (ev) { list.appendChild(homeEventRow(ev)); });
-      };
-      if (!box.__hmEvents) {
-        box.__hmEvents = true;
-        tabs.addEventListener('click', function (e) {
-          var b = e.target.closest('button[data-hm-city]');
-          if (!b) return;
-          chosen = b.getAttribute('data-hm-city');
-          draw();
-        });
-        Object.keys(selects).forEach(function (key) { selects[key].addEventListener('change', function () { draw(); }); });
-      }
-      draw();
+      if (!list) return;
+      list.textContent = '';
+      if (!upcoming.length) list.appendChild(emptyRow('No upcoming events yet. Check back soon.'));
+      upcoming.slice(0, HOME_EVENTS).forEach(function (ev) { list.appendChild(homeEventRow(ev)); });
     });
   }
 
@@ -2303,22 +2221,21 @@
 
   function renderWhosHiring(list) {
     var today = new Date().toISOString().slice(0, 10);
-    var fill = function (slot, count, shown, wanted) {
+    var fill = function (slot, shown, wanted) {
       slots(slot).forEach(function (box) {
-        if (list === null || list === undefined) { if (state.mode === 'live') { box.hidden = true; setHomeCount(count, 0); } return; }
+        if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }
         var rows = api.items(list, api.valid.hiringRole, "Who's Hiring")
           .filter(function (r) { return wanted(r) && (!r.endDate || r.endDate >= today); })
           .map(hiringRow).filter(Boolean).slice(0, shown);
         box.hidden = !rows.length;
-        setHomeCount(count, rows.length);
         var ul = box.querySelector('.hm-wh-list');
         if (!ul) return;
         ul.textContent = '';
         rows.forEach(function (li) { ul.appendChild(li); });
       });
     };
-    fill('whos-hiring', 'roles', WHOS_HIRING_SHOWN, function (r) { return !EARLY_LABEL[r.level]; });
-    fill('graduate-roles', 'graduates', EARLY_ROLES_SHOWN, function (r) { return !!EARLY_LABEL[r.level]; });
+    fill('whos-hiring', WHOS_HIRING_SHOWN, function (r) { return !EARLY_LABEL[r.level]; });
+    fill('graduate-roles', EARLY_ROLES_SHOWN, function (r) { return !!EARLY_LABEL[r.level]; });
     // Nothing in either list: no section.
     var section = document.getElementById('jobs');
     if (section && hasSlot('whos-hiring')) section.hidden = slots('whos-hiring').concat(slots('graduate-roles')).every(function (box) { return box.hidden; });

@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="site-header.css?v=6">
 <link rel="stylesheet" href="hero-banner.css?v=8">
 <link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="home.css?v=13">
+<link rel="stylesheet" href="home.css?v=14">
 </head>
 <body>
-<!-- The home page in seven sections (01 Top News ... 07 Events, with the career band before 05). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
+<!-- The home page in seven sections (01 Top News ... 07 Events, with Spotlight between 03 and 04). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
      the API (textContent only) and js/fundsae-media.js fills Top Videos. Styles: home.css. -->
 <div class="fxb-top"><div class="fxb-in"><span data-fundsae-date data-fundsae-badge></span><span class="fxb-tagline">Real estate, funds and private capital intelligence</span></div></div>
 <header class="fxb">
@@ -273,12 +273,27 @@
   </div>
 </section>
 
-<!-- 04 Find Funding: the figures and the fund table (country tabs). Funds come from Sanity (GCC Fund
+<!-- Spotlight (paid), between 03 and 04. Sanity: Home page > Spotlight. Five sponsored cards in a row: picture, sponsor name,
+     headline, "Sponsored". Each demo sponsor has its own dummy picture, img/partners/<id>.png (data-partner = its id in Sanity). -->
+<section class="hm-sec hm-spot" id="spotlight" aria-labelledby="platinum-sponsors-title">
+  <div class="hm-in">
+    <div class="hm-head"><h2 id="platinum-sponsors-title">Spotlight</h2></div>
+    <div class="fx-platinum-list" data-fundsae-slot="sponsor-platinum">
+      <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Sandhaven Capital (demo), Private credit for Gulf mid-market firms"><span class="fx-platinum-img" aria-hidden="true" data-partner="sandhaven-capital" style="background-image: url('img/partners/sandhaven-capital.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Sandhaven Capital (demo)</span><span class="fx-platinum-name">Private credit for Gulf mid-market firms</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+      <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Tidewell Holdings (demo), Logistics space in Abu Dhabi, ready now"><span class="fx-platinum-img" aria-hidden="true" data-partner="tidewell-holdings" style="background-image: url('img/partners/tidewell-holdings.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Tidewell Holdings (demo)</span><span class="fx-platinum-name">Logistics space in Abu Dhabi, ready now</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+      <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Qamar Ridge Partners (demo), Your partner for GCC buyouts"><span class="fx-platinum-img" aria-hidden="true" data-partner="qamar-ridge-partners" style="background-image: url('img/partners/qamar-ridge-partners.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Qamar Ridge Partners (demo)</span><span class="fx-platinum-name">Your partner for GCC buyouts</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+      <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Almira Private Bank (demo), Wealth planning for Gulf families"><span class="fx-platinum-img" aria-hidden="true" data-partner="almira-private-bank" style="background-image: url('img/partners/almira-private-bank.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Almira Private Bank (demo)</span><span class="fx-platinum-name">Wealth planning for Gulf families</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+      <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Saltmarsh Investments (demo), Invest in UAE renewable infrastructure"><span class="fx-platinum-img" aria-hidden="true" data-partner="saltmarsh-investments" style="background-image: url('img/partners/saltmarsh-investments.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Saltmarsh Investments (demo)</span><span class="fx-platinum-name">Invest in UAE renewable infrastructure</span><span class="fx-platinum-tag">Sponsored</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Funds Update: the figures and the fund table (country tabs). Funds come from Sanity (GCC Fund
      Tracker), each linking to its announcement; the figures are worked out in the browser from those funds. In live
-     mode the figures show from 15 funds; with no funds published only the heading and Spotlight (paid, at the end) show. -->
+     mode the figures show from 15 funds; with no funds published the section is hidden. -->
 <section class="hm-sec" id="funds" aria-labelledby="hm-04-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-04-title">Find Funding</h2><a class="hm-more" href="PrivateCapitalNews.dc.html">All private capital news →</a></div>
+    <div class="hm-head"><h2 id="hm-04-title">Funds Update</h2><a class="hm-more" href="PrivateCapitalNews.dc.html">All private capital news →</a></div>
     <p class="hm-fi-lead">Fund launches, closes and capital targets across the GCC, from public announcements.</p>
     <div class="hm-fi" data-fundsae-slot="fund-tracker">
       <div class="hm-fi-kpis" data-hm-fi-kpis>
@@ -329,33 +344,6 @@
         <p class="hm-tracker-foot"><span data-hm-tracker-count>Showing 10 of 16 funds (demo data)</span><span>Each fund links to its source announcement.</span><button type="button" class="hm-link-btn" data-hm-tracker-more>All 16 funds →</button></p>
       </div>
     </div>
-    <section class="hm-spot" aria-labelledby="platinum-sponsors-title">
-      <div class="hm-rail-head"><h3 id="platinum-sponsors-title">Spotlight</h3></div>
-      <!-- Sanity: Home page > Spotlight. Five sponsored cards in a row at the end of Find Funding: picture, sponsor name, headline, "Sponsored". Each demo
-           sponsor has its own dummy picture, img/partners/<id>.png (data-partner = its id in Sanity). -->
-      <div class="fx-platinum-list" data-fundsae-slot="sponsor-platinum">
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Sandhaven Capital (demo), Private credit for Gulf mid-market firms"><span class="fx-platinum-img" aria-hidden="true" data-partner="sandhaven-capital" style="background-image: url('img/partners/sandhaven-capital.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Sandhaven Capital (demo)</span><span class="fx-platinum-name">Private credit for Gulf mid-market firms</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Tidewell Holdings (demo), Logistics space in Abu Dhabi, ready now"><span class="fx-platinum-img" aria-hidden="true" data-partner="tidewell-holdings" style="background-image: url('img/partners/tidewell-holdings.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Tidewell Holdings (demo)</span><span class="fx-platinum-name">Logistics space in Abu Dhabi, ready now</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Qamar Ridge Partners (demo), Your partner for GCC buyouts"><span class="fx-platinum-img" aria-hidden="true" data-partner="qamar-ridge-partners" style="background-image: url('img/partners/qamar-ridge-partners.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Qamar Ridge Partners (demo)</span><span class="fx-platinum-name">Your partner for GCC buyouts</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Almira Private Bank (demo), Wealth planning for Gulf families"><span class="fx-platinum-img" aria-hidden="true" data-partner="almira-private-bank" style="background-image: url('img/partners/almira-private-bank.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Almira Private Bank (demo)</span><span class="fx-platinum-name">Wealth planning for Gulf families</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-        <a href="#" class="fx-platinum-tile" aria-label="Sponsored: Saltmarsh Investments (demo), Invest in UAE renewable infrastructure"><span class="fx-platinum-img" aria-hidden="true" data-partner="saltmarsh-investments" style="background-image: url('img/partners/saltmarsh-investments.png')"></span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">Saltmarsh Investments (demo)</span><span class="fx-platinum-name">Invest in UAE renewable infrastructure</span><span class="fx-platinum-tag">Sponsored</span></span></a>
-      </div>
-    </section>
-  </div>
-</section>
-
-<!-- The career band: four links to the sections below, with counts worked out from what they show (js/fundsae-connector.js;
-     the videos count from js/fundsae-media.js). A link with nothing behind it is hidden. -->
-<section class="hm-sec hm-band" aria-labelledby="hm-band-title">
-  <div class="hm-band-in">
-    <h2 id="hm-band-title">Grow your career in private capital</h2>
-    <p>Find your next role, meet the people behind the deals and build the skills to move up.</p>
-    <nav aria-labelledby="hm-band-title">
-      <a href="#jobs"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></span><span><b data-hm-count="roles">20</b> <span>open roles</span><em>Find a role →</em></span></a>
-      <a href="#graduates"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20v-8M12 12c0-3.6-2.4-6-7-6 0 4.2 2.4 6 7 6zM12 10c0-3 2-5.2 7-5.2 0 3.8-2.2 5.9-7 5.9"/></svg></span><span><b data-hm-count="graduates">10</b> <span>graduate and intern roles</span><em>Start your career →</em></span></a>
-      <a href="#watch"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.6V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4M21.5 9.5V15"/></svg></span><span><b data-hm-count="videos">30</b> <span>videos and podcasts</span><em>Build your skills →</em></span></a>
-      <a href="#events"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 6.2a3.2 3.2 0 0 1 0 5.8M17 13.9c2.4.6 4 2.5 4 5.1"/></svg></span><span><b data-hm-count="events">8</b> <span>upcoming events</span><em>Grow your network →</em></span></a>
-    </nav>
   </div>
 </section>
 
@@ -424,24 +412,10 @@
   </div>
 </section>
 
-<!-- 07 Events: the next eight Industry Events, with city tabs and Date and Industry filters. -->
+<!-- 07 Events: the next eight Industry Events. -->
 <section class="hm-sec hm-sec--last" id="events" aria-labelledby="hm-07-title">
   <div class="hm-in" data-fundsae-slot="home-events">
     <div class="hm-chead"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 6.2a3.2 3.2 0 0 1 0 5.8M17 13.9c2.4.6 4 2.5 4 5.1"/></svg></span><div><h2 id="hm-07-title">Events</h2><p>Grow your network at industry events across the GCC.</p></div><a class="hm-more" href="Events.dc.html">All events →</a></div>
-    <div class="hm-ev-bar">
-      <div class="hm-tabs" role="group" aria-label="Filter the events by city" data-hm-ev-cities>
-        <button type="button" class="hm-tab" data-hm-city="" aria-pressed="true"><span>All</span> <span class="hm-ev-n">8</span></button>
-        <button type="button" class="hm-tab" data-hm-city="Dubai" aria-pressed="false"><span>Dubai</span> <span class="hm-ev-n">3</span></button>
-        <button type="button" class="hm-tab" data-hm-city="Abu Dhabi" aria-pressed="false"><span>Abu Dhabi</span> <span class="hm-ev-n">2</span></button>
-        <button type="button" class="hm-tab" data-hm-city="Sharjah" aria-pressed="false"><span>Sharjah</span> <span class="hm-ev-n">1</span></button>
-        <button type="button" class="hm-tab" data-hm-city="Riyadh" aria-pressed="false"><span>Riyadh</span> <span class="hm-ev-n">1</span></button>
-        <button type="button" class="hm-tab" data-hm-city="Doha" aria-pressed="false"><span>Doha</span> <span class="hm-ev-n">1</span></button>
-      </div>
-      <div class="hm-ev-filters">
-        <label><span class="hm-sr">Date</span><select data-hm-ev="month"><option value="">Any date</option></select></label>
-        <label><span class="hm-sr">Industry</span><select data-hm-ev="pillar"><option value="">All industries</option></select></label>
-      </div>
-    </div>
     <ul class="hm-events" data-hm-ev-list aria-labelledby="hm-07-title">
       <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>14</b>Jan</span><span class="hm-ev-body"><strong>GCC Private Credit Forum (demo)</strong><span class="hm-meta">Dubai · Jumeirah Emirates Towers</span><span class="hm-ev-tag">Funds</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
       <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>28</b>Jan</span><span class="hm-ev-body"><strong>Abu Dhabi Real Estate Investment Summit (demo)</strong><span class="hm-meta">Abu Dhabi · ADNEC</span><span class="hm-ev-tag">Real Estate</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
