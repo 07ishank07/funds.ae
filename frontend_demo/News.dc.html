@@ -38,7 +38,7 @@
   .an-row a:hover { border-color: var(--ink); }
   .an-row a.an-group-link { width: 168px; padding: 6px 0; border-color: transparent; border-radius: 0; font-weight: 700; }
   .an-row a.an-group-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  /* A group: its heading, the partner line of each pillar in it, then three or four parallel columns. Groups further
+  /* A group: its heading, the partner line of each pillar in it, then three to five parallel columns. Groups further
      down are drawn (and their photos loaded) only when the reader gets near them. */
   .an-group { margin-top: 44px; }
   .an-group + .an-group { content-visibility: auto; contain-intrinsic-size: auto 950px; }
@@ -47,6 +47,7 @@
   .an-partners .fx-pillar-partner { margin-top: 0; font-size: 13px; }
   .ren-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 18px; align-items: start; }
   .ren-cols--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ren-cols--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
   .ren-col { scroll-margin-top: 70px; }
   .ren-col > .an-topic { padding-top: 10px; border-top: 2px solid var(--ink); font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
   .ren-stories { display: flex; flex-direction: column; margin-top: 14px; }
@@ -55,7 +56,7 @@
   .ren-visual { position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; padding: 12px; border-radius: 3px; overflow: hidden; background: #0B2540; text-decoration: none; }
   #residential .ren-visual { background: #0B2540 url('img/re-residential.jpg') center / cover no-repeat; }
   #commercial .ren-visual { background: #31556D url('img/re-commercial.jpg') center / cover no-repeat; }
-  #alternative .ren-visual { background: #3F5A3A url('img/re-alternative.jpg') center / cover no-repeat; }
+  #infrastructure .ren-visual { background: #3F5A3A url('img/re-alternative.jpg') center / cover no-repeat; }
   #asset-managers .ren-visual { background: #0B2540 url('img/pillars/funds-asset-managers.jpg') center / cover no-repeat; }
   #institutional-investors .ren-visual { background: #31556D url('img/pillars/funds-institutional.jpg') center / cover no-repeat; }
   #wealth-management .ren-visual { background: #0B2540 url('img/pillars/wealth-management.jpg') center / cover no-repeat; }
@@ -63,6 +64,8 @@
   #private-equity-ma .ren-visual { background: #0B2540 url('img/pillars/pc-private-equity.jpg') center / cover no-repeat; }
   #venture-capital .ren-visual { background: #5B4675 url('img/pillars/pc-venture.jpg') center / cover no-repeat; }
   #private-credit .ren-visual { background: #3F5A3A url('img/pillars/pc-private-credit.jpg') center / cover no-repeat; }
+  #hedge-funds .ren-visual { background: #31556D url('img/re/com-12-cre-debt.webp') center / cover no-repeat; }
+  #alternatives .ren-visual { background: #5C7F96 url('img/re/alt-04-healthcare.webp') center / cover no-repeat; }
   #gcc-economy .ren-visual { background: #0B2540 url('img/pillars/markets-economy.jpg') center / cover no-repeat; }
   #banking-markets .ren-visual { background: #31556D url('img/pillars/markets-banking.jpg') center / cover no-repeat; }
   #grants-funding .ren-visual { background: #0B2540 url('img/pillars/grants-programmes.jpg') center / cover no-repeat; }
@@ -72,6 +75,7 @@
   .ren-lead { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
   .ren-lead h4 { margin-top: 12px; font-size: 20px; font-weight: 600; line-height: 1.28; }
   .ren-cols--4 .ren-lead h4 { font-size: 18px; }
+  .ren-cols--5 .ren-lead h4 { font-size: 17px; }
   .ren-sum { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: #2E4257; }
   .ren-item { padding: 12px 0; border-bottom: 1px solid var(--line-2); }
   .ren-item h4 { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
@@ -85,13 +89,19 @@
   .ren-stories > [data-ren-demo]:nth-child(n+6) { display: none; }
   .ren-note { margin-top: 44px; font-size: 13px; color: var(--ghost); text-align: center; }
   [hidden] { display: none !important; }
+  /* Five columns on smaller laptops: three, then two wider ones. */
+  @media (min-width: 981px) and (max-width: 1180px) {
+    .ren-cols--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .ren-cols--5 > .ren-col { grid-column: span 2; }
+    .ren-cols--5 > .ren-col:nth-child(n+4) { grid-column: span 3; }
+  }
   @media (max-width: 980px) {
     .an-group { scroll-margin-top: 28px; }
     .ren-col { scroll-margin-top: 36px; }
     .an-group + .an-group { contain-intrinsic-size: auto 1700px; }
-    .ren-cols, .ren-cols--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ren-cols, .ren-cols--4, .ren-cols--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  /* Tablets: the third column of three runs the full width, its lead story beside the headlines. */
+  /* Tablets: the last column of three or five runs the full width, its lead story beside the headlines. */
   @media (min-width: 641px) and (max-width: 980px) {
     .ren-cols:not(.ren-cols--4) > .ren-col:last-child { grid-column: 1 / -1; }
     .ren-cols:not(.ren-cols--4) > .ren-col:last-child .ren-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
@@ -104,8 +114,8 @@
     .an-row a.an-group-link { display: block; width: auto; padding: 9px 14px; border-color: var(--line); border-radius: 999px; font-weight: 600; }
     .an-group > h2 { font-size: 23px; }
     .an-group + .an-group { contain-intrinsic-size: auto 2600px; }
-    .ren-cols, .ren-cols--4 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .ren-cols--4 .ren-lead h4 { font-size: 20px; }
+    .ren-cols, .ren-cols--4, .ren-cols--5 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .ren-cols--4 .ren-lead h4, .ren-cols--5 .ren-lead h4 { font-size: 20px; }
     .ren-stories > [data-ren-demo]:nth-child(n+4) { display: none; }
     .an-more { display: block; width: 100%; margin-top: 14px; padding: 11px; border: 1px solid var(--ink); border-radius: 3px; background: #FFFFFF; color: var(--ink); }
   }
@@ -148,11 +158,195 @@
     </div>
   </div>
   <nav class="an-jump" aria-label="Topics on this page">
-    <div class="an-row"><a class="an-group-link" href="#real-estate">Real Estate</a><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#alternative">Infrastructure &amp; Alternatives</a></div>
-    <div class="an-row"><a class="an-group-link" href="#funds-wealth">Funds and Wealth</a><a href="#asset-managers">Asset Managers</a><a href="#institutional-investors">Institutional Investors</a><a href="#wealth-management">Private Banking</a><a href="#family-offices">Family Offices</a></div>
+    <div class="an-row"><a class="an-group-link" href="#funds-wealth">Funds &amp; Investors</a><a href="#asset-managers">Asset Managers</a><a href="#institutional-investors">Institutional Investors</a><a href="#family-offices">Family Offices</a><a href="#wealth-management">Private Banking</a></div>
+    <div class="an-row"><a class="an-group-link" href="#private-capital">Investment Strategies</a><a href="#private-equity-ma">Private Equity</a><a href="#venture-capital">Venture Capital</a><a href="#private-credit">Private Credit</a><a href="#hedge-funds">Hedge Funds</a><a href="#alternatives">Alternatives</a></div>
+    <div class="an-row"><a class="an-group-link" href="#real-estate">Real Estate</a><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#infrastructure">Infrastructure</a></div>
+    <div class="an-row"><a class="an-group-link" href="#markets">Markets &amp; Economy</a><a href="#gcc-economy">Gulf Economy</a><a href="#banking-markets">Banking</a><a href="#business-finance">Business Finance</a><a href="#grants-funding">Grants &amp; Funding</a></div>
   </nav>
+  <section class="an-group" id="funds-wealth" aria-labelledby="an-funds-wealth-title">
+    <h2 id="an-funds-wealth-title">Funds &amp; Investors</h2>
+    <div class="an-partners">
+      <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="funds"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Funds and Asset Management news partner &rarr;</a></p>
+      <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="wealth"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Wealth Management news partner &rarr;</a></p>
+    </div>
+    <div class="ren-cols ren-cols--4">
+      <section class="ren-col" id="asset-managers" aria-labelledby="ren-asset-managers-title" data-fundsae-slot="news-column" data-fundsae-sections="asset-managers">
+        <h3 class="an-topic" id="ren-asset-managers-title">Asset Managers and Funds</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Fund launches</span></a>
+            <h4><a href="#">Abu Dhabi manager closes its second private markets fund at $900m</a></h4>
+            <p class="ren-sum">The fund drew commitments from Gulf pension funds and Asian insurers and will invest across the region. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Gulf Wire</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">DIFC hedge fund platform passes 60 registered managers</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai asset manager lists its first active ETF on ADX</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Secondaries buyer opens an ADGM office</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">ADGM fund administrator expands its Abu Dhabi team</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Sharia-compliant income fund launches for Gulf investors</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Multi-strategy fund opens a Dubai office</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Fund of funds commits to three regional venture managers</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Asset Managers news</button>
+      </section>
+      <section class="ren-col" id="institutional-investors" aria-labelledby="ren-institutional-investors-title" data-fundsae-slot="news-column" data-fundsae-sections="institutional-investors">
+        <h3 class="an-topic" id="ren-institutional-investors-title">Institutional Investors</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Sovereign wealth</span></a>
+            <h4><a href="#">Gulf sovereign fund lifts its allocation to private credit</a></h4>
+            <p class="ren-sum">The fund plans to raise its private credit exposure over the next three years through co-investments and new mandates. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Emirates Markets</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Kuwait pension fund commits to global infrastructure managers</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi insurer hires its first head of private markets</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Saudi endowment backs a regional buyout fund</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Qatar sovereign investor joins $1bn technology round</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">UAE pension fund reviews its listed equity managers</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Omani state fund launches a co-investment vehicle</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Bahrain investment office backs a logistics platform</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Institutional Investors news</button>
+      </section>
+      <section class="ren-col" id="family-offices" aria-labelledby="ren-family-offices-title" data-fundsae-slot="news-column" data-fundsae-sections="family-offices">
+        <h3 class="an-topic" id="ren-family-offices-title">Family Offices</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Family offices</span></a>
+            <h4><a href="#">DIFC family offices pass 800 as wealthy families keep arriving</a></h4>
+            <p class="ren-sum">New rules and tax certainty have drawn single and multi-family offices from Europe and Asia. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Emirates Markets</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai family offices increase allocations to regional start-ups</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Kuwaiti family offices lift private equity commitments</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Multi-family office opens in Abu Dhabi</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Family office rules updated by the regulator</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Family office backs Riyadh real estate fund</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Next-generation heirs push impact investing</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Family Offices news</button>
+      </section>
+      <section class="ren-col" id="wealth-management" aria-labelledby="ren-wealth-management-title" data-fundsae-slot="news-column" data-fundsae-sections="wealth-management">
+        <h3 class="an-topic" id="ren-wealth-management-title">Wealth and Private Banking</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Private banking</span></a>
+            <h4><a href="#">Swiss private bank adds 30 relationship managers in Dubai</a></h4>
+            <p class="ren-sum">The bank is expanding its DIFC office to serve clients relocating to the UAE. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Gulf Wire</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Wealth managers add private credit to client portfolios</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi bank launches a digital wealth platform</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Succession planning demand rises among Gulf families</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Private bank opens an ADGM booking centre</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Wealth advisory firm acquires Dubai rival</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">High-net-worth inflows to the UAE stay strong</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Private Banking news</button>
+      </section>
+    </div>
+  </section>
+  <section class="an-group" id="private-capital" aria-labelledby="an-private-capital-title">
+    <h2 id="an-private-capital-title">Investment Strategies</h2>
+    <div class="an-partners">
+      <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="private-capital"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Private Capital and Investments news partner &rarr;</a></p>
+    </div>
+    <div class="ren-cols ren-cols--5">
+      <section class="ren-col" id="private-equity-ma" aria-labelledby="ren-private-equity-ma-title" data-fundsae-slot="news-column" data-fundsae-sections="private-equity-ma">
+        <h3 class="an-topic" id="ren-private-equity-ma-title">Private Equity and M&amp;A</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Buyouts</span></a>
+            <h4><a href="#">Gulf buyout firm acquires a UAE school group</a></h4>
+            <p class="ren-sum">The deal is the firm's largest to date and is backed by a club of Gulf banks. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Gulf Wire</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai healthcare group sells a majority stake to private equity</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Mid-market fund closes its third vehicle</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Saudi food group acquired by a GCC consortium</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Private equity firm exits UAE education platform</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Family-owned logistics business takes growth equity</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Mid-market fund backs Sharjah manufacturer</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Private Equity news</button>
+      </section>
+      <section class="ren-col" id="venture-capital" aria-labelledby="ren-venture-capital-title" data-fundsae-slot="news-column" data-fundsae-sections="venture-capital">
+        <h3 class="an-topic" id="ren-venture-capital-title">Venture Capital</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Start-ups</span></a>
+            <h4><a href="#">Abu Dhabi health-tech start-up raises $30m Series A</a></h4>
+            <p class="ren-sum">The round was led by a regional growth investor with participation from two sovereign-backed funds. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Emirates Markets</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Riyadh seed fund backs 12 logistics start-ups</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi AI start-up raises seed round</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Riyadh proptech closes Series A</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Climate-tech fund backs UAE water start-up</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai accelerator opens its first fintech cohort</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Angel network invests in Dubai health start-ups</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Venture Capital news</button>
+      </section>
+      <section class="ren-col" id="private-credit" aria-labelledby="ren-private-credit-title" data-fundsae-slot="news-column" data-fundsae-sections="private-credit">
+        <h3 class="an-topic" id="ren-private-credit-title">Private Credit</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Direct lending</span></a>
+            <h4><a href="#">Dubai direct lender closes $400m fund for mid-sized firms</a></h4>
+            <p class="ren-sum">The fund will lend to mid-sized companies in the Gulf and South Asia. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Private Capital Daily</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Islamic private credit platform launches in Abu Dhabi</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Direct lender opens a DIFC office</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Bank veteran hired to lead regional direct lending</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Private credit platform finances Saudi logistics park</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Insurer backs Gulf infrastructure debt fund</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Venture debt provider expands in the UAE</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Private Credit news</button>
+      </section>
+      <section class="ren-col" id="hedge-funds" aria-labelledby="ren-hedge-funds-title" data-fundsae-slot="news-column" data-fundsae-sections="hedge-funds">
+        <h3 class="an-topic" id="ren-hedge-funds-title">Hedge Funds</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Hedge funds</span></a>
+            <h4><a href="#">Multi-strategy hedge fund opens Abu Dhabi office with 40 staff</a></h4>
+            <p class="ren-sum">The London-based manager will run part of its Asia and Gulf trading from the new office. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Gulf Wire</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai-based hedge fund passes $500m in assets</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Macro hedge fund seeds two Gulf trading teams</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Gulf family offices raise hedge fund allocations</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">DIFC hedge fund registrations rise in the third quarter</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Quant hedge fund launches a GCC equities strategy</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Regional bank opens a prime brokerage desk for hedge funds</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Hedge Funds news</button>
+      </section>
+      <section class="ren-col" id="alternatives" aria-labelledby="ren-alternatives-title" data-fundsae-slot="news-column" data-fundsae-sections="alternatives,special-alternative-real-estate">
+        <h3 class="an-topic" id="ren-alternatives-title">Alternatives</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Student Accommodation</span></a>
+            <h4><a href="#">Dubai student housing operator raises AED 300m for new campus beds</a></h4>
+            <p class="ren-sum">The operator will add beds near two university campuses with backing from regional investors. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Property Wire</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi healthcare real estate fund buys three outpatient clinics</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">UAE senior living platform secures first institutional investor</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Self-storage operator expands across Dubai with private equity backing</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai cold storage developer raises funds for food logistics hubs</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi school real estate platform buys two campuses</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai life sciences park adds laboratory space with new investor</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Ras Al Khaimah hospitality and leisure fund reaches first close</a></h4><p class="ren-meta">Demo Property Wire</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Alternatives news</button>
+      </section>
+    </div>
+  </section>
   <section class="an-group" id="real-estate" aria-labelledby="an-real-estate-title">
-    <h2 id="an-real-estate-title">Real Estate &amp; Infrastructure</h2>
+    <h2 id="an-real-estate-title">Real Estate</h2>
     <div class="an-partners">
       <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="real-estate"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Real Estate and Property news partner &rarr;</a></p>
     </div>
@@ -211,8 +405,8 @@
         </div>
         <button type="button" class="an-more" data-fundsae-column-more hidden>More Commercial news</button>
       </section>
-      <section class="ren-col" id="alternative" aria-labelledby="ren-alternative-title" data-fundsae-slot="news-column" data-fundsae-sections="special-alternative-real-estate,infrastructure">
-        <h3 class="an-topic" id="ren-alternative-title">Infrastructure &amp; Alternatives</h3>
+      <section class="ren-col" id="infrastructure" aria-labelledby="ren-infrastructure-title" data-fundsae-slot="news-column" data-fundsae-sections="infrastructure">
+        <h3 class="an-topic" id="ren-infrastructure-title">Infrastructure</h3>
         <div class="ren-stories">
           <article class="ren-lead" data-ren-demo>
             <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Data Centres</span></a>
@@ -220,173 +414,20 @@
             <p class="ren-sum">The campus near Abu Dhabi will host cloud and AI workloads and is the fund's largest digital infrastructure bet in the region. Dummy summary for the demo.</p>
             <p class="ren-meta">Demo Private Capital Daily</p>
           </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai student housing operator raises AED 300m for new campus beds</a></h4><p class="ren-meta">Demo Property Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi healthcare real estate fund buys three outpatient clinics</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
           <article class="ren-item" data-ren-demo><h4><a href="#">Saudi infrastructure fund backs Red Sea desalination plant</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">UAE senior living platform secures first institutional investor</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Self-storage operator expands across Dubai with private equity backing</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
           <article class="ren-item" data-ren-demo><h4><a href="#">Oman solar park reaches financial close with Gulf lenders</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai cold storage developer raises funds for food logistics hubs</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
           <article class="ren-item" data-ren-demo><h4><a href="#">UAE fibre network operator attracts infrastructure fund stake</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi school real estate platform buys two campuses</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
           <article class="ren-item" data-ren-demo><h4><a href="#">Saudi data centre developer secures $400m construction loan</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai life sciences park adds laboratory space with new investor</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
           <article class="ren-item" data-ren-demo><h4><a href="#">Oman ports group sells minority stake to Gulf infrastructure fund</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
           <article class="ren-item" data-ren-demo><h4><a href="#">UAE EV charging network raises growth capital</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Ras Al Khaimah hospitality and leisure fund reaches first close</a></h4><p class="ren-meta">Demo Property Wire</p></article>
           <article class="ren-item" data-ren-demo><h4><a href="#">Dubai towers to host new rooftop solar under lease deal</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
         </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Infrastructure &amp; Alternatives news</button>
-      </section>
-    </div>
-  </section>
-  <section class="an-group" id="funds-wealth" aria-labelledby="an-funds-wealth-title">
-    <h2 id="an-funds-wealth-title">Funds and Wealth Management</h2>
-    <div class="an-partners">
-      <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="funds"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Funds and Asset Management news partner &rarr;</a></p>
-      <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="wealth"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Wealth Management news partner &rarr;</a></p>
-    </div>
-    <div class="ren-cols ren-cols--4">
-      <section class="ren-col" id="asset-managers" aria-labelledby="ren-asset-managers-title" data-fundsae-slot="news-column" data-fundsae-sections="asset-managers">
-        <h3 class="an-topic" id="ren-asset-managers-title">Asset Managers and Funds</h3>
-        <div class="ren-stories">
-          <article class="ren-lead" data-ren-demo>
-            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Fund launches</span></a>
-            <h4><a href="#">Abu Dhabi manager closes its second private markets fund at $900m</a></h4>
-            <p class="ren-sum">The fund drew commitments from Gulf pension funds and Asian insurers and will invest across the region. Dummy summary for the demo.</p>
-            <p class="ren-meta">Demo Gulf Wire</p>
-          </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">DIFC hedge fund platform passes 60 registered managers</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai asset manager lists its first active ETF on ADX</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Secondaries buyer opens an ADGM office</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">ADGM fund administrator expands its Abu Dhabi team</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Sharia-compliant income fund launches for Gulf investors</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Multi-strategy fund opens a Dubai office</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Fund of funds commits to three regional venture managers</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-        </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Asset Managers news</button>
-      </section>
-      <section class="ren-col" id="institutional-investors" aria-labelledby="ren-institutional-investors-title" data-fundsae-slot="news-column" data-fundsae-sections="institutional-investors">
-        <h3 class="an-topic" id="ren-institutional-investors-title">Institutional Investors</h3>
-        <div class="ren-stories">
-          <article class="ren-lead" data-ren-demo>
-            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Sovereign wealth</span></a>
-            <h4><a href="#">Gulf sovereign fund lifts its allocation to private credit</a></h4>
-            <p class="ren-sum">The fund plans to raise its private credit exposure over the next three years through co-investments and new mandates. Dummy summary for the demo.</p>
-            <p class="ren-meta">Demo Emirates Markets</p>
-          </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Kuwait pension fund commits to global infrastructure managers</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi insurer hires its first head of private markets</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Saudi endowment backs a regional buyout fund</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Qatar sovereign investor joins $1bn technology round</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">UAE pension fund reviews its listed equity managers</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Omani state fund launches a co-investment vehicle</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Bahrain investment office backs a logistics platform</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-        </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Institutional Investors news</button>
-      </section>
-      <section class="ren-col" id="wealth-management" aria-labelledby="ren-wealth-management-title" data-fundsae-slot="news-column" data-fundsae-sections="wealth-management">
-        <h3 class="an-topic" id="ren-wealth-management-title">Wealth and Private Banking</h3>
-        <div class="ren-stories">
-          <article class="ren-lead" data-ren-demo>
-            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Private banking</span></a>
-            <h4><a href="#">Swiss private bank adds 30 relationship managers in Dubai</a></h4>
-            <p class="ren-sum">The bank is expanding its DIFC office to serve clients relocating to the UAE. Dummy summary for the demo.</p>
-            <p class="ren-meta">Demo Gulf Wire</p>
-          </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Wealth managers add private credit to client portfolios</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi bank launches a digital wealth platform</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Succession planning demand rises among Gulf families</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Private bank opens an ADGM booking centre</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Wealth advisory firm acquires Dubai rival</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">High-net-worth inflows to the UAE stay strong</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-        </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Private Banking news</button>
-      </section>
-      <section class="ren-col" id="family-offices" aria-labelledby="ren-family-offices-title" data-fundsae-slot="news-column" data-fundsae-sections="family-offices">
-        <h3 class="an-topic" id="ren-family-offices-title">Family Offices</h3>
-        <div class="ren-stories">
-          <article class="ren-lead" data-ren-demo>
-            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Family offices</span></a>
-            <h4><a href="#">DIFC family offices pass 800 as wealthy families keep arriving</a></h4>
-            <p class="ren-sum">New rules and tax certainty have drawn single and multi-family offices from Europe and Asia. Dummy summary for the demo.</p>
-            <p class="ren-meta">Demo Emirates Markets</p>
-          </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai family offices increase allocations to regional start-ups</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Kuwaiti family offices lift private equity commitments</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Multi-family office opens in Abu Dhabi</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Family office rules updated by the regulator</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Family office backs Riyadh real estate fund</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Next-generation heirs push impact investing</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-        </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Family Offices news</button>
-      </section>
-    </div>
-  </section>
-  <section class="an-group" id="private-capital" aria-labelledby="an-private-capital-title">
-    <h2 id="an-private-capital-title">Private Capital and Investments</h2>
-    <div class="an-partners">
-      <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="private-capital"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Private Capital and Investments news partner &rarr;</a></p>
-    </div>
-    <div class="ren-cols">
-      <section class="ren-col" id="private-equity-ma" aria-labelledby="ren-private-equity-ma-title" data-fundsae-slot="news-column" data-fundsae-sections="private-equity-ma">
-        <h3 class="an-topic" id="ren-private-equity-ma-title">Private Equity and M&amp;A</h3>
-        <div class="ren-stories">
-          <article class="ren-lead" data-ren-demo>
-            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Buyouts</span></a>
-            <h4><a href="#">Gulf buyout firm acquires a UAE school group</a></h4>
-            <p class="ren-sum">The deal is the firm's largest to date and is backed by a club of Gulf banks. Dummy summary for the demo.</p>
-            <p class="ren-meta">Demo Gulf Wire</p>
-          </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai healthcare group sells a majority stake to private equity</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Mid-market fund closes its third vehicle</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Saudi food group acquired by a GCC consortium</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Private equity firm exits UAE education platform</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Family-owned logistics business takes growth equity</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Mid-market fund backs Sharjah manufacturer</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-        </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Private Equity news</button>
-      </section>
-      <section class="ren-col" id="venture-capital" aria-labelledby="ren-venture-capital-title" data-fundsae-slot="news-column" data-fundsae-sections="venture-capital">
-        <h3 class="an-topic" id="ren-venture-capital-title">Venture Capital</h3>
-        <div class="ren-stories">
-          <article class="ren-lead" data-ren-demo>
-            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Start-ups</span></a>
-            <h4><a href="#">Abu Dhabi health-tech start-up raises $30m Series A</a></h4>
-            <p class="ren-sum">The round was led by a regional growth investor with participation from two sovereign-backed funds. Dummy summary for the demo.</p>
-            <p class="ren-meta">Demo Emirates Markets</p>
-          </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Riyadh seed fund backs 12 logistics start-ups</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Abu Dhabi AI start-up raises seed round</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Riyadh proptech closes Series A</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Climate-tech fund backs UAE water start-up</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Dubai accelerator opens its first fintech cohort</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Angel network invests in Dubai health start-ups</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-        </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Venture Capital news</button>
-      </section>
-      <section class="ren-col" id="private-credit" aria-labelledby="ren-private-credit-title" data-fundsae-slot="news-column" data-fundsae-sections="private-credit">
-        <h3 class="an-topic" id="ren-private-credit-title">Private Credit</h3>
-        <div class="ren-stories">
-          <article class="ren-lead" data-ren-demo>
-            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Direct lending</span></a>
-            <h4><a href="#">Dubai direct lender closes $400m fund for mid-sized firms</a></h4>
-            <p class="ren-sum">The fund will lend to mid-sized companies in the Gulf and South Asia. Dummy summary for the demo.</p>
-            <p class="ren-meta">Demo Private Capital Daily</p>
-          </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Islamic private credit platform launches in Abu Dhabi</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Direct lender opens a DIFC office</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Bank veteran hired to lead regional direct lending</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Private credit platform finances Saudi logistics park</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Insurer backs Gulf infrastructure debt fund</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Venture debt provider expands in the UAE</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-        </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Private Credit news</button>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Infrastructure news</button>
       </section>
     </div>
   </section>
   <section class="an-group" id="markets" aria-labelledby="an-markets-title">
-    <h2 id="an-markets-title">Markets and Business Funding</h2>
+    <h2 id="an-markets-title">Markets &amp; Economy</h2>
     <div class="an-partners">
       <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="markets"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Markets and Economy news partner &rarr;</a></p>
       <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="business-funding"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Business Funding and Finance news partner &rarr;</a></p>
@@ -428,24 +469,6 @@
         </div>
         <button type="button" class="an-more" data-fundsae-column-more hidden>More Banking news</button>
       </section>
-      <section class="ren-col" id="grants-funding" aria-labelledby="ren-grants-funding-title" data-fundsae-slot="news-column" data-fundsae-sections="grants-funding">
-        <h3 class="an-topic" id="ren-grants-funding-title">Grants and Programmes</h3>
-        <div class="ren-stories">
-          <article class="ren-lead" data-ren-demo>
-            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Grants</span></a>
-            <h4><a href="#">Ajman launches a grant scheme for food manufacturers</a></h4>
-            <p class="ren-sum">Manufacturers can apply for grants towards equipment, automation and export readiness. Dummy summary for the demo.</p>
-            <p class="ren-meta">Demo Gulf Wire</p>
-          </article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Fujairah fund backs tourism start-ups with seed grants</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Umm Al Quwain programme offers grants to fishing businesses</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Federal scheme opens a new round for R&amp;D projects</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Sharjah programme backs women-led start-ups</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Export support fund widens to service companies</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
-          <article class="ren-item" data-ren-demo><h4><a href="#">Green grant round opens for solar installers</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
-        </div>
-        <button type="button" class="an-more" data-fundsae-column-more hidden>More Grants news</button>
-      </section>
       <section class="ren-col" id="business-finance" aria-labelledby="ren-business-finance-title" data-fundsae-slot="news-column" data-fundsae-sections="business-finance">
         <h3 class="an-topic" id="ren-business-finance-title">Business Finance</h3>
         <div class="ren-stories">
@@ -463,6 +486,24 @@
           <article class="ren-item" data-ren-demo><h4><a href="#">Alternative lender opens in Sharjah</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
         </div>
         <button type="button" class="an-more" data-fundsae-column-more hidden>More Business Finance news</button>
+      </section>
+      <section class="ren-col" id="grants-funding" aria-labelledby="ren-grants-funding-title" data-fundsae-slot="news-column" data-fundsae-sections="grants-funding">
+        <h3 class="an-topic" id="ren-grants-funding-title">Grants &amp; Funding</h3>
+        <div class="ren-stories">
+          <article class="ren-lead" data-ren-demo>
+            <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Grants</span></a>
+            <h4><a href="#">Ajman launches a grant scheme for food manufacturers</a></h4>
+            <p class="ren-sum">Manufacturers can apply for grants towards equipment, automation and export readiness. Dummy summary for the demo.</p>
+            <p class="ren-meta">Demo Gulf Wire</p>
+          </article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Fujairah fund backs tourism start-ups with seed grants</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Umm Al Quwain programme offers grants to fishing businesses</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Federal scheme opens a new round for R&amp;D projects</a></h4><p class="ren-meta">Demo Property and SME Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Sharjah programme backs women-led start-ups</a></h4><p class="ren-meta">Demo Gulf Wire</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Export support fund widens to service companies</a></h4><p class="ren-meta">Demo Emirates Markets</p></article>
+          <article class="ren-item" data-ren-demo><h4><a href="#">Green grant round opens for solar installers</a></h4><p class="ren-meta">Demo Private Capital Daily</p></article>
+        </div>
+        <button type="button" class="an-more" data-fundsae-column-more hidden>More Grants &amp; Funding news</button>
       </section>
     </div>
   </section>
@@ -489,8 +530,9 @@
   </div>
 </footer>
 <script>
-  // Old one-topic links (News.dc.html?section=<page section>) open that column.
+  // Old one-topic links (News.dc.html?section=<page section>) open that column; #alternative was Infrastructure's old address.
   (function () {
+    if (location.hash === '#alternative') location.replace('#infrastructure');
     var section = new URLSearchParams(location.search).get('section');
     if (!section || location.hash) return;
     Array.prototype.forEach.call(document.querySelectorAll('[data-fundsae-sections]'), function (col) {

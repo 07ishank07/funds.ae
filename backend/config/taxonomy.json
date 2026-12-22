@@ -263,13 +263,19 @@
     },
     {
       "id": "hedge-funds-alternatives",
-      "label": "Hedge funds and alternatives",
+      "label": "Hedge funds",
       "keywords": {
         "hedge fund": 3,
+        "multi-strategy": 2
+      }
+    },
+    {
+      "id": "alternatives",
+      "label": "Alternative investments",
+      "keywords": {
         "alternative investment": 3,
         "alternative asset": 3,
         "alternatives": 2,
-        "multi-strategy": 2,
         "digital asset fund": 2
       }
     },
@@ -694,6 +700,21 @@
       ]
     },
     {
+      "id": "hedge-funds",
+      "label": "Hedge Funds",
+      "topics": [
+        "hedge-funds-alternatives"
+      ]
+    },
+    {
+      "id": "alternatives",
+      "label": "Alternatives",
+      "topics": [
+        "alternatives",
+        "secondaries"
+      ]
+    },
+    {
       "id": "business-finance",
       "label": "Business Finance",
       "topics": [
@@ -747,6 +768,7 @@
       "topics": [
         "fundraising",
         "hedge-funds-alternatives",
+        "alternatives",
         "secondaries",
         "service-providers",
         "institutional-investors",
@@ -756,7 +778,9 @@
       ],
       "sections": [
         "asset-managers",
-        "institutional-investors"
+        "institutional-investors",
+        "hedge-funds",
+        "alternatives"
       ]
     },
     {

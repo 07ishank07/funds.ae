@@ -54,7 +54,11 @@
     },
     {
       "id": "hedge-funds-alternatives",
-      "label": "Hedge funds and alternatives"
+      "label": "Hedge funds"
+    },
+    {
+      "id": "alternatives",
+      "label": "Alternative investments"
     },
     {
       "id": "secondaries",
@@ -262,6 +266,25 @@
       "category": null
     },
     {
+      "id": "hedge-funds",
+      "label": "Hedge Funds",
+      "topics": [
+        "hedge-funds-alternatives"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
+      "id": "alternatives",
+      "label": "Alternatives",
+      "topics": [
+        "alternatives",
+        "secondaries"
+      ],
+      "assetClasses": [],
+      "category": null
+    },
+    {
       "id": "business-finance",
       "label": "Business Finance",
       "topics": [
@@ -316,7 +339,9 @@
       "label": "Funds and Asset Management",
       "sections": [
         "asset-managers",
-        "institutional-investors"
+        "institutional-investors",
+        "hedge-funds",
+        "alternatives"
       ]
     },
     {

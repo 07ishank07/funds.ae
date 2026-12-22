@@ -165,7 +165,8 @@ backend/
   test/newsReview.test.js, sanityQueue.test.js, workflow.test.js, registry.test.js, taxonomy.test.js,
   storyPages.test.js, ai.test.js, cms.test.js (Studio == backend parity)
 
-frontend_demo/News.dc.html            All News: every news topic on one page, in four groups of columns filled by
+frontend_demo/News.dc.html            All News: every news topic on one page under four heading tabs (Funds & Investors,
+                                     Investment Strategies, Real Estate, Markets & Economy), in columns filled by
                                      js/fundsae-connector.js, each with its own More button (the old Real Estate, Funds,
                                      Private Capital, Wealth and Markets news pages forward here);
                                      frontend_demo/news/*.html are generated story pages

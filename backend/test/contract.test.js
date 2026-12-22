@@ -234,14 +234,14 @@ test('All News: one page with every news topic, in four groups of parallel colum
   const colRe = /<section class="ren-col" id="([a-z-]+)" aria-labelledby="ren-\1-title" data-fundsae-slot="news-column" data-fundsae-sections="([a-z,-]+)">\s*<h3 class="an-topic" id="ren-\1-title">([^<]+)<\/h3>/g;
   const groups = page.split('<section class="an-group" id="').slice(1).map((part) => [part.slice(0, part.indexOf('"')), [...part.matchAll(colRe)].map((m) => [m[1], m[2], m[3]])]);
   assert.deepEqual(groups, [
-    ['real-estate', [['residential', 'residential-real-estate', 'Residential Real Estate'], ['commercial', 'commercial-real-estate', 'Commercial Real Estate'],
-      ['alternative', 'special-alternative-real-estate,infrastructure', 'Infrastructure &amp; Alternatives']]],
     ['funds-wealth', [['asset-managers', 'asset-managers', 'Asset Managers and Funds'], ['institutional-investors', 'institutional-investors', 'Institutional Investors'],
-      ['wealth-management', 'wealth-management', 'Wealth and Private Banking'], ['family-offices', 'family-offices', 'Family Offices']]],
-    ['private-capital', [['private-equity-ma', 'private-equity-ma', 'Private Equity and M&amp;A'], ['venture-capital', 'venture-capital', 'Venture Capital'], ['private-credit', 'private-credit', 'Private Credit']]],
+      ['family-offices', 'family-offices', 'Family Offices'], ['wealth-management', 'wealth-management', 'Wealth and Private Banking']]],
+    ['private-capital', [['private-equity-ma', 'private-equity-ma', 'Private Equity and M&amp;A'], ['venture-capital', 'venture-capital', 'Venture Capital'], ['private-credit', 'private-credit', 'Private Credit'],
+      ['hedge-funds', 'hedge-funds', 'Hedge Funds'], ['alternatives', 'alternatives,special-alternative-real-estate', 'Alternatives']]],
+    ['real-estate', [['residential', 'residential-real-estate', 'Residential Real Estate'], ['commercial', 'commercial-real-estate', 'Commercial Real Estate'], ['infrastructure', 'infrastructure', 'Infrastructure']]],
     ['markets', [['gcc-economy', 'gcc-economy', 'Gulf Economy'], ['banking-markets', 'banking-markets', 'Banking and Capital Markets'],
-      ['grants-funding', 'grants-funding', 'Grants and Programmes'], ['business-finance', 'business-finance', 'Business Finance']]]
-  ], 'four groups in order; the Alternatives column carries Infrastructure');
+      ['business-finance', 'business-finance', 'Business Finance'], ['grants-funding', 'grants-funding', 'Grants &amp; Funding']]]
+  ], 'four groups in order; Alternatives carries special and alternative real estate too');
   // Every section of every pillar has a place here, and every section a column names is published.
   const cols = groups.flatMap((g) => g[1]);
   const ids = cols.flatMap((c) => c[1].split(','));
@@ -249,16 +249,24 @@ test('All News: one page with every news topic, in four groups of parallel colum
   assert.deepEqual([...ids].sort(), taxonomy.pillars.flatMap((p) => p.sections).sort(), 'every pillar section, once');
   for (const id of ids) assert.ok(existsSync(path.join(apiDir, 'news', 'sections', `${id}.json`)), `${id} has a file`);
   assert.ok(page.includes('<h1>All News</h1>') && page.includes('<a href="News.dc.html" aria-current="page">All News</a>') && (page.match(/aria-current="page"/g) || []).length === 1, 'title and the current header link');
-  // The tabs at the top open the first two groups and their columns; Private Capital and Markets have sections but no tabs.
-  const jump = page.slice(page.indexOf('<nav class="an-jump"'), page.indexOf('</nav>', page.indexOf('<nav class="an-jump"')));
-  assert.deepEqual([...jump.matchAll(/href="#([a-z-]+)"/g)].map((m) => m[1]), groups.slice(0, 2).flatMap(([id, list]) => [id, ...list.map((c) => c[0])]), 'tabs for Real Estate and for Funds and Wealth only');
+  // The heading tabs at the top: each heading opens its group (same words as the group's title), each tab its column.
+  const tabs = [...page.matchAll(/<div class="an-row"><a class="an-group-link" href="#([a-z-]+)">([^<]+)<\/a>(.*?)<\/div>/g)].map((m) => [m[1], m[2], [...m[3].matchAll(/<a href="#([a-z-]+)">([^<]+)<\/a>/g)].map((a) => [a[1], a[2]])]);
+  assert.deepEqual(tabs.map(([, title, list]) => [title, list.map((a) => a[1]).join(' · ')]), [
+    ['Funds &amp; Investors', 'Asset Managers · Institutional Investors · Family Offices · Private Banking'],
+    ['Investment Strategies', 'Private Equity · Venture Capital · Private Credit · Hedge Funds · Alternatives'],
+    ['Real Estate', 'Residential · Commercial · Infrastructure'],
+    ['Markets &amp; Economy', 'Gulf Economy · Banking · Business Finance · Grants &amp; Funding']
+  ], 'headings and tabs');
+  assert.deepEqual(tabs.map(([id, , list]) => [id, list.map((a) => a[0])]), groups.map(([id, list]) => [id, list.map((c) => c[0])]), 'one tab per column, in the same order');
+  for (const [id, title] of tabs) assert.ok(page.includes(`<h2 id="an-${id}-title">${title}</h2>`), `${id}: the group carries the tab's heading`);
+  assert.ok(page.includes("if (location.hash === '#alternative') location.replace('#infrastructure');"), 'the old Infrastructure & Alternatives address still opens a column');
   // Each column has its own More button (hidden until there is more to show); no page-wide Load more.
   assert.equal((page.match(/<button type="button" class="an-more" data-fundsae-column-more hidden>More [^<]+ news<\/button>\n {6}<\/section>/g) || []).length, cols.length, 'a More button per column');
   assert.ok(!page.includes('data-fundsae-news-more') && page.includes('src="../js/fundsae-connector.js"'), 'no Load more; the page loads the connector');
   // Old one-topic links to the feed page that had this address (News.dc.html?section=<box>) open the matching column.
   assert.ok(page.includes("new URLSearchParams(location.search).get('section')") && page.includes("location.replace('#' + col.id);"), '?section=<box> opens that column');
   // Each real estate column has its own photo behind the lead story: licensed, credited and light enough for the web.
-  for (const [col, file] of [['residential', 're-residential.jpg'], ['commercial', 're-commercial.jpg'], ['alternative', 're-alternative.jpg']]) {
+  for (const [col, file] of [['residential', 're-residential.jpg'], ['commercial', 're-commercial.jpg'], ['infrastructure', 're-alternative.jpg']]) {
     assert.ok(new RegExp(`#${col} \\.ren-visual \\{ background: #[0-9A-F]{6} url\\('img/${file}'\\) center / cover no-repeat; \\}`).test(page), `${col} column shows ${file}`);
     assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', file)).size < 400 * 1024, `${file} under 400 KB`);
     assert.ok(readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8').includes(`| \`${file}\` |`), `${file} is credited`);

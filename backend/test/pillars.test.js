@@ -13,6 +13,7 @@ const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const { NEWS_PILLARS, NEWS_PILLAR_LABELS, NEWS_APPROVAL_HASH_FIELDS } = await import('../src/news/rules.js');
 const { pillarOf, resolvePillars, resolveSections } = await import('../src/pipeline/publish.js');
 const { validateTaxonomy } = await import('../src/config.js');
+const { buildClassifier, classifyArticle } = await import('../src/lib/classify.js');
 const backendWorkflow = await import('../src/news/workflow.js');
 const studioWorkflow = await import('../../studio/schemaTypes/newsWorkflow.js');
 
@@ -37,6 +38,15 @@ test('a story gets one pillar: editor choice, then real estate Asset Class, then
   assert.equal(pillarOf({ topic: 'gcc-economy', topics: [] }, pillars), 'markets');
   assert.equal(pillarOf({ topic: 'people', topics: ['people'] }, pillars), null, 'no pillar claims it');
   assert.equal(pillarOf({ pillar: 'not-a-pillar', topic: 'banks' }, pillars), 'markets', 'an unknown editor value is ignored');
+});
+
+test('Hedge Funds and Alternatives are separate sections with their own topics', () => {
+  const byId = Object.fromEntries(taxonomy.sections.map((s) => [s.id, s.topics]));
+  assert.deepEqual([byId['hedge-funds'], byId.alternatives], [['hedge-funds-alternatives'], ['alternatives', 'secondaries']]);
+  const classifier = buildClassifier(taxonomy);
+  const topicsOf = (title) => classifyArticle(classifier, { title }, null, { news: { uaeThreshold: 3 } }).topics;
+  assert.ok(topicsOf('Hedge fund opens a DIFC office').includes('hedge-funds-alternatives') && !topicsOf('Hedge fund opens a DIFC office').includes('alternatives'));
+  assert.ok(topicsOf('Pension scheme lifts its alternative investments').includes('alternatives') && !topicsOf('Pension scheme lifts its alternative investments').includes('hedge-funds-alternatives'));
 });
 
 test('taxonomy check: pillar order, known topics and sections, one pillar per topic', () => {
