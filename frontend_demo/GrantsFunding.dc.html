@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grants &amp; Funding · Funds.ae</title>
 <!-- SEO: written by `npm run seo` (backend/src/pipeline/seo.js) from settings.json publicBaseUrl. -->
-<meta name="description" content="Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news and a table of GCC fund launches and closes.">
+<meta name="description" content="Business grants, loans and funding programmes in the UAE by type and emirate, with a table of GCC fund launches and closes.">
 <link rel="canonical" href="https://07ishank07.github.io/funds.ae/frontend_demo/GrantsFunding.dc.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Funds.ae">
 <meta property="og:title" content="Grants &amp; Funding · Funds.ae">
-<meta property="og:description" content="Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news and a table of GCC fund launches and closes.">
+<meta property="og:description" content="Business grants, loans and funding programmes in the UAE by type and emirate, with a table of GCC fund launches and closes.">
 <meta property="og:url" content="https://07ishank07.github.io/funds.ae/frontend_demo/GrantsFunding.dc.html">
 <meta property="og:image" content="https://07ishank07.github.io/funds.ae/frontend_demo/img/grants-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -88,8 +88,7 @@
   .gf-cta a:hover { background: #7E4F14; }
   .gf-disclaimer { margin-top: 22px; font-size: 12px; color: var(--ghost); max-width: 860px; }
 
-  /* Business funding news: two parallel columns (same format as Real Estate News), each lead story on a brand colour. */
-  /* Links at the top of the page to its three parts (the sticky header is allowed for when it scrolls). */
+  /* Links at the top of the page to its two parts (the sticky header is allowed for when it scrolls). */
   .gf-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 28px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 15px; color: var(--muted); }
   .gf-jump a { font-weight: 600; color: var(--accent); text-decoration: none; }
   .gf-jump a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -100,36 +99,11 @@
   .gf-funds-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
   .gf-funds-head h2 { font: inherit; }
   .gf-funds .hm-fi-lead { margin: 8px 0 20px; font-size: 16px; color: var(--muted); }
-  .gf-news { margin-bottom: 48px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
-  .gf-news > h2, .gf-types > h2, .gf-funds-head { padding-top: 12px; border-top: 2px solid var(--ink); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
-  .gf-news > h2 .hm-type { margin-left: 10px; vertical-align: 5px; }
-  .gf-news-lead { margin-top: 8px; max-width: 700px; font-size: 16px; color: var(--muted); }
-  .gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 26px; align-items: start; }
-  .gf-news .ren-col > h2 { padding-top: 10px; border-top: 2px solid var(--ink); font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
-  .gf-news .ren-stories { display: flex; flex-direction: column; margin-top: 14px; }
-  .gf-news .ren-visual { position: relative; display: flex; align-items: flex-end; aspect-ratio: 21 / 9; padding: 12px; border-radius: 3px; overflow: hidden; background: #0B2540; text-decoration: none; }
-  .gf-news #grants-funding .ren-visual { background: #0B2540 url('img/pillars/grants-programmes.jpg') center / cover no-repeat; }
-  .gf-news #business-finance .ren-visual { background: #8A6330 url('img/pillars/business-finance.jpg') center / cover no-repeat; }
-  .gf-news .ren-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .gf-news .ren-tag { position: relative; padding: 3px 8px; border-radius: 2px; background: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #081A2E; }
-  .gf-news .ren-lead { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-  .gf-news .ren-lead h3 { margin-top: 12px; font-size: 21px; font-weight: 600; line-height: 1.28; }
-  .gf-news .ren-sum { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: #2E4257; }
-  .gf-news .ren-item { padding: 12px 0; border-bottom: 1px solid var(--line-2); }
-  .gf-news .ren-item h3 { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
-  .gf-news .ren-col h3 a { color: var(--ink); text-decoration: none; }
-  .gf-news .ren-col h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .gf-news .ren-meta { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
-  .gf-news .ren-empty { padding: 16px 0; font-size: 14px; color: var(--ghost); }
-  .gf-news .ren-more { display: flex; justify-content: center; margin-top: 32px; }
-  .gf-news .ren-more button { padding: 9px 22px; border: 1px solid var(--ink); border-radius: 3px; background: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
-  .gf-news .ren-more button:hover { background: var(--ink); color: #FFFFFF; }
-  .gf-news .ren-more button[hidden] { display: none; }
-  .gf-news .ren-stories > [data-ren-demo]:nth-child(n+9) { display: none; }
-  @media (max-width: 980px) { .gf-news .ren-cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  .gf-types > h2, .gf-funds-head { padding-top: 12px; border-top: 2px solid var(--ink); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+  .gf-lead { margin-top: 8px; max-width: 700px; font-size: 16px; color: var(--muted); }
   @media (max-width: 1024px) { .gf-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-featured { grid-column: 1 / -1; } }
   /* The header has two rows below 981px, so a jump stops a little lower. */
-  @media (max-width: 980px) { .gf-news, .gf-types, .gf-funds { scroll-margin-top: 28px; } }
+  @media (max-width: 980px) { .gf-types, .gf-funds { scroll-margin-top: 28px; } }
   @media (max-width: 720px) {
     .gf { padding: 28px 16px 56px; }
     .gf-hero { align-items: flex-end; min-height: min(calc(100vw * 2 / 3), 500px); }
@@ -175,61 +149,12 @@
   </div>
 </section>
 <main class="gf">
-  <!-- Links to the three parts of the page: the news, the funding finder and Funds Update. -->
-  <p class="gf-jump"><span>On this page:</span> <a href="#funding-news">Business funding news</a> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a></p>
-  <!-- Business funding news (the Business Funding and Finance pillar, backend/config/taxonomy.json "pillars"): two
-       columns that js/fundsae-connector.js (slot "news-column") fills from the grants-funding and business-finance
-       sections, laid out as on All News, at the top of the page (above the funding finder). The built-in headlines (data-ren-demo) are demo content, shown in demo
-       mode only. Eight stories per column show; "Load more news" adds eight more. The old business
-       funding news page opens here (#funding-news); All News lists the same stories. -->
-  <section class="gf-news" id="funding-news" aria-labelledby="gf-news-title">
-    <h2 id="gf-news-title">Business funding news <span class="hm-type hm-type--news">News</span></h2>
-    <p class="gf-news-lead">Grants, SME loans, trade and project finance and alternative lending for UAE businesses. Every story is checked by an editor and links to the original publisher.</p>
-    <p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="business-funding"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">Become the Business Funding and Finance news partner &rarr;</a></p>
-    <div class="ren-cols">
-        <section class="ren-col" id="grants-funding" aria-labelledby="ren-grants-funding-title" data-fundsae-slot="news-column" data-fundsae-sections="grants-funding">
-          <h2 id="ren-grants-funding-title">Grants and Funding Programmes</h2>
-          <div class="ren-stories">
-            <article class="ren-lead" data-ren-demo>
-              <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">Grants</span></a>
-              <h3><a href="#">Ajman launches a grant scheme for food manufacturers</a></h3>
-              <p class="ren-sum">Manufacturers can apply for grants towards equipment, automation and export readiness. Dummy summary for the demo.</p>
-              <p class="ren-meta">Demo Gulf Wire</p>
-            </article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Fujairah fund backs tourism start-ups with seed grants</a></h3><p class="ren-meta">Demo Emirates Markets</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Umm Al Quwain programme offers grants to fishing businesses</a></h3><p class="ren-meta">Demo Private Capital Daily</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Federal scheme opens a new round for R&amp;D projects</a></h3><p class="ren-meta">Demo Property and SME Wire</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Sharjah programme backs women-led start-ups</a></h3><p class="ren-meta">Demo Gulf Wire</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Export support fund widens to service companies</a></h3><p class="ren-meta">Demo Emirates Markets</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Green grant round opens for solar installers</a></h3><p class="ren-meta">Demo Private Capital Daily</p></article>
-          </div>
-        </section>
-        <section class="ren-col" id="business-finance" aria-labelledby="ren-business-finance-title" data-fundsae-slot="news-column" data-fundsae-sections="business-finance">
-          <h2 id="ren-business-finance-title">Business Finance</h2>
-          <div class="ren-stories">
-            <article class="ren-lead" data-ren-demo>
-              <a class="ren-visual" href="#" tabindex="-1" aria-hidden="true"><span class="ren-tag">SME loans</span></a>
-              <h3><a href="#">UAE banks report steady growth in SME lending</a></h3>
-              <p class="ren-sum">Lending to small and medium firms rose for the fourth quarter in a row, led by trade and working capital loans. Dummy summary for the demo.</p>
-              <p class="ren-meta">Demo Emirates Markets</p>
-            </article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Trade finance platform signs up 500 UAE exporters</a></h3><p class="ren-meta">Demo Private Capital Daily</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Project finance closes for an Abu Dhabi solar park</a></h3><p class="ren-meta">Demo Property and SME Wire</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Invoice financing start-up raises a credit line</a></h3><p class="ren-meta">Demo Gulf Wire</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Credit guarantee scheme extended for SMEs</a></h3><p class="ren-meta">Demo Emirates Markets</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Supply chain finance launched for food importers</a></h3><p class="ren-meta">Demo Private Capital Daily</p></article>
-            <article class="ren-item" data-ren-demo><h3><a href="#">Alternative lender opens in Sharjah</a></h3><p class="ren-meta">Demo Property and SME Wire</p></article>
-          </div>
-        </section>
-    </div>
-    <div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>
-    <p class="gf-sr" role="status" aria-live="polite" data-fundsae-news-more-status></p>
-  </section>
-
+  <!-- Links to the two parts of the page: the funding finder and Funds Update. Business funding news is on All News. -->
+  <p class="gf-jump"><span>On this page:</span> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a></p>
   <!-- Browse by type of funding: each tile filters the opportunities below (and can be linked: ?category=<id>). -->
   <section class="gf-types" id="funding-programmes" aria-labelledby="gf-types-title">
     <h2 id="gf-types-title">Find Funding</h2>
-    <p class="gf-news-lead">Grants, loans, equity and trade finance for UAE businesses. Choose a type to filter the list.</p>
+    <p class="gf-lead">Grants, loans, equity and trade finance for UAE businesses. Choose a type to filter the list.</p>
     <div class="gf-type-grid" data-fundsae-slot="grants-types">
       <button type="button" class="gf-type" data-gf-cat="sme-grants" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg>

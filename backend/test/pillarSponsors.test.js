@@ -61,7 +61,7 @@ test('Sanity mapping and query carry the pillar', () => {
 
 test('the site shows the partner line of every pillar on All News and labels sponsored items and events', () => {
   const page = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
-  const lines = [...['real-estate', 'funds', 'wealth', 'private-capital', 'markets', 'business-funding'].map((id) => ['News.dc.html', id]), ['GrantsFunding.dc.html', 'business-funding']];
+  const lines = ['real-estate', 'funds', 'wealth', 'private-capital', 'markets', 'business-funding'].map((id) => ['News.dc.html', id]);
   for (const [file, id] of lines) {
     assert.ok(page(file).includes(`<p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="${id}"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">`), `${file}: ${id} partner line`);
   }

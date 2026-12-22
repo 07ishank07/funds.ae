@@ -21,7 +21,7 @@ const api = (file) => JSON.parse(readFileSync(path.join(apiDir, file), 'utf8'));
 const data = (file) => JSON.parse(readFileSync(path.join(tmp, 'data', 'demo', file), 'utf8'));
 const sameKeys = (obj, fields, where) => assert.deepEqual(Object.keys(obj).sort(), [...fields].sort(), where);
 // Old page addresses kept only to forward to the renamed page (no header, banner or connector).
-const MOVED_PAGES = { 'Advertise.dc.html': 'PartnerWithUs.dc.html', 'Contact.dc.html': 'PartnerWithUs.dc.html#contact', 'BusinessFundingNews.dc.html': 'GrantsFunding.dc.html#funding-news',
+const MOVED_PAGES = { 'Advertise.dc.html': 'PartnerWithUs.dc.html', 'Contact.dc.html': 'PartnerWithUs.dc.html#contact', 'BusinessFundingNews.dc.html': 'News.dc.html#grants-funding',
   'Careers.dc.html': 'this.html#jobs', 'PostJob.dc.html': 'this.html#jobs',
   'RealEstateNews.dc.html': 'News.dc.html#real-estate', 'FundsNews.dc.html': 'News.dc.html#funds-wealth', 'PrivateCapitalNews.dc.html': 'News.dc.html#private-capital',
   'WealthNews.dc.html': 'News.dc.html#wealth-management', 'MarketsNews.dc.html': 'News.dc.html#markets' };
@@ -281,8 +281,7 @@ test('All News: one page with every news topic, in four groups of parallel colum
   const render = connector.slice(connector.indexOf('/* -------------------------------- News columns'), connector.indexOf('/* ------------------------------- Gulf Economy'));
   assert.ok(render.includes('api.valid.story') && render.includes('textContent') && !/innerHTML/.test(render), 'columns are built with textContent from validated stories');
   assert.ok(render.includes("state.mode !== 'live'"), 'demo headlines only outside live mode');
-  assert.ok(render.includes('var COLUMN_STORIES = 8;') && render.includes('newsColumns.shown += COLUMN_STORIES;') &&
-    render.includes('more.hidden = !left;'), 'Load more (Funding Opportunities) adds eight per column and hides when nothing is left');
+  assert.ok(!render.includes('COLUMN_STORIES') && !connector.includes('data-fundsae-news-more'), 'no page-wide Load more: every column has its own button');
   assert.ok(render.includes('var TOPIC_STORIES = 5;') && render.includes('var TOPIC_STORIES_PHONE = 3;') && render.includes('column.shown += TOPIC_STORIES;') &&
     render.includes('column.more.hidden = column.entries.length <= column.shown;') && render.includes('if (added) added.focus();'), 'All News: a column button adds five to its own column and hides when nothing is left');
   assert.ok(render.includes('if (!moved) target.scrollIntoView();') && connector.includes("keepNewsTarget(slots('news-column').map("), 'a link to one topic still lands on it after the stories load');
@@ -309,29 +308,24 @@ test('the website scripts and pages agree on data slots', () => {
 });
 
 // Pages with neither the hero banner nor the Elite Founding Sponsor banner.
-// (Business Funding's news sits on the Grants & Funding page too, #funding-news: checked below.)
 const NO_BANNER_PAGES = ['Events.dc.html', 'GrantsFunding.dc.html', 'PartnerWithUs.dc.html', 'PodcastEpisode.dc.html', 'News.dc.html', 'Videos.dc.html'];
 
-test('Business Funding news sits on the Grants & Funding page; the old page forwards there', () => {
+test('Business Funding news is on All News only; the old page forwards there', () => {
   const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
-  const grants = readFileSync(path.join(repo, 'frontend_demo', 'GrantsFunding.dc.html'), 'utf8');
-  const news = grants.slice(grants.indexOf('<section class="gf-news" id="funding-news"'), grants.indexOf('<section class="gf-types"'));
-  const cols = [...news.matchAll(/data-fundsae-slot="news-column" data-fundsae-sections="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(cols, taxonomy.pillars.find((p) => p.id === 'business-funding').sections, 'one column per Business Funding section');
-  assert.ok(grants.indexOf('<main class="gf">') < grants.indexOf('id="funding-news"') && grants.indexOf('id="funding-news"') < grants.indexOf('<section class="gf-types"'), 'news at the top of the page, above the funding finder');
-  assert.ok(news.includes('<h2 id="gf-news-title">Business funding news <span class="hm-type hm-type--news">News</span></h2>') && news.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') &&
-    news.includes('data-fundsae-news-more-status') && news.includes('Dummy summary for the demo.'), 'heading, Load more and demo rows');
-  assert.ok(grants.includes('.gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'), 'two columns');
-  assert.ok(grants.indexOf('<p class="gf-jump">') < grants.indexOf('id="funding-news"') && grants.includes('<a href="#funding-news">Business funding news</a> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a>') && grants.includes('<section class="gf-types" id="funding-programmes"'), 'links at the top to the three parts of the page');
-  const stub = readFileSync(path.join(repo, 'frontend_demo', 'BusinessFundingNews.dc.html'), 'utf8');
-  assert.ok(stub.includes("location.replace('GrantsFunding.dc.html#funding-news');") && stub.includes('<meta name="robots" content="noindex">'), 'old page forwards');
+  const read = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
+  const grants = read('GrantsFunding.dc.html');
+  assert.ok(!/funding-news|news-column|gf-news|Business funding news<|data-ren-demo/.test(grants), 'no news section on Funding Opportunities');
+  for (const id of taxonomy.pillars.find((p) => p.id === 'business-funding').sections) assert.ok(read('News.dc.html').includes(`data-fundsae-slot="news-column" data-fundsae-sections="${id}"`), `${id} is on All News`);
+  assert.ok(grants.includes('<span>On this page:</span> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a></p>') && grants.includes('<section class="gf-types" id="funding-programmes"'), 'links at the top to the two parts of the page');
+  const stub = read('BusinessFundingNews.dc.html');
+  assert.ok(stub.includes("location.replace('News.dc.html#grants-funding');") && stub.includes('<meta name="robots" content="noindex">'), 'old page forwards');
 });
 
 test('Funding Opportunities shows Find Funding and Funds Update, the same fund table as the home page', () => {
   const read = (...p) => readFileSync(path.join(repo, ...p), 'utf8').replace(/\r\n/g, '\n');
   const grants = read('frontend_demo', 'GrantsFunding.dc.html');
-  const order = ['id="funding-news"', '<h2 id="gf-types-title">Find Funding</h2>', 'data-fundsae-slot="grants-programmes"', 'href="FundingDirectory.dc.html">Browse the full directory', '<section class="gf-funds" id="funds-update"', '<section class="gf-cta"'].map((s) => grants.indexOf(s));
-  assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), 'news, Find Funding, then Funds Update');
+  const order = ['<p class="gf-jump">', '<h2 id="gf-types-title">Find Funding</h2>', 'data-fundsae-slot="grants-programmes"', 'href="FundingDirectory.dc.html">Browse the full directory', '<section class="gf-funds" id="funds-update"', '<section class="gf-cta"'].map((s) => grants.indexOf(s));
+  assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), 'Find Funding, then Funds Update');
   assert.ok(grants.includes('<h2 id="gf-funds-title">Funds Update</h2><a class="hm-more" href="News.dc.html#private-capital">All private capital news →</a>'), 'heading and news link');
   const block = (html) => { const s = html.indexOf('<div class="hm-fi" data-fundsae-slot="fund-tracker">'); return html.slice(s, html.indexOf('</section>', s)).replace(/<\/div>\s*$/, '').replace(/\s+/g, ' ').replace(/( <\/div>)+ ?$/, ''); };
   assert.ok(block(grants).includes('data-hm-tracker-more') && block(grants) === block(read('frontend_demo', 'this.html')), 'figures, tabs and sample rows equal the home page');

@@ -708,18 +708,14 @@
   }
 
   /* -------------------------------- News columns -------------------------------- */
-  // News.dc.html (All News) and the business funding news on GrantsFunding.dc.html: parallel columns (slot
-  // "news-column"). Each lists the stories of the page sections named in data-fundsae-sections (one column may carry
-  // two), newest first: a lead story with picture, summary and source, then headlines. Built with textContent only.
-  // On All News a column has its own button (data-fundsae-column-more): TOPIC_STORIES show (three on phones) and the
-  // button adds TOPIC_STORIES to that column. Elsewhere COLUMN_STORIES show, and the page's "Load more news"
-  // (data-fundsae-news-more) adds COLUMN_STORIES to every column. A button hides once nothing is left. The built-in
-  // headlines (data-ren-demo) are demo content: in demo mode they follow the real stories, in live mode they go.
+  // News.dc.html (All News): parallel columns (slot "news-column"). Each lists the stories of the page sections named
+  // in data-fundsae-sections (one column may carry two), newest first: a lead story with picture, summary and source,
+  // then headlines. Built with textContent only. TOPIC_STORIES show (three on phones); the column's own button
+  // (data-fundsae-column-more) adds TOPIC_STORIES and hides once nothing is left. The built-in headlines
+  // (data-ren-demo) are demo content: in demo mode they follow the real stories, in live mode they go.
 
-  var COLUMN_STORIES = 8;
   var TOPIC_STORIES = 5;
   var TOPIC_STORIES_PHONE = 3;
-  var newsColumns = { list: [], shown: COLUMN_STORIES, wired: false };
   var SECTION_ID = /^[a-z0-9-]{2,60}$/;
   var STORY_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   var COLUMN_DATE = typeof Intl !== 'undefined' ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' }) : null;
@@ -733,7 +729,7 @@
   function columnDemoEntries(box) {
     return children(box, '[data-ren-demo]').map(function (art) {
       var text = function (sel) { var n = art.querySelector(sel); return n ? n.textContent.trim() : ''; };
-      return { headline: text('h3, h4'), summary: text('.ren-sum'), meta: text('.ren-meta'), tag: text('.ren-tag'), href: '#', external: false, image: null };
+      return { headline: text('h4'), summary: text('.ren-sum'), meta: text('.ren-meta'), tag: text('.ren-tag'), href: '#', external: false, image: null };
     });
   }
 
@@ -758,7 +754,7 @@
     else a.href = entry.href;
   }
 
-  function columnArticle(entry, lead, heading) {
+  function columnArticle(entry, lead) {
     var art = document.createElement('article');
     art.className = lead ? 'ren-lead' : 'ren-item';
     if (lead) {
@@ -784,7 +780,7 @@
       }
       art.appendChild(visual);
     }
-    var title = document.createElement(heading);
+    var title = document.createElement('h4');
     var a = document.createElement('a');
     columnLink(a, entry);
     title.appendChild(a);
@@ -802,7 +798,7 @@
     return art;
   }
 
-  /** Shows the first entries of one column (lead story first); a story's heading sits one level under its topic's. */
+  /** Shows the first entries of one column (lead story first). */
   function drawNewsColumn(column) {
     var list = column.box.querySelector('.ren-stories');
     if (!list) return;
@@ -814,8 +810,7 @@
       list.appendChild(empty);
       return;
     }
-    var heading = column.more ? 'h4' : 'h3';
-    column.entries.slice(0, column.more ? column.shown : newsColumns.shown).forEach(function (entry, i) { list.appendChild(columnArticle(entry, i === 0, heading)); });
+    column.entries.slice(0, column.shown).forEach(function (entry, i) { list.appendChild(columnArticle(entry, i === 0)); });
     if (column.more) column.more.hidden = column.entries.length <= column.shown;
   }
 
@@ -829,24 +824,6 @@
       var added = column.box.querySelectorAll('.ren-stories h4 a')[first];
       if (added) added.focus();
     });
-  }
-
-  /** Load more news: visible while any column has stories still hidden. */
-  function updateNewsMore() {
-    var more = document.querySelector('[data-fundsae-news-more]');
-    if (!more) return;
-    var left = newsColumns.list.some(function (c) { return c.entries.length > newsColumns.shown; });
-    more.hidden = !left;
-    if (!newsColumns.wired) {
-      newsColumns.wired = true;
-      more.addEventListener('click', function () {
-        newsColumns.shown += COLUMN_STORIES;
-        newsColumns.list.forEach(drawNewsColumn);
-        updateNewsMore();
-        var status = document.querySelector('[data-fundsae-news-more-status]');
-        if (status) status.textContent = more.hidden ? 'All stories are shown.' : 'More stories loaded.';
-      });
-    }
   }
 
   /** A link to one topic (News.dc.html#family-offices) opens before the stories load: once every column is drawn, go
@@ -879,10 +856,8 @@
     }
     var phone = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
     var column = { box: box, entries: entries, more: box.querySelector('[data-fundsae-column-more]'), shown: phone ? TOPIC_STORIES_PHONE : TOPIC_STORIES };
-    newsColumns.list.push(column);
     bindColumnMore(column);
     drawNewsColumn(column);
-    updateNewsMore();
   }
 
   /* ----------------------------- Grants & Funding ----------------------------- */
