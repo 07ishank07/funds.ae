@@ -325,7 +325,8 @@
     // Videos & Podcasts strip, ahead of the library items.
 
     // Pillar partner (slot "pillar-partner", data-pillar): "In partnership with" and the partner's logo or name, linked
-    // as a sponsored link. Without a partner for that pillar, the page's invitation to become one stays.
+    // as a sponsored link. Without a partner for that pillar, the page's invitation to become one stays
+    // (Markets and Business Funding have none: their line is empty and hidden until a partner is set).
     slots('pillar-partner').forEach(function (line) {
       var partner = pick('pillarPartners').filter(function (item) { return item.pillar === line.getAttribute('data-pillar'); })[0];
       if (!partner) return;
@@ -348,6 +349,7 @@
       line.appendChild(lead);
       line.appendChild(a);
       line.setAttribute('data-fundsae-partner', partner.id);
+      line.hidden = false;
     });
 
     slots('sponsor-companies').forEach(function (list) {

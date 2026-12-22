@@ -52,7 +52,7 @@ export const SPONSOR_SLOTS = {
   },
   pillarPartners: {
     label: 'Pillar partner',
-    where: 'The "In partnership with" line under one news topic\'s heading on the All News page. One partner per pillar; without one, the line invites firms to become the partner.',
+    where: 'The "In partnership with" line under one news topic\'s heading on the All News page. One partner per pillar; without one, the line invites firms to become the partner (Markets and Economy and Business Funding show nothing).',
     maxItems: 6, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: [], pillar: 'required'
   }
 };

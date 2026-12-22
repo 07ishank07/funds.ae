@@ -61,11 +61,15 @@ test('Sanity mapping and query carry the pillar', () => {
 
 test('the site shows the partner line of every pillar on All News and labels sponsored items and events', () => {
   const page = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
-  const lines = ['real-estate', 'funds', 'wealth', 'private-capital', 'markets', 'business-funding'].map((id) => ['News.dc.html', id]);
+  const lines = ['real-estate', 'funds', 'wealth', 'private-capital'].map((id) => ['News.dc.html', id]);
   for (const [file, id] of lines) {
     assert.ok(page(file).includes(`<p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="${id}"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">`), `${file}: ${id} partner line`);
   }
+  // Markets and Business Funding invite nobody: an empty, hidden line that a sold partner fills.
+  for (const id of ['markets', 'business-funding']) assert.ok(page('News.dc.html').includes(`<p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="${id}" hidden></p>`), `${id}: no invitation`);
+  assert.ok(!/Become the (Markets and Economy|Business Funding and Finance) news partner/.test(page('News.dc.html')), 'their invitations are gone');
   const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
+  assert.ok(js.includes('line.hidden = false;'), 'a sold partner shows its line');
   const partnerCode = js.slice(js.indexOf("slots('pillar-partner')"), js.indexOf("slots('sponsor-companies')"));
   assert.ok(partnerCode.includes("item.pillar === line.getAttribute('data-pillar')") && partnerCode.includes('sponsorLink(a, partner);') && !partnerCode.includes('innerHTML'), 'partner from the sponsor data, sponsored link, textContent only');
   assert.ok(js.includes("'sponsor-companies', 'pillar-partner'];"), 'pillar pages load the sponsor data');

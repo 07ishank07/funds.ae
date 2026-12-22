@@ -275,8 +275,6 @@
     'Become the Funds and Asset Management news partner →': 'كن شريك أخبار الصناديق وإدارة الأصول ←',
     'Become the Wealth Management news partner →': 'كن شريك أخبار إدارة الثروات ←',
     'Become the Private Capital and Investments news partner →': 'كن شريك أخبار رأس المال الخاص والاستثمارات ←',
-    'Become the Markets and Economy news partner →': 'كن شريك أخبار الأسواق والاقتصاد ←',
-    'Become the Business Funding and Finance news partner →': 'كن شريك أخبار تمويل الأعمال ←',
     // Real estate news and story pages
     'Real Estate News': 'أخبار العقارات',
     'Real Estate Capital News': 'أخبار رأس المال العقاري',
