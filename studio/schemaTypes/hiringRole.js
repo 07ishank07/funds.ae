@@ -1,12 +1,12 @@
-// One role in the home page box "Who's Hiring in Private Capital?" (Discover & Connect). Ten show, lowest order
-// first, in two lists of five; each opens the employer's own job or careers page in a new tab. Published as
+// One role in the home page section "Jobs & Internships": jobs under "Who's Hiring in Private Capital?" (twenty show),
+// graduate roles and internships under "Graduate & Internship Opportunities" (ten show), lowest order first. Each opens the employer's own job or careers page in a new tab. Published as
 // backend/config/content.json -> api/v1/content.json (whosHiring).
 //
 // Typed in by editors from the employer's own careers page: never copied from job boards or job feeds.
 // Privacy: the dataset is public, so everything here can be read by anyone. Firms and roles only, never a person.
 
 import {defineField, defineType} from 'sanity'
-import {HIRING_LIMITS} from './rules.js'
+import {HIRING_LEVELS, HIRING_LIMITS} from './rules.js'
 import {hexRule, httpsRule, idRule, maxPerGroup, textRule} from './validators.js'
 
 export const hiringRole = defineType({
@@ -28,6 +28,14 @@ export const hiringRole = defineType({
       description: 'As the employer names it, for example "Vice President, Private Credit".',
       validation: (rule) => textRule(rule, HIRING_LIMITS.role),
     }),
+    defineField({
+      name: 'level',
+      title: 'Kind of role',
+      type: 'string',
+      description: 'Jobs show under "Who\'s Hiring"; graduate roles and internships show under "Graduate & Internship Opportunities". Empty counts as a job.',
+      options: {list: HIRING_LEVELS, layout: 'radio', direction: 'horizontal'},
+      initialValue: 'experienced',
+    }),
     defineField({name: 'city', title: 'City', type: 'string', description: 'For example "Abu Dhabi" or "Remote".', validation: (rule) => textRule(rule, HIRING_LIMITS.city)}),
     defineField({name: 'employer', title: 'Employer', type: 'string', description: 'The firm, as it is publicly known.', validation: (rule) => textRule(rule, HIRING_LIMITS.employer)}),
     defineField({name: 'id', title: 'Id', type: 'slug', options: {source: (doc) => `${doc.employer || ''} ${doc.role || ''}`, maxLength: 61}, validation: idRule}),
@@ -47,15 +55,15 @@ export const hiringRole = defineType({
     }),
     defineField({name: 'color', title: 'Square colour', type: 'string', description: 'Optional, for example #0B3D5C.', validation: hexRule}),
     defineField({name: 'endDate', title: 'Take down after', type: 'date', description: 'Optional: the closing date. The role leaves the site the day after.'}),
-    defineField({name: 'position', title: 'Order', type: 'number', initialValue: 10, description: 'Lowest first; the first twenty show.', validation: (rule) => rule.integer().min(0).max(999)}),
+    defineField({name: 'position', title: 'Order', type: 'number', initialValue: 10, description: 'Lowest first; the first twenty jobs and the first ten graduate roles and internships show.', validation: (rule) => rule.integer().min(0).max(999)}),
     defineField({name: 'enabled', title: 'Show on the site', type: 'boolean', initialValue: true}),
   ],
   orderings: [{title: 'Order', name: 'position', by: [{field: 'position', direction: 'asc'}]}],
   preview: {
-    select: {role: 'role', city: 'city', employer: 'employer', enabled: 'enabled', position: 'position', endDate: 'endDate'},
-    prepare: ({role, city, employer, enabled, position, endDate}) => ({
+    select: {role: 'role', level: 'level', city: 'city', employer: 'employer', enabled: 'enabled', position: 'position', endDate: 'endDate'},
+    prepare: ({role, level, city, employer, enabled, position, endDate}) => ({
       title: `${role || '(no role)'}${city ? `, ${city}` : ''}${enabled === false ? ' (hidden)' : ''}`,
-      subtitle: [employer, Number.isFinite(position) ? `order ${position}` : null, endDate ? `until ${endDate}` : null].filter(Boolean).join(' · '),
+      subtitle: [employer, level === 'graduate' || level === 'internship' ? HIRING_LEVELS.find((l) => l.value === level).title : null, Number.isFinite(position) ? `order ${position}` : null, endDate ? `until ${endDate}` : null].filter(Boolean).join(' · '),
     }),
   },
 })

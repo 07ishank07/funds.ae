@@ -158,7 +158,7 @@ export const structure = (S, context) =>
         sponsorArea(S, 'sponsoredMedia'),
         sponsorArea(S, 'professionalServices'),
         S.listItem().id('top-tweets').title('Top Tweets').child(S.documentTypeList('socialHighlight').title('Top Tweets').defaultOrdering(byPosition)),
-        // Discover & Connect: Who's Hiring in Private Capital? (ten roles, each linking to the employer's own page).
+        // Jobs & Internships: twenty jobs, and ten graduate roles and internships, each linking to the employer's own page.
         S.listItem().id('whos-hiring').title("Who's Hiring").child(S.documentTypeList('hiringRole').title("Who's Hiring").defaultOrdering(byPosition)),
         // Thought Leaders (no longer shown on the home page; kept for later use). The first by order is the Top voice.
         S.listItem().id('thought-leaders').title('Thought Leaders').child(S.documentTypeList('thoughtLeader').title('Thought Leaders').defaultOrdering(byPosition)),

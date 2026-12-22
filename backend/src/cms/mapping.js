@@ -230,18 +230,27 @@ export function toThoughtLeaders(docs = [], errors = []) {
 export function toWhosHiring(docs = []) {
   if (!docs.length) return undefined;
   return docs.map((doc) => compact({
-    id: doc.id, role: doc.role, city: doc.city, employer: doc.employer, url: doc.url,
+    id: doc.id, role: doc.role, level: doc.level, city: doc.city, employer: doc.employer, url: doc.url,
     initials: doc.initials, color: doc.color, endDate: doc.endDate, position: doc.position
   }));
 }
 
-/** Videos & Podcasts (Sanity "mediaItem"), or undefined when none is published. */
-export function toMedia(docs = []) {
+/** Videos & Podcasts (Sanity "mediaItem"), or undefined when none is published. A picture of the wrong type or size fails the pull. */
+export function toMedia(docs = [], errors = []) {
   if (!docs.length) return undefined;
+  const imageOf = (doc) => {
+    const img = doc.image;
+    if (!img || !img.url) return undefined;
+    const where = `Sanity video or podcast "${doc.title || doc.id || '?'}"`;
+    if (!IMAGE_TYPES.includes(img.mimeType)) errors.push(`${where}: the picture must be PNG, JPG or WebP (it is ${img.mimeType || 'unknown'}).`);
+    else if (img.size > IMAGE_MAX_BYTES) errors.push(`${where}: the picture is ${Math.round(img.size / 1024)} KB; the limit is 500 KB.`);
+    else return img.url;
+    return undefined;
+  };
   return docs.map((doc) => compact({
     id: doc.id, kind: doc.kind, series: doc.series, title: doc.title, date: doc.date, duration: doc.duration,
     label: doc.label, summary: doc.summary, topics: Array.isArray(doc.topics) && doc.topics.length ? doc.topics : undefined,
-    url: doc.url, sponsored: Boolean(doc.sponsored), pillar: doc.pillar, thumb: doc.thumb
+    url: doc.url, sponsored: Boolean(doc.sponsored), pillar: doc.pillar, image: imageOf(doc), thumb: doc.thumb
   }));
 }
 
@@ -284,7 +293,7 @@ export function mapSanityContent(result) {
   const banners = toBanners(r.banners || [], errors);
   const siteSettings = toSettings(r.settings);
   const thoughtLeaders = toThoughtLeaders(r.thoughtLeaders || [], errors);
-  const media = toMedia(r.media || []);
+  const media = toMedia(r.media || [], errors);
   const partnerPage = toPartnerPage(r.partnerPage);
   const fundTracker = toFundTracker(r.fundTracker || []);
   const whosHiring = toWhosHiring(r.whosHiring || []);

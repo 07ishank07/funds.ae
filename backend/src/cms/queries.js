@@ -39,14 +39,15 @@ export const CONTENT_QUERY = `{
     "image": image.asset->{url, mimeType, size}
   },
   "whosHiring": *[_type == "hiringRole" && enabled != false && ${published}] | order(position asc, employer asc) {
-    "id": id.current, role, city, employer, url, initials, color, endDate, position
+    "id": id.current, role, level, city, employer, url, initials, color, endDate, position
   },
   "thoughtLeaders": *[_type == "thoughtLeader" && enabled != false && ${published}] | order(position asc, name asc) {
     "id": id.current, name, role, initials, color, url, photoAlt, photoConsent, sponsored, position,
     "photo": photo.asset->{url, mimeType, size}
   },
   "media": *[_type == "mediaItem" && enabled != false && ${published}] | order(date desc, title asc) {
-    "id": id.current, kind, series, title, date, duration, label, summary, topics, url, sponsored, pillar, thumb
+    "id": id.current, kind, series, title, date, duration, label, summary, topics, url, sponsored, pillar, thumb,
+    "image": image.asset->{url, mimeType, size}
   },
   "partnerPage": *[_id == "partnerPage"][0] {
     headline, highlight, readers, benefits, enquiriesEmail, officeName, officeAddress, subjects

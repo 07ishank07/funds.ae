@@ -89,6 +89,8 @@ export const FUND_THEMES = ['climate'];
 export const FUND_THEME_LABELS = { climate: 'Climate' };
 // Watch & Learn (content.json "media", Sanity "mediaItem"): the tab an item appears in. Equal to studio/schemaTypes/rules.js.
 export const MEDIA_KINDS = ['video', 'podcast', 'interview', 'event'];
+// Who's Hiring (content.json "whosHiring", Sanity "hiringRole"): which home list a role shows in. Equal to studio/schemaTypes/rules.js.
+export const HIRING_LEVELS = ['experienced', 'graduate', 'internship'];
 export const PAGE_BLOCK_TYPES = ['p', 'h2', 'h3', 'li'];
 export const PAGE_LIST_TYPES = ['bullet', 'number'];
 // News review queue enumerations, shared with the Sanity Studio (src/news/rules.js).
@@ -459,12 +461,12 @@ export const DB_MODELS = {
   // Who's Hiring (Sanity "hiringRole"): public; firms' open roles linking to the employers' own pages.
   hiringRoles: {
     table: 'hiring_roles',
-    fields: ['id', 'role', 'city', 'employer', 'url', 'initials', 'color', 'endDate', 'position', 'enabled']
+    fields: ['id', 'role', 'level', 'city', 'employer', 'url', 'initials', 'color', 'endDate', 'position', 'enabled']
   },
   // Videos & Podcasts (Sanity "mediaItem"): public; items link out to where they are hosted.
   mediaItems: {
     table: 'media_items',
-    fields: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'thumb', 'enabled']
+    fields: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'image', 'thumb', 'enabled']
   },
   // Partner with us page copy (Sanity singleton "partnerPage"): public, a role mailbox only.
   partnerPage: {
@@ -525,10 +527,10 @@ export const DTO_FIELDS = {
   // content.json thoughtLeaders (null: built-in demo list, or the box hidden in live mode); the first is the Top voice.
   thoughtLeader: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored'],
   // content.json whosHiring (null: built-in demo roles, or the box hidden in live mode), lowest order first. endDate
-  // YYYY-MM-DD or null: the website hides the role after that day.
-  hiringRole: ['id', 'role', 'city', 'employer', 'url', 'initials', 'color', 'endDate'],
+  // YYYY-MM-DD or null: the website hides the role after that day. level: one of HIRING_LEVELS ('experienced' when not given).
+  hiringRole: ['id', 'role', 'level', 'city', 'employer', 'url', 'initials', 'color', 'endDate'],
   // content.json media (null: built-in demo library, or "coming soon" in live mode), newest first; url null = coming soon.
-  mediaItem: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'thumb'],
+  mediaItem: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'image', 'thumb'],
   // content.json partnerPage (null: the page keeps its built-in copy).
   partnerPage: ['headline', 'highlight', 'readers', 'benefits', 'enquiriesEmail', 'officeName', 'officeAddress', 'subjects'],
   banner: ['placement', 'eyebrow', 'title', 'text', 'buttonLabel', 'buttonHref', 'image', 'imageAlt', 'credit', 'startDate', 'endDate'],

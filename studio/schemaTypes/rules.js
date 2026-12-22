@@ -179,8 +179,14 @@ export const BANNER_TARGETS = {
  *  is the Top voice; seven show, the rest wait for View All. A photo needs the person's consent (photoConsent). */
 export const LEADER_LIMITS = { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] };
 
-/** Home page "Who's Hiring in Private Capital?" (equal to CONTENT_LIMITS.hiring in the backend): ten show. */
-export const HIRING_LIMITS = { maxItems: 40, shown: 20, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] };
+/** Home page Jobs & Internships (equal to CONTENT_LIMITS.hiring and HIRING_LEVELS in the backend): twenty jobs show under
+ *  "Who's Hiring in Private Capital?" and ten graduate roles and internships beside them. */
+export const HIRING_LEVELS = [
+  {value: 'experienced', title: 'Job'},
+  {value: 'graduate', title: 'Graduate role'},
+  {value: 'internship', title: 'Internship'},
+];
+export const HIRING_LIMITS = { maxItems: 60, shown: 20, earlyShown: 10, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] };
 
 /** Watch & Learn: the Videos & Podcasts library and its episode pages (equal to CONTENT_LIMITS.media and MEDIA_KINDS
  *  in the backend). Items link out to where they are hosted (YouTube, Spotify, Apple Podcasts); nothing is embedded. */

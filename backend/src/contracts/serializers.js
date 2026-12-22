@@ -286,6 +286,7 @@ export function toHiringRoleDto(r) {
   return {
     id: r.id,
     role: r.role,
+    level: r.level || 'experienced',
     city: r.city,
     employer: r.employer,
     url: r.url,
@@ -325,6 +326,7 @@ export function toMediaItemDto(m) {
     url: nullable(m.url),
     sponsored: Boolean(m.sponsored),
     pillar: nullable(m.pillar),
+    image: nullable(m.image),
     thumb: m.thumb || 1
   };
 }

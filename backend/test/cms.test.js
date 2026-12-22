@@ -726,6 +726,10 @@ test("Who's Hiring from Sanity: roles in order, each linking to the employer ove
   assert.deepEqual(content.whosHiring.map((r) => r.id), ['dune-associate', 'falcon-vp-credit'], 'lowest order first');
   for (const r of content.whosHiring) sameKeys(r, DTO_FIELDS.hiringRole, r.id);
   assert.deepEqual([content.whosHiring[1].initials, content.whosHiring[1].color, content.whosHiring[1].endDate, content.whosHiring[0].initials], ['FR', null, null, 'DV'], 'initials from the employer when none are given');
+  assert.deepEqual(content.whosHiring.map((r) => r.level), ['experienced', 'experienced'], 'a role with no kind is a job');
+  const early = validateContent(mapSanityContent({ whosHiring: [role({ level: 'internship' }), role({ id: 'x-grad', level: 'graduate' })] }).content, { now: NOW });
+  assert.deepEqual([early.errors, early.content.whosHiring.map((r) => r.level)], [[], ['internship', 'graduate']], 'graduate roles and internships keep their kind');
+  assert.ok(validateContent({ whosHiring: [role({ level: 'senior' })] }, { now: NOW }).errors.some((e) => /level/.test(e)), 'known kinds only');
   const bad = validateContent({ whosHiring: [role({ url: 'http://careers.example.com/x' }), role({ id: 'x2', role: 'X' }), role({ id: 'x3', endDate: '31/12/2026' })] }, { now: NOW });
   assert.equal(bad.errors.length, 3, 'https link, a real role and a YYYY-MM-DD date');
   assert.equal(mapSanityContent({ whosHiring: [] }).content.whosHiring, undefined, 'nothing published: the home page keeps its demo roles');
@@ -832,6 +836,7 @@ test('the Studio enforces the same Thought Leaders, media and Partner page limit
   const models = await import('../src/contracts/models.js');
   assert.deepEqual(studio.LEADER_LIMITS, CONTENT_LIMITS.leaders);
   assert.deepEqual(studio.HIRING_LIMITS, CONTENT_LIMITS.hiring);
+  assert.deepEqual(studio.HIRING_LEVELS.map((l) => l.value), models.HIRING_LEVELS);
   assert.deepEqual(studio.MEDIA_LIMITS, CONTENT_LIMITS.media);
   assert.deepEqual(studio.MEDIA_KINDS.map((k) => k.value), models.MEDIA_KINDS);
   assert.deepEqual(studio.PARTNER_PAGE_LIMITS, CONTENT_LIMITS.partnerPage);
@@ -882,6 +887,13 @@ test('Videos & Podcasts from Sanity: newest first, https links out, "coming soon
   assert.equal(content.media[2].thumb, 1, 'default card colour');
   assert.deepEqual(content.media[2].topics, []);
   assert.equal(mapSanityContent(contentBase).content.media, undefined, 'none published: no group');
+  // An optional picture for Top Videos: checked for type and size, else null.
+  assert.equal(content.media[0].image, null, 'no picture: null');
+  const pictured = (image) => mapSanityContent({ ...contentBase, media: [{ ...docs[0], image }] });
+  const cdn = 'https://cdn.sanity.io/images/p/d/a-1200x675.webp';
+  assert.equal(validateContent(pictured({ url: cdn, mimeType: 'image/webp', size: 90000 }).content, { now: NOW }).content.media[0].image, cdn);
+  assert.ok(pictured({ url: cdn, mimeType: 'image/gif', size: 90000 }).errors.some((e) => /PNG, JPG or WebP/.test(e)), 'picture types');
+  assert.ok(pictured({ url: cdn, mimeType: 'image/webp', size: 900000 }).errors.some((e) => /500 KB/.test(e)), 'picture size');
   const refused = (m) => validateContent({ media: [{ ...docs[0], ...m }] }, { now: NOW }).errors;
   assert.deepEqual(refused({}), []);
   assert.ok(refused({ url: 'http://insecure.example/x' }).some((e) => /url/.test(e)), 'https links only');

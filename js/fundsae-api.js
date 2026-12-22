@@ -171,13 +171,13 @@
     },
     hiringRole: function (r) {
       return !!r && str(r.id) && str(r.role) && str(r.city) && str(r.employer) && typeof r.url === 'string' && /^https:\/\//.test(r.url) &&
-        optStr(r.initials) && optStr(r.color) && (r.endDate === null || DATE.test(r.endDate));
+        (r.level === undefined || /^(experienced|graduate|internship)$/.test(r.level)) && optStr(r.initials) && optStr(r.color) && (r.endDate === null || DATE.test(r.endDate));
     },
     mediaItem: function (m) {
       return !!m && /^[a-z0-9][a-z0-9-]{1,60}$/.test(m.id) && /^(video|podcast|interview|event)$/.test(m.kind) && str(m.series) &&
         str(m.title) && DATE.test(m.date) && str(m.duration) && optStr(m.label) && optStr(m.summary) &&
         Array.isArray(m.topics) && m.topics.every(str) && (m.url === null || /^https:\/\//.test(m.url)) &&
-        typeof m.sponsored === 'boolean' && optStr(m.pillar) && typeof m.thumb === 'number' && m.thumb >= 1 && m.thumb <= 7;
+        typeof m.sponsored === 'boolean' && optStr(m.pillar) && (m.image === undefined || optStr(m.image)) && typeof m.thumb === 'number' && m.thumb >= 1 && m.thumb <= 7;
     },
     partnerPage: function (p) {
       var lines = function (l) { return Array.isArray(l) && l.length > 0 && l.every(str); };

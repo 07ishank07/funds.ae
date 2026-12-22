@@ -9,7 +9,7 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {MEDIA_KINDS, MEDIA_LIMITS} from './rules.js'
 import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
-import {httpsRule, idRule, maxPerGroup, textRule} from './validators.js'
+import {httpsRule, idRule, imageRule, maxPerGroup, textRule} from './validators.js'
 
 const kindTitle = (value) => (MEDIA_KINDS.find((k) => k.value === value) || {}).title || value
 const THUMBS = Array.from({length: MEDIA_LIMITS.thumbs}, (_, i) => ({value: i + 1, title: `Colour ${i + 1}`}))
@@ -78,10 +78,18 @@ export const mediaItem = defineType({
       validation: (rule) => rule.max(MEDIA_LIMITS.topics),
     }),
     defineField({
+      name: 'image',
+      title: 'Picture',
+      type: 'image',
+      description: 'Optional: shown in Top Videos on the home page. PNG, JPG or WebP up to 500 KB, wide (16:9, 1200 px or more). Use your own picture or one you have the rights to; without one the site shows a stock photo.',
+      options: {accept: 'image/png,image/jpeg,image/webp'},
+      validation: imageRule,
+    }),
+    defineField({
       name: 'thumb',
       title: 'Card colour',
       type: 'number',
-      description: 'The colour of the card\'s thumbnail (the site draws it; no image needed).',
+      description: 'The colour of the card\'s thumbnail on the Videos & Podcasts page (the site draws it; no image needed).',
       options: {list: THUMBS},
       initialValue: 1,
       validation: (rule) => rule.required().integer().min(1).max(MEDIA_LIMITS.thumbs),

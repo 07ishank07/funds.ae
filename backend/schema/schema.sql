@@ -344,6 +344,7 @@ CREATE TABLE IF NOT EXISTS thought_leaders (
 CREATE TABLE IF NOT EXISTS hiring_roles (
     id        TEXT PRIMARY KEY CHECK (id ~ '^[a-z0-9][a-z0-9-]{1,60}$'),
     role      TEXT NOT NULL CHECK (char_length(role) BETWEEN 2 AND 80),
+    level     TEXT NOT NULL DEFAULT 'experienced' CHECK (level IN ('experienced', 'graduate', 'internship')),
     city      TEXT NOT NULL CHECK (char_length(city) BETWEEN 2 AND 40),
     employer  TEXT NOT NULL CHECK (char_length(employer) BETWEEN 2 AND 60),
     url       TEXT NOT NULL CHECK (url ~ '^https://'),
@@ -368,6 +369,7 @@ CREATE TABLE IF NOT EXISTS media_items (
     url       TEXT CHECK (url IS NULL OR url ~ '^https://'),
     sponsored BOOLEAN NOT NULL DEFAULT FALSE,
     pillar    TEXT,
+    image     TEXT CHECK (image IS NULL OR image ~ '^https://'),
     thumb     SMALLINT NOT NULL DEFAULT 1 CHECK (thumb BETWEEN 1 AND 7),
     enabled   BOOLEAN NOT NULL DEFAULT TRUE
 );
