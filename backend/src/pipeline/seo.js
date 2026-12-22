@@ -10,11 +10,8 @@ import path from 'node:path';
 export const SEO_PAGES = [
   { file: 'this.html', image: 'hero-dubai.jpg', priority: '1.0', changefreq: 'daily',
     description: 'UAE real estate, funds and private capital news, checked by editors and linked to the original publishers, with business funding, events and finance careers.' },
-  { file: 'RealEstateNews.dc.html', image: 're-residential.jpg', priority: '0.9', changefreq: 'daily' },
-  { file: 'FundsNews.dc.html', image: 'pillars/funds-asset-managers.jpg', priority: '0.8', changefreq: 'daily' },
-  { file: 'PrivateCapitalNews.dc.html', image: 'pillars/pc-private-equity.jpg', priority: '0.8', changefreq: 'daily' },
-  { file: 'WealthNews.dc.html', image: 'pillars/wealth-management.jpg', priority: '0.8', changefreq: 'daily' },
-  { file: 'MarketsNews.dc.html', image: 'pillars/markets-economy.jpg', priority: '0.8', changefreq: 'daily' },
+  { file: 'News.dc.html', image: 're-residential.jpg', priority: '0.9', changefreq: 'daily',
+    description: 'All UAE and Gulf news on one page: real estate, funds, wealth, private capital, markets and business funding. Checked by an editor and linked to the original publishers.' },
   { file: 'GrantsFunding.dc.html', image: 'grants-hero.jpg', priority: '0.8', changefreq: 'weekly',
     description: 'Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news.' },
   { file: 'FundingDirectory.dc.html', image: 'grants-hero.jpg', priority: '0.8', changefreq: 'weekly',

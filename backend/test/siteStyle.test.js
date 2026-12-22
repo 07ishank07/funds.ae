@@ -11,7 +11,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const read = (...f) => readFileSync(path.join(repo, ...f), 'utf8').replace(/\r\n/g, '\n');
 const site = read('frontend_demo', 'site.css');
 
-const PAGES = ['RealEstateNews', 'FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews', 'GrantsFunding', 'Events',
+const PAGES = ['News', 'GrantsFunding', 'Events',
   'Videos', 'PodcastEpisode', 'PartnerWithUs', 'About', 'Privacy', 'Terms'].map((p) => [`${p}.dc.html`, read('frontend_demo', `${p}.dc.html`)]);
 const TEMPLATES = ['story.html', 'job.html'].map((t) => [`templates/${t}`, read('backend', 'templates', t)]);
 const inlineStyle = (html) => html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
@@ -33,7 +33,7 @@ test('every page and story/job template links site.css once, after the header st
     const link = `<link rel="stylesheet" href="${pre}site.css?v=3">`;
     assert.equal(html.split('site.css?v=').length, 2, `${name} links site.css once`);
     const at = html.indexOf(link);
-    assert.ok(at > html.indexOf(`href="${pre}site-header.css?v=6"`) && at < html.indexOf('<style>'), `${name}: after site-header.css, before the page styles`);
+    assert.ok(at > html.indexOf(`href="${pre}site-header.css?v=7"`) && at < html.indexOf('<style>'), `${name}: after site-header.css, before the page styles`);
     const css = inlineStyle(html);
     assert.ok(!/\n {2}:root \{/.test(css), `${name}: no repeated tokens`);
     assert.ok(!css.includes('.foot-inner {') && !css.includes('.foot-brand {'), `${name}: no repeated footer`);
@@ -48,7 +48,7 @@ test('every page and story/job template links site.css once, after the header st
 
 test('page titles sit under the home heading rule, with the home topic labels', () => {
   const page = (n) => PAGES.find(([name]) => name === n)[1];
-  for (const n of ['RealEstateNews', 'FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews']) {
+  for (const n of ['News']) {
     assert.match(page(`${n}.dc.html`), /<div class="ren-intro hm-title">\n {4}<div>\n {6}<div class="hm-title-row"><h1>[^<]+<\/h1><span class="hm-type hm-type--news">News<\/span><\/div>/, `${n}: title and News label`);
     assert.ok(page(`${n}.dc.html`).includes('main.ren-page { max-width: 1288px;'), `${n}: the home page width`);
   }

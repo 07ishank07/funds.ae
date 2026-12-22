@@ -44,12 +44,12 @@ test('a story page shows the headline, our summary, the source and a link to the
   // Tags are plain labels: there is no filtered news page any more.
   assert.match(html, /<li><span>Sovereign Wealth Funds<\/span><\/li>/);
   assert.match(html, /<li><span>Industrial &amp; Logistics<\/span><\/li>/);
-  assert.ok(!/(^|[^A-Za-z])News\.dc\.html/.test(html), 'no link to the removed news page');
+  assert.ok(!/[A-Za-z]News\.dc\.html/.test(html), 'no link to the removed news pages');
   assert.match(html, /<span class="deal">Acquisition<\/span>/);
   assert.match(html, /<title>ADIA and CPPIB buy Abu Dhabi logistics park · Funds.ae<\/title>/);
   assert.ok(!html.includes('rel="canonical"'), 'no canonical link without a public address');
   assert.ok(!html.includes('<figure>'), 'no image unless the story carries one');
-  assert.ok(html.includes('href="../RealEstateNews.dc.html">Real Estate News</a>'));
+  assert.ok(html.includes('href="../News.dc.html#real-estate">Real Estate News</a>'));
 });
 
 test('everything from the story is escaped', () => {
@@ -88,9 +88,9 @@ test('canonical links and SEO fields when a public address is set', () => {
   assert.match(html, /<meta name="description" content="A short description.">/);
 });
 
-test('a story without an Asset Class links back to the home page', () => {
+test('a story without an Asset Class links back to All News', () => {
   const html = renderStoryPage(story({ assetClasses: [] }), { template });
-  assert.ok(html.includes('href="../this.html">Funds.ae news</a>'));
+  assert.ok(html.includes('href="../News.dc.html">Funds.ae news</a>'));
 });
 
 test('pages are written once, rewritten only on change, and only generated pages are removed', () => {

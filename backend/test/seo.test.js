@@ -13,7 +13,8 @@ const { SEO_PAGES, applySeo, seoBlock, sitemapXml, robotsTxt, writeSeo, pageTitl
 const BASE = 'https://funds.example/';
 
 test('every public page is covered, and each shipped page carries its block', () => {
-  const moved = ['Advertise.dc.html', 'News.dc.html', 'Contact.dc.html', 'BusinessFundingNews.dc.html', 'Careers.dc.html', 'PostJob.dc.html'];
+  const moved = ['Advertise.dc.html', 'Contact.dc.html', 'BusinessFundingNews.dc.html', 'Careers.dc.html', 'PostJob.dc.html',
+    'RealEstateNews.dc.html', 'FundsNews.dc.html', 'PrivateCapitalNews.dc.html', 'WealthNews.dc.html', 'MarketsNews.dc.html'];
   const pages = readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !moved.includes(f));
   assert.deepEqual(SEO_PAGES.map((p) => p.file).sort(), pages.sort(), 'one entry per public page');
   const settings = JSON.parse(readFileSync(path.join(repo, 'backend', 'config', 'settings.json'), 'utf8'));
@@ -50,7 +51,7 @@ test('sitemap lists pages, stories and jobs; robots keeps crawlers out of code f
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>') && xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
   for (const p of SEO_PAGES) assert.ok(xml.includes(`<loc>${BASE}frontend_demo/${p.file}</loc>`), p.file);
   assert.ok(xml.includes(`<loc>${BASE}frontend_demo/news/s.html</loc>\n    <lastmod>2026-11-20</lastmod>`) && xml.includes(`<loc>${BASE}frontend_demo/jobs/j.html</loc>`));
-  assert.ok(!xml.includes('BusinessFundingNews') && !/\/News\.dc\.html</.test(xml), 'forwarding pages are left out');
+  assert.ok(xml.includes('/News.dc.html<') && !/[A-Za-z]News\.dc\.html/.test(xml), 'forwarding pages are left out');
   const robots = robotsTxt('https://user.github.io/funds.ae/');
   assert.ok(robots.includes('Disallow: /funds.ae/backend/') && robots.includes('Disallow: /funds.ae/studio/') && robots.includes('Sitemap: https://user.github.io/funds.ae/sitemap.xml'));
   assert.ok(!robotsTxt('').includes('Sitemap:'));

@@ -548,7 +548,7 @@
   /** Home page hero banner (content.json "hero", the Studio's "Home page hero banner"). With none published the
    *  page keeps its built-in banner. The gold word is a span; everything goes in with textContent. */
   // The pages the hero's button may open (HERO_BUTTON_TARGETS in backend/src/contracts/models.js).
-  var HERO_PAGES = ['RealEstateNews.dc.html', 'Videos.dc.html', 'Events.dc.html', 'this.html#jobs', 'PartnerWithUs.dc.html'];
+  var HERO_PAGES = ['News.dc.html', 'Videos.dc.html', 'Events.dc.html', 'this.html#jobs', 'PartnerWithUs.dc.html'];
   // Built-in pictures, beside the page's own (img/ or ../img/). Photo keeps the page's 1440 × 320 and 750 × 500 pair.
   var HERO_ART = { photo: 'hero-1440x320.webp', minimal: 'hero-skyline-warm.svg', classic: 'hero-skyline.svg' };
   /** A Sanity picture cut to the banner sizes, or null for any other address. */
@@ -707,15 +707,18 @@
     renderPage(doc.pages && typeof doc.pages === 'object' ? doc.pages : {});
   }
 
-  /* ---------------------------- Real Estate News page --------------------------- */
-  // RealEstateNews.dc.html: three parallel columns (slot "news-column"). Each column lists the stories of the page
-  // sections named in data-fundsae-sections (the Alternative column also carries Infrastructure), newest first: a lead
-  // story with picture, summary and source, then headlines. Built with textContent only. COLUMN_STORIES show per
-  // column; "Load more news" (data-fundsae-news-more) adds COLUMN_STORIES more to every column on the same page and
-  // hides itself once nothing is left. The column's built-in headlines (data-ren-demo) are demo content: in demo mode
-  // they follow the real stories, in live mode they go.
+  /* -------------------------------- News columns -------------------------------- */
+  // News.dc.html (All News) and the business funding news on GrantsFunding.dc.html: parallel columns (slot
+  // "news-column"). Each lists the stories of the page sections named in data-fundsae-sections (one column may carry
+  // two), newest first: a lead story with picture, summary and source, then headlines. Built with textContent only.
+  // On All News a column has its own button (data-fundsae-column-more): TOPIC_STORIES show (three on phones) and the
+  // button adds TOPIC_STORIES to that column. Elsewhere COLUMN_STORIES show, and the page's "Load more news"
+  // (data-fundsae-news-more) adds COLUMN_STORIES to every column. A button hides once nothing is left. The built-in
+  // headlines (data-ren-demo) are demo content: in demo mode they follow the real stories, in live mode they go.
 
   var COLUMN_STORIES = 8;
+  var TOPIC_STORIES = 5;
+  var TOPIC_STORIES_PHONE = 3;
   var newsColumns = { list: [], shown: COLUMN_STORIES, wired: false };
   var SECTION_ID = /^[a-z0-9-]{2,60}$/;
   var STORY_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -730,7 +733,7 @@
   function columnDemoEntries(box) {
     return children(box, '[data-ren-demo]').map(function (art) {
       var text = function (sel) { var n = art.querySelector(sel); return n ? n.textContent.trim() : ''; };
-      return { headline: text('h3'), summary: text('.ren-sum'), meta: text('.ren-meta'), tag: text('.ren-tag'), href: '#', external: false, image: null };
+      return { headline: text('h3, h4'), summary: text('.ren-sum'), meta: text('.ren-meta'), tag: text('.ren-tag'), href: '#', external: false, image: null };
     });
   }
 
@@ -755,7 +758,7 @@
     else a.href = entry.href;
   }
 
-  function columnArticle(entry, lead) {
+  function columnArticle(entry, lead, heading) {
     var art = document.createElement('article');
     art.className = lead ? 'ren-lead' : 'ren-item';
     if (lead) {
@@ -770,6 +773,7 @@
         img.alt = '';
         img.loading = 'lazy';
         img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', function () { img.remove(); }); // the column's own photo shows instead
         visual.appendChild(img);
       }
       if (entry.tag) {
@@ -780,11 +784,11 @@
       }
       art.appendChild(visual);
     }
-    var h3 = document.createElement('h3');
+    var title = document.createElement(heading);
     var a = document.createElement('a');
     columnLink(a, entry);
-    h3.appendChild(a);
-    art.appendChild(h3);
+    title.appendChild(a);
+    art.appendChild(title);
     if (lead && entry.summary) {
       var sum = document.createElement('p');
       sum.className = 'ren-sum';
@@ -798,7 +802,7 @@
     return art;
   }
 
-  /** Shows the first newsColumns.shown entries of one column (lead story first). */
+  /** Shows the first entries of one column (lead story first); a story's heading sits one level under its topic's. */
   function drawNewsColumn(column) {
     var list = column.box.querySelector('.ren-stories');
     if (!list) return;
@@ -810,7 +814,21 @@
       list.appendChild(empty);
       return;
     }
-    column.entries.slice(0, newsColumns.shown).forEach(function (entry, i) { list.appendChild(columnArticle(entry, i === 0)); });
+    var heading = column.more ? 'h4' : 'h3';
+    column.entries.slice(0, column.more ? column.shown : newsColumns.shown).forEach(function (entry, i) { list.appendChild(columnArticle(entry, i === 0, heading)); });
+    if (column.more) column.more.hidden = column.entries.length <= column.shown;
+  }
+
+  /** A column's own "More ... news" button: adds TOPIC_STORIES and moves the focus to the first story it added. */
+  function bindColumnMore(column) {
+    if (!column.more) return;
+    column.more.addEventListener('click', function () {
+      var first = column.shown;
+      column.shown += TOPIC_STORIES;
+      drawNewsColumn(column);
+      var added = column.box.querySelectorAll('.ren-stories h4 a')[first];
+      if (added) added.focus();
+    });
   }
 
   /** Load more news: visible while any column has stories still hidden. */
@@ -831,6 +849,18 @@
     }
   }
 
+  /** A link to one topic (News.dc.html#family-offices) opens before the stories load: once every column is drawn, go
+   *  to the topic again, unless the reader has started to scroll or type. */
+  function keepNewsTarget(columns) {
+    var target = /^#[a-z][a-z-]+$/.test(window.location.hash) && document.getElementById(window.location.hash.slice(1));
+    if (!target || !document.querySelector('.an-jump')) return;
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+      window.addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+    });
+    Promise.all(columns).then(function () { if (!moved) target.scrollIntoView(); });
+  }
+
   function renderNewsColumn(box, docs) {
     var seen = {};
     var stories = [];
@@ -847,8 +877,10 @@
       var demo = columnDemoEntries(box);
       entries = entries.concat(demo).slice(0, Math.max(entries.length, demo.length));
     }
-    var column = { box: box, entries: entries };
+    var phone = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    var column = { box: box, entries: entries, more: box.querySelector('[data-fundsae-column-more]'), shown: phone ? TOPIC_STORIES_PHONE : TOPIC_STORIES };
     newsColumns.list.push(column);
+    bindColumnMore(column);
     drawNewsColumn(column);
     updateNewsMore();
   }
@@ -1900,12 +1932,12 @@
       if (hasSlot('home-latest') || hasSlot('home-editors-pick') || hasSlot('home-top-stories')) guard('Home news', load('news.json', 'news').then(renderHomeNews));
       slots('home-re').forEach(function (box) { guard('Real estate column', renderHomeRealEstate(box)); });
       if (hasSlot('home-events')) guard('Home events', load('events.json', 'events').then(renderHomeEvents));
-      slots('news-column').forEach(function (box) {
-        var sections = columnSections(box);
-        if (!sections.length) return;
-        guard('Real estate news column', Promise.all(sections.map(function (id) { return load('news/sections/' + id + '.json', 'news'); }))
-          .then(function (docs) { renderNewsColumn(box, docs); }));
-      });
+      keepNewsTarget(slots('news-column').map(function (box) {
+        var drawn = Promise.all(columnSections(box).map(function (id) { return load('news/sections/' + id + '.json', 'news'); }))
+          .then(function (docs) { if (docs.length) renderNewsColumn(box, docs); });
+        guard('News column', drawn);
+        return drawn.catch(function () {});
+      }));
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }

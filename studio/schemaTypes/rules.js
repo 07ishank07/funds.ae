@@ -52,7 +52,7 @@ export const SPONSOR_SLOTS = {
   },
   pillarPartners: {
     label: 'Pillar partner',
-    where: 'The "In partnership with" line at the top of one news pillar\'s page (Real Estate News, Funds, Private Capital, Wealth, Markets, and Business funding news on Grants & Funding). One partner per pillar; without one, the line invites firms to become the partner.',
+    where: 'The "In partnership with" line under one news topic\'s heading on the All News page (Business Funding also on Funding Opportunities). One partner per pillar; without one, the line invites firms to become the partner.',
     maxItems: 6, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: [], pillar: 'required'
   }
 };
@@ -96,7 +96,7 @@ export const HERO_STYLES = [
   {value: 'classic', title: 'Classic (teal, with the picture on the right)'},
 ]
 export const HERO_BUTTON_TARGETS = {
-  news: {page: 'RealEstateNews.dc.html', title: 'Real estate news'},
+  news: {page: 'News.dc.html', title: 'All News'},
   videos: {page: 'Videos.dc.html', title: 'Videos & Podcasts'},
   events: {page: 'Events.dc.html', title: 'Events and Expos'},
   careers: {page: 'this.html#jobs', title: 'Jobs & Internships (home page)'},

@@ -21,8 +21,10 @@ const api = (file) => JSON.parse(readFileSync(path.join(apiDir, file), 'utf8'));
 const data = (file) => JSON.parse(readFileSync(path.join(tmp, 'data', 'demo', file), 'utf8'));
 const sameKeys = (obj, fields, where) => assert.deepEqual(Object.keys(obj).sort(), [...fields].sort(), where);
 // Old page addresses kept only to forward to the renamed page (no header, banner or connector).
-const MOVED_PAGES = { 'Advertise.dc.html': 'PartnerWithUs.dc.html', 'News.dc.html': 'RealEstateNews.dc.html', 'Contact.dc.html': 'PartnerWithUs.dc.html#contact', 'BusinessFundingNews.dc.html': 'GrantsFunding.dc.html#funding-news',
-  'Careers.dc.html': 'this.html#jobs', 'PostJob.dc.html': 'this.html#jobs' };
+const MOVED_PAGES = { 'Advertise.dc.html': 'PartnerWithUs.dc.html', 'Contact.dc.html': 'PartnerWithUs.dc.html#contact', 'BusinessFundingNews.dc.html': 'GrantsFunding.dc.html#funding-news',
+  'Careers.dc.html': 'this.html#jobs', 'PostJob.dc.html': 'this.html#jobs',
+  'RealEstateNews.dc.html': 'News.dc.html#real-estate', 'FundsNews.dc.html': 'News.dc.html#funds-wealth', 'PrivateCapitalNews.dc.html': 'News.dc.html#private-capital',
+  'WealthNews.dc.html': 'News.dc.html#wealth-management', 'MarketsNews.dc.html': 'News.dc.html#markets' };
 const snake = (s) => s.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase());
 
 before(() => {
@@ -227,34 +229,45 @@ test('home page: the IMF figures in GCC Economy are filled with textContent', ()
   assert.ok(econJs.includes("load('economy.json', 'economy')"), 'connector loads economy.json');
 });
 
-test('Real Estate News: one landing page with three parallel columns, opened by the home View All links', () => {
-  const page = readFileSync(path.join(repo, 'frontend_demo', 'RealEstateNews.dc.html'), 'utf8');
-  const cols = [...page.matchAll(/<section class="ren-col" id="([a-z]+)" aria-labelledby="ren-\1-title" data-fundsae-slot="news-column" data-fundsae-sections="([a-z,-]+)">\s*<h2 id="ren-\1-title">([^<]+)<\/h2>/g)]
-    .map((m) => [m[1], m[2], m[3]]);
-  assert.deepEqual(cols, [
-    ['residential', 'residential-real-estate', 'Residential Real Estate'],
-    ['commercial', 'commercial-real-estate', 'Commercial Real Estate'],
-    ['alternative', 'special-alternative-real-estate,infrastructure', 'Infrastructure &amp; Alternatives']
-  ], 'three columns in order; Alternative carries Infrastructure');
-  // Every section a column names is a real page section (published as news/sections/<id>.json).
-  const sections = new Set(api('taxonomy.json').sections.map((s) => s.id));
-  for (const [, ids] of cols) for (const id of ids.split(',')) assert.ok(sections.has(id), `section ${id} exists`);
-  assert.ok(page.includes('<h1>Real Estate News</h1>'), 'page title');
-  // Load more news adds stories on this page (no link to another page); the old feed page is gone.
-  assert.ok(page.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>'), 'Load more news button');
-  assert.ok(page.includes('role="status" aria-live="polite" data-fundsae-news-more-status'), 'Load more announces its result');
-  assert.ok(!/href="News\.dc\.html/.test(page) && !page.includes('View all real estate news'), 'no View all link to the old feed');
-  assert.ok(page.includes('src="../js/fundsae-connector.js"'), 'page loads the connector');
-  // Each column has its own banner photo behind the lead story: licensed, credited and light enough for the web.
+test('All News: one page with every news topic, in four groups of parallel columns', () => {
+  const page = readFileSync(path.join(repo, 'frontend_demo', 'News.dc.html'), 'utf8').replace(/\r\n/g, '\n');
+  const colRe = /<section class="ren-col" id="([a-z-]+)" aria-labelledby="ren-\1-title" data-fundsae-slot="news-column" data-fundsae-sections="([a-z,-]+)">\s*<h3 class="an-topic" id="ren-\1-title">([^<]+)<\/h3>/g;
+  const groups = page.split('<section class="an-group" id="').slice(1).map((part) => [part.slice(0, part.indexOf('"')), [...part.matchAll(colRe)].map((m) => [m[1], m[2], m[3]])]);
+  assert.deepEqual(groups, [
+    ['real-estate', [['residential', 'residential-real-estate', 'Residential Real Estate'], ['commercial', 'commercial-real-estate', 'Commercial Real Estate'],
+      ['alternative', 'special-alternative-real-estate,infrastructure', 'Infrastructure &amp; Alternatives']]],
+    ['funds-wealth', [['asset-managers', 'asset-managers', 'Asset Managers and Funds'], ['institutional-investors', 'institutional-investors', 'Institutional Investors'],
+      ['wealth-management', 'wealth-management', 'Wealth and Private Banking'], ['family-offices', 'family-offices', 'Family Offices']]],
+    ['private-capital', [['private-equity-ma', 'private-equity-ma', 'Private Equity and M&amp;A'], ['venture-capital', 'venture-capital', 'Venture Capital'], ['private-credit', 'private-credit', 'Private Credit']]],
+    ['markets', [['gcc-economy', 'gcc-economy', 'Gulf Economy'], ['banking-markets', 'banking-markets', 'Banking and Capital Markets'],
+      ['grants-funding', 'grants-funding', 'Grants and Programmes'], ['business-finance', 'business-finance', 'Business Finance']]]
+  ], 'four groups in order; the Alternatives column carries Infrastructure');
+  // Every section of every pillar has a place here, and every section a column names is published.
+  const cols = groups.flatMap((g) => g[1]);
+  const ids = cols.flatMap((c) => c[1].split(','));
+  const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
+  assert.deepEqual([...ids].sort(), taxonomy.pillars.flatMap((p) => p.sections).sort(), 'every pillar section, once');
+  for (const id of ids) assert.ok(existsSync(path.join(apiDir, 'news', 'sections', `${id}.json`)), `${id} has a file`);
+  assert.ok(page.includes('<h1>All News</h1>') && page.includes('<a href="News.dc.html" aria-current="page">All News</a>') && (page.match(/aria-current="page"/g) || []).length === 1, 'title and the current header link');
+  // The links at the top open every group and every column.
+  const jump = page.slice(page.indexOf('<nav class="an-jump"'), page.indexOf('</nav>', page.indexOf('<nav class="an-jump"')));
+  assert.deepEqual([...jump.matchAll(/href="#([a-z-]+)"/g)].map((m) => m[1]), groups.flatMap(([id, list]) => [id, ...list.map((c) => c[0])]), 'one link per group and column');
+  // Each column has its own More button (hidden until there is more to show); no page-wide Load more.
+  assert.equal((page.match(/<button type="button" class="an-more" data-fundsae-column-more hidden>More [^<]+ news<\/button>\n {6}<\/section>/g) || []).length, cols.length, 'a More button per column');
+  assert.ok(!page.includes('data-fundsae-news-more') && page.includes('src="../js/fundsae-connector.js"'), 'no Load more; the page loads the connector');
+  // Old one-topic links to the feed page that had this address (News.dc.html?section=<box>) open the matching column.
+  assert.ok(page.includes("new URLSearchParams(location.search).get('section')") && page.includes("location.replace('#' + col.id);"), '?section=<box> opens that column');
+  // Each real estate column has its own photo behind the lead story: licensed, credited and light enough for the web.
   for (const [col, file] of [['residential', 're-residential.jpg'], ['commercial', 're-commercial.jpg'], ['alternative', 're-alternative.jpg']]) {
-    assert.ok(page.includes(`url('img/${file}') center / cover no-repeat`), `${col} column shows ${file}`);
+    assert.ok(new RegExp(`#${col} \\.ren-visual \\{ background: #[0-9A-F]{6} url\\('img/${file}'\\) center / cover no-repeat; \\}`).test(page), `${col} column shows ${file}`);
     assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', file)).size < 400 * 1024, `${file} under 400 KB`);
     assert.ok(readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8').includes(`| \`${file}\` |`), `${file} is credited`);
   }
-  assert.equal((page.match(/<article class="ren-(lead|item)" data-ren-demo>/g) || []).length, 48, 'sixteen built-in demo headlines per column (eight, then Load more)');
-  // The home Real Estate & Infrastructure section links here.
+  assert.ok(page.includes('.an-group + .an-group { content-visibility: auto;'), 'photos further down load only when the reader gets near them');
+  for (const m of page.matchAll(/<section class="ren-col" id="([a-z-]+)"[\s\S]*?<\/section>/g)) assert.ok((m[0].match(/data-ren-demo>/g) || []).length >= 7 && m[0].includes('Dummy summary for the demo.'), `${m[1]}: demo rows, more than the five shown`);
+  // The home sections link to their topic here.
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
-  assert.ok(home.includes('<a class="hm-more" href="RealEstateNews.dc.html">All real estate news'), 'home links to the Real Estate News page');
+  assert.ok(home.includes('<a class="hm-more" href="News.dc.html#real-estate">All real estate news'), 'home links to the real estate news');
   // The real estate photos (img/re/: the home section's column photos and stock pictures) are credited and light.
   const rePhotos = readdirSync(path.join(repo, 'frontend_demo', 'img', 're')).filter((f) => f.endsWith('.jpg'));
   assert.equal(rePhotos.length, 36, 'twelve photos per box');
@@ -265,11 +278,15 @@ test('Real Estate News: one landing page with three parallel columns, opened by 
   }
   for (const photo of ['res-05-waterfront', 'com-08-warehousing', 'alt-03-ports', 'alt-02-student-housing']) assert.ok(home.includes(`img/re/${photo}.webp`), `home column photo ${photo}`);
   const connector = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
-  const render = connector.slice(connector.indexOf('/* ---------------------------- Real Estate News page'), connector.indexOf('/* ------------------------------- Gulf Economy'));
+  const render = connector.slice(connector.indexOf('/* -------------------------------- News columns'), connector.indexOf('/* ------------------------------- Gulf Economy'));
   assert.ok(render.includes('api.valid.story') && render.includes('textContent') && !/innerHTML/.test(render), 'columns are built with textContent from validated stories');
   assert.ok(render.includes("state.mode !== 'live'"), 'demo headlines only outside live mode');
   assert.ok(render.includes('var COLUMN_STORIES = 8;') && render.includes('newsColumns.shown += COLUMN_STORIES;') &&
-    render.includes('more.hidden = !left;'), 'Load more adds eight per column and hides when nothing is left');
+    render.includes('more.hidden = !left;'), 'Load more (Funding Opportunities) adds eight per column and hides when nothing is left');
+  assert.ok(render.includes('var TOPIC_STORIES = 5;') && render.includes('var TOPIC_STORIES_PHONE = 3;') && render.includes('column.shown += TOPIC_STORIES;') &&
+    render.includes('column.more.hidden = column.entries.length <= column.shown;') && render.includes('if (added) added.focus();'), 'All News: a column button adds five to its own column and hides when nothing is left');
+  assert.ok(render.includes('if (!moved) target.scrollIntoView();') && connector.includes("keepNewsTarget(slots('news-column').map("), 'a link to one topic still lands on it after the stories load');
+  assert.ok(render.includes("img.addEventListener('error', function () { img.remove(); });"), 'a story picture that fails leaves the column photo');
 });
 
 test('the website scripts and pages agree on data slots', () => {
@@ -292,10 +309,8 @@ test('the website scripts and pages agree on data slots', () => {
 });
 
 // Pages with neither the hero banner nor the Elite Founding Sponsor banner.
-// The five pillar pages are built like Real Estate News (the flagship pillar's page).
-// (Business Funding's news sits on the Grants & Funding page, #funding-news: checked below.)
-const PILLAR_PAGES = { 'FundsNews.dc.html': 'funds', 'PrivateCapitalNews.dc.html': 'private-capital', 'WealthNews.dc.html': 'wealth', 'MarketsNews.dc.html': 'markets' };
-const NO_BANNER_PAGES = ['Events.dc.html', 'GrantsFunding.dc.html', 'PartnerWithUs.dc.html', 'PodcastEpisode.dc.html', 'RealEstateNews.dc.html', 'Videos.dc.html', ...Object.keys(PILLAR_PAGES)];
+// (Business Funding's news sits on the Grants & Funding page too, #funding-news: checked below.)
+const NO_BANNER_PAGES = ['Events.dc.html', 'GrantsFunding.dc.html', 'PartnerWithUs.dc.html', 'PodcastEpisode.dc.html', 'News.dc.html', 'Videos.dc.html'];
 
 test('Business Funding news sits on the Grants & Funding page; the old page forwards there', () => {
   const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
@@ -310,8 +325,6 @@ test('Business Funding news sits on the Grants & Funding page; the old page forw
   assert.ok(grants.indexOf('<p class="gf-jump">') < grants.indexOf('id="funding-news"') && grants.includes('<a href="#funding-programmes">Jump to funding programmes') && grants.includes('<section class="gf-types" id="funding-programmes"'), 'jump link at the top to the funding finder');
   const stub = readFileSync(path.join(repo, 'frontend_demo', 'BusinessFundingNews.dc.html'), 'utf8');
   assert.ok(stub.includes("location.replace('GrantsFunding.dc.html#funding-news');") && stub.includes('<meta name="robots" content="noindex">'), 'old page forwards');
-  const hdr = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
-  assert.ok(hdr.includes("['Business Funding and Finance', 'GrantsFunding.dc.html#funding-news']"), 'phone menu');
 });
 
 test('wording names the pillars; pages load Inter only', () => {
@@ -339,27 +352,12 @@ test('pillar columns show licensed photos, each used, credited and under 150 KB'
   const dir = path.join(repo, 'frontend_demo', 'img', 'pillars');
   const photos = readdirSync(dir).filter((f) => f.endsWith('.jpg'));
   assert.equal(photos.length, 11, 'eleven pillar photos: every pillar column has one');
-  const pages = ['FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews', 'GrantsFunding'].map((p) => readFileSync(path.join(repo, 'frontend_demo', p + '.dc.html'), 'utf8')).join('\n');
+  const pages = readFileSync(path.join(repo, 'frontend_demo', 'News.dc.html'), 'utf8');
   const credits = readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8');
   for (const f of photos) {
     assert.ok(pages.includes(`url('img/pillars/${f}') center / cover no-repeat;`), `${f} is used`);
     assert.ok(credits.includes(`| \`pillars/${f}\` |`) && credits.includes('https://unsplash.com/license'), `${f} is credited`);
     assert.ok(statSync(path.join(dir, f)).size < 150 * 1024, `${f} under 150 KB`);
-  }
-});
-
-test('each pillar has a page like Real Estate News, filled from its own sections', () => {
-  const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
-  for (const [file, pillarId] of Object.entries(PILLAR_PAGES)) {
-    const html = readFileSync(path.join(repo, 'frontend_demo', file), 'utf8');
-    const pillar = taxonomy.pillars.find((p) => p.id === pillarId);
-    const cols = [...html.matchAll(/data-fundsae-slot="news-column" data-fundsae-sections="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(cols, pillar.sections, `${file}: one column per section of the ${pillarId} pillar`);
-    for (const id of pillar.sections) assert.ok(existsSync(path.join(apiDir, 'news', 'sections', `${id}.json`)), `${file}: ${id} has a file`);
-    assert.ok(html.includes(`<a href="${file}" aria-current="page">`) && html.includes('<details class="fx-news-menu is-current">'), `${file}: News is current and its pillar is marked in the menu`);
-    assert.ok((html.match(/aria-current="page"/g) || []).length === 1, `${file}: one current link`);
-    assert.ok(html.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') && html.includes('src="../js/fundsae-connector.js"'), `${file}: Load more and the connector`);
-    assert.ok(html.includes('Dummy summary for the demo.') && !html.includes('img/re-'), `${file}: demo rows, no real estate photos`);
   }
 });
 
@@ -435,8 +433,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   }
   // The site menu is in the footer on every page, not in the header.
   // The site menu is in the footer on every page (the home page too), not in the header.
-  for (const page of ['this', 'About', 'PartnerWithUs', 'Events', 'GrantsFunding', 'PodcastEpisode', 'Privacy', 'RealEstateNews', 'Terms', 'Videos',
-    'FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews']) {
+  for (const page of ['this', 'About', 'PartnerWithUs', 'Events', 'GrantsFunding', 'PodcastEpisode', 'Privacy', 'News', 'Terms', 'Videos', 'FundingDirectory']) {
     const html = read(page === 'this' ? 'this.html' : `${page}.dc.html`);
     assert.ok(!html.includes('aria-label="Sections"'), `${page} has no header menu`);
     const footNav = html.slice(html.indexOf('<nav class="foot-nav"'), html.indexOf('</nav>', html.indexOf('<nav class="foot-nav"')));
@@ -445,22 +442,17 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     for (const label of ['Top news', 'Careers', 'Events', 'Partner with us']) assert.ok(!footNav.includes(`>${label}</a>`), `${page} footer has no ${label}`);
     // Header (option B): a date line, then one sticky row with the logo, the sections, the language slot, the
     // Partner with us button and the phone menu button. No search box and no share icons.
-    assert.ok(html.includes('href="site-header.css?v=6"') && html.includes('src="../js/fundsae-header.js"'), `${page} uses the shared header`);
+    assert.ok(html.includes('href="site-header.css?v=7"') && html.includes('src="../js/fundsae-header.js"'), `${page} uses the shared header`);
     assert.ok(html.includes('<div class="fxb-top">') && html.includes('<header class="fxb">') && html.includes('<nav class="fx-catbar fxb-nav" aria-label="News categories">'), `${page} has the option B header`);
     assert.ok(html.includes('data-fundsae-date') && html.includes('<span class="fxb-lang"></span>') && html.includes('aria-label="Open menu"'), `${page} header has the date, language slot and menu button`);
     assert.ok(/<a class="fxb-cta" href="PartnerWithUs\.dc\.html"( aria-current="page")?>Partner with us<\/a>/.test(html), `${page} header has the Partner with us button`);
     assert.ok(!/class="fxh"|fxh-search|Search news, funds and firms|Share on social media|class="masthead"/.test(html), `${page} has no old masthead, search box or share icons`);
     const catbar = html.slice(html.indexOf('<nav class="fx-catbar'), html.indexOf('</nav>', html.indexOf('<nav class="fx-catbar')));
-    // No investor-type links: the News menu of the six pillars, then the site's sections (Partner with us is the button).
+    // No investor-type links and no News menu: All News, then the site's sections (Partner with us is the button).
     assert.ok(!catbar.includes('?category=') && !catbar.includes('?capital='), `${page} category bar has no investor-type links`);
-    const newsMenu = catbar.slice(catbar.indexOf('<details class="fx-news-menu'), catbar.indexOf('</details>') + 10);
-    const pillarLinks = [...newsMenu.matchAll(/<a (?:class="[^"]+" )?href="([^"]+)"(?: aria-current="page")?>([^<]+)/g)].map((m) => [m[1], m[2]]);
-    assert.deepEqual(pillarLinks, [['RealEstateNews.dc.html', 'Real Estate and Property'], ['FundsNews.dc.html', 'Funds and Asset Management'],
-      ['PrivateCapitalNews.dc.html', 'Private Capital and Investments'], ['GrantsFunding.dc.html#funding-news', 'Business Funding and Finance'],
-      ['WealthNews.dc.html', 'Wealth Management'], ['MarketsNews.dc.html', 'Markets and Economy'], ['this.html', 'All news']], `${page} News menu`);
-    assert.ok(newsMenu.includes('<summary>News</summary>') && newsMenu.includes('<span class="fx-news-flag">Flagship</span>') && !catbar.includes('Property News'), `${page} News menu, Real Estate flagged`);
-    const links = [...catbar.replace(newsMenu, '').matchAll(/<a href="([^"]+)"[^>]*>([^<>]+)<\/a>/g)].map((m) => [m[1], m[2]]);
-    assert.deepEqual(links, [['Videos.dc.html', 'Watch &amp; Learn'], ['GrantsFunding.dc.html', 'Funding Opportunities'], ['Events.dc.html', 'Industry Events']], `${page} header sections and order`);
+    assert.ok(!catbar.includes('<details') && !catbar.includes('fx-news'), `${page} has no News menu`);
+    const links = [...catbar.matchAll(/<a href="([^"]+)"[^>]*>([^<>]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(links, [['News.dc.html', 'All News'], ['Videos.dc.html', 'Watch &amp; Learn'], ['GrantsFunding.dc.html', 'Funding Opportunities'], ['Events.dc.html', 'Industry Events']], `${page} header sections and order`);
   }
   const headerJs = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
   assert.ok(!/runSearch|Search news, funds and firms|fxh-search-panel/.test(headerJs) && headerJs.includes("header.fxb button[aria-label=\"Open menu\"]"), 'header script: menu only, no search');
@@ -471,16 +463,16 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     assert.ok(!pageOf('Videos.dc.html').includes('.vp-head h2::after') && pageOf('Videos.dc.html').includes('border-top: 2px solid var(--ink); }'), 'Watch & Learn headings: the ink rule only');
     assert.ok(pageOf('GrantsFunding.dc.html').includes('.gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--ink); }') && !pageOf('GrantsFunding.dc.html').includes('.gf-results::before'), 'Funding Opportunities results under the ink rule');
   }
-  // One bar in the header: the News menu (six pillars) | Watch & Learn, Funding Opportunities, Industry Events.
+  // One bar in the header: All News | Watch & Learn, Funding Opportunities, Industry Events.
   {
     const tpl = (name) => readFileSync(path.join(backend, 'templates', name), 'utf8');
     for (const name of ['story.html', 'job.html']) {
-      assert.ok(tpl(name).includes('<a href="../FundsNews.dc.html">Funds and Asset Management</a>') && !tpl(name).includes('Property News'), `${name} has the News menu`);
+      assert.ok(tpl(name).includes('<a href="../News.dc.html">All News</a>') && !tpl(name).includes('fx-news'), `${name} links to All News`);
     }
     const hdr = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
-    assert.ok(hdr.includes("['Real Estate and Property', 'RealEstateNews.dc.html']") && hdr.includes("['Markets and Economy', 'MarketsNews.dc.html']") && !hdr.includes("'Property News'"), 'phone menu lists the pillars');
+    assert.ok(hdr.includes("var MENU = [['All News', 'News.dc.html'], ['Watch & Learn', 'Videos.dc.html'], ['Funding Opportunities', 'GrantsFunding.dc.html'],") && !hdr.includes('fx-news'), 'phone menu: All News, then the sections');
     const css = readFileSync(path.join(repo, 'frontend_demo', 'site-header.css'), 'utf8');
-    assert.ok(css.includes('.fx-news-panel {') && css.includes('@media (min-width: 981px) { .fx-catbar-row { overflow: visible; } }'), 'News menu styles');
+    assert.ok(!css.includes('fx-news'), 'no News menu styles left');
   }
   // The Grants & Funding page has twelve types; the home page shows programme cards only, no type chips.
   const grantsPage = readFileSync(path.join(repo, 'frontend_demo', 'GrantsFunding.dc.html'), 'utf8');
@@ -712,26 +704,26 @@ test('every website form posts only field names the API accepts', () => {
   assert.deepEqual([...seen].sort(), ['contact', 'event', 'newsletter']); // partnership enquiries use Contact us (the advertise API stays for older clients)
 });
 
-test('the old news feed page is removed: News.dc.html only forwards to Real Estate News, and nothing links to it', () => {
+test('the separate news pages are removed: each forwards to its topic on All News, and nothing links to them', () => {
   const read = (...p) => readFileSync(path.join(repo, ...p), 'utf8');
-  const stub = read('frontend_demo', 'News.dc.html');
-  assert.ok(!stub.includes('data-fundsae-news') && !stub.includes('<header') && stub.length < 2000, 'News.dc.html has no page left');
-  // Old one-category links (bookmarks, cached home pages) open the matching column.
-  assert.ok(stub.includes("var COLUMN = { 'residential-real-estate': 'residential', 'commercial-real-estate': 'commercial', 'infrastructure': 'alternative', 'special-alternative-real-estate': 'alternative' };") &&
-    stub.includes("location.replace('RealEstateNews.dc.html' + hash)"), 'News.dc.html?section=<box> forwards to that column');
+  const OLD = ['RealEstateNews', 'FundsNews', 'PrivateCapitalNews', 'WealthNews', 'MarketsNews'];
+  const all = read('frontend_demo', 'News.dc.html');
+  for (const n of OLD) {
+    const stub = read('frontend_demo', `${n}.dc.html`);
+    assert.ok(!stub.includes('data-fundsae') && !stub.includes('<header') && stub.length < 2000, `${n} has no page left`);
+    assert.ok(all.includes(`id="${MOVED_PAGES[`${n}.dc.html`].split('#')[1]}"`), `${n}: the place it forwards to exists`);
+    // A link to one column (RealEstateNews.dc.html#commercial) keeps its column: the ids are the same on All News.
+    assert.ok(stub.includes("if (/^#[a-z][a-z-]+$/.test(location.hash)) location.replace('News.dc.html' + location.hash);"), `${n} keeps the column`);
+  }
   for (const gone of ['fundsae-news.js', 'fundsae-news-filter.js']) assert.ok(!existsSync(path.join(repo, 'js', gone)), `js/${gone} is removed`);
-  // No page, story page, template or script links to the old page any more.
+  // No page, story page, template or script links to the old pages any more.
   const files = [
     ...readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !MOVED_PAGES[f]).map((f) => ['frontend_demo', f]),
     ...readdirSync(path.join(repo, 'frontend_demo', 'news')).filter((f) => f.endsWith('.html')).map((f) => ['frontend_demo', 'news', f]),
     ['backend', 'templates', 'story.html'], ['backend', 'templates', 'job.html'], ['backend', 'src', 'pipeline', 'storyPages.js'],
-    ['js', 'fundsae-connector.js'], ['js', 'fundsae-header.js'], ['i18n.js']
+    ['js', 'fundsae-connector.js'], ['js', 'fundsae-header.js'], ['i18n.js'], ['sitemap.xml'], ['backend', 'src', 'contracts', 'models.js'], ['backend', 'src', 'pipeline', 'seo.js'], ['studio', 'schemaTypes', 'rules.js']
   ];
-  for (const f of files) assert.ok(!/(^|[^A-Za-z])News\.dc\.html/.test(read(...f)), `${f.join('/')} links to the removed News.dc.html`);
-  // No Real Estate News link in the header; the page is reached from the home page's real estate boxes (View All).
-  for (const f of ['About', 'PartnerWithUs', 'Events', 'GrantsFunding', 'Privacy', 'RealEstateNews', 'Terms', 'Videos']) {
-    assert.ok(!read('frontend_demo', `${f}.dc.html`).includes('>Real Estate News</a>'), `${f} has no Real Estate News header link`);
-  }
+  for (const f of files) assert.ok(!/(RealEstate|Funds|PrivateCapital|Wealth|Markets)News\.dc\.html/.test(read(...f)), `${f.join('/')} links to a removed news page`);
   // Every home headline names its publisher (storyMeta writes the source on each row).
   const connector = read('js', 'fundsae-connector.js');
   assert.ok(connector.includes("meta.appendChild(document.createTextNode(story.source + (age ? ' \\u00b7 ' + age : '')));"), 'each home headline carries its source');

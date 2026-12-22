@@ -165,9 +165,10 @@ backend/
   test/newsReview.test.js, sanityQueue.test.js, workflow.test.js, registry.test.js, taxonomy.test.js,
   storyPages.test.js, ai.test.js, cms.test.js (Studio == backend parity)
 
-frontend_demo/RealEstateNews.dc.html  Real Estate News: Residential, Commercial and Alternative (with Infrastructure)
-                                     columns side by side, filled by js/fundsae-connector.js, with Load more;
-                                     frontend_demo/news/*.html are generated story pages (News.dc.html forwards here)
+frontend_demo/News.dc.html            All News: every news topic on one page, in four groups of columns filled by
+                                     js/fundsae-connector.js, each with its own More button (the old Real Estate, Funds,
+                                     Private Capital, Wealth and Markets news pages forward here);
+                                     frontend_demo/news/*.html are generated story pages
 
 .github/workflows/news-ingest.yml    daily ingest (09:00 Sydney) into the queue, and Fetch News Now (the only write token)
 .github/workflows/publish-content.yml  cms:pull, publish:content, news:publish, commit (read token)

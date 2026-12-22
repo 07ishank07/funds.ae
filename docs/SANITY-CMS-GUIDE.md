@@ -543,7 +543,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 | Menu group | What you edit there |
 |---|---|
 | **Home page** | Hero banner, UAE Top Story (pin: the Editor's selection), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), GCC Fund Tracker, Who's Hiring, Top Tweets (not shown), Thought Leaders (not shown) |
-| **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each pillar page |
+| **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each news topic on the All News page |
 | **Grants & Funding** | Programmes (the opportunity cards; the home page shows three, featured first) and Types of funding (the twelve tiles; on the home page, chips in two groups) |
 | **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
 | **Events** | Events and Expos |

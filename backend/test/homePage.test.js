@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=6"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=14">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=7"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=14">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -132,7 +132,7 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
 
 test('04 Funds Update: figures, country tabs and a full-width fund table', () => {
   const funds = section('funds');
-  assert.ok(funds.includes('<a class="hm-more" href="PrivateCapitalNews.dc.html">All private capital news →</a>') && !home.includes('GCC Fund Intelligence'), 'renamed, and linked to the news page');
+  assert.ok(funds.includes('<a class="hm-more" href="News.dc.html#private-capital">All private capital news →</a>') && !home.includes('GCC Fund Intelligence'), 'renamed, and linked to the news page');
   assert.ok(funds.includes('<p class="hm-fi-lead">Fund launches, closes and capital targets across the GCC, from public announcements.</p>'), 'lead line');
   // Figures: five, each filled by the connector; the sample label shows in demo mode only.
   for (const k of ['tracked', 'raising', 'launched', 'target', 'raised', 'since', 'left']) assert.ok(funds.includes(`data-hm-kpi="${k}"`), `figure ${k}`);
@@ -176,7 +176,7 @@ test('04 Funds Update: figures, country tabs and a full-width fund table', () =>
 
 test('02: GCC Economy ends Real Estate & Infrastructure, a box per country, and has no section of its own', () => {
   const re = section('real-estate');
-  assert.ok(re.lastIndexOf('data-fundsae-slot="home-re"') < re.indexOf('<h3 id="gcc-economy-title">GCC Economy</h3>') && re.includes('href="MarketsNews.dc.html">Markets →</a>'), 'after the four columns, with the Markets link');
+  assert.ok(re.lastIndexOf('data-fundsae-slot="home-re"') < re.indexOf('<h3 id="gcc-economy-title">GCC Economy</h3>') && re.includes('href="News.dc.html#markets">Markets →</a>'), 'after the four columns, with the Markets link');
   assert.equal((re.match(/<dt>Real GDP<\/dt>/g) || []).length, 6, 'six countries in the page itself');
   assert.ok(!home.includes('id="markets"') && !home.includes('hm-econ') && !css.includes('.hm-mk') && !css.includes('hm-partners'), 'the old section is gone');
   assert.ok(css.includes('.hm-eco-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));'), 'six in a row');

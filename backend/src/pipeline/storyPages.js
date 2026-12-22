@@ -80,7 +80,7 @@ export function renderStoryPage(story, { template, publicBaseUrl = '', seo = {} 
     pageTitle: escapeHtml((seo.title || story.headline).trim()),
     pageDescription: escapeHtml((seo.description || story.summary || '').trim()),
     canonical: canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">\n<meta property="og:url" content="${escapeHtml(canonical)}">\n` : '',
-    sectionHref: realEstate ? '../RealEstateNews.dc.html' : '../this.html',
+    sectionHref: realEstate ? '../News.dc.html#real-estate' : '../News.dc.html',
     sectionLabel: realEstate ? 'Real Estate News' : 'Funds.ae news',
     tags: tagList(story),
     headline: escapeHtml(story.headline),

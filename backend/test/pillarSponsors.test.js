@@ -59,14 +59,11 @@ test('Sanity mapping and query carry the pillar', () => {
   assert.ok(/resourceType, pillar,/.test(CONTENT_QUERY) && /organiser, featured, pillar/.test(CONTENT_QUERY));
 });
 
-test('the site shows the partner line on every pillar page and labels sponsored items and events', () => {
+test('the site shows the partner line of every pillar on All News and labels sponsored items and events', () => {
   const page = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
-  const lines = {
-    'RealEstateNews.dc.html': 'real-estate', 'FundsNews.dc.html': 'funds', 'PrivateCapitalNews.dc.html': 'private-capital',
-    'WealthNews.dc.html': 'wealth', 'MarketsNews.dc.html': 'markets', 'GrantsFunding.dc.html': 'business-funding'
-  };
-  for (const [file, id] of Object.entries(lines)) {
-    assert.ok(page(file).includes(`<p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="${id}"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">`), `${file}: partner line`);
+  const lines = [...['real-estate', 'funds', 'wealth', 'private-capital', 'markets', 'business-funding'].map((id) => ['News.dc.html', id]), ['GrantsFunding.dc.html', 'business-funding']];
+  for (const [file, id] of lines) {
+    assert.ok(page(file).includes(`<p class="fx-pillar-partner" data-fundsae-slot="pillar-partner" data-pillar="${id}"><span>Pillar partner</span> <a href="PartnerWithUs.dc.html#elite-partner">`), `${file}: ${id} partner line`);
   }
   const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const partnerCode = js.slice(js.indexOf("slots('pillar-partner')"), js.indexOf("slots('sponsor-companies')"));
