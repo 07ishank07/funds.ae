@@ -13,6 +13,7 @@ button, input, select { font: inherit; color: inherit; }
 body { background: #F2F5F9; }
 main.hm { width: 100%; flex: 1 0 auto; padding: 28px 0 16px; }
 .hm-sec { padding: 14px 0; }
+.hm-sec[data-hm-off] { display: none; } /* switched off in Sanity (Home page layout) */
 .hm-sec > .hm-in { padding: 32px 36px 36px; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; box-shadow: 0 6px 18px rgba(11, 37, 64, 0.05); }
 .hm-sec > .hm-in { width: calc(100% - 48px); }
 .hm-sec--warm, .hm-sec--last { background: none; }

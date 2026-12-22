@@ -112,6 +112,11 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
     for (const [placement, b] of Object.entries(doc.banners)) if (b !== null) sameKeys(b, DTO_FIELDS.banner, `banner ${placement}`);
   }
   // Site settings (edited in Sanity): the pinned Top UAE Story and the footer tagline; null keeps today's behaviour.
+  assert.ok('homePage' in doc, 'content.json carries homePage');
+  if (doc.homePage !== null) {
+    sameKeys(doc.homePage, DTO_FIELDS.homePage, 'homePage');
+    for (const s of doc.homePage.sections) sameKeys(s, DTO_FIELDS.homeSection, s.id);
+  }
   assert.ok('settings' in doc, 'content.json carries settings');
   if (doc.settings !== null) sameKeys(doc.settings, DTO_FIELDS.siteSettings, 'settings');
   const settingsJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');

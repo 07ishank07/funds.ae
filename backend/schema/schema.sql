@@ -318,7 +318,16 @@ CREATE TABLE IF NOT EXISTS site_banners (
     CHECK (image IS NULL OR credit IS NOT NULL)
 );
 
--- Site settings (edited in Sanity: siteSettings). One row; public, no personal data.
+-- Home page layout (edited in Sanity: homePage). One row; public, no personal data. sections: a JSON array in the order
+-- to show them ({ id, show, title, titleAr, intro, introAr, linkText, linkTextAr }).
+CREATE TABLE IF NOT EXISTS home_page (
+    id                BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (id),
+    top_news_title    TEXT NOT NULL CHECK (char_length(top_news_title) BETWEEN 2 AND 60),
+    top_news_title_ar TEXT CHECK (top_news_title_ar IS NULL OR char_length(top_news_title_ar) BETWEEN 2 AND 60),
+    sections          JSONB NOT NULL CHECK (jsonb_typeof(sections) = 'array')
+);
+
+-- Site settings (edited in Sanity: siteSettings, and homePage for the pinned story). One row; public, no personal data.
 CREATE TABLE IF NOT EXISTS site_settings (
     id               BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (id),
     top_uae_story_id TEXT CHECK (top_uae_story_id IS NULL OR top_uae_story_id ~ '^[A-Za-z0-9_-]{4,80}$'),

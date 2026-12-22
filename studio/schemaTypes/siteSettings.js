@@ -1,6 +1,6 @@
 // Site settings: one fixed document ("siteSettings") for things that are not tied to one page.
-//   - Top UAE Story: pin a published UAE story to the home page's "Top UAE Story". Empty: the site shows the
-//     featured UAE story, or else the newest.
+//   - Top UAE Story: the old place of the home page pin, which is now in "Home page layout" (homePage.js). A pin set here
+//     still works until one is chosen there, so the field shows only while it holds a story.
 //   - Footer tagline: the short line beside the logo in every page's footer.
 // Published as backend/config/content.json -> api/v1/content.json (settings). Limits: SETTINGS_LIMITS in rules.js.
 //
@@ -18,11 +18,12 @@ export const siteSettings = defineType({
   fields: [
     defineField({
       name: 'topUaeStory',
-      title: 'UAE Top Story (home page)',
+      title: 'Pinned home page story (old place)',
       type: 'reference',
       to: [{type: 'newsArticle'}],
       weak: true,
-      description: 'Optional. Pick a published UAE story to show as the home page\'s Top UAE Story. Leave empty to show the featured UAE story, or else the newest.',
+      hidden: ({value}) => !value,
+      description: 'This has moved to Home page > Home page layout. Clear it here and choose the story there.',
       options: {filter: 'status == "published" && defined(storyId)', disableNew: true},
     }),
     defineField({

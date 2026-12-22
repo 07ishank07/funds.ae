@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=7"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=15">\n<link rel="stylesheet" href="funds-update.css?v=1">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=7"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=16">\n<link rel="stylesheet" href="funds-update.css?v=1">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -85,6 +85,42 @@ test('every section has its data hooks, and the connector fills each one', () =>
   for (const slot of ['home-editors-pick', 'home-top-stories', 'home-latest', 'home-re', 'fund-tracker', 'grants-directory', 'home-events', 'whos-hiring', 'graduate-roles', 'economy']) {
     assert.ok(connector.includes(`slots('${slot}')`), `connector fills ${slot}`);
   }
+});
+
+test('the Studio starts from the page as built: same sections, order, headings, lines and link texts', async () => {
+  const studio = await import('../../studio/schemaTypes/rules.js');
+  const { HOME_SECTIONS } = await import('../src/contracts/models.js');
+  const built = [...home.matchAll(/<section class="hm-sec[^"]*" id="([a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(built, ['top-news', ...studio.HOME_SECTIONS.map((s) => s.value)], 'every section on the page can be managed, Top News first');
+  assert.deepEqual(Object.keys(HOME_SECTIONS), studio.HOME_SECTIONS.map((s) => s.value));
+  const plain = (s) => s.replace(/&amp;/g, '&');
+  assert.ok(section('top-news').includes(`<h2 id="hm-01-title">${studio.HOME_TOP_TITLE}</h2>`));
+  for (const s of studio.HOME_SECTIONS) {
+    const html = section(s.value);
+    assert.equal(plain(html.match(/<h2[^>]*>([^<]+)<\/h2>/)[1]), s.title, `${s.value}: heading`);
+    const intro = html.match(/<p class="hm-(?:gx|fi)-lead">([^<]+)<\/p>|<\/h2><p>([^<]+)<\/p>/);
+    assert.equal(intro ? plain(intro[1] || intro[2]) : null, s.intro, `${s.value}: line under the heading`);
+    const link = html.match(/<div class="hm-c?head">.*?<a class="hm-more" href="[^"]+">([^<]+) →<\/a><\/div>\n/);
+    assert.equal(link ? plain(link[1]) : null, s.link, `${s.value}: link text`);
+    assert.deepEqual(HOME_SECTIONS[s.value], { intro: s.intro !== null, link: s.link !== null }, `${s.value}: what it has a place for`);
+  }
+});
+
+test('the layout and hero forms open filled in, not empty', () => {
+  // Sections cannot be added by hand in the Studio, so an empty form could never be published.
+  const config = read('studio', 'sanity.config.js');
+  const structure = read('studio', 'structure.js');
+  assert.ok(config.includes("const START_FILLED = new Set(['homePage', 'homeHero'])") && config.includes('START_FILLED.has(t.schemaType)'), 'their templates are kept');
+  for (const type of ['homePage', 'homeHero']) assert.ok(structure.includes(`documentId('${type}').initialValueTemplate('${type}')`), `${type}: opened with its template`);
+});
+
+test('the layout from Sanity renames, orders and hides sections, and a hidden one stays hidden', () => {
+  const code = connector.slice(connector.indexOf('Home page layout ---'), connector.indexOf('Gulf Economy ---'));
+  assert.ok(code.length > 1000 && !/innerHTML|insertAdjacentHTML|outerHTML/.test(code), 'textContent only');
+  assert.ok(connector.includes('renderHomeLayout(doc.homePage);') && connector.includes('writeHomeLayout();\n    if (fundList)'), 'applied with the content, rewritten when the language changes');
+  assert.ok(code.includes("el.setAttribute('data-hm-off', '')") && css.includes('.hm-sec[data-hm-off] { display: none; }'), 'its own marker: other scripts clear "hidden" as they fill sections');
+  for (const file of [connector.replace(code, ''), read('js', 'fundsae-media.js')]) assert.ok(!file.includes('data-hm-off'), 'nothing else touches the marker');
+  assert.ok(code.includes('keeping the built-in layout'), 'a layout that does not match the page is ignored');
 });
 
 test('the old home boxes are gone: Top Tweets, Careers and Grants banners, Partners strip, Beyond Real Estate', () => {

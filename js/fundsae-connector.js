@@ -699,6 +699,7 @@
 
   function renderContent(doc) {
     renderHero(doc.hero);
+    renderHomeLayout(doc.homePage);
     renderGrants(doc.grants);
     renderSettings(doc.settings);
     renderWhosHiring(doc.whosHiring);
@@ -1089,6 +1090,76 @@
       });
     }
   }
+
+  /* ----------------------------- Home page layout ----------------------------- */
+  // content.json homePage (Sanity: Home page > Home page layout): the heading of every section, the line under it, the text
+  // of the link beside it, their order and which ones show. Texts go in with textContent; links keep their addresses. A
+  // hidden section carries data-hm-off (home.css), because the other scripts set and clear "hidden" as they fill sections.
+  // Without it, or if anything is missing, the page keeps its built-in layout.
+
+  var HOME_INTRO = ':scope > .hm-in > .hm-gx-lead, :scope > .hm-in > .hm-fi-lead, :scope > .hm-in > .hm-chead p';
+  var HOME_LINK = ':scope > .hm-in > .hm-head > .hm-more, :scope > .hm-in > .hm-chead > .hm-more';
+  var homeLayout = null;
+
+  /** The editor's own Arabic in Arabic; otherwise the English, which i18n.js translates when it knows the wording. */
+  function homeWords(en, ar) { return ar && api.lang() === 'ar' ? ar : en; }
+  function homeLine(el, en, ar, arrow) {
+    if (!el) return;
+    el.hidden = !en;
+    if (!en) return;
+    var own = ar && api.lang() === 'ar';
+    var words = homeWords(en, ar) + (arrow ? (own ? ' \u2190' : ' \u2192') : '');
+    if (el.textContent !== words) el.textContent = api.tr(words);
+  }
+
+  function writeHomeLayout() {
+    if (!homeLayout) return;
+    homeLine(document.querySelector('#top-news h2'), homeLayout.topNewsTitle, homeLayout.topNewsTitleAr);
+    homeLayout.sections.forEach(function (s) {
+      var box = document.getElementById(s.id);
+      homeLine(box.querySelector('h2'), s.title, s.titleAr);
+      homeLine(box.querySelector(HOME_INTRO), s.intro, s.introAr);
+      homeLine(box.querySelector(HOME_LINK), s.linkText, s.linkTextAr, true);
+    });
+  }
+
+  function renderHomeLayout(layout) {
+    var top = document.getElementById('top-news');
+    if (!top || !layout || typeof layout !== 'object' || !Array.isArray(layout.sections)) return;
+    var built = children(top.parentNode, ':scope > .hm-sec').filter(function (el) { return el !== top; });
+    var words = function (v) { return typeof v === 'string' && v.trim() ? v.trim() : null; };
+    var sections = layout.sections.filter(function (s) { return s && words(s.title) && built.some(function (el) { return el.id === s.id; }); });
+    var ids = sections.map(function (s) { return s.id; });
+    // Every built-in section exactly once, or the layout is not for this page.
+    if (!words(layout.topNewsTitle) || ids.length !== built.length || ids.some(function (id, i) { return ids.indexOf(id) !== i; })) {
+      api.warn('The home page layout does not match this page; keeping the built-in layout');
+      return;
+    }
+    homeLayout = {
+      topNewsTitle: words(layout.topNewsTitle),
+      topNewsTitleAr: words(layout.topNewsTitleAr),
+      sections: sections.map(function (s) {
+        return { id: s.id, title: words(s.title), titleAr: words(s.titleAr), intro: words(s.intro), introAr: words(s.introAr), linkText: words(s.linkText), linkTextAr: words(s.linkTextAr) };
+      })
+    };
+    // Move only when the order differs, so an unchanged page never jumps.
+    var moved = built.some(function (el, i) { return el.id !== ids[i]; });
+    var last = top;
+    sections.forEach(function (s) {
+      var el = document.getElementById(s.id);
+      if (moved) { last.parentNode.insertBefore(el, last.nextSibling); last = el; }
+      if (s.show === false) el.setAttribute('data-hm-off', ''); else el.removeAttribute('data-hm-off');
+    });
+    writeHomeLayout();
+    // A link such as this.html#jobs still lands on its section, unless the reader has already scrolled away.
+    var target = /^#[a-z][a-z-]+$/.test(window.location.hash) && document.getElementById(window.location.hash.slice(1));
+    if (moved && target && Math.abs(target.getBoundingClientRect().top) > 4 && !homeReaderMoved) target.scrollIntoView();
+  }
+
+  var homeReaderMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+    window.addEventListener(type, function () { homeReaderMoved = true; }, { once: true, passive: true });
+  });
 
   /* ------------------------------- Gulf Economy ------------------------------- */
   // Home page, "GCC Economy" at the end of Real Estate & Infrastructure: a box per country with the IMF's projected real
@@ -1932,6 +2003,7 @@
   // Dynamic text that i18n.js cannot translate by exact match: redo it after a language switch.
   api.onLanguageChange(function () {
     renderDate();
+    writeHomeLayout();
     if (fundList) renderFundTracker(fundList);
     else slots('fund-tracker').forEach(applyFundFilter);
   });

@@ -394,7 +394,7 @@ test('the Studio wires the queue: its type, actions, menu and no create button',
   assert.ok(config.includes("import {fundWorkflowActions} from './actions/fundActions.jsx'") && config.includes("if (schemaType === 'fundCandidate') {"));
   assert.ok(/NO_CREATE_TYPES = new Set\(\['newsArticle', 'fundCandidate',/.test(config), 'proposals come from the importer only');
   assert.ok(read('studio', 'schemaTypes', 'index.js').includes('  fundCandidate,'));
-  assert.ok(read('studio', 'structure.js').includes("S.listItem().id('fund-queue').title('Fund tracker queue')"));
+  assert.ok(read('studio', 'structure.js').includes("S.listItem().id('fund-queue').title('Funds to review')"));
   const actions = read('studio', 'actions', 'fundActions.jsx');
   assert.ok(actions.includes('planApply(a.doc, {...a.ctx, ...(await applyContext(a.client, a.doc))})') && actions.includes('disabled: a.busy || !a.isApprover'));
   assert.ok(actions.includes("await signal(a.client, 'fund-apply')"), 'the site republishes after an Apply');

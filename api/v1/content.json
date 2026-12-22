@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-22T02:58:53.890Z",
+  "generatedAt": "2026-12-22T09:30:17.031Z",
   "notice": "Editorial content written by the Funds.ae team. Top Tweets items link to the original posts.",
   "slots": {
     "socialHighlights": [],
@@ -1119,7 +1119,7 @@
       "title": "Your next move in finance",
       "text": "Roles across private equity, venture capital, private credit, banking and fund services.",
       "buttonLabel": "View finance jobs",
-      "buttonHref": "Careers.dc.html",
+      "buttonHref": "this.html#jobs",
       "image": null,
       "imageAlt": null,
       "credit": null,
@@ -1140,6 +1140,7 @@
       "endDate": null
     }
   },
+  "homePage": null,
   "settings": {
     "topUaeStoryId": null,
     "footerTagline": "Discover. Connect. Grow."

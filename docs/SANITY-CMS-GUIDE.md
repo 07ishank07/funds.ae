@@ -35,6 +35,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
 | **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner. Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Home page layout** | The home page itself: section headings, the line under each, link texts, the order, which sections show, and the Editor's selection (pinned story) | `homePage` (one document) | … `homePage`; the pin in `settings` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, Post a Job, every story page and every job page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Events" (the next eight, as cards), Events page | `event` | `config/events.json` → `api/v1/events.json` |
 | **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
@@ -50,7 +51,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 |---|---|
 | Jobs from job feeds | Ingested from job boards (`config/sources.jobs.json`). Posted jobs and employers are in Sanity (Part 10) once `jobs.source` is `"sanity"`; until then `config/jobs.manual.json` |
 | Topic keywords, UAE terms, quality filters (`config/taxonomy.json`) | Classifier configuration with validation. Capital Types, Asset Classes and the news source registry are in Sanity ([NEWS-REVIEW-GUIDE.md](NEWS-REVIEW-GUIDE.md)) |
-| Navigation, page layout | Part of the site's code. Add them with the checklist in Part 6 when needed |
+| Navigation, and the layout inside a page | Part of the site's code. Add them with the checklist in Part 6 when needed. The order, headings and visibility of the home page sections are in Sanity (Part 12.4b) |
 
 ## 2. How it fits together
 
@@ -208,7 +209,7 @@ The news importer needs one more secret, a write token called `SANITY_WRITE_TOKE
    | URL | `https://api.github.com/repos/<owner>/<repo>/dispatches` |
    | Dataset | `production` |
    | Trigger on | Create, Update, Delete |
-   | Filter | `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "thoughtLeader", "mediaItem", "partnerPage"]` |
+   | Filter | `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homePage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "thoughtLeader", "hiringRole", "trackedFund", "mediaItem", "partnerPage"]` |
    | Projection | `{"event_type": select(_type == "newsAggregator" => "news-fetch", "cms-publish")}` |
    | HTTP method | POST |
    | HTTP headers | `Authorization: Bearer <the GitHub token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28` |
@@ -413,7 +414,7 @@ keeps its last good content while a run is failing. Add a new unattended workflo
 
 - **Open the Studio** at `https://fundsae.sanity.studio` and sign in with the account you were invited with.
 - **Change something:**
-  1. Pick an area on the left: Sponsors → (area), Home page hero banner, Events, Top Tweets, Thought Leaders, Videos & Podcasts, Partner with us packages and Page copy, or Pages.
+  1. Pick the page on the left. **Home page** lists its sections in page order; start with **Home page at a glance**.
   2. Edit, then press **Publish**.
   3. The site updates within about 2 minutes.
   4. Drafts, meaning unpublished changes, are never shown.
@@ -428,8 +429,8 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
   - The package with id `exclusive` is the dark Elite Partner card (id `elite-partner` on the page). The id `silver` is the Gold Partner card: ids stay fixed when titles change.
 - **Home page hero banner** (in the Studio menu; it shows on the home page and, with the headline as a plain line, on About, Privacy, Terms, Post a Job and every story and job page). The banner fills the screen width; its height follows **1440 × 320 (4.5:1)** up to 320 px, and **750 × 500 (3:2)** up to 500 px on phones: choose the **Banner style**: **Photo** (the default: the photo fills the banner, white text on a darkened left side), **Minimal** (light background, a wide photo under the text) or **Classic** (the teal banner with the picture on the right). Edit the small line, the headline, the **Word to highlight** (it must appear in the headline) and the subtitle. The banner has no buttons. Optionally upload a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB; best as WebP under 250 KB, landscape, at least 1440 px wide with the subject in the middle) with a description. The site cuts it to 1440 × 320 and, for phones, 750 × 500 (WebP) through Sanity's image service, so keep the subject away from the top and bottom edges. Publish. Unpublish it to go back to the built-in Photo banner (a licensed Downtown Dubai photo at both sizes, img/hero-1440x320.webp and img/hero-750x500.webp, credited in frontend_demo/img/CREDITS.md).
-- **Spotlight** (Sponsors → Spotlight (home page); home page, a row of five cards between Business Grants & Funding and Funds Update): each of the 5 cards is a picture over a dark panel showing **Small label or sponsor name** (small, for example Malaysia Airlines), **Name or headline** (large, for example Book now, pay later; up to 60 characters) and the word "Sponsored". Leave the sponsor name empty and the card shows the headline alone. Add an **Image** (16:9); a dummy picture shows until you do.
-- **Sponsored Posts** (Sponsors → Sponsored Posts; home page, the right column of section 01; three show and "See all" opens up to eight): each post shows **Small label or sponsor name**
+- **Spotlight** (Home page → Spotlight; home page, a row of five cards between Business Grants & Funding and Funds Update): each of the 5 cards is a picture over a dark panel showing **Small label or sponsor name** (small, for example Malaysia Airlines), **Name or headline** (large, for example Book now, pay later; up to 60 characters) and the word "Sponsored". Leave the sponsor name empty and the card shows the headline alone. Add an **Image** (16:9); a dummy picture shows until you do.
+- **Sponsored Posts** (Home page → Top News → Sponsored Posts; home page, the right column of section 01; three show and "See all" opens up to eight): each post shows **Small label or sponsor name**
   as "Zoho:" above the headline (up to 40 characters; left empty, the line is hidden), the logo image (or the
   **Logo text** initials on the tile colour) on the right, and **Name or headline** followed by " — **One-line message**".
   The first 8 by **Order** show; the rest wait their turn.
@@ -440,7 +441,7 @@ keeps its last good content while a run is failing. Add a new unattended workflo
 
 ## 10. Careers: jobs, employers and Post a Job
 
-> **The Finance Careers and Post a Job pages were removed (December 2026).** Their addresses forward to **Jobs & Internships** on the home page, whose roles are edited under **Home page → Who's Hiring** (section 12.4c). The jobs, employers and lists below stay in Sanity, and the review workflow still works, but nothing here shows on the site. This part is kept in case the page returns.
+> **The Finance Careers and Post a Job pages were removed (December 2026).** Their addresses forward to **Jobs & Internships** on the home page, whose roles are edited under **Home page → Jobs & Internships** (section 12.4c). The jobs, employers and lists below stay in Sanity, and the review workflow still works, but nothing here shows on the site. This part is kept in case the page returns.
 
 The jobs, employers, Top Employers, Top Jobs and Career Resources of the Careers page are edited in the Studio. Jobs from automatic job feeds (`config/sources.jobs.json`, all switched off today) never go into Sanity.
 
@@ -481,7 +482,7 @@ Editors can also add jobs themselves with **Careers → Add a job**; they follow
 - **Changing a live job:** only an approver can save changes to a live job, and saving re-approves it.
 - **Employers:** name, a fixed id, logo (square, up to 500 KB), description and website. Link a job to its employer (**The role → Employer**) to show the logo on its card and page.
 - **Top Employers and Top Jobs:** pick up to 20 of each and drag them into order. Only live jobs appear. Leave a list empty to use the automatic order: employers with the most open roles, and the newest jobs.
-- **Career Resources:** **Sponsors → Career Resources**, as before. **Kind of resource** (Article, Guide, Career tip, External link) shows as a small label.
+- **Career Resources:** **Not on the site → Career Resources**, as before. **Kind of resource** (Article, Guide, Career tip, External link) shows as a small label.
 
 ### 10.3 Switching it on
 
@@ -502,7 +503,7 @@ Editors can also add jobs themselves with **Careers → Add a job**; they follow
 3. **Approvers:** the same list as for news (NEWS-REVIEW-GUIDE.md, Part 4). With no approvers, nothing is published.
 4. **Deploy the Studio** (step 4.3), and import the seed with `--missing` to add the empty Top lists document.
 5. **Update the webhook filter** (step 4.5) so employer and Top list changes republish too:
-   `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "thoughtLeader", "mediaItem", "partnerPage"]`.
+   `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homePage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "thoughtLeader", "hiringRole", "trackedFund", "mediaItem", "partnerPage"]`.
    Job decisions already republish through `newsPublishSignal`; `jobPosting` is deliberately left out of the filter.
 6. **Test it:**
    1. Send a test job from the Post a Job page and check it appears in **Jobs: pending review**.
@@ -542,15 +543,14 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 | Menu group | What you edit there |
 |---|---|
-| **Home page** | Hero banner, UAE Top Story (pin: the Editor's selection), Spotlight, Sponsored Posts, Videos and Podcasts (sponsored), GCC Fund Tracker, Who's Hiring, Top Tweets (not shown), Thought Leaders (not shown) |
+| **Home page** | In page order: **Home page at a glance** (what is live, sample or hidden), **Home page layout** (headings, order, show or hide, the pinned story), Hero banner, Top News (news queue, Sponsored Posts), Real Estate & Infrastructure, Business Grants & Funding, Spotlight, Funds Update, Jobs & Internships, Top Videos, Events |
 | **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each news topic on the All News page |
 | **Grants & Funding** | Programmes (the opportunity cards; the home page shows three, featured first) and Types of funding (the twelve tiles; on the home page, chips in two groups) |
 | **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
 | **Events** | Events and Expos |
-| **Finance Careers (page removed)** | Jobs, employers, Top Employers and Top Jobs, Career Resources: kept, not shown on the site |
 | **Partner with us** | The packages and the Page copy (headline, readers, benefits, contact details, form subjects) |
-| **Banners** | The Finance Careers banner and the Grants & Funding card (neither is shown on the site) |
-| **Site-wide** | Site settings (Top UAE Story pin, footer tagline); About, Privacy and Terms; sponsor areas not shown on the site |
+| **Site-wide** | Site settings (footer line); About, Privacy and Terms |
+| **Not on the site** | Kept, not shown at present: Top Tweets, Thought Leaders, Banners, three unused sponsor areas, and Careers (jobs, employers, Career Resources) |
 
 ### 12.1 Grants & Funding
 
@@ -581,26 +581,26 @@ Each card links to the provider's own https page ("Official site ↗") and has i
 
 ### 12.3 Site settings
 
-- **UAE Top Story (pin):** choose a published UAE story to show as the home page's **Editor's selection** (the large story at the top of section 01). Clear it to go back to the automatic choice (the first featured story, or else the newest). A pinned story that is no longer live, or is not a UAE story, is ignored.
+- The pinned home page story has moved to **Home page → Home page layout**. A pin set here before still works until you choose one there; the old field shows only while it holds a story.
 - **Footer tagline:** the short line beside the logo in every page's footer ("Discover. Connect. Grow." today).
 - The site does not show a contact email, so none is kept here: nothing personal is stored in site settings.
 
 ### 12.4 Thought Leaders
 
-- One document per person (Home page → Thought Leaders): name, role or topic, an optional https link to their public profile, initials and avatar colour, the order (lowest first: the first is the **Top voice** and leads with a picture), and *Sponsored* for paid listings (the site labels them).
+- One document per person (Not on the site → Thought Leaders): name, role or topic, an optional https link to their public profile, initials and avatar colour, the order (lowest first: the first is the **Top voice** and leads with a picture), and *Sponsored* for paid listings (the site labels them).
 - List only people who agreed to be listed. A **photo** (PNG, JPG or WebP up to 500 KB, with a description) is published only when *This person agreed to be listed and we may use this photo* is ticked: the Studio and the publisher both refuse it otherwise. Keep their written agreement on file. Only the Top voice shows the photo; the others show initials.
 - Up to 15 people. Since December 2026 the home page no longer shows Industry Voices, so nothing here appears on the site; the list is kept for later use.
 
 ### 12.4a GCC Fund Tracker
 
-- One document per fund (Home page → GCC Fund Tracker), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Interim close, Final close, Withdrawn), the announcement date, and the **source name and https link** (required: each fund in the table links to it). Optional: the main GCC country, themes (Climate) and the **fundraising history** (one milestone per announcement, oldest first).
+- One document per fund (Home page → Funds Update → Funds), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Interim close, Final close, Withdrawn), the announcement date, and the **source name and https link** (required: each fund in the table links to it). Optional: the main GCC country, themes (Climate) and the **fundraising history** (one milestone per announcement, oldest first).
 - Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund. A **Withdrawn** fund keeps its history in Sanity but never shows on the site.
 - The section **Funds Update**, on the home page and Funding Opportunities, is built from these funds:
   - **Figures**: funds tracked; raising now (Raising, First close, Interim close); launched in the last 90 days (the first step of the history); target capital tracked and capital raised (disclosed), in US dollars for USD, AED, SAR, QAR, BHD and OMR at their fixed pegs. Funds in other currencies, such as KWD, stay out of the dollar totals. In live mode the figures show once at least 15 funds are published; below that the table shows alone.
   - **Fund table**: country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman; a country with no funds is hidden), ten rows, then *All N funds* opens the rest. Columns: fund and manager (linked to the announcement), country, asset class, target, raised, status, launched (the first step) and updated (the newest step), newest first.
 - With nothing published, demo mode shows sample figures and rows; live mode hides the section. The fund history still sets the Launched and Updated columns and the 90-day figure.
 
-#### Fund tracker queue (Home page → Fund tracker queue)
+#### Funds to review (Home page → Funds Update → Funds to review)
 
 Claude can propose funds and updates from the news, so the tracker does not have to be typed in by hand. Nothing it proposes reaches the site until an approver applies it.
 
@@ -616,10 +616,21 @@ Claude can propose funds and updates from the news, so the tracker does not have
 
 ### 12.4b The home page, section by section
 
+**See how it stands:** Home page → **Home page at a glance** lists every section in the order the site shows it: *Live*, *Sample content* (nothing of yours is published there), *Built-in* (the hero banner) or *Hidden*, how much is filled, drafts and proposals waiting, and buttons to the right place. It changes nothing. In demo mode the site always shows sample events: yours appear once `mode` in `settings.json` is `live`.
+
+**Change the page:** Home page → **Home page layout**, one document that starts with today's page.
+- **Order:** drag the sections. Top News is always first. **Hide:** open a section and switch off *Show on the site*; its content is kept. Hiding Spotlight takes paid sponsors off the home page, so the Studio warns you.
+- **Words:** the heading, the line under it and the link text (the page a link opens stays the same). An empty line or link text removes it.
+- **Arabic:** the site only knows the Arabic for the original wording. When you change a text, fill in its Arabic field too, or Arabic readers see it in English.
+- **Editor's selection:** choose a published UAE story for the large place in Top News. Leave it empty for the automatic choice (the first featured story, or else the newest). A story that is no longer live, or is not a UAE story, is ignored.
+- Publish. Unpublish the document to go back to the built-in page.
+- Adding a new kind of section needs a developer: the page, `HOME_SECTIONS` in `models.js` and in the Studio's `rules.js`; the published layout must then be saved again with the new section in it.
+
+
 | Section | Where its content comes from |
 |---|---|
 | Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, story and job pages. The Funding Opportunities banner takes the same shape |
-| 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
+| 01 Top News | Published news (the pin in Home page layout, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
 | 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories). It ends with GCC Economy: IMF figures for six countries (`npm run economy`) |
 | 03 Business Grants & Funding | Grants & Funding: Programmes. Tabs by kind (All, Grants, Loans, Equity, Trade finance, with counts; an empty kind is hidden) and six cards, the featured one large with Apply when it has a link |
 | Spotlight | Sponsors: Spotlight (five sponsored cards), in its own section between 03 and 04 |
@@ -630,7 +641,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 
 ### 12.4c Who's Hiring
 
-- One document per open role (Home page → Who's Hiring): the role as the employer names it, the city, the employer, and the **link to the role** on the employer's own job or careers page (https, required). It opens in a new tab.
+- One document per open role (Home page → Jobs & Internships): the role as the employer names it, the city, the employer, and the **link to the role** on the employer's own job or careers page (https, required). It opens in a new tab.
 - Type each role in from the employer's own page. Never copy roles from job boards or job feeds. Firms and roles only, never a person's name or email: the dataset is public.
 - Optional: *Logo initials* and *Square colour* for the small square in front of the role (empty: the employer's first letters on the site's teal), and *Take down after*, the closing date; the role leaves the site the day after.
 - **Kind of role** picks the list on the home page: *Job* shows under "Who's Hiring in Private Capital?", *Graduate role* and *Internship* under "Graduate & Internship Opportunities" with a small label. Empty counts as a job.

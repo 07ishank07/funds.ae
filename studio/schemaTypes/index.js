@@ -4,6 +4,7 @@ import {banner} from './banner.js'
 import {event} from './event.js'
 import {fundingProgramme, fundingType} from './grants.js'
 import {homeHero} from './homeHero.js'
+import {homePage} from './homePage.js'
 import {mediaItem} from './mediaItem.js'
 import {newsAggregator, newsAggregatorState, newsPublishSignal} from './newsAggregator.js'
 import {newsArticle} from './newsArticle.js'
@@ -30,6 +31,7 @@ export const schemaTypes = [
   jobPosting,
   employer,
   careersPage,
+  homePage,
   homeHero,
   fundingType,
   fundingProgramme,

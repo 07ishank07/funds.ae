@@ -1,9 +1,11 @@
-// The Studio's left-hand menu, organised like the website: one group per page (Home, News (the six pillars),
-// Grants & Funding, Watch & Learn, Events, Finance Careers, Partner with us), then Site-wide items. Every sponsor area appears exactly once.
+// The Studio's left-hand menu, organised like the website: Home page (its sections in page order, by the names on the
+// site), then one group per page, Site-wide items, and last what the site does not show at present. Some lists open from two
+// places (events, programmes, videos, the news queue): the same documents, never copies.
 
 import {PAGE_TITLES} from './schemaTypes/page.js'
 import {PAGE_SLUGS, SPONSOR_SLOTS} from './schemaTypes/rules.js'
 import {JOB_ID_PATH} from './schemaTypes/jobRules.js'
+import {HomeOverview} from './components/HomeOverview.jsx'
 
 const byPosition = [{field: 'position', direction: 'asc'}]
 const byOrder = [{field: 'displayOrder', direction: 'asc'}, {field: 'name', direction: 'asc'}]
@@ -126,6 +128,54 @@ export const sponsorTemplates = Object.keys(SPONSOR_SLOTS).map((slot) => ({
   value: {slot, enabled: true, position: 10},
 }))
 
+/** "New document" template for a graduate role (the plain one starts as a job). */
+export const hiringTemplates = [{id: 'hiringRole-early', title: 'Graduate role or internship', schemaType: 'hiringRole', value: {level: 'graduate', enabled: true, position: 10}}]
+
+/** Jobs & Internships: the two lists of the home page, from one document type. */
+const EARLY = 'level in ["graduate", "internship"]'
+const jobRoles = (S) =>
+  S.documentTypeList('hiringRole').title('Jobs').filter(`_type == "hiringRole" && !(${EARLY})`).defaultOrdering(byPosition)
+const earlyRoles = (S) =>
+  S.documentTypeList('hiringRole').title('Graduate roles and internships').filter(`_type == "hiringRole" && ${EARLY}`).defaultOrdering(byPosition)
+    .initialValueTemplates([S.initialValueTemplateItem('hiringRole-early')])
+
+// Lists that open from the Home page group and from their own page's group.
+const programmes = (S) => S.documentTypeList('fundingProgramme').title('Funding programmes').defaultOrdering(byPosition)
+const events = (S) => S.documentTypeList('event').title('Events').defaultOrdering([{field: 'startDate', direction: 'desc'}])
+const videos = (S) => S.documentTypeList('mediaItem').title('Videos & Podcasts').defaultOrdering([{field: 'date', direction: 'desc'}])
+// Funds as publicly announced, newest first.
+const funds = (S) => S.documentTypeList('trackedFund').title('Funds').defaultOrdering([{field: 'announcedAt', direction: 'desc'}])
+// What Claude proposed from fund news (private fundqueue.* ids): an approver adds it to the tracker or dismisses it.
+const fundQueue = (S) =>
+  S.list().title('Funds to review').items(
+    [['pending_review', 'Pending review'], ['applied', 'Applied'], ['dismissed', 'Dismissed']].map(([status, title]) =>
+      S.listItem().id(`fund-queue-${status}`).title(title).child(
+        S.documentTypeList('fundCandidate').title(title).filter('_type == "fundCandidate" && status == $status').params({status})
+          .defaultOrdering([{field: 'extractedAt', direction: 'desc'}]).initialValueTemplates([]),
+      ),
+    ),
+  )
+const sponsorList = (S, slot) => sponsorArea(S, slot).getChild()
+const layoutDoc = (S) => S.document().schemaType('homePage').documentId('homePage').initialValueTemplate('homePage')
+const heroDoc = (S) => S.document().schemaType('homeHero').documentId('homeHero').initialValueTemplate('homeHero')
+
+/** What the Edit buttons of "Home page at a glance" open, beside it (ids used in components/HomeOverview.jsx). */
+const OVERVIEW_TARGETS = {
+  layout: layoutDoc,
+  hero: heroDoc,
+  news: (S) => newsQueue(S).getChild(),
+  posts: (S) => sponsorList(S, 'sponsoredPosts'),
+  programmes,
+  spotlight: (S) => sponsorList(S, 'platinum'),
+  funds,
+  'fund-queue': fundQueue,
+  jobs: jobRoles,
+  early: earlyRoles,
+  videos,
+  'sponsored-videos': (S) => sponsorList(S, 'sponsoredMedia'),
+  events,
+}
+
 /** One sponsor area (a slot of sponsorItem documents), with a "new" button that pre-fills the slot. */
 const sponsorArea = (S, slot) =>
   S.listItem()
@@ -143,68 +193,64 @@ const sponsorArea = (S, slot) =>
 /** A top-level page group: the site page's name, then everything edited for that page. */
 const pageGroup = (S, id, title, items) => S.listItem().id(id).title(title).child(S.list().title(title).items(items))
 
-// The menu mirrors the website: one group per page, then site-wide items.
-// Nothing here changes what is stored; it only decides where each document is found.
+// The menu mirrors the website. Nothing here changes what is stored; it only decides where each document is found.
 export const structure = (S, context) =>
   S.list()
     .title('funds.ae')
     .items([
       pageGroup(S, 'page-home', 'Home page', [
-        S.listItem().id('home-top-story').title('UAE Top Story (pin)').child(S.document().schemaType('siteSettings').documentId('siteSettings')),
-        // One fixed document: the banner at the top of the home page. Unpublish it to show the built-in banner.
-        S.listItem().id('home-hero').title('Hero banner').child(S.document().schemaType('homeHero').documentId('homeHero')),
-        sponsorArea(S, 'platinum'),
-        sponsorArea(S, 'sponsoredPosts'),
-        sponsorArea(S, 'sponsoredMedia'),
-        sponsorArea(S, 'professionalServices'),
-        S.listItem().id('top-tweets').title('Top Tweets').child(S.documentTypeList('socialHighlight').title('Top Tweets').defaultOrdering(byPosition)),
-        // Jobs & Internships: twenty jobs, and ten graduate roles and internships, each linking to the employer's own page.
-        S.listItem().id('whos-hiring').title("Who's Hiring").child(S.documentTypeList('hiringRole').title("Who's Hiring").defaultOrdering(byPosition)),
-        // Thought Leaders (no longer shown on the home page; kept for later use). The first by order is the Top voice.
-        S.listItem().id('thought-leaders').title('Thought Leaders').child(S.documentTypeList('thoughtLeader').title('Thought Leaders').defaultOrdering(byPosition)),
-        // Section 03: funds as publicly announced, newest first.
-        S.listItem().id('fund-tracker').title('GCC Fund Tracker').child(S.documentTypeList('trackedFund').title('GCC Fund Tracker').defaultOrdering([{field: 'announcedAt', direction: 'desc'}])),
-        // What Claude proposed from fund news (private fundqueue.* ids): an approver adds it to the tracker or dismisses it.
-        S.listItem().id('fund-queue').title('Fund tracker queue').child(
-          S.list().title('Fund tracker queue').items(
-            [['pending_review', 'Pending review'], ['applied', 'Applied'], ['dismissed', 'Dismissed']].map(([status, title]) =>
-              S.listItem().id(`fund-queue-${status}`).title(title).child(
-                S.documentTypeList('fundCandidate').title(title).filter('_type == "fundCandidate" && status == $status').params({status})
-                  .defaultOrdering([{field: 'extractedAt', direction: 'desc'}]).initialValueTemplates([]),
-              ),
-            ),
-          ),
+        // Each section: live, sample content or hidden, with a button to the right place.
+        S.listItem().id('home-overview').title('Home page at a glance').child(
+          S.component(HomeOverview).id('home-overview').title('Home page at a glance').child((id) => OVERVIEW_TARGETS[id]?.(S)),
         ),
+        // One fixed document: headings, order and show/hide of the sections. Unpublish it to go back to the built-in layout.
+        S.listItem().id('home-layout').title('Home page layout').child(layoutDoc(S)),
+        S.divider(),
+        // One fixed document: the banner at the top of the home page. Unpublish it to show the built-in banner.
+        S.listItem().id('home-hero').title('Hero banner').child(heroDoc(S)),
+        pageGroup(S, 'home-top-news', 'Top News', [newsQueue(S), sponsorArea(S, 'sponsoredPosts')]),
+        pageGroup(S, 'home-real-estate', 'Real Estate & Infrastructure', [newsQueue(S)]),
+        S.listItem().id('home-grants').title('Business Grants & Funding').child(programmes(S)),
+        sponsorArea(S, 'platinum').title('Spotlight'),
+        pageGroup(S, 'home-funds', 'Funds Update', [
+          S.listItem().id('fund-tracker').title('Funds').child(funds(S)),
+          S.listItem().id('fund-queue').title('Funds to review').child(fundQueue(S)),
+        ]),
+        // Twenty jobs, and ten graduate roles and internships, each linking to the employer's own page.
+        pageGroup(S, 'home-jobs', 'Jobs & Internships', [
+          S.listItem().id('whos-hiring').title('Jobs').child(jobRoles(S)),
+          S.listItem().id('graduate-roles').title('Graduate roles and internships').child(earlyRoles(S)),
+        ]),
+        pageGroup(S, 'home-videos', 'Top Videos', [
+          S.listItem().id('home-media').title('Our videos and podcasts').child(videos(S)),
+          sponsorArea(S, 'sponsoredMedia'),
+        ]),
+        S.listItem().id('home-events').title('Events').child(events(S)),
       ]),
-      // News: the review queue and its settings, and each pillar page's partner ("In partnership with").
+      // News: the review queue and its settings, and each news topic's partner on the All News page.
       pageGroup(S, 'page-news', 'News (six pillars)', [newsQueue(S), newsSettings(S), sponsorArea(S, 'pillarPartners')]),
       pageGroup(S, 'page-grants', 'Grants & Funding', [
-        S.listItem().id('funding-programmes').title('Programmes').child(S.documentTypeList('fundingProgramme').title('Funding programmes').defaultOrdering(byPosition)),
+        S.listItem().id('funding-programmes').title('Programmes').child(programmes(S)),
         S.listItem().id('funding-types').title('Types of funding (tiles)').child(S.documentTypeList('fundingType').title('Types of funding').defaultOrdering(byPosition)),
       ]),
       // Watch & Learn: the Videos & Podcasts library (newest first) and its episode pages.
       pageGroup(S, 'page-media', 'Watch & Learn', [
-        S.listItem().id('media').title('Videos & Podcasts').child(S.documentTypeList('mediaItem').title('Videos & Podcasts').defaultOrdering([{field: 'date', direction: 'desc'}])),
+        S.listItem().id('media').title('Videos & Podcasts').child(videos(S)),
+        sponsorArea(S, 'professionalServices'),
       ]),
       pageGroup(S, 'page-events', 'Events', [
-        S.listItem().id('events').title('Events').child(S.documentTypeList('event').title('Events').defaultOrdering([{field: 'startDate', direction: 'desc'}])),
+        S.listItem().id('events').title('Events').child(events(S)),
+        sponsorArea(S, 'professionalServices'),
       ]),
-      // The Finance Careers and Post a Job pages were removed: these documents are kept, but nothing here shows on the site.
-      // Roles for the home page's Jobs & Internships go in Home page > Who's Hiring.
-      pageGroup(S, 'page-careers', 'Finance Careers (page removed)', [careers(S, context), sponsorArea(S, 'careerResources')]),
       pageGroup(S, 'page-partner', 'Partner with us', [
         S.listItem().id('packages').title('Packages').child(S.documentTypeList('advertiseTier').title('Partner with us packages').defaultOrdering(byPosition)),
         // One fixed document: the headline, readers, benefits, contact details and form subjects around the packages.
         S.listItem().id('partner-page').title('Page copy').child(S.document().schemaType('partnerPage').documentId('partnerPage')),
       ]),
       S.divider(),
-      pageGroup(S, 'banners', 'Banners', [
-        S.listItem().id('banners-list').title('Finance Careers banner and Grants & Funding card (not shown)').child(S.documentTypeList('banner').title('Banners')),
-      ]),
       pageGroup(S, 'site-wide', 'Site-wide', [
-        // One fixed document: the pinned Top UAE Story and the footer tagline.
-        S.listItem().id('site-settings').title('Site settings').child(S.document().schemaType('siteSettings').documentId('siteSettings')),
-        sponsorArea(S, 'founding'),
+        // One fixed document: the footer tagline.
+        S.listItem().id('site-settings').title('Site settings (footer line)').child(S.document().schemaType('siteSettings').documentId('siteSettings')),
         S.listItem()
           .id('pages')
           .title('About, Privacy and Terms')
@@ -221,10 +267,20 @@ export const structure = (S, context) =>
                 ),
               ),
           ),
+      ]),
+      // Kept so stored documents stay valid and can come back; nothing here shows on the site at present.
+      pageGroup(S, 'not-on-site', 'Not on the site', [
+        S.listItem().id('top-tweets').title('Top Tweets').child(S.documentTypeList('socialHighlight').title('Top Tweets').defaultOrdering(byPosition)),
+        S.listItem().id('thought-leaders').title('Thought Leaders').child(S.documentTypeList('thoughtLeader').title('Thought Leaders').defaultOrdering(byPosition)),
+        S.listItem().id('banners-list').title('Banners').child(S.documentTypeList('banner').title('Banners')),
         S.divider(),
-        // Kept so stored documents stay valid; nothing here shows on the site at present.
+        sponsorArea(S, 'founding'),
         sponsorArea(S, 'gold'),
         sponsorArea(S, 'eliteExclusive'),
+        S.divider(),
+        // The Finance Careers and Post a Job pages were removed. Roles for the home page go in Home page > Jobs & Internships.
+        careers(S, context),
+        sponsorArea(S, 'careerResources'),
       ]),
     ])
 

@@ -9,13 +9,13 @@
 /** One entry per sponsor area on the website, in the order the Studio lists them. */
 export const SPONSOR_SLOTS = {
   founding: {
-    label: 'Elite Founding Sponsor',
-    where: 'The banner under the masthead on story pages, job pages, About, Post a Job, Privacy and Terms. Leave it empty to show the "Your firm here" advert.',
+    label: 'Elite Founding Sponsor (not shown)',
+    where: 'Not shown on the website: the hero banner replaced this banner. Kept so the documents stay valid.',
     maxItems: 1, sponsored: true, text: { title: 60, blurb: 140 }, required: ['title'], images: ['image'], colors: []
   },
   platinum: {
     label: 'Spotlight (home page)',
-    where: 'Home page, third column: 5 sponsored cards, each a picture with a dark panel under it: the sponsor\'s name (small), the headline (large) and "Sponsored". Add an image; dummy pictures show until you do.',
+    where: 'Home page, the Spotlight section: 5 sponsored cards, each a picture with a dark panel under it: the sponsor\'s name (small), the headline (large) and "Sponsored". Add an image; dummy pictures show until you do.',
     maxItems: 5, sponsored: true, text: { label: 40, title: 60 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
   },
   gold: {
@@ -25,12 +25,12 @@ export const SPONSOR_SLOTS = {
   },
   sponsoredPosts: {
     label: 'Sponsored Posts',
-    where: 'Home page, "Sponsored Posts" box.',
+    where: 'Home page, "Sponsored Posts" beside Top News. The first 8 by order show; the rest wait their turn.',
     maxItems: 20, sponsored: true, text: { label: 40, title: 90, blurb: 160, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'], pillar: 'optional'
   },
   sponsoredMedia: {
-    label: 'Videos and Podcasts',
-    where: 'Home page, "Videos and Podcasts" box.',
+    label: 'Sponsored videos and podcasts',
+    where: 'Home page, Top Videos: the first 4 by order show, labelled Sponsored, beside our own newest video.',
     maxItems: 15, sponsored: true, text: { label: 20, title: 90, blurb: 160 }, required: ['title'], images: ['image'], colors: [], pillar: 'optional'
   },
   professionalServices: {
@@ -254,6 +254,21 @@ export const FUND_CANDIDATE_RESULTS = [
 ];
 export const FUND_EVIDENCE_FIELDS = ['name', 'manager', 'target', 'raised', 'status'];
 export const FUND_CANDIDATE_LIMITS = { quote: [3, 280], note: [0, 300], headline: [1, 300], excerpt: [0, 280], reason: [0, 200], evidence: 10, conflictTolerance: 0.05 };
+
+/** Home page layout (equal to CONTENT_LIMITS.homePage and HOME_SECTIONS in the backend). The sections under Top News in
+ *  their built-in order, with the built-in wording of frontend_demo/this.html: intro is the line under the heading, link the
+ *  text of the link beside it without its arrow (null: that section has none). */
+export const HOME_TOP_TITLE = 'Top News';
+export const HOME_SECTIONS = [
+  {value: 'real-estate', title: 'Real Estate & Infrastructure', intro: null, link: 'All real estate news'},
+  {value: 'grants', title: 'Business Grants & Funding', intro: 'Grants, loans, investment and trade finance for UAE businesses, from start-up to scale-up. Every programme links to its official application.', link: 'Open the directory'},
+  {value: 'spotlight', title: 'Spotlight', intro: null, link: null},
+  {value: 'funds', title: 'Funds Update', intro: 'Fund launches, closes and capital targets across the GCC, from public announcements.', link: 'All private capital news'},
+  {value: 'jobs', title: 'Jobs & Internships', intro: 'Find your next role, or your first one, at the Gulf’s funds, managers and advisers.', link: null},
+  {value: 'watch', title: 'Top Videos', intro: 'Build your skills with short videos and podcasts from people in the industry.', link: 'All videos & podcasts'},
+  {value: 'events', title: 'Events', intro: 'Grow your network at industry events across the GCC.', link: 'All events'},
+];
+export const HOME_PAGE_LIMITS = { title: [2, 60], intro: [2, 160], linkText: [2, 40] };
 
 /** Site settings (equal to CONTENT_LIMITS.settings in the backend). */
 export const SETTINGS_LIMITS = { footerTagline: [2, 60] };

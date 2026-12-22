@@ -9,17 +9,20 @@ import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes/index.js'
-import {pageTemplates, sponsorTemplates, structure} from './structure.js'
+import {hiringTemplates, pageTemplates, sponsorTemplates, structure} from './structure.js'
 import {FetchNewsNowAction, newsWorkflowActions, withNewsSave} from './actions/newsActions.jsx'
 import {jobWorkflowActions, withJobSave} from './actions/jobActions.jsx'
 import {fundWorkflowActions} from './actions/fundActions.jsx'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
-const SINGLETON_TYPES = new Set(['page', 'careersPage', 'homeHero', 'partnerPage'])
+const SINGLETON_TYPES = new Set(['page', 'careersPage', 'homePage', 'homeHero', 'partnerPage'])
 // Created by the importer, the submissions server or the seed, never from the "create" menu.
 // Jobs are created only with Careers > "Add a job", which gives them a private "jobs.<id>" id.
-const NO_CREATE_TYPES = new Set(['newsArticle', 'fundCandidate', 'newsAggregator', 'newsAggregatorState', 'newsPublishSignal', 'careersPage', 'jobPosting', 'homeHero', 'partnerPage'])
+const NO_CREATE_TYPES = new Set(['newsArticle', 'fundCandidate', 'newsAggregator', 'newsAggregatorState', 'newsPublishSignal', 'careersPage', 'jobPosting', 'homePage', 'homeHero', 'partnerPage'])
+// Fixed documents that open filled in with today's page: their template carries the starting values (structure.js asks for
+// it). They stay out of the "create" menu like the rest of NO_CREATE_TYPES (newDocumentOptions below).
+const START_FILLED = new Set(['homePage', 'homeHero'])
 // Written only by the importer or by the workflow actions.
 const READ_ONLY_TYPES = new Set(['newsAggregatorState', 'newsPublishSignal'])
 
@@ -42,8 +45,9 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     templates: (previous) => [
-      ...previous.filter((t) => t.schemaType !== 'page' && t.schemaType !== 'sponsorItem' && !NO_CREATE_TYPES.has(t.schemaType)),
+      ...previous.filter((t) => t.schemaType !== 'page' && t.schemaType !== 'sponsorItem' && (!NO_CREATE_TYPES.has(t.schemaType) || START_FILLED.has(t.schemaType))),
       ...sponsorTemplates,
+      ...hiringTemplates,
       ...pageTemplates,
     ],
   },
@@ -71,7 +75,7 @@ export default defineConfig({
         const discard = previous.find(({action}) => action === 'discardChanges')
         return [...fundWorkflowActions, publish && {...publish, label: 'Save changes'}, discard].filter(Boolean)
       }
-      if (schemaType === 'careersPage' || schemaType === 'homeHero' || schemaType === 'partnerPage') return previous.filter(({action}) => !['duplicate', 'delete'].includes(action))
+      if (schemaType === 'careersPage' || schemaType === 'homePage' || schemaType === 'homeHero' || schemaType === 'partnerPage') return previous.filter(({action}) => !['duplicate', 'delete'].includes(action))
       if (schemaType === 'newsAggregator') return [FetchNewsNowAction]
       if (READ_ONLY_TYPES.has(schemaType)) return []
       return SINGLETON_TYPES.has(schemaType) ? previous.filter(({action}) => action !== 'duplicate') : previous

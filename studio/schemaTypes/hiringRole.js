@@ -11,7 +11,7 @@ import {hexRule, httpsRule, idRule, maxPerGroup, textRule} from './validators.js
 
 export const hiringRole = defineType({
   name: 'hiringRole',
-  title: "Who's Hiring role",
+  title: 'Job or internship',
   type: 'document',
   description: "Shown on the public home page and readable by anyone: a firm's open role, linking to the firm's own job page.",
   validation: maxPerGroup({

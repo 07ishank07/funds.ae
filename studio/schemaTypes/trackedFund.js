@@ -1,7 +1,7 @@
-// One fund in the home page "GCC Fund Tracker" (section 03, Funds & Private Capital): a fund launch, a close or a
+// One fund in "Funds Update" (the home page and Funding Opportunities; the "GCC Fund Tracker"): a fund launch, a close or a
 // fundraising update, as announced in public. Amounts are in millions of the fund's currency. Each row links to the
 // announcement it comes from. Published as backend/config/content.json -> api/v1/content.json (fundTracker); the
-// home page also works out its "Investment data" figures (section 05) from these rows.
+// figures above the table are worked out from these rows.
 //
 // Rows come from two places: an editor types one here, or an approver applies a proposal from the Fund tracker
 // queue (fundCandidate, studio/schemaTypes/fundWorkflow.js), which also adds a milestone to the history. A withdrawn

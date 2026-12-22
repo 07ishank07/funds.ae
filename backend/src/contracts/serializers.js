@@ -5,7 +5,7 @@
 // Rule: every DTO key in models.js DTO_FIELDS is always present; optional
 // values are null, never "".
 
-import { FUNDING_CATEGORY_BY_KIND, ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, BANNER_TARGETS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
+import { FUNDING_CATEGORY_BY_KIND, ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_SECTIONS, BANNER_TARGETS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
 import { NEWS_PILLAR_LABELS,
   NEWS_GEOGRAPHIES, NEWS_GEOGRAPHY_LABELS, NEWS_TRANSACTION_LABELS, NEWS_TRANSACTION_TYPES, PUBLISHABLE_LICENSE_STATUSES
 } from '../news/rules.js';
@@ -342,6 +342,27 @@ export function toPartnerPageDto(p) {
     officeName: p.officeName,
     officeAddress: p.officeAddress,
     subjects: [...p.subjects]
+  };
+}
+
+/** The home page layout: headings, order and show/hide. A section only carries the texts it has a place for. */
+export function toHomePageDto(p) {
+  return {
+    topNewsTitle: p.topNewsTitle,
+    topNewsTitleAr: nullable(p.topNewsTitleAr),
+    sections: p.sections.map((s) => {
+      const has = HOME_SECTIONS[s.id];
+      return {
+        id: s.id,
+        show: s.show !== false,
+        title: s.title,
+        titleAr: nullable(s.titleAr),
+        intro: has.intro ? nullable(s.intro) : null,
+        introAr: has.intro && s.intro ? nullable(s.introAr) : null,
+        linkText: has.link ? nullable(s.linkText) : null,
+        linkTextAr: has.link && s.linkText ? nullable(s.linkTextAr) : null
+      };
+    })
   };
 }
 

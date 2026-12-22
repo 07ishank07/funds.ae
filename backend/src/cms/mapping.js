@@ -178,10 +178,25 @@ export function toFundTracker(docs = []) {
   }));
 }
 
-/** Site settings (Sanity singleton "siteSettings"), or undefined when nothing is set. */
-export function toSettings(doc) {
+/** The home page layout (Sanity singleton "homePage"), or undefined when none is published. */
+export function toHomePage(doc) {
   if (!doc) return undefined;
-  const settings = compact({ topUaeStoryId: doc.topUaeStoryId, footerTagline: doc.footerTagline });
+  return compact({
+    topNewsTitle: doc.topNewsTitle,
+    topNewsTitleAr: doc.topNewsTitleAr,
+    sections: (Array.isArray(doc.sections) ? doc.sections : []).map((s) => compact({
+      id: s?.id, show: s?.show !== false, title: s?.title, titleAr: s?.titleAr, intro: s?.intro, introAr: s?.introAr, linkText: s?.linkText, linkTextAr: s?.linkTextAr
+    }))
+  });
+}
+
+/**
+ * Site settings (Sanity singleton "siteSettings"), or undefined when nothing is set. The pinned story is chosen in the home
+ * page layout; one still set in its old place, site settings, counts until then.
+ */
+export function toSettings(doc, homePage) {
+  if (!doc && !homePage) return undefined;
+  const settings = compact({ topUaeStoryId: homePage?.topUaeStoryId || doc?.topUaeStoryId, footerTagline: doc?.footerTagline });
   return Object.keys(settings).length ? settings : undefined;
 }
 
@@ -291,7 +306,8 @@ export function mapSanityContent(result) {
   const hero = toHero(r.hero, errors);
   const grants = toGrants(r.fundingTypes || [], r.fundingProgrammes || []);
   const banners = toBanners(r.banners || [], errors);
-  const siteSettings = toSettings(r.settings);
+  const homePage = toHomePage(r.homePage);
+  const siteSettings = toSettings(r.settings, r.homePage);
   const thoughtLeaders = toThoughtLeaders(r.thoughtLeaders || [], errors);
   const media = toMedia(r.media || [], errors);
   const partnerPage = toPartnerPage(r.partnerPage);
@@ -300,7 +316,7 @@ export function mapSanityContent(result) {
   return {
     sponsors: sponsors.config,
     events: toEventsList(r.events),
-    content: { socialHighlights: toHighlights(r.highlights), advertiseTiers: toTiers(r.tiers), pages: toPages(r.pages), ...(hero ? { hero } : {}), ...(grants ? { grants } : {}), ...(banners ? { banners } : {}), ...(siteSettings ? { settings: siteSettings } : {}),
+    content: { socialHighlights: toHighlights(r.highlights), advertiseTiers: toTiers(r.tiers), pages: toPages(r.pages), ...(hero ? { hero } : {}), ...(grants ? { grants } : {}), ...(banners ? { banners } : {}), ...(homePage ? { homePage } : {}), ...(siteSettings ? { settings: siteSettings } : {}),
       ...(thoughtLeaders ? { thoughtLeaders } : {}), ...(media ? { media } : {}), ...(partnerPage ? { partnerPage } : {}), ...(fundTracker ? { fundTracker } : {}), ...(whosHiring ? { whosHiring } : {}) },
     errors
   };

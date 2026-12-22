@@ -7,6 +7,7 @@
 //   hero              the home page hero banner (one, or none: the page keeps its built-in banner)
 //   grants            Grants & Funding: the funding types (tiles) and programmes (cards); none keeps the built-in page
 //   banners           reusable banners (Finance Careers banner, Grants & Funding card); none keeps the built-in ones
+//   homePage          the home page layout: headings, order and show/hide of its sections; none keeps the built-in page
 //   settings          site settings: the pinned Top UAE Story and the footer tagline; none keeps today's behaviour
 //   thoughtLeaders    the home page "UAE Thought Leaders and Influencers" box (the first is the Top voice)
 //   media             the Watch & Learn library (Videos & Podcasts page and episode pages); items link out
@@ -23,9 +24,9 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG_DIR, readJson } from '../config.js';
 import { log } from '../lib/logger.js';
-import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_CATEGORIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, HIRING_LEVELS, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
+import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_CATEGORIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_SECTIONS, HIRING_LEVELS, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
 import { NEWS_PILLARS } from '../news/rules.js';
-import { toAdvertiseTierDto, toBannerDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto, toHiringRoleDto } from '../contracts/serializers.js';
+import { toAdvertiseTierDto, toBannerDto, toHomePageDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto, toHiringRoleDto } from '../contracts/serializers.js';
 import { EMAIL_RE, cleanInline, cleanText, rules, validate } from '../validation/validate.js';
 import { isSafePublicUrl } from '../lib/http.js';
 
@@ -38,6 +39,7 @@ export const CONTENT_LIMITS = {
   hero: { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 },
   grants: { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 150, provider: [2, 70], organisation: [2, 90], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] },
   banners: { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
+  homePage: { title: [2, 60], intro: [2, 160], linkText: [2, 40] },
   settings: { footerTagline: [2, 60] },
   leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
   hiring: { maxItems: 60, shown: 20, earlyShown: 10, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] },
@@ -381,6 +383,35 @@ const BANNER_SCHEMA = {
   }
 };
 
+// The home page layout. Every section under Top News is listed exactly once (hidden ones too), so none is lost by mistake.
+const homeText = (key, required = false) => text({ min: L.homePage[key][0], max: L.homePage[key][1], required });
+const HOME_SECTION_SCHEMA = {
+  fields: {
+    id: enumOf(Object.keys(HOME_SECTIONS)),
+    show: enabledFlag(),
+    title: homeText('title', true),
+    titleAr: homeText('title'),
+    intro: homeText('intro'),
+    introAr: homeText('intro'),
+    linkText: homeText('linkText'),
+    linkTextAr: homeText('linkText')
+  }
+};
+const HOME_PAGE_SCHEMA = { fields: { topNewsTitle: homeText('title', true), topNewsTitleAr: homeText('title') } };
+
+/** content.json homePage, or null when absent (the page keeps its built-in headings and order). */
+function validateHomePage(homePage, { now }) {
+  if (homePage === undefined || homePage === null) return { errors: [], homePage: null };
+  if (typeof homePage !== 'object' || Array.isArray(homePage)) return { errors: ['homePage: must be an object.'], homePage: null };
+  const { sections, ...top } = homePage;
+  const head = validate(HOME_PAGE_SCHEMA, top, { now });
+  const list = validateList(sections ?? [], HOME_SECTION_SCHEMA, 'homePage sections', { now });
+  const errors = [...(head.ok ? [] : Object.entries(head.fields).map(([field, message]) => `homePage: "${field}" ${message}`)), ...list.errors];
+  const missing = Object.keys(HOME_SECTIONS).filter((id) => !(Array.isArray(sections) ? sections : []).some((s) => s?.id === id));
+  if (missing.length) errors.push(`homePage sections: missing ${missing.join(', ')}. Every section must be listed; switch off "Show on the site" to hide one.`);
+  return { errors, homePage: errors.length ? null : toHomePageDto({ ...head.value, sections: list.items }) };
+}
+
 // Site settings: a story id (as in news.json) and a short footer line; both optional.
 const SETTINGS_SCHEMA = {
   fields: {
@@ -501,7 +532,7 @@ function validateList(list, schema, label, { now, maxItems, key = 'id' }) {
  * @returns {{ errors: string[], content: { slots: object, pages: object } }}
  */
 // The groups content.json may hold (each optional).
-const CONTENT_GROUPS = ['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'settings', 'thoughtLeaders', 'media', 'partnerPage', 'fundTracker', 'whosHiring'];
+const CONTENT_GROUPS = ['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'homePage', 'settings', 'thoughtLeaders', 'media', 'partnerPage', 'fundTracker', 'whosHiring'];
 
 export function validateContent(config, { now = new Date() } = {}) {
   const errors = [];
@@ -521,13 +552,14 @@ export function validateContent(config, { now = new Date() } = {}) {
   const pages = validateList(config?.pages, PAGE_SCHEMA, 'pages', { now, key: 'slug' });
   const grants = validateGrants(config?.grants, { now });
   const banners = validateBanners(config?.banners, { now });
+  const homePage = validateHomePage(config?.homePage, { now });
   let settings = null;
   if (config?.settings !== undefined && config?.settings !== null) {
     const result = validate(SETTINGS_SCHEMA, config.settings, { now });
     if (result.ok) settings = toSiteSettingsDto(result.value);
     else for (const [field, message] of Object.entries(result.fields)) errors.push(`settings: "${field}" ${message}`);
   }
-  errors.push(...highlights.errors, ...tiers.errors, ...pages.errors, ...grants.errors, ...banners.errors);
+  errors.push(...highlights.errors, ...tiers.errors, ...pages.errors, ...grants.errors, ...banners.errors, ...homePage.errors);
   let hero = null;
   if (config?.hero !== undefined && config?.hero !== null) {
     const result = validate(HERO_SCHEMA, config.hero, { now });
@@ -577,6 +609,7 @@ export function validateContent(config, { now = new Date() } = {}) {
       hero,
       grants: grants.grants,
       banners: banners.banners,
+      homePage: homePage.homePage,
       settings,
       thoughtLeaders,
       media,

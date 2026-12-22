@@ -53,6 +53,18 @@ export const HERO_BUTTON_TARGETS = {
   careers: 'this.html#jobs', // Jobs & Internships on the home page (the Finance Careers page was removed)
   partner: 'PartnerWithUs.dc.html'
 };
+// The home page sections under Top News, in their built-in order (ids of frontend_demo/this.html): whether each has a line
+// under its heading and a link beside it. Sanity's "Home page layout" (homePage) renames, orders and hides them. Mirrored in
+// studio/schemaTypes/rules.js.
+export const HOME_SECTIONS = {
+  'real-estate': { intro: false, link: true },
+  grants: { intro: true, link: true },
+  spotlight: { intro: false, link: false },
+  funds: { intro: true, link: true },
+  jobs: { intro: true, link: false },
+  watch: { intro: true, link: true },
+  events: { intro: true, link: true }
+};
 // Reusable banners (Sanity "banner", content.json banners): one per placement; the button opens a site page.
 export const BANNER_PLACEMENTS = ['careers', 'grants'];
 export const BANNER_TARGETS = { ...HERO_BUTTON_TARGETS, grants: 'GrantsFunding.dc.html' };
@@ -448,7 +460,12 @@ export const DB_MODELS = {
     table: 'site_banners',
     fields: ['placement', 'eyebrow', 'title', 'text', 'buttonLabel', 'buttonTarget', 'image', 'imageAlt', 'credit', 'startDate', 'endDate', 'enabled']
   },
-  // Site settings (Sanity singleton "siteSettings"): public, no personal data.
+  // Home page layout (Sanity singleton "homePage"): public, headings and order only.
+  homePage: {
+    table: 'home_page',
+    fields: ['topNewsTitle', 'topNewsTitleAr', 'sections']
+  },
+  // Site settings (Sanity singletons "siteSettings", and "homePage" for the pinned story): public, no personal data.
   siteSettings: {
     table: 'site_settings',
     fields: ['topUaeStoryId', 'footerTagline']
@@ -524,6 +541,10 @@ export const DTO_FIELDS = {
   // content.json banners.<placement> (null: the built-in banner shows). Dates are checked by the website on the day.
   // content.json settings (null: today's defaults: featured or newest UAE story, built-in footer tagline).
   siteSettings: ['topUaeStoryId', 'footerTagline'],
+  // content.json homePage (null: the page keeps its built-in headings and order). sections: every section under Top News,
+  // in the order to show them; null texts: no line or no link. The *Ar texts are the editor's own Arabic (null: none).
+  homePage: ['topNewsTitle', 'topNewsTitleAr', 'sections'],
+  homeSection: ['id', 'show', 'title', 'titleAr', 'intro', 'introAr', 'linkText', 'linkTextAr'],
   // content.json thoughtLeaders (null: built-in demo list, or the box hidden in live mode); the first is the Top voice.
   thoughtLeader: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored'],
   // content.json whosHiring (null: built-in demo roles, or the box hidden in live mode), lowest order first. endDate

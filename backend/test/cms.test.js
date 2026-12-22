@@ -740,7 +740,7 @@ test("Who's Hiring from Sanity: roles in order, each linking to the employer ove
   assert.ok(schema.includes('readable by anyone') && schema.includes('never copied from job boards or job feeds'), 'editors are told it is public and typed by hand');
   const query = readFileSync(path.join(here, '..', 'src', 'cms', 'queries.js'), 'utf8');
   assert.ok(/hiringRole" && enabled != false && \$\{published\}/.test(query), 'only published, shown roles are pulled');
-  assert.ok(readFileSync(path.join(here, '..', '..', 'studio', 'structure.js'), 'utf8').includes("S.listItem().id('whos-hiring').title(\"Who's Hiring\")"), 'listed in the Studio');
+  assert.ok(readFileSync(path.join(here, '..', '..', 'studio', 'structure.js'), 'utf8').includes("S.listItem().id('whos-hiring').title('Jobs')"), 'listed in the Studio');
 });
 
 /* ----------------------------------- Banners ----------------------------------- */
@@ -814,6 +814,66 @@ test('site settings: Studio limits match, mapping and checks', () => {
   assert.ok(refused({ topUaeStoryId: '<script>' }).some((e) => /topUaeStoryId/.test(e)), 'story ids only');
   assert.ok(refused({ footerTagline: 'x'.repeat(61) }).some((e) => /footerTagline/.test(e)), 'tagline length');
   assert.ok(refused({ contactEmail: 'someone@gmail.com' }).some((e) => /contactEmail/.test(e)), 'no extra fields (such as personal details)');
+});
+
+test('home page layout from Sanity: headings, order and hidden sections, every section exactly once', async () => {
+  const { HOME_SECTIONS } = await import('../src/contracts/models.js');
+  assert.deepEqual(studio.HOME_PAGE_LIMITS, CONTENT_LIMITS.homePage);
+  // The document a new "Home page layout" starts with, as the query returns it.
+  const sections = (change = {}) => studio.HOME_SECTIONS.map((s) => ({ id: s.value, show: true, title: s.title, titleAr: null, intro: s.intro, introAr: null, linkText: s.link, linkTextAr: null, ...change[s.value] }));
+  const doc = (over) => ({ topNewsTitle: studio.HOME_TOP_TITLE, topNewsTitleAr: null, topUaeStoryId: null, sections: sections(), ...over });
+  const check = (homePage) => {
+    const mapped = mapSanityContent({ homePage });
+    assert.deepEqual(mapped.errors, []);
+    return validateContent(mapped.content, { now: NOW });
+  };
+  const start = check(doc());
+  assert.deepEqual(start.errors, [], 'the starting layout is accepted as it is');
+  sameKeys(start.content.homePage, DTO_FIELDS.homePage, 'homePage');
+  assert.deepEqual(start.content.homePage.sections.map((s) => s.id), Object.keys(HOME_SECTIONS), 'the built-in order');
+  for (const s of start.content.homePage.sections) sameKeys(s, DTO_FIELDS.homeSection, s.id);
+  // Renamed, reordered and hidden.
+  const changed = check(doc({ topNewsTitle: 'Headlines', sections: sections({ funds: { title: 'Fund Watch', titleAr: 'متابعة الصناديق', intro: null }, watch: { show: false }, spotlight: { intro: 'Not shown' } }).reverse() }));
+  assert.deepEqual(changed.errors, []);
+  const by = Object.fromEntries(changed.content.homePage.sections.map((s) => [s.id, s]));
+  assert.deepEqual(changed.content.homePage.sections.map((s) => s.id), Object.keys(HOME_SECTIONS).reverse(), 'the editor\'s order');
+  assert.deepEqual([changed.content.homePage.topNewsTitle, by.funds.title, by.funds.titleAr, by.funds.intro, by.watch.show, by.events.show], ['Headlines', 'Fund Watch', 'متابعة الصناديق', null, false, true]);
+  assert.equal(by.spotlight.intro, null, 'no text where the section has no place for it');
+  // Refused in plain language.
+  const refused = (list) => check(doc({ sections: list })).errors.join('\n');
+  assert.match(refused(sections().slice(1)), /missing real-estate\. Every section must be listed/);
+  assert.match(refused([...sections(), sections()[0]]), /duplicate id/);
+  assert.match(refused([...sections(), { ...sections()[0], id: 'careers' }]), /"id"/);
+  assert.match(refused(sections({ jobs: { title: 'x'.repeat(61) } })), /"title"/);
+  assert.match(refused(sections({ jobs: { title: null } })), /"title"/);
+  assert.ok(validateContent({ homePage: { topNewsTitle: 'Top News', sections: sections(), email: 'a@b.ae' } }, { now: NOW }).errors.some((e) => /email/.test(e)), 'no extra fields');
+  assert.equal(validateContent({}, { now: NOW }).content.homePage, null, 'nothing published: the built-in page');
+  assert.equal(mapSanityContent({ homePage: null }).content.homePage, undefined);
+});
+
+test('the pinned story: chosen in the home page layout, or still in its old place', () => {
+  const pin = (homePage, settings) => mapSanityContent({ homePage, settings }).content.settings?.topUaeStoryId;
+  assert.equal(pin({ topUaeStoryId: 'st_new', sections: [] }, { topUaeStoryId: 'st_old' }), 'st_new');
+  assert.equal(pin({ topUaeStoryId: null, sections: [] }, { topUaeStoryId: 'st_old' }), 'st_old');
+  assert.equal(pin(null, { topUaeStoryId: 'st_old' }), 'st_old');
+  assert.equal(pin({ topUaeStoryId: 'st_new', sections: [] }, null), 'st_new', 'no site settings needed');
+  const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
+  const schema = readFileSync(path.join(here, '..', '..', 'studio', 'schemaTypes', 'homePage.js'), 'utf8');
+  assert.ok(schema.includes('weak: true') && schema.includes('no personal details'), 'the pin never blocks a story; public content');
+  assert.ok(readFileSync(path.join(here, '..', '..', 'studio', 'schemaTypes', 'siteSettings.js'), 'utf8').includes('hidden: ({value}) => !value'), 'the old field shows only while it holds a story');
+});
+
+test('the publish webhook covers everything the site takes from Sanity', async () => {
+  const { CONTENT_QUERY, REGISTRY_QUERY } = await import('../src/cms/queries.js');
+  const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
+  const guide = readFileSync(path.join(here, '..', '..', 'docs', 'SANITY-CMS-GUIDE.md'), 'utf8');
+  const filters = [...guide.matchAll(/_type in \[([^\]]+)\]/g)].map((m) => [...m[1].matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1]));
+  assert.equal(filters.length, 2, 'the filter is given in two places');
+  assert.deepEqual(filters[0], filters[1], 'and is the same in both');
+  // Fixed documents are asked for by id, which equals their type.
+  const read = [...(CONTENT_QUERY + REGISTRY_QUERY).matchAll(/\*\[_(?:type|id) == "([A-Za-z]+)"/g)].map((m) => m[1]);
+  assert.ok(read.length > 15 && read.includes('hiringRole') && read.includes('homePage'));
+  for (const type of read) assert.ok(filters[0].includes(type), `publishing a ${type} must start a publish run: add it to the webhook filter`);
 });
 
 test('site settings hold public content only (privacy)', () => {
