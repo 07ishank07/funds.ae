@@ -138,7 +138,7 @@ Base URL: `https://<site>/api/v1/`, either GitHub Pages (static files) or the se
 | `events.json` | `GET /api/v1/events?status=upcoming\|past&limit=&offset=` | Upcoming and recent events, soonest first |
 | `sponsors.json` | `GET /api/v1/sponsors` | `{ slots: { founding, platinum, gold, sponsoredPosts, sponsoredMedia, professionalServices, careerResources } }` |
 | `content.json` | `GET /api/v1/content` | `{ slots: { socialHighlights, advertiseTiers }, pages: { about?, privacy?, terms? } }` (only published pages are present) |
-| `economy.json` | `GET /api/v1/economy` | Home "Gulf Economy at a Glance" box: `{ source: { name, dataset, url }, year, count, items: [{ id, country, code, gdpGrowth, inflation, year }] }`, IMF World Economic Outlook figures (percent). Written by `npm run economy` and every full run; if the IMF cannot be read the file is kept |
+| `economy.json` | `GET /api/v1/economy` | Home "GCC Economy" boxes: `{ source: { name, dataset, url }, year, count, items: [{ id, country, code, gdpGrowth, inflation, year }] }`, IMF World Economic Outlook figures (percent). Written by `npm run economy` and every full run; if the IMF cannot be read the file is kept |
 | `sources.json`, `taxonomy.json` | `GET /api/v1/sources`, `/taxonomy` | Source health; categories, topics, sections |
 
 Query parameters are validated against an allow-list (`v` is always allowed for cache-busting). `category`, `topic` and `section` must exist in `taxonomy.json`; `q` ≤ 100 characters; `limit` 1–100 (default 20); `offset` 0–10000. Anything else returns 400.
@@ -229,13 +229,14 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | `home-re` (four, each with `data-fundsae-sections`) | Home 02 Real Estate & Infrastructure (Residential, Commercial, Infrastructure, Alternative Assets: UAE stories, a photo lead and two headlines) | `news/sections/*.json` |
 | `fund-tracker`, `market-figures` | Home GCC Fund Tracker table (6, then Show all) and the three figures worked out from it (money raised by funds announced in the last 90 days, fund closes, funds raising now). Live mode hides both with nothing published | `content.json` `fundTracker` |
 | `grants-types-home`, `grants-directory` | Home 04: the funding-type chips in two groups and three programme cards (featured first) with amount, who can apply, where, deadline and "Checked" date | `content.json` `grants` |
-| `home-events`, `home-voice` | Home 06: the next three events with Location, Date and Industry filters; Industry Voices (the first Thought Leader) | `events.json`, `content.json` `thoughtLeaders` |
+| `home-events` | Home 07 Events: the next eight events with city tabs (and counts) and Date and Industry filters | `events.json` |
+| `whos-hiring`, `graduate-roles` | Home 05 Jobs & Internships: twenty jobs, and ten graduate roles and internships (`level`) | `content.json` `whosHiring` |
 | `top-jobs` | Careers page column 2, "Top Jobs" (20 roles; the home page shows 3, set by `data-fundsae-limit`) (featured first, then newest; links to the employer posting) | `jobs.json` |
 | `roles`, `employers` | Careers page: roles in column 1 (pager, `?employer=` filter, `#jobId` deep link); "Top Employers" in column 2 (top 20 with initials logos, each linking to the `?employer=` filter) | `jobs.json`, `employers.json` |
 | `events` | The Events page `Events.dc.html` (up to `data-fundsae-limit`, with event names); upcoming only | `events.json` |
 | `sponsor-platinum`, `sponsor-gold`, `sponsor-posts`, `sponsor-media`, `sponsor-companies`, `career-resources` | Sponsor areas on both pages | `sponsors.json` slots |
 | `sponsor-founding` | Banner under the masthead on every page except Careers (styles in `frontend_demo/founding-banner.css`). With no `founding` sponsor it keeps its "Your firm here" advert in every mode (never "Nothing to show yet") | `sponsors.json` `founding` |
-| `economy` | Home "Economy at a glance" table in 05 GCC Economy & Market Intelligence: a row per country (badge, name, then the figures under "<year> Projected Real GDP (% Change)" and "<year> Projected Consumer Prices (% Change)", e.g. -15.6 and 3.6, as on imf.org) and the IMF credit link. If the file can't be loaded: "Figures unavailable right now." | `economy.json` |
+| `economy` | Home "GCC Economy" at the end of 02 Real Estate & Infrastructure: a box per country (badge, name, Real GDP and Consumer prices, e.g. -15.6% and 3.6%), the year and the IMF credit link. If the file can't be loaded: "Figures unavailable right now." | `economy.json` |
 | `advertise-tiers` | Advertise page package cards, managed in Sanity (up to 4; defaults Featured Partner `silver`, Gold Partner `gold`, Elite Exclusive Partner `exclusive` = the dark card with `id="elite-partner"`). Each card: badge, title, price (if `showPrice`), duration, home page placements switched on, other inclusions, CTA (`ctaLabel`, `ctaUrl` or the enquiry form with `data-fundsae-tier` preselected). The enquiry form's package list is filled from the same packages, and the server accepts only published package ids. With no packages published the built-in cards stay | `content.json` `slots.advertiseTiers` |
 | `page-body` (`data-fundsae-page="about\|privacy\|terms"` on `<main>`) | Title, lead, "Last updated" and the body `<section>`s (sections marked `data-fundsae-keep`, such as About's team grid, stay). With no page published the built-in copy stays, in every mode | `content.json` `pages` |
 | `data-fundsae-date`, `data-fundsae-badge` | Masthead date, "Demo data" badge | `meta.json` |
@@ -307,7 +308,7 @@ Record shapes are defined once in `src/contracts/models.js`. `schema/schema.sql`
 ## 8. Operations
 
 - **Commands:**
-  - `npm run ingest` (everything), `ingest:news`, `ingest:jobs`, `publish:sponsors`, `publish:events`, `publish:content`, `economy` (IMF figures for the Gulf Economy box)
+  - `npm run ingest` (everything), `ingest:news`, `ingest:jobs`, `publish:sponsors`, `publish:events`, `publish:content`, `economy` (IMF figures for the home GCC Economy boxes)
   - `news:publish` (stories approvers published; `-- --allow-drop` passes the safety stop), `news:prune`, `cms:pull`, `cms:seed`
   - `validate`, `check-sources -- --config`, `reset-feed -- <id>`, `submissions:prune`
   - `serve`

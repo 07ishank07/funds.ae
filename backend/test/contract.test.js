@@ -133,7 +133,7 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
   const cmsFn = cmsJs.slice(cmsJs.indexOf('function fillLines('), cmsJs.indexOf('function renderContent(')) +
     cmsJs.slice(cmsJs.indexOf('function hiringRow('), cmsJs.indexOf('/* ------------------------------------ main'));
   assert.ok(cmsFn.includes('textContent') && !/innerHTML/.test(cmsFn) && cmsFn.includes('api.setLink(a, r.url, { httpsOnly: true })'), "Partner copy and Who's Hiring: textContent, https links");
-  assert.ok(cmsFn.includes("if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }"), "live mode hides Who's Hiring until roles are published");
+  assert.ok(cmsFn.includes("if (list === null || list === undefined) { if (state.mode === 'live') { box.hidden = true; setHomeCount(count, 0); } return; }"), "live mode hides Who's Hiring until roles are published");
   const mediaJs = readFileSync(path.join(repo, 'js', 'fundsae-media.js'), 'utf8');
   assert.ok(mediaJs.includes("api.get('content.json', 'content')") && mediaJs.includes('api.valid.mediaItem') && mediaJs.includes("'New videos and podcasts are coming soon.'") &&
     mediaJs.includes("u.protocol === 'https:'") && !/<iframe|innerHTML/.test(mediaJs), 'media: Sanity library, https links out, no embeds');
@@ -221,21 +221,18 @@ test('economy.json: IMF figures with the IMF credit, exactly the contract fields
   assert.ok(api('meta.json').versions.economy, 'meta.json versions economy.json');
 });
 
-test('home page: the IMF table in GCC Economy is filled with textContent', () => {
+test('home page: the IMF figures in GCC Economy are filled with textContent', () => {
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
-  // Headed as on imf.org: "<year> Projected Real GDP (% Change)", "<year> Projected Consumer Prices (% Change)".
-  assert.ok(home.includes('<div class="hm-econ" data-fundsae-slot="economy">') && home.includes('<p class="hm-ey" id="gulf-economy-title">Economy at a glance</p>'), 'the table is the economy slot');
-  assert.ok(home.includes('data-econ-col="gdp">Projected Real GDP (% Change)</th>') && home.includes('data-econ-col="prices">Projected Consumer Prices (% Change)</th>'), 'IMF column headings');
-  assert.ok(home.includes('<tbody data-econ-rows>'), 'rows hook');
+  assert.ok(home.includes('<div class="hm-eco" data-fundsae-slot="economy">') && home.includes('data-econ-rows') && home.includes('<span>IMF projections for</span> <span data-econ-year>'), 'the boxes are the economy slot, headed by the year');
+  assert.ok(home.includes('href="https://www.imf.org/external/datamapper/datasets/WEO"') && home.includes('Source: <a data-econ-source'), 'the figures credit and link the IMF');
   const econJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
-  assert.ok(econJs.includes("var ECON_HEADINGS = { gdp: 'Projected Real GDP (% Change)', prices: 'Projected Consumer Prices (% Change)' };") &&
-    econJs.includes("th.textContent = (typeof doc.year === 'number' ? doc.year + ' ' : '') + heading;"), 'the year leads each heading');
-  assert.ok(econJs.includes("return (n < 0 ? '\\u2212' : '') + Math.abs(n).toFixed(1);"), 'figures as the IMF shows them: -15.6, 3.6');
-  assert.ok(home.includes('href="https://www.imf.org/external/datamapper/datasets/WEO"') && home.includes('Source: <a data-econ-source'), 'the table credits and links the IMF');
-  const render = econJs.slice(econJs.indexOf('function renderEconomy('), econJs.indexOf('/* --------------------------- Home page: seven sections'));
-  assert.ok(render.includes('api.valid.economyItem') && render.includes('textContent') && !/innerHTML/.test(render), 'economy rows are built with textContent from validated items');
+  assert.ok(econJs.includes("return (n < 0 ? '\\u2212' : '') + Math.abs(n).toFixed(1) + '%';"), 'one decimal, a minus sign: -15.6%, 3.6%');
+  const render = econJs.slice(econJs.indexOf('function economyFigure('), econJs.indexOf('/* --------------------------- Home page: seven sections'));
+  assert.ok(render.includes("economyFigure('Real GDP'") && render.includes("economyFigure('Consumer prices'") && render.includes("if (item.year !== doc.year)"), 'both figures, and the year when it differs');
+  assert.ok(render.includes('api.valid.economyItem') && render.includes('textContent') && !/innerHTML/.test(render), 'economy boxes are built with textContent from validated items');
   assert.ok(econJs.includes("load('economy.json', 'economy')"), 'connector loads economy.json');
 });
+
 test('Real Estate News: one landing page with three parallel columns, opened by the home View All links', () => {
   const page = readFileSync(path.join(repo, 'frontend_demo', 'RealEstateNews.dc.html'), 'utf8');
   const cols = [...page.matchAll(/<section class="ren-col" id="([a-z]+)" aria-labelledby="ren-\1-title" data-fundsae-slot="news-column" data-fundsae-sections="([a-z,-]+)">\s*<h2 id="ren-\1-title">([^<]+)<\/h2>/g)]

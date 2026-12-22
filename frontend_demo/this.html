@@ -21,11 +21,11 @@
 <link rel="stylesheet" href="site-header.css?v=6">
 <link rel="stylesheet" href="hero-banner.css?v=8">
 <link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="home.css?v=12">
+<link rel="stylesheet" href="home.css?v=13">
 </head>
 <body>
-<!-- The home page in seven sections (01 Top News ... 07 Watch & Learn). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
-     the API (textContent only) and js/fundsae-media.js fills Watch & Learn. Styles: home.css. -->
+<!-- The home page in seven sections (01 Top News ... 07 Events, with the career band before 05). Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot from
+     the API (textContent only) and js/fundsae-media.js fills Top Videos. Styles: home.css. -->
 <div class="fxb-top"><div class="fxb-in"><span data-fundsae-date data-fundsae-badge></span><span class="fxb-tagline">Real estate, funds and private capital intelligence</span></div></div>
 <header class="fxb">
   <div class="fxb-in">
@@ -165,7 +165,8 @@
 
 <!-- 02 Real Estate & Infrastructure: four columns, each from its own news section (data-fundsae-sections), UAE
      stories only, newest first: a lead story with a photo, then two headlines. Each story sits in one column; its other
-     tags show as "Also". Live mode hides a column with no stories. -->
+     tags show as "Also". Live mode hides a column with no stories.
+     GCC Economy ends the section: the IMF's figures per country (api/v1/economy.json). -->
 <section class="hm-sec" id="real-estate" aria-labelledby="hm-02-title">
   <div class="hm-in">
     <div class="hm-head"><h2 id="hm-02-title">Real Estate &amp; Infrastructure</h2><a class="hm-more" href="RealEstateNews.dc.html">All real estate news →</a></div>
@@ -190,6 +191,18 @@
         <article class="hm-re-lead"><a class="hm-re-media" href="#" tabindex="-1" aria-hidden="true"><img src="img/re/alt-02-student-housing.webp" alt="" width="480" height="300" loading="lazy" decoding="async"></a><h4><a href="#">Family office backs Dubai's first purpose-built student housing</a></h4><p class="hm-meta">Demo Gulf Wire · 6h</p><p class="hm-also">Also <span>Family offices</span></p></article>
         <ul class="hm-re-list"><li><a href="#">Self-storage operator raises AED 90m to expand</a></li><li><a href="#">Healthcare property fund closes on AED 250m</a></li></ul>
       </div>
+    </div>
+    <div class="hm-eco" data-fundsae-slot="economy">
+      <div class="hm-eco-head"><h3 id="gcc-economy-title">GCC Economy</h3><p><span>IMF projections for</span> <span data-econ-year>2026</span></p><a class="hm-more" href="MarketsNews.dc.html">Markets →</a></div>
+      <ul class="hm-eco-row" data-econ-rows aria-labelledby="gcc-economy-title">
+        <li><p><span class="fx-econ-code" aria-hidden="true">AE</span>UAE</p><dl><div><dt>Real GDP</dt><dd class="fx-econ-neg">−3.9%</dd></div><div><dt>Consumer prices</dt><dd>4.5%</dd></div></dl></li>
+        <li><p><span class="fx-econ-code" aria-hidden="true">SA</span>Saudi Arabia</p><dl><div><dt>Real GDP</dt><dd class="fx-econ-neg">−3.3%</dd></div><div><dt>Consumer prices</dt><dd>1.9%</dd></div></dl></li>
+        <li><p><span class="fx-econ-code" aria-hidden="true">QA</span>Qatar</p><dl><div><dt>Real GDP</dt><dd class="fx-econ-neg">−15.6%</dd></div><div><dt>Consumer prices</dt><dd>3.6%</dd></div></dl></li>
+        <li><p><span class="fx-econ-code" aria-hidden="true">KW</span>Kuwait</p><dl><div><dt>Real GDP</dt><dd class="fx-econ-neg">−16.7%</dd></div><div><dt>Consumer prices</dt><dd>2.2%</dd></div></dl></li>
+        <li><p><span class="fx-econ-code" aria-hidden="true">OM</span>Oman</p><dl><div><dt>Real GDP</dt><dd>4.1%</dd></div><div><dt>Consumer prices</dt><dd>3.2%</dd></div></dl></li>
+        <li><p><span class="fx-econ-code" aria-hidden="true">BH</span>Bahrain</p><dl><div><dt>Real GDP</dt><dd class="fx-econ-neg">−11.3%</dd></div><div><dt>Consumer prices</dt><dd>2.2%</dd></div></dl></li>
+      </ul>
+      <p class="hm-meta">Source: <a data-econ-source href="https://www.imf.org/external/datamapper/datasets/WEO" target="_blank" rel="noopener noreferrer">International Monetary Fund, World Economic Outlook</a></p>
     </div>
   </div>
 </section>
@@ -331,27 +344,27 @@
   </div>
 </section>
 
-<!-- 05 GCC Economy: the IMF's figures (api/v1/economy.json) and Who's Hiring in Private Capital (twenty roles from the
-     Studio, each opening the employer's own page in a new tab). -->
-<section class="hm-sec" id="markets" aria-labelledby="hm-05-title">
+<!-- The career band: four links to the sections below, with counts worked out from what they show (js/fundsae-connector.js;
+     the videos count from js/fundsae-media.js). A link with nothing behind it is hidden. -->
+<section class="hm-sec hm-band" aria-labelledby="hm-band-title">
+  <div class="hm-band-in">
+    <h2 id="hm-band-title">Grow your career in private capital</h2>
+    <p>Find your next role, meet the people behind the deals and build the skills to move up.</p>
+    <nav aria-labelledby="hm-band-title">
+      <a href="#jobs"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></span><span><b data-hm-count="roles">20</b> <span>open roles</span><em>Find a role →</em></span></a>
+      <a href="#graduates"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20v-8M12 12c0-3.6-2.4-6-7-6 0 4.2 2.4 6 7 6zM12 10c0-3 2-5.2 7-5.2 0 3.8-2.2 5.9-7 5.9"/></svg></span><span><b data-hm-count="graduates">10</b> <span>graduate and intern roles</span><em>Start your career →</em></span></a>
+      <a href="#watch"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.6V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4M21.5 9.5V15"/></svg></span><span><b data-hm-count="videos">30</b> <span>videos and podcasts</span><em>Build your skills →</em></span></a>
+      <a href="#events"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 6.2a3.2 3.2 0 0 1 0 5.8M17 13.9c2.4.6 4 2.5 4 5.1"/></svg></span><span><b data-hm-count="events">8</b> <span>upcoming events</span><em>Grow your network →</em></span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- 05 Jobs & Internships: twenty jobs (two lists of ten) and ten graduate roles and internships, all from the Studio
+     (Home page > Who's Hiring; "Kind of role" picks the list), each opening the employer's own page in a new tab. -->
+<section class="hm-sec" id="jobs" aria-labelledby="hm-05-title">
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-05-title">GCC Economy</h2><a class="hm-more" href="MarketsNews.dc.html">Markets →</a></div>
-    <div class="hm-mk">
-      <div class="hm-econ" data-fundsae-slot="economy">
-        <p class="hm-ey" id="gulf-economy-title">Economy at a glance</p>
-        <table aria-labelledby="gulf-economy-title">
-          <thead><tr><th scope="col">Country</th><th scope="col" class="hm-num" data-econ-col="gdp">Projected Real GDP (% Change)</th><th scope="col" class="hm-num" data-econ-col="prices">Projected Consumer Prices (% Change)</th></tr></thead>
-          <tbody data-econ-rows>
-            <tr><th scope="row"><span class="fx-econ-code" aria-hidden="true">AE</span>UAE</th><td>4.2</td><td>2.1</td></tr>
-            <tr><th scope="row"><span class="fx-econ-code" aria-hidden="true">SA</span>Saudi Arabia</th><td>3.5</td><td>1.9</td></tr>
-            <tr><th scope="row"><span class="fx-econ-code" aria-hidden="true">QA</span>Qatar</th><td>2.8</td><td>1.4</td></tr>
-            <tr><th scope="row"><span class="fx-econ-code" aria-hidden="true">KW</span>Kuwait</th><td>2.4</td><td>2.6</td></tr>
-            <tr><th scope="row"><span class="fx-econ-code" aria-hidden="true">OM</span>Oman</th><td>3.0</td><td>1.2</td></tr>
-            <tr><th scope="row"><span class="fx-econ-code" aria-hidden="true">BH</span>Bahrain</th><td>2.9</td><td>1.0</td></tr>
-          </tbody>
-        </table>
-        <p class="hm-meta">Source: <a data-econ-source href="https://www.imf.org/external/datamapper/datasets/WEO" target="_blank" rel="noopener noreferrer">International Monetary Fund, World Economic Outlook</a></p>
-      </div>
+    <div class="hm-chead"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></span><div><h2 id="hm-05-title">Jobs &amp; Internships</h2><p>Find your next role, or your first one, at the Gulf’s funds, managers and advisers.</p></div></div>
+    <div class="hm-roles">
       <div class="hm-dc-col hm-wh" data-fundsae-slot="whos-hiring">
         <div class="hm-dc-head"><h3 id="whos-hiring-title">Who’s Hiring in Private Capital?</h3><a class="hm-more" href="Careers.dc.html">All jobs →</a></div>
         <ul class="hm-wh-list" aria-labelledby="whos-hiring-title">
@@ -376,51 +389,70 @@
           <li><span class="hm-wh-logo" style="background:#C2410C" aria-hidden="true">GG</span><a href="#"><span class="hm-wh-role">Operating Partner</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Gulf Growth Capital (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
           <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AT</span><a href="#"><span class="hm-wh-role">Associate, Fund Investments</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Atlas Analytics (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a></li>
         </ul>
+        <button type="button" class="hm-showall" data-hm-showall>Show all roles</button>
         <p class="hm-dc-foot"><span>Each role opens on the employer’s own site.</span><a class="hm-more" href="PostJob.dc.html">Post a job →</a></p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 Discover & Connect: the next eight Industry Events (with filters), across the section. -->
-<section class="hm-sec" id="discover" aria-labelledby="hm-06-title">
-  <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-06-title">Discover &amp; Connect</h2></div>
-    <div class="hm-dc hm-dc--events">
-      <div class="hm-dc-col" data-fundsae-slot="home-events">
-        <div class="hm-dc-head"><h3 id="home-events-title">Industry Events</h3><a class="hm-more" href="Events.dc.html">All events →</a></div>
-        <div class="hm-ev-filters">
-          <label><span class="hm-sr">Location</span><select data-hm-ev="city"><option value="">Location</option></select></label>
-          <label><span class="hm-sr">Month</span><select data-hm-ev="month"><option value="">Date</option></select></label>
-          <label><span class="hm-sr">Industry</span><select data-hm-ev="pillar"><option value="">Industry</option></select></label>
-        </div>
-        <ul class="hm-events" data-hm-ev-list aria-labelledby="home-events-title">
-          <li><span class="hm-ev-date"><b>14</b>Jan</span><div><a href="Events.dc.html">GCC Private Credit Forum (demo)</a><span class="hm-meta">Dubai · Jumeirah Emirates Towers</span><span class="hm-ev-tag">Funds</span></div></li>
-          <li><span class="hm-ev-date"><b>28</b>Jan</span><div><a href="Events.dc.html">Abu Dhabi Real Estate Investment Summit (demo)</a><span class="hm-meta">Abu Dhabi · ADNEC</span><span class="hm-ev-tag">Real Estate</span></div></li>
-          <li><span class="hm-ev-date"><b>2-3</b>Feb</span><div><a href="Events.dc.html">Gulf Fintech Summit (demo)</a><span class="hm-meta">Dubai · DIFC</span><span class="hm-ev-tag">Private Capital</span></div></li>
-          <li><span class="hm-ev-date"><b>10</b>Feb</span><div><a href="Events.dc.html">SME Funding Expo (demo)</a><span class="hm-meta">Sharjah · Expo Centre</span><span class="hm-ev-tag">SME Funding</span></div></li>
-          <li><span class="hm-ev-date"><b>24</b>Feb</span><div><a href="Events.dc.html">Family Office Gathering (demo)</a><span class="hm-meta">Riyadh · KAFD</span><span class="hm-ev-tag">Wealth</span></div></li>
-          <li><span class="hm-ev-date"><b>9-13</b>Mar</span><div><a href="Events.dc.html">Capital Markets Week (demo)</a><span class="hm-meta">Abu Dhabi · ADGM</span><span class="hm-ev-tag">Markets</span></div></li>
-          <li><span class="hm-ev-date"><b>18</b>Mar</span><div><a href="Events.dc.html">Venture Capital Week (demo)</a><span class="hm-meta">Doha · QFC</span><span class="hm-ev-tag">Private Capital</span></div></li>
-          <li><span class="hm-ev-date"><b>26-27</b>Mar</span><div><a href="Events.dc.html">Infrastructure Investors Gulf (demo)</a><span class="hm-meta">Dubai · Expo City</span><span class="hm-ev-tag">Funds</span></div></li>
+      <div class="hm-dc-col hm-wh hm-wh--early" id="graduates" data-fundsae-slot="graduate-roles">
+        <div class="hm-dc-head"><h3 id="graduate-roles-title">Graduate &amp; Internship Opportunities</h3><a class="hm-more" href="Careers.dc.html">View all →</a></div>
+        <ul class="hm-wh-list" aria-labelledby="graduate-roles-title">
+          <li><span class="hm-wh-logo" style="background:#0B3D5C" aria-hidden="true">FR</span><a href="#"><span class="hm-wh-role">Summer Analyst, Private Credit</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Falcon Ridge Capital (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#0B7A5E" aria-hidden="true">CP</span><a href="#"><span class="hm-wh-role">Graduate Analyst Programme 2027</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Crescent Peak (demo) <span class="hm-wh-city">· Riyadh</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+          <li><span class="hm-wh-logo" style="background:#0E5C3A" aria-hidden="true">DV</span><a href="#"><span class="hm-wh-role">Venture Capital Intern</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Dune Ventures (demo) <span class="hm-wh-city">· Dubai</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#7A1F2B" aria-hidden="true">QR</span><a href="#"><span class="hm-wh-role">Graduate Trainee, Infrastructure</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Qamar Ridge (demo) <span class="hm-wh-city">· Doha</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+          <li><span class="hm-wh-logo" style="background:#5B2A6E" aria-hidden="true">TH</span><a href="#"><span class="hm-wh-role">Real Estate Research Intern</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Tidewell Holdings (demo) <span class="hm-wh-city">· Riyadh</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#2F4E6D" aria-hidden="true">CF</span><a href="#"><span class="hm-wh-role">Graduate Fund Accountant</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Creekside Fund Services (demo) <span class="hm-wh-city">· DIFC</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+          <li><span class="hm-wh-logo" style="background:#8A5A17" aria-hidden="true">MP</span><a href="#"><span class="hm-wh-role">Investor Relations Intern</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Marina Private Markets (demo) <span class="hm-wh-city">· Dubai</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AA</span><a href="#"><span class="hm-wh-role">Graduate Data Analyst</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Atlas Analytics (demo) <span class="hm-wh-city">· Manama</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+          <li><span class="hm-wh-logo" style="background:#5C2E4F" aria-hidden="true">LI</span><a href="#"><span class="hm-wh-role">Compliance Intern, Funds</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Liwan Investments (demo) <span class="hm-wh-city">· Kuwait City</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#24476B" aria-hidden="true">RH</span><a href="#"><span class="hm-wh-role">Graduate Credit Analyst</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Ras Al Hadd Capital (demo) <span class="hm-wh-city">· Muscat</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
         </ul>
-        <p class="hm-dc-foot"><span>Conferences, forums and summits across the GCC.</span><a class="hm-more" href="Events.dc.html#submit-event">List your event →</a></p>
+        <button type="button" class="hm-showall" data-hm-showall>Show all opportunities</button>
+        <p class="hm-dc-foot"><span>For students and recent graduates.</span><a class="hm-more" href="PostJob.dc.html">Post an internship →</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 07 Watch & Learn: js/fundsae-media.js fills the row with the paid Videos and Podcasts placements (sponsors.json
-     sponsoredMedia, badged "Sponsored") and the newest library items (content.json media, badged "Funds.ae original").
+<!-- 06 Top Videos: js/fundsae-media.js fills five cards: our newest video large, then the paid Videos and Podcasts
+     placements (sponsors.json sponsoredMedia, labelled "Sponsored"), then more of the library (content.json media).
      Hidden until there is something to show. -->
-<section class="hm-sec hm-sec--last" id="watch" aria-labelledby="hm-07-title" data-vp-strip hidden>
+<section class="hm-sec" id="watch" aria-labelledby="hm-06-title" data-vp-top hidden>
   <div class="hm-in">
-    <div class="hm-head"><h2 id="hm-07-title">Watch &amp; Learn</h2><a class="hm-more" href="Videos.dc.html">All videos &amp; podcasts →</a></div>
-    <div class="hm-watch">
-      <button type="button" class="hm-arrow hm-arrow--prev" data-vp-strip-prev aria-label="Previous videos" hidden>‹</button>
-      <div class="fx-vs-row" data-vp-strip-row></div>
-      <button type="button" class="hm-arrow hm-arrow--next" data-vp-strip-next aria-label="More videos" hidden>›</button>
+    <div class="hm-chead"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.6V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4M21.5 9.5V15"/></svg></span><div><h2 id="hm-06-title">Top Videos</h2><p>Build your skills with short videos and podcasts from people in the industry.</p></div><a class="hm-more" href="Videos.dc.html">All videos &amp; podcasts →</a></div>
+    <ul class="hm-vd" data-vp-top-row aria-labelledby="hm-06-title"></ul>
+    <p class="hm-dc-foot"><span>Sponsored items are always labelled.</span><a class="hm-more" href="PartnerWithUs.dc.html">Partner with us →</a></p>
+  </div>
+</section>
+
+<!-- 07 Events: the next eight Industry Events, with city tabs and Date and Industry filters. -->
+<section class="hm-sec hm-sec--last" id="events" aria-labelledby="hm-07-title">
+  <div class="hm-in" data-fundsae-slot="home-events">
+    <div class="hm-chead"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 6.2a3.2 3.2 0 0 1 0 5.8M17 13.9c2.4.6 4 2.5 4 5.1"/></svg></span><div><h2 id="hm-07-title">Events</h2><p>Grow your network at industry events across the GCC.</p></div><a class="hm-more" href="Events.dc.html">All events →</a></div>
+    <div class="hm-ev-bar">
+      <div class="hm-tabs" role="group" aria-label="Filter the events by city" data-hm-ev-cities>
+        <button type="button" class="hm-tab" data-hm-city="" aria-pressed="true"><span>All</span> <span class="hm-ev-n">8</span></button>
+        <button type="button" class="hm-tab" data-hm-city="Dubai" aria-pressed="false"><span>Dubai</span> <span class="hm-ev-n">3</span></button>
+        <button type="button" class="hm-tab" data-hm-city="Abu Dhabi" aria-pressed="false"><span>Abu Dhabi</span> <span class="hm-ev-n">2</span></button>
+        <button type="button" class="hm-tab" data-hm-city="Sharjah" aria-pressed="false"><span>Sharjah</span> <span class="hm-ev-n">1</span></button>
+        <button type="button" class="hm-tab" data-hm-city="Riyadh" aria-pressed="false"><span>Riyadh</span> <span class="hm-ev-n">1</span></button>
+        <button type="button" class="hm-tab" data-hm-city="Doha" aria-pressed="false"><span>Doha</span> <span class="hm-ev-n">1</span></button>
+      </div>
+      <div class="hm-ev-filters">
+        <label><span class="hm-sr">Date</span><select data-hm-ev="month"><option value="">Any date</option></select></label>
+        <label><span class="hm-sr">Industry</span><select data-hm-ev="pillar"><option value="">All industries</option></select></label>
+      </div>
     </div>
+    <ul class="hm-events" data-hm-ev-list aria-labelledby="hm-07-title">
+      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>14</b>Jan</span><span class="hm-ev-body"><strong>GCC Private Credit Forum (demo)</strong><span class="hm-meta">Dubai · Jumeirah Emirates Towers</span><span class="hm-ev-tag">Funds</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
+      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>28</b>Jan</span><span class="hm-ev-body"><strong>Abu Dhabi Real Estate Investment Summit (demo)</strong><span class="hm-meta">Abu Dhabi · ADNEC</span><span class="hm-ev-tag">Real Estate</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
+      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>2-3</b>Feb</span><span class="hm-ev-body"><strong>Gulf Fintech Summit (demo)</strong><span class="hm-meta">Dubai · DIFC</span><span class="hm-ev-tag">Private Capital</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
+      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>10</b>Feb</span><span class="hm-ev-body"><strong>SME Funding Expo (demo)</strong><span class="hm-meta">Sharjah · Expo Centre</span><span class="hm-ev-tag">SME Funding</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
+      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>24</b>Feb</span><span class="hm-ev-body"><strong>Family Office Gathering (demo)</strong><span class="hm-meta">Riyadh · KAFD</span><span class="hm-ev-tag">Wealth</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
+      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>9-13</b>Mar</span><span class="hm-ev-body"><strong>Capital Markets Week (demo)</strong><span class="hm-meta">Abu Dhabi · ADGM</span><span class="hm-ev-tag">Markets</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
+      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>18</b>Mar</span><span class="hm-ev-body"><strong>Venture Capital Week (demo)</strong><span class="hm-meta">Doha · QFC</span><span class="hm-ev-tag">Private Capital</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
+      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>26-27</b>Mar</span><span class="hm-ev-body"><strong>Infrastructure Investors Gulf (demo)</strong><span class="hm-meta">Dubai · Expo City</span><span class="hm-ev-tag">Funds</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
+    </ul>
+    <p class="hm-dc-foot"><span>Conferences, forums and summits across the GCC.</span><a class="hm-more" href="Events.dc.html#submit-event">List your event →</a></p>
   </div>
 </section>
 

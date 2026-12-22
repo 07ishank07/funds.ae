@@ -36,12 +36,12 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 |---|---|---|---|
 | **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner. Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, Post a Job, every story page and every job page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
-| **Events** | Home "Industry Events" (the next eight, as cards, with Location, Date and Industry filters), Events page | `event` | `config/events.json` → `api/v1/events.json` |
+| **Events** | Home "Events" (the next eight, as cards, with city tabs and Date and Industry filters), Events page | `event` | `config/events.json` → `api/v1/events.json` |
 | **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
 | **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
-| **Who's Hiring** | Home "Who's Hiring in Private Capital?" in Discover & Connect (the first twenty in the order) | `hiringRole` | … `whosHiring` |
+| **Who's Hiring** | Home Jobs & Internships: jobs under "Who's Hiring in Private Capital?" (the first twenty in the order), graduate roles and internships under "Graduate & Internship Opportunities" (the first ten) | `hiringRole` | … `whosHiring` |
 | **GCC Fund Tracker** | Home "Find Funding": figures and fund table | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
@@ -618,24 +618,27 @@ Claude can propose funds and updates from the news, so the tracker does not have
 |---|---|
 | Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, Post a Job, story and job pages. The Funding Opportunities and Careers banners take the same shape |
 | 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
-| 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories) |
+| 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories). It ends with GCC Economy: IMF figures for six countries (`npm run economy`) |
 | 03 Business Grants & Funding | Grants & Funding: Programmes. Tabs by kind (All, Grants, Loans, Equity, Trade finance, with counts; an empty kind is hidden) and six cards, the featured one large with Apply when it has a link |
 | 04 Find Funding | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the page its link opens (All private capital news). Spotlight (five sponsored cards) ends the section |
-| 05 GCC Economy | IMF figures (`npm run economy`), Who's Hiring (twenty roles) |
-| 06 Discover & Connect | Events (the next eight, four a row) |
-| 07 Watch & Learn | Videos & Podcasts library and the sponsored Videos and Podcasts |
+| Career band | Four links to the sections below; the numbers are counted from what those sections have, and a link with nothing behind it is hidden |
+| 05 Jobs & Internships | Who's Hiring: twenty jobs, and ten graduate roles and internships |
+| 06 Top Videos | Our newest video large, then up to four sponsored Videos and Podcasts, then more of the Videos & Podcasts library (five in all) |
+| 07 Events | Events: the next eight, four a row, with city tabs and Date and Industry filters |
 
 ### 12.4c Who's Hiring
 
 - One document per open role (Home page → Who's Hiring): the role as the employer names it, the city, the employer, and the **link to the role** on the employer's own job or careers page (https, required). It opens in a new tab.
 - Type each role in from the employer's own page. Never copy roles from job boards or job feeds. Firms and roles only, never a person's name or email: the dataset is public.
 - Optional: *Logo initials* and *Square colour* for the small square in front of the role (empty: the employer's first letters on the site's teal), and *Take down after*, the closing date; the role leaves the site the day after.
-- The home page shows the first twenty by *Order* (lowest first) in two lists of ten, on the right half of Discover & Connect (phones show the first ten). Up to 40 can be shown or waiting. Untick *Show on the site* to hide one.
-- With nothing published, demo mode shows ten sample roles and live mode hides the box.
+- **Kind of role** picks the list on the home page: *Job* shows under "Who's Hiring in Private Capital?", *Graduate role* and *Internship* under "Graduate & Internship Opportunities" with a small label. Empty counts as a job.
+- The home page shows the first twenty jobs by *Order* (lowest first) in two lists of ten, and the first ten graduate roles and internships beside them. Phones show ten and five, each with a *Show all* button. Up to 60 can be shown or waiting. Untick *Show on the site* to hide one.
+- With nothing published, demo mode shows sample roles in both lists and live mode hides the section. Once any role is published, a list with nothing in it is hidden.
 
 ### 12.5 Videos & Podcasts
 
 - One document per item (Watch & Learn → Videos & Podcasts): kind (Video, Podcast, Interview or Event: the tab it appears in), title, series, date (newest first), length, an optional guest role or format, the https **link** where it is hosted, the card colour and, optionally, a news pillar and *Sponsored* (labelled on the site; for example an Elite executive interview).
+- Optional **Picture** (PNG, JPG or WebP up to 500 KB, wide): shown when the item is in Top Videos on the home page. Use your own picture or one you have the rights to; without one the site shows a stock photo.
 - The site links out: the button says *Watch on YouTube*, *Listen on Spotify*, *Listen on Apple Podcasts* or *Watch now* / *Listen now*. Nothing is embedded. Without a link the card says *Coming soon*.
 - Add a **summary** or **In this episode** lines to give the item its own page (PodcastEpisode.dc.html?ep=<id>). Keep the id once published: it is part of that page's address.
 - With nothing published, demo mode keeps the built-in demo library and live mode says new videos and podcasts are coming soon.

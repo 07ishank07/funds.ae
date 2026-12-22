@@ -1448,17 +1448,15 @@
   }
 
   /* ------------------------------- Gulf Economy ------------------------------- */
-  // Home page column 3, "Gulf Economy at a Glance": the IMF's projected real GDP and consumer prices per country
-  // (api/v1/economy.json), headed and written as on imf.org ("2026 Projected Real GDP (% Change)": -15.6). The rows and
-  // the IMF credit are built with textContent; the source link is fixed to imf.org.
+  // Home page, "GCC Economy" at the end of Real Estate & Infrastructure: a box per country with the IMF's projected real
+  // GDP growth and consumer prices (api/v1/economy.json). The boxes and the IMF credit are built with textContent; the
+  // source link is fixed to imf.org.
 
   var IMF_URL = 'https://www.imf.org/external/datamapper/datasets/WEO';
 
-  var ECON_HEADINGS = { gdp: 'Projected Real GDP (% Change)', prices: 'Projected Consumer Prices (% Change)' };
-
-  /** A percent change as the IMF shows it: one decimal, a minus sign when negative, no plus or % sign. */
+  /** A percent change: one decimal, a minus sign when negative, no plus sign. */
   function pct(n) {
-    return (n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(1);
+    return (n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(1) + '%';
   }
 
   function economyUnavailable() {
@@ -1466,14 +1464,23 @@
       var rows = box.querySelector('[data-econ-rows]');
       if (!rows || rows.querySelector('[data-econ-country]')) return;
       rows.textContent = '';
-      var tr = document.createElement('tr');
-      var td = document.createElement('td');
-      td.colSpan = 3;
-      td.className = 'fx-econ-note';
-      td.textContent = 'Figures unavailable right now.';
-      tr.appendChild(td);
-      rows.appendChild(tr);
+      var li = document.createElement('li');
+      li.className = 'fx-econ-note';
+      li.textContent = 'Figures unavailable right now.';
+      rows.appendChild(li);
     });
+  }
+
+  function economyFigure(label, value, negative) {
+    var div = document.createElement('div');
+    var dt = document.createElement('dt');
+    dt.textContent = label;
+    var dd = document.createElement('dd');
+    dd.textContent = pct(value);
+    if (negative) dd.className = 'fx-econ-neg';
+    div.appendChild(dt);
+    div.appendChild(dd);
+    return div;
   }
 
   function renderEconomy(doc) {
@@ -1487,29 +1494,26 @@
       if (!rows) return;
       rows.textContent = '';
       list.forEach(function (item) {
-        var tr = document.createElement('tr');
-        tr.setAttribute('data-econ-country', item.id);
-        var name = document.createElement('th');
-        name.scope = 'row';
+        var li = document.createElement('li');
+        li.setAttribute('data-econ-country', item.id);
+        var name = document.createElement('p');
         var badge = document.createElement('span');
         badge.className = 'fx-econ-code';
         badge.setAttribute('aria-hidden', 'true');
         badge.textContent = item.code;
         name.appendChild(badge);
-        name.appendChild(document.createTextNode(item.country + (item.year !== doc.year ? ' (' + item.year + ')' : '')));
-        tr.appendChild(name);
-        [item.gdpGrowth, item.inflation].forEach(function (value, i) {
-          var td = document.createElement('td');
-          td.textContent = pct(value);
-          if (i === 0 && value < 0) td.className = 'fx-econ-neg';
-          tr.appendChild(td);
-        });
-        rows.appendChild(tr);
+        name.appendChild(document.createTextNode(item.country));
+        // A country whose newest figures are for another year says so.
+        if (item.year !== doc.year) name.appendChild(document.createTextNode(' (' + item.year + ')'));
+        var dl = document.createElement('dl');
+        dl.appendChild(economyFigure('Real GDP', item.gdpGrowth, item.gdpGrowth < 0));
+        dl.appendChild(economyFigure('Consumer prices', item.inflation, false));
+        li.appendChild(name);
+        li.appendChild(dl);
+        rows.appendChild(li);
       });
-      box.querySelectorAll('[data-econ-col]').forEach(function (th) {
-        var heading = ECON_HEADINGS[th.getAttribute('data-econ-col')];
-        if (heading) th.textContent = (typeof doc.year === 'number' ? doc.year + ' ' : '') + heading;
-      });
+      var year = box.querySelector('[data-econ-year]');
+      if (year) year.textContent = typeof doc.year === 'number' ? String(doc.year) : '';
       var link = box.querySelector('[data-econ-source]');
       if (link) { link.textContent = 'International Monetary Fund, ' + dataset; link.href = IMF_URL; }
     });
@@ -2115,12 +2119,24 @@
     });
   }
 
-  /* 06: Industry Events with Location, Date (month) and Industry filters; the next eight that match, as cards. */
+  /** The career band's number for one link; a link with nothing behind it is hidden. */
+  function setHomeCount(key, n) {
+    document.querySelectorAll('[data-hm-count="' + key + '"]').forEach(function (el) {
+      el.textContent = String(n);
+      var link = el.closest('a');
+      if (link) link.hidden = !n;
+    });
+  }
+
+  /* 07 Events: city tabs with counts (most events first), Date (month) and Industry filters; the next eight that match. */
   var HOME_EVENTS = 8;
   var monthNameFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   function homeEventRow(ev) {
     var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.className = 'hm-ev';
+    if (!api.setLink(a, ev.url, { httpsOnly: true })) a.href = 'Events.dc.html';
     var when = eventDate(ev);
     var date = document.createElement('span');
     date.className = 'hm-ev-date';
@@ -2128,40 +2144,70 @@
     day.textContent = when.day;
     date.appendChild(day);
     date.appendChild(document.createTextNode(when.month));
-    var div = document.createElement('div');
-    var a = document.createElement('a');
-    a.textContent = ev.title;
-    if (!api.setLink(a, ev.url, { httpsOnly: true })) a.href = 'Events.dc.html';
+    var body = document.createElement('span');
+    body.className = 'hm-ev-body';
+    var title = document.createElement('strong');
+    title.textContent = ev.title;
     var meta = document.createElement('span');
     meta.className = 'hm-meta';
     meta.textContent = [ev.city, ev.venue].filter(Boolean).join(' \u00b7 ');
     var tag = document.createElement('span');
     tag.className = 'hm-ev-tag';
     tag.textContent = PILLAR_SHORT[ev.pillar] || ev.eventType;
-    div.appendChild(a);
-    div.appendChild(meta);
-    div.appendChild(tag);
-    li.appendChild(date);
-    li.appendChild(div);
+    var go = document.createElement('span');
+    go.className = 'hm-ev-go';
+    go.setAttribute('aria-hidden', 'true');
+    go.textContent = '\u2192';
+    body.appendChild(title);
+    body.appendChild(meta);
+    body.appendChild(tag);
+    a.appendChild(date);
+    a.appendChild(body);
+    a.appendChild(go);
+    li.appendChild(a);
     return li;
+  }
+
+  /** One city tab: its name (translated by i18n.js) and how many upcoming events it has. */
+  function eventCityTab(city, n) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hm-tab';
+    b.setAttribute('data-hm-city', city);
+    var name = document.createElement('span');
+    name.textContent = city || 'All';
+    var count = document.createElement('span');
+    count.className = 'hm-ev-n';
+    count.textContent = String(n);
+    b.appendChild(name);
+    b.appendChild(document.createTextNode(' '));
+    b.appendChild(count);
+    return b;
   }
 
   function renderHomeEvents(doc) {
     var today = api.dubaiToday();
     var upcoming = api.items(doc.items, api.valid.event, 'events').filter(function (ev) { return (ev.endDate || ev.startDate) >= today; });
     if (!upcoming.length && state.mode !== 'live') return;
+    setHomeCount('events', upcoming.length);
     slots('home-events').forEach(function (box) {
       var list = box.querySelector('[data-hm-ev-list]');
-      if (!list) return;
+      var tabs = box.querySelector('[data-hm-ev-cities]');
+      if (!list || !tabs) return;
+      var chosen = '';
+      var perCity = {};
+      upcoming.forEach(function (ev) { if (ev.city) perCity[ev.city] = (perCity[ev.city] || 0) + 1; });
+      tabs.textContent = '';
+      tabs.appendChild(eventCityTab('', upcoming.length));
+      Object.keys(perCity).sort(function (a, b) { return perCity[b] - perCity[a] || a.localeCompare(b); })
+        .forEach(function (city) { tabs.appendChild(eventCityTab(city, perCity[city])); });
       var selects = {};
       children(box, 'select[data-hm-ev]').forEach(function (s) { selects[s.getAttribute('data-hm-ev')] = s; });
       var keyOf = {
-        city: function (ev) { return ev.city || ''; },
         month: function (ev) { return String(ev.startDate).slice(0, 7); },
         pillar: function (ev) { return PILLAR_SHORT[ev.pillar] ? ev.pillar : ''; }
       };
       var labelOf = {
-        city: function (v) { return v; },
         month: function (v) { return monthNameFmt.format(new Date(v + '-01T00:00:00Z')); },
         pillar: function (v) { return PILLAR_SHORT[v]; }
       };
@@ -2181,8 +2227,10 @@
         select.disabled = Object.keys(seen).length < 2;
       });
       var draw = function () {
+        children(tabs, 'button[data-hm-city]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-city') === chosen)); });
         var rows = upcoming.filter(function (ev) {
-          return Object.keys(selects).every(function (key) { return !selects[key].value || keyOf[key](ev) === selects[key].value; });
+          return (!chosen || ev.city === chosen) &&
+            Object.keys(selects).every(function (key) { return !selects[key].value || keyOf[key](ev) === selects[key].value; });
         }).slice(0, HOME_EVENTS);
         list.textContent = '';
         if (!rows.length) list.appendChild(emptyRow(upcoming.length ? 'No events match. Try another filter.' : 'No upcoming events yet. Check back soon.'));
@@ -2190,15 +2238,24 @@
       };
       if (!box.__hmEvents) {
         box.__hmEvents = true;
+        tabs.addEventListener('click', function (e) {
+          var b = e.target.closest('button[data-hm-city]');
+          if (!b) return;
+          chosen = b.getAttribute('data-hm-city');
+          draw();
+        });
         Object.keys(selects).forEach(function (key) { selects[key].addEventListener('change', function () { draw(); }); });
       }
       draw();
     });
   }
 
-  /* 06: Who's Hiring in Private Capital: the first twenty roles in the Studio's order (two lists of ten), each opening
-     the employer's own page in a new tab. A role leaves the site the day after its endDate. */
+  /* 05 Jobs & Internships, in the Studio's order, each role opening the employer's own page in a new tab: the first twenty
+     jobs (two lists of ten) and the first ten graduate roles and internships. A role leaves the site the day after its
+     endDate. */
   var WHOS_HIRING_SHOWN = 20;
+  var EARLY_ROLES_SHOWN = 10;
+  var EARLY_LABEL = { graduate: 'Graduate', internship: 'Internship' };
 
   function hiringRow(r) {
     var a = document.createElement('a');
@@ -2229,22 +2286,42 @@
     a.appendChild(firm);
     li.appendChild(logo);
     li.appendChild(a);
+    if (EARLY_LABEL[r.level]) {
+      var kind = document.createElement('span');
+      kind.className = 'hm-wh-kind' + (r.level === 'graduate' ? ' hm-wh-kind--grad' : '');
+      kind.textContent = EARLY_LABEL[r.level];
+      li.appendChild(kind);
+    }
     return li;
   }
 
+  /** Phones show part of each list; "Show all" opens the rest. */
+  function bindShowAll(box) {
+    var button = box.querySelector('[data-hm-showall]');
+    if (button) button.addEventListener('click', function () { box.classList.add('is-all'); });
+  }
+
   function renderWhosHiring(list) {
-    slots('whos-hiring').forEach(function (box) {
-      if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }
-      var today = new Date().toISOString().slice(0, 10);
-      var rows = api.items(list, api.valid.hiringRole, "Who's Hiring")
-        .filter(function (r) { return !r.endDate || r.endDate >= today; })
-        .map(hiringRow).filter(Boolean).slice(0, WHOS_HIRING_SHOWN);
-      box.hidden = !rows.length;
-      var ul = box.querySelector('.hm-wh-list');
-      if (!ul) return;
-      ul.textContent = '';
-      rows.forEach(function (li) { ul.appendChild(li); });
-    });
+    var today = new Date().toISOString().slice(0, 10);
+    var fill = function (slot, count, shown, wanted) {
+      slots(slot).forEach(function (box) {
+        if (list === null || list === undefined) { if (state.mode === 'live') { box.hidden = true; setHomeCount(count, 0); } return; }
+        var rows = api.items(list, api.valid.hiringRole, "Who's Hiring")
+          .filter(function (r) { return wanted(r) && (!r.endDate || r.endDate >= today); })
+          .map(hiringRow).filter(Boolean).slice(0, shown);
+        box.hidden = !rows.length;
+        setHomeCount(count, rows.length);
+        var ul = box.querySelector('.hm-wh-list');
+        if (!ul) return;
+        ul.textContent = '';
+        rows.forEach(function (li) { ul.appendChild(li); });
+      });
+    };
+    fill('whos-hiring', 'roles', WHOS_HIRING_SHOWN, function (r) { return !EARLY_LABEL[r.level]; });
+    fill('graduate-roles', 'graduates', EARLY_ROLES_SHOWN, function (r) { return !!EARLY_LABEL[r.level]; });
+    // Nothing in either list: no section.
+    var section = document.getElementById('jobs');
+    if (section && hasSlot('whos-hiring')) section.hidden = slots('whos-hiring').concat(slots('graduate-roles')).every(function (box) { return box.hidden; });
   }
 
   /* ------------------------------------ main ----------------------------------- */
@@ -2259,6 +2336,7 @@
     // Home page controls that work on the built-in content too (before, or without, the API).
     slots('home-latest').forEach(function (box) { bindHomeLatest(box); applyHomeLatest(box); });
     slots('fund-tracker').forEach(function (box) { bindFundTracker(box); applyFundFilter(box); });
+    slots('whos-hiring').concat(slots('graduate-roles')).forEach(bindShowAll);
     api.meta().then(function (meta) {
       state.mode = meta.mode === 'live' ? 'live' : 'demo';
       state.newsLive = state.mode === 'live' || meta.newsLive === true;
@@ -2279,7 +2357,7 @@
         ]).then(function (docs) { renderRoles(docs[0], docs[1]); renderTopJobs(docs[0], docs[2]); }));
       }
       if (hasSlot('events')) guard('Events', load('events.json', 'events').then(renderEvents));
-      // Home page (this.html): sections 01, 02, 04 and 06.
+      // Home page (this.html): 01 Top News, 02 Real Estate & Infrastructure and 07 Events.
       if (hasSlot('home-latest') || hasSlot('home-editors-pick') || hasSlot('home-top-stories')) guard('Home news', load('news.json', 'news').then(renderHomeNews));
       slots('home-re').forEach(function (box) { guard('Real estate column', renderHomeRealEstate(box)); });
       if (hasSlot('home-events')) guard('Home events', load('events.json', 'events').then(renderHomeEvents));

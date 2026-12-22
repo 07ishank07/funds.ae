@@ -4,6 +4,7 @@
  *  - Videos.dc.html: tabs All / Videos / Podcasts / Interviews / Events (also ?section=<id> in the address). "All"
  *    shows each section's newest four with "See all"; a tab shows every item of its section.
  *  - PodcastEpisode.dc.html?ep=<id>: one podcast episode's own page.
+ *  - this.html: Top Videos, five cards.
  *
  * The library is edited in Sanity (Watch & Learn -> Videos & Podcasts) and published as api/v1/content.json "media".
  * Until something is published (content.json media is null), demo mode shows the built-in demo items below (titles,
@@ -256,14 +257,16 @@
     }
   }
 
-  /* --------------------------- Home page strip (this.html) --------------------------- */
+  /* --------------------------- Home page: Top Videos (this.html) --------------------------- */
 
-  var STRIP_ITEMS = 12; // library items in the home strip, newest first
-  var STRIP_SPONSORED = 4; // paid "Videos and Podcasts" placements (sponsors.json sponsoredMedia) shown first
+  var TOP_ITEMS = 5; // one large, a second beside it, three under them
+  var TOP_SPONSORED = 4; // at most four paid "Videos and Podcasts" placements (sponsors.json sponsoredMedia)
+  // Shown when an item has no picture of its own, by place (licensed stock photos: frontend_demo/img/CREDITS.md).
+  var TOP_PHOTOS = ['img/videos/screens.webp', 'img/videos/boardroom.webp', 'img/videos/port.webp', 'img/videos/desk.webp', 'img/videos/skyline.webp'];
   var sponsoredMedia = []; // set by start() from sponsors.json
 
-  /** Where a strip card goes: its own page, where it is hosted, or (demo items) its section of the Videos page. */
-  function stripLink(a, item) {
+  /** Where one of our cards goes: its own page, where it is hosted, or (no link yet) its section of the Videos page. */
+  function topLink(a, item) {
     var url = safeUrl(item.url);
     if (hasPage(item)) a.href = episodeHref(item);
     else if (url) openOutside(a, url, item.sponsored);
@@ -273,74 +276,68 @@
     }
   }
 
-  /** The label on a home strip card: "Sponsored" for paid items, "Funds.ae original" for our own. */
-  function stripBadge(sponsored) {
-    return el('span', 'fx-vs-badge' + (sponsored ? ' fx-vs-badge--paid' : ''), sponsored ? 'Sponsored' : 'Funds.ae original');
+  /** What a card needs, from a library item or a paid placement (its label is VIDEO or PODCAST). */
+  function topFromLibrary(item) {
+    return { item: item, title: item.title, series: item.series, length: item.duration, image: item.image, audio: item.kind === 'podcast', kind: KIND_LABEL[item.kind], paid: item.sponsored };
+  }
+  function topFromPlacement(item) {
+    var label = item.label ? item.label.charAt(0) + item.label.slice(1).toLowerCase() : 'Video';
+    return { placement: item, title: item.title, series: null, length: null, image: item.image, audio: /^podcast$/i.test(label), kind: label, paid: true };
   }
 
-  function stripCard(item) {
-    var node = el('a', 'fx-vs-card');
-    stripLink(node, item);
-    node.appendChild(thumb(item));
-    node.appendChild(stripBadge(item.sponsored));
-    var meta = el('p', 'fx-vs-meta', item.series + ' · ' + dateText(item.date));
-    if (item.sponsored) meta.appendChild(el('span', 'vp-sponsored', ' · Sponsored'));
-    node.appendChild(meta);
-    node.appendChild(el('h3', 'fx-vs-title', item.title));
-    return node;
-  }
-
-  /** A paid placement: its label (VIDEO, PODCAST) on the thumbnail, linked to the sponsor's https URL if it has one. */
-  function sponsoredCard(item, i) {
+  function topCard(v, place) {
     var api = window.FundsAeApi;
-    var linked = el('a', 'fx-vs-card');
-    var node = api && api.setLink(linked, item.url, { sponsored: true, httpsOnly: true }) ? linked : el('article', 'fx-vs-card');
-    var box = el('div', 'vp-thumb vp-t' + ((i % 7) + 1));
-    box.setAttribute('aria-hidden', 'true');
-    box.appendChild(el('span', 'vp-mark', item.label || 'Featured'));
-    box.appendChild(el('span', 'vp-play'));
-    node.appendChild(box);
-    node.appendChild(stripBadge(true));
-    var meta = el('p', 'fx-vs-meta', item.label ? item.label.charAt(0) + item.label.slice(1).toLowerCase() : 'Featured');
-    meta.appendChild(el('span', 'vp-sponsored', ' · Sponsored'));
-    node.appendChild(meta);
-    node.appendChild(el('h3', 'fx-vs-title', item.title));
-    if (item.blurb) node.title = item.blurb;
-    return node;
+    var linked = el('a', 'hm-vd-card');
+    var node = linked;
+    if (v.item) topLink(linked, v.item);
+    // A paid placement links to the sponsor's https address, if it has one.
+    else if (!(api && api.setLink(linked, v.placement.url, { sponsored: true, httpsOnly: true }))) node = el('article', 'hm-vd-card');
+    var pic = el('span', 'hm-vd-pic');
+    var img = el('img');
+    img.loading = 'lazy';
+    img.alt = '';
+    img.src = (api && api.imageUrl(v.image)) || TOP_PHOTOS[place];
+    pic.appendChild(img);
+    var tab = el('span', 'hm-vd-tab');
+    tab.setAttribute('aria-hidden', 'true');
+    if (place === 0) tab.appendChild(el('b', null, v.audio ? 'Listen now' : 'Watch now'));
+    tab.appendChild(el('i', v.audio ? 'is-audio' : null));
+    pic.appendChild(tab);
+    if (v.series) pic.appendChild(el('span', 'hm-vd-series', v.series));
+    if (v.length) pic.appendChild(el('span', 'hm-vd-len', v.length));
+    node.appendChild(pic);
+    node.appendChild(el('h3', 'hm-vd-title', v.title));
+    var by = el('p', 'hm-vd-by');
+    by.appendChild(el('span', 'hm-vd-badge' + (v.paid ? ' hm-vd-badge--paid' : ''), v.paid ? 'Sponsored' : 'Funds.ae original'));
+    by.appendChild(el('span', null, v.kind));
+    node.appendChild(by);
+    var li = el('li');
+    li.appendChild(node);
+    return li;
   }
 
   /**
-   * The home page strip ([data-vp-strip]): one row across the page's three columns, scrolled sideways with the arrow
-   * buttons (or swipe). Paid placements first, then the newest library items. Hidden when there is nothing to show.
+   * Top Videos ([data-vp-top]): our newest video large (else our newest item of any kind), then up to four paid
+   * placements, then the newest of the rest of the library. Hidden when there is nothing to show.
    */
-  function renderStrip(root) {
-    var row = root.querySelector('[data-vp-strip-row]');
+  function renderTop(root) {
+    var row = root.querySelector('[data-vp-top-row]');
     if (!row) return;
+    var latest = library.slice().sort(newestFirst);
+    var ours = latest.filter(function (m) { return !m.sponsored; });
+    var lead = ours.filter(function (m) { return m.kind !== 'podcast'; })[0] || ours[0];
+    var paid = sponsoredMedia.filter(function (m) { return !!m.title; }).slice(0, TOP_SPONSORED).map(topFromPlacement);
+    var cards = (lead ? [topFromLibrary(lead)] : []).concat(paid,
+      latest.filter(function (m) { return m !== lead; }).map(topFromLibrary)).slice(0, TOP_ITEMS);
     row.textContent = '';
-    var sponsored = sponsoredMedia.filter(function (m) { return !!m.title; }).slice(0, STRIP_SPONSORED);
-    var latest = library.slice().sort(newestFirst).slice(0, STRIP_ITEMS);
-    sponsored.forEach(function (item, i) { row.appendChild(sponsoredCard(item, i)); });
-    latest.forEach(function (item) { row.appendChild(stripCard(item)); });
-    root.hidden = !row.children.length;
-    var prev = root.querySelector('[data-vp-strip-prev]');
-    var next = root.querySelector('[data-vp-strip-next]');
-    function arrows() {
-      var max = row.scrollWidth - row.clientWidth - 2;
-      if (prev) prev.hidden = row.scrollLeft <= 2;
-      if (next) next.hidden = row.scrollLeft >= max;
-    }
-    function page(dir) {
-      row.scrollBy({ left: dir * Math.max(200, row.clientWidth - 80), behavior: 'smooth' });
-    }
-    if (!root.__vpStrip) {
-      root.__vpStrip = true;
-      if (prev) prev.addEventListener('click', function () { page(-1); });
-      if (next) next.addEventListener('click', function () { page(1); });
-      row.addEventListener('scroll', arrows, { passive: true });
-      window.addEventListener('resize', arrows);
-    }
-    row.scrollLeft = 0;
-    arrows();
+    cards.forEach(function (v, i) { row.appendChild(topCard(v, i)); });
+    root.hidden = !cards.length;
+    // The career band's number: what "All videos & podcasts" opens.
+    document.querySelectorAll('[data-hm-count="videos"]').forEach(function (n) {
+      n.textContent = String(library.length);
+      var link = n.closest('a');
+      if (link) link.hidden = !library.length;
+    });
   }
 
   function draw() {
@@ -348,8 +345,8 @@
     if (box) renderLibrary(box);
     var episode = document.querySelector('[data-vp-episode]');
     if (episode) renderEpisode(episode);
-    var strip = document.querySelector('[data-vp-strip]');
-    if (strip) renderStrip(strip);
+    var top = document.querySelector('[data-vp-top]');
+    if (top) renderTop(top);
   }
 
   /**
@@ -358,8 +355,8 @@
    */
   function start() {
     var api = window.FundsAeApi;
-    if (!api || !document.querySelector('[data-vp-library], [data-vp-episode], [data-vp-strip]')) { draw(); return; }
-    var sponsors = document.querySelector('[data-vp-strip]')
+    if (!api || !document.querySelector('[data-vp-library], [data-vp-episode], [data-vp-top]')) { draw(); return; }
+    var sponsors = document.querySelector('[data-vp-top]')
       ? api.get('sponsors.json', 'sponsors').then(function (doc) {
         sponsoredMedia = api.items(doc && doc.slots && doc.slots.sponsoredMedia, api.valid.sponsorItem, 'sponsoredMedia items');
       }).catch(function (err) { if (api.warn) api.warn('Sponsored videos could not be loaded', err); })
