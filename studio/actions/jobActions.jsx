@@ -23,7 +23,7 @@ function RejectForm({onSubmit, onCancel}) {
   const [min, max] = JOB_LIMITS.rejectionReason
   const ok = reason.trim().length >= min && reason.trim().length <= max
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       <Text size={1}>Why is this job not right for funds.ae (for example an agency repost, or not a financial services role)? Editors see the reason later.</Text>
       <TextArea rows={3} value={reason} onChange={(e) => setReason(e.currentTarget.value)} maxLength={max} />
       <Flex gap={2} justify="flex-end">

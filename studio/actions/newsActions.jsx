@@ -33,7 +33,7 @@ export function reasonsDialog(header, reasons, onClose) {
     header,
     onClose,
     content: (
-      <Stack space={3}>
+      <Stack gap={3}>
         {reasons.map((reason) => (
           <Text key={reason} size={1}>
             • {reason}
@@ -49,7 +49,7 @@ function ReasonForm({onSubmit, onCancel}) {
   const [min, max] = NEWS_LIMITS.rejectionReason
   const ok = reason.trim().length >= min && reason.trim().length <= max
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       <Text size={1}>Why is this story not right for funds.ae? Editors see the reason later.</Text>
       <TextArea rows={3} value={reason} onChange={(e) => setReason(e.currentTarget.value)} maxLength={max} />
       <Flex gap={2} justify="flex-end">
@@ -63,7 +63,7 @@ function ReasonForm({onSubmit, onCancel}) {
 function ScheduleForm({onSubmit, onCancel}) {
   const [value, setValue] = useState('')
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       <Text size={1}>
         The story goes on the site at the first publishing run after this time (your computer&apos;s time zone): the daily run
         at 9:00 am Sydney time, or sooner if someone publishes another story first. It must be at least{' '}

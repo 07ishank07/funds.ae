@@ -33,7 +33,7 @@ function DismissForm({onSubmit, onCancel}) {
   const [reason, setReason] = useState('')
   const max = FUND_CANDIDATE_LIMITS.reason[1]
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       <Text size={1}>Why is this not a fund to track (for example a company round, a deal, or a duplicate)? Optional.</Text>
       <TextInput value={reason} onChange={(e) => setReason(e.currentTarget.value)} maxLength={max} />
       <Flex gap={2} justify="flex-end">

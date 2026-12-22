@@ -40,7 +40,7 @@ export function SourceHealthInput() {
   const healthy = s.status === 'ok' || s.status === 'not-modified'
   return (
     <Card padding={3} border tone={healthy ? 'positive' : 'caution'}>
-      <Stack space={3}>
+      <Stack gap={3}>
         <Text size={1}>Status: {s.status || 'unknown'}</Text>
         <Text size={1}>Last successful fetch: {when(s.lastSuccessAt)}</Text>
         <Text size={1}>Last attempt: {when(s.lastFetchedAt)}</Text>
