@@ -226,7 +226,7 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | Slot | Where | Data |
 |---|---|---|
 | `home-editors-pick`, `home-top-stories`, `home-latest` | Home 01 Top News & Latest News: the Editor's selection (the pin from site settings, else the first featured story, else the newest), five Top stories, and Latest news with region chips (UAE `News`, GCC, International `Global`), topic chips (the pillars), a search box and "More news" | `news.json`, `content.json` `settings` |
-| `home-re` (four, each with `data-fundsae-sections`) | Home 04 Real Estate & Infrastructure (Residential, Commercial, Infrastructure, Alternative Assets: UAE stories, a photo lead and two headlines) | `news/sections/*.json` |
+| `home-re` (four, each with `data-fundsae-sections`) | Home 02 Real Estate & Infrastructure (Residential, Commercial, Infrastructure, Alternative Assets: UAE stories, a photo lead and two headlines) | `news/sections/*.json` |
 | `fund-tracker`, `market-figures` | Home GCC Fund Tracker table (6, then Show all) and the three figures worked out from it (money raised by funds announced in the last 90 days, fund closes, funds raising now). Live mode hides both with nothing published | `content.json` `fundTracker` |
 | `grants-types-home`, `grants-directory` | Home 04: the funding-type chips in two groups and three programme cards (featured first) with amount, who can apply, where, deadline and "Checked" date | `content.json` `grants` |
 | `home-events`, `home-voice` | Home 06: the next three events with Location, Date and Industry filters; Industry Voices (the first Thought Leader) | `events.json`, `content.json` `thoughtLeaders` |

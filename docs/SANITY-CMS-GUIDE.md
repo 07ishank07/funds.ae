@@ -42,7 +42,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
 | **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
 | **Who's Hiring** | Home "Who's Hiring in Private Capital?" in Discover & Connect (the first twenty in the order) | `hiringRole` | … `whosHiring` |
-| **GCC Fund Tracker** | Home "GCC Fund Intelligence": figures and fund table | `trackedFund` | … `fundTracker` |
+| **GCC Fund Tracker** | Home "Funds & Private Capital News": figures and fund table | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
 
@@ -593,7 +593,7 @@ Each card links to the provider's own https page ("Official site ↗") and has i
 
 - One document per fund (Home page → GCC Fund Tracker), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Interim close, Final close, Withdrawn), the announcement date, and the **source name and https link** (required: each fund in the table links to it). Optional: the main GCC country, themes (Climate) and the **fundraising history** (one milestone per announcement, oldest first).
 - Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund. A **Withdrawn** fund keeps its history in Sanity but never shows on the site.
-- The home page section **GCC Fund Intelligence** is built from these funds:
+- The home page section **Funds & Private Capital News** is built from these funds:
   - **Figures**: funds tracked; raising now (Raising, First close, Interim close); launched in the last 90 days (the first step of the history); target capital tracked and capital raised (disclosed), in US dollars for USD, AED, SAR, QAR, BHD and OMR at their fixed pegs. Funds in other currencies, such as KWD, stay out of the dollar totals. In live mode the figures show once at least 15 funds are published; below that the table shows alone.
   - **Fund table**: country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman; a country with no funds is hidden), ten rows, then *All N funds* opens the rest. Columns: fund and manager (linked to the announcement), country, asset class, target, raised, status, launched (the first step) and updated (the newest step), newest first.
 - With nothing published, demo mode shows sample figures and rows; live mode hides the figures and table, leaving the heading and Spotlight. The fund history still sets the Launched and Updated columns and the 90-day figure.
@@ -618,9 +618,9 @@ Claude can propose funds and updates from the news, so the tracker does not have
 |---|---|
 | Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, Post a Job, story and job pages. The Funding Opportunities and Careers banners take the same shape |
 | 01 Top News | Published news (the pin, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
-| 02 GCC Fund Intelligence | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the Funds & Private Capital news page it links to. Spotlight (five sponsored cards) ends the section |
+| 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories) |
 | 03 Business Grants & Funding | Grants & Funding: Programmes. Tabs by kind (All, Grants, Loans, Equity, Trade finance, with counts; an empty kind is hidden) and six cards, the featured one large with Apply when it has a link |
-| 04 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories) |
+| 04 Funds & Private Capital News | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the page its link opens (All private capital news). Spotlight (five sponsored cards) ends the section |
 | 05 GCC Economy | IMF figures (`npm run economy`), Who's Hiring (twenty roles) |
 | 06 Discover & Connect | Events (the next eight, four a row) |
 | 07 Watch & Learn | Videos & Podcasts library and the sponsored Videos and Podcasts |

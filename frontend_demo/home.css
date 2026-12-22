@@ -74,7 +74,7 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .fx-pillar-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; vertical-align: 2px; color: var(--muted); }
 
 /* Spotlight: five sponsored cards, a picture over a dark panel. */
-/* Spotlight: five sponsored cards at the end of GCC Fund Intelligence. */
+/* Spotlight: five sponsored cards at the end of Funds & Private Capital News. */
 .hm-spot { margin-top: 40px; }
 .fx-platinum-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
 .fx-platinum-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; background: #0B2540; color: #FFFFFF; text-decoration: none !important; }
@@ -87,7 +87,7 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .fx-platinum-tile:hover .fx-platinum-img { filter: brightness(1.05); }
 .fx-platinum-tile:hover .fx-platinum-name { text-decoration: underline; text-underline-offset: 3px; }
 
-/* --------------------------- 04 Real Estate --------------------------- */
+/* --------------------------- 02 Real Estate --------------------------- */
 .hm-re { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px; }
 /* auto-fit: a column hidden in live mode (no stories) leaves no gap. */
 .hm-re-col h3 { font-size: 17px; font-weight: 600; }
@@ -101,8 +101,8 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .hm-re-list li { padding: 11px 0; border-top: 1px solid var(--line-2); }
 .hm-re-list a { display: block; font-size: 15px; font-weight: 500; line-height: 1.4; }
 
-/* ------------------------------- 02 Funds ------------------------------- */
-/* 02 GCC Fund Intelligence: figures, country tabs and a full-width fund table. */
+/* ------------------------------- 04 Funds ------------------------------- */
+/* 04 Funds & Private Capital News: figures, country tabs and a full-width fund table. */
 .hm-fi-lead { margin: -8px 0 18px; font-size: 14.5px; color: var(--ink-2); }
 .hm-fi-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .hm-fi-kpi { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; }
