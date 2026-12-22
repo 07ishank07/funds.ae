@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T10:13:20.590Z",
+  "updatedAt": "2026-12-22T09:54:52.214Z",
   "jobs": [
     {
       "jobId": "j_4d03cec49bcc6367",
@@ -15,11 +15,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_42deac7475bb3891",
       "canonicalUrl": "https://example.com/careers/oasis-private-bank/treasury-manager",
-      "postedAt": "2026-12-20T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-21T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -38,7 +38,7 @@
       "postedAt": "2026-12-17T08:57:19.066Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -57,7 +57,7 @@
       "postedAt": "2026-12-17T08:57:19.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -76,7 +76,7 @@
       "postedAt": "2026-12-16T08:57:19.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -95,7 +95,27 @@
       "postedAt": "2026-12-15T08:57:19.066Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
+      "closedAt": null
+    },
+    {
+      "jobId": "j_6bc4e154acca0ecd",
+      "sourceId": "manual",
+      "sourceName": "Funds.ae",
+      "externalId": "manual-crescent-capital-ir",
+      "title": "Investor Relations Manager",
+      "company": "Crescent Capital Partners (demo)",
+      "location": "DIFC, Dubai",
+      "url": "https://example.com/careers/crescent-capital/investor-relations-manager",
+      "department": "Investor Relations",
+      "employmentType": "Full-time",
+      "employerId": "emp_f975adca587a8ab8",
+      "canonicalUrl": "https://example.com/careers/crescent-capital/investor-relations-manager",
+      "postedAt": "2026-12-15T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
+      "status": "open",
+      "firstSeenAt": "2026-12-19T08:57:19.066Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -114,27 +134,27 @@
       "postedAt": "2026-12-14T08:57:19.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
-      "jobId": "j_6bc4e154acca0ecd",
+      "jobId": "j_4a9ed67518a03fb4",
       "sourceId": "manual",
       "sourceName": "Funds.ae",
-      "externalId": "manual-crescent-capital-ir",
-      "title": "Investor Relations Manager",
-      "company": "Crescent Capital Partners (demo)",
+      "externalId": "manual-al-noor-aml",
+      "title": "AML Compliance Analyst",
+      "company": "Al Noor Investments (demo)",
       "location": "DIFC, Dubai",
-      "url": "https://example.com/careers/crescent-capital/investor-relations-manager",
-      "department": "Investor Relations",
+      "url": "https://example.com/careers/al-noor/aml-compliance-analyst",
+      "department": "Compliance",
       "employmentType": "Full-time",
-      "employerId": "emp_f975adca587a8ab8",
-      "canonicalUrl": "https://example.com/careers/crescent-capital/investor-relations-manager",
+      "employerId": "emp_ec64013710ac32d4",
+      "canonicalUrl": "https://example.com/careers/al-noor/aml-compliance-analyst",
       "postedAt": "2026-12-14T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -153,7 +173,7 @@
       "postedAt": "2026-12-13T08:57:19.066Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -172,27 +192,7 @@
       "postedAt": "2026-12-13T08:57:19.066Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
-      "closedAt": null
-    },
-    {
-      "jobId": "j_4a9ed67518a03fb4",
-      "sourceId": "manual",
-      "sourceName": "Funds.ae",
-      "externalId": "manual-al-noor-aml",
-      "title": "AML Compliance Analyst",
-      "company": "Al Noor Investments (demo)",
-      "location": "DIFC, Dubai",
-      "url": "https://example.com/careers/al-noor/aml-compliance-analyst",
-      "department": "Compliance",
-      "employmentType": "Full-time",
-      "employerId": "emp_ec64013710ac32d4",
-      "canonicalUrl": "https://example.com/careers/al-noor/aml-compliance-analyst",
-      "postedAt": "2026-12-13T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
-      "status": "open",
-      "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -208,11 +208,32 @@
       "employmentType": "Full-time",
       "employerId": "emp_f85595c6cc777c36",
       "canonicalUrl": "https://example.com/careers/mosaic-fund-services/fund-accountant",
-      "postedAt": "2026-12-12T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-13T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
+      "closedAt": null
+    },
+    {
+      "jobId": "j_77a1b2e2ec06f25f",
+      "sourceId": "manual",
+      "sourceName": "Funds.ae",
+      "externalId": "manual-gulf-horizon-pm",
+      "title": "Portfolio Manager, GCC Equities",
+      "company": "Gulf Horizon Asset Management (demo)",
+      "location": "DIFC, Dubai",
+      "url": "https://example.com/careers/gulf-horizon/portfolio-manager",
+      "department": "Investments",
+      "employmentType": "Full-time",
+      "employerId": "emp_44cd123125645764",
+      "canonicalUrl": "https://example.com/careers/gulf-horizon/portfolio-manager",
+      "postedAt": "2026-12-12T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
+      "featured": true,
+      "status": "open",
+      "firstSeenAt": "2026-12-19T08:57:19.066Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -231,28 +252,7 @@
       "postedAt": "2026-12-11T08:57:19.066Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
-      "closedAt": null
-    },
-    {
-      "jobId": "j_77a1b2e2ec06f25f",
-      "sourceId": "manual",
-      "sourceName": "Funds.ae",
-      "externalId": "manual-gulf-horizon-pm",
-      "title": "Portfolio Manager, GCC Equities",
-      "company": "Gulf Horizon Asset Management (demo)",
-      "location": "DIFC, Dubai",
-      "url": "https://example.com/careers/gulf-horizon/portfolio-manager",
-      "department": "Investments",
-      "employmentType": "Full-time",
-      "employerId": "emp_44cd123125645764",
-      "canonicalUrl": "https://example.com/careers/gulf-horizon/portfolio-manager",
-      "postedAt": "2026-12-11T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
-      "featured": true,
-      "status": "open",
-      "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -268,11 +268,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_bcca02ba4d119647",
       "canonicalUrl": "https://example.com/careers/harborstone-financial/treasury-analyst",
-      "postedAt": "2026-12-10T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-11T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -288,11 +288,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_08abd55fa091bd63",
       "canonicalUrl": "https://example.com/careers/sahra-wealth/wealth-advisor",
-      "postedAt": "2026-12-09T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-10T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -308,11 +308,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_0c77979b994a7b8f",
       "canonicalUrl": "https://example.com/careers/desert-seed-ventures/business-development-manager",
-      "postedAt": "2026-12-08T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-09T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -328,12 +328,12 @@
       "employmentType": "Full-time",
       "employerId": "emp_994ddd5d9c21a8e3",
       "canonicalUrl": "https://example.com/careers/emirates-private-credit/associate",
-      "postedAt": "2026-12-07T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-08T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "featured": true,
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -349,11 +349,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_c5ae24a23f21c8c0",
       "canonicalUrl": "https://example.com/careers/lighthouse-asset-partners/client-onboarding-specialist",
-      "postedAt": "2026-12-06T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-07T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -369,11 +369,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_3eaf12fb39625abe",
       "canonicalUrl": "https://example.com/careers/atlas-fund-administration/operations-analyst",
-      "postedAt": "2026-12-05T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-06T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -389,11 +389,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_2b8bbc4188c553cb",
       "canonicalUrl": "https://example.com/careers/marhaba-holdings/credit-risk-analyst",
-      "postedAt": "2026-12-04T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-05T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -409,11 +409,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_a1774852cad63c48",
       "canonicalUrl": "https://example.com/careers/vertex-alpha/data-analyst",
-      "postedAt": "2026-12-03T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-04T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     },
     {
@@ -429,11 +429,11 @@
       "employmentType": "Full-time",
       "employerId": "emp_cfbfd1f7de5eab7c",
       "canonicalUrl": "https://example.com/careers/meydan-legal/legal-counsel-funds",
-      "postedAt": "2026-12-02T00:00:00.000Z",
-      "expiresAt": "2027-03-21T00:00:00.000Z",
+      "postedAt": "2026-12-03T00:00:00.000Z",
+      "expiresAt": "2027-03-22T00:00:00.000Z",
       "status": "open",
       "firstSeenAt": "2026-12-19T08:57:19.066Z",
-      "lastSeenAt": "2026-12-21T10:13:20.590Z",
+      "lastSeenAt": "2026-12-22T09:54:52.214Z",
       "closedAt": null
     }
   ]
