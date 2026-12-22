@@ -497,6 +497,10 @@
     'GCC Economy': 'اقتصاد الخليج',
     // 04 Funds Update (this.html and fundsae-connector.js)
     'Funds Update': 'مستجدات الصناديق',
+    'On this page:': 'في هذه الصفحة:',
+    'Find Funding': 'ابحث عن تمويل',
+    'Business funding news': 'أخبار تمويل الأعمال',
+    'Grants, loans, equity and trade finance for UAE businesses. Choose a type to filter the list.': 'منح وقروض واستثمار وتمويل تجارة للشركات في الإمارات. اختر نوعًا لتصفية القائمة.',
     'All private capital news →': 'كل أخبار رأس المال الخاص ←',
     'Fund launches, closes and capital targets across the GCC, from public announcements.': 'إطلاق الصناديق وإغلاقاتها وأهدافها الرأسمالية في دول الخليج، من الإعلانات العامة.',
     'Funds tracked': 'صناديق نتابعها',

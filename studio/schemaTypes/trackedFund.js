@@ -24,7 +24,7 @@ export const trackedFund = defineType({
   name: 'trackedFund',
   title: 'Tracked fund',
   type: 'document',
-  description: 'One row of the home page GCC Fund Tracker. Shown on the public website and readable by anyone: name firms only, no personal details.',
+  description: 'One row of the GCC Fund Tracker (Funds Update on the home page and Funding Opportunities). Shown on the public website and readable by anyone: name firms only, no personal details.',
   validation: maxPerGroup({type: 'trackedFund', field: '_type', max: FUND_TRACKER_LIMITS.maxItems, label: () => 'The GCC Fund Tracker'}),
   fields: [
     defineField({name: 'name', title: 'Fund name', type: 'string', description: 'For example "Falcon Ridge Credit Fund II".', validation: (rule) => textRule(rule, FUND_TRACKER_LIMITS.name)}),

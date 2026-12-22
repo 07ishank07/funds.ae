@@ -322,9 +322,21 @@ test('Business Funding news sits on the Grants & Funding page; the old page forw
   assert.ok(news.includes('<h2 id="gf-news-title">Business funding news <span class="hm-type hm-type--news">News</span></h2>') && news.includes('<div class="ren-more"><button type="button" data-fundsae-news-more hidden>Load more news</button></div>') &&
     news.includes('data-fundsae-news-more-status') && news.includes('Dummy summary for the demo.'), 'heading, Load more and demo rows');
   assert.ok(grants.includes('.gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));'), 'two columns');
-  assert.ok(grants.indexOf('<p class="gf-jump">') < grants.indexOf('id="funding-news"') && grants.includes('<a href="#funding-programmes">Jump to funding programmes') && grants.includes('<section class="gf-types" id="funding-programmes"'), 'jump link at the top to the funding finder');
+  assert.ok(grants.indexOf('<p class="gf-jump">') < grants.indexOf('id="funding-news"') && grants.includes('<a href="#funding-news">Business funding news</a> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a>') && grants.includes('<section class="gf-types" id="funding-programmes"'), 'links at the top to the three parts of the page');
   const stub = readFileSync(path.join(repo, 'frontend_demo', 'BusinessFundingNews.dc.html'), 'utf8');
   assert.ok(stub.includes("location.replace('GrantsFunding.dc.html#funding-news');") && stub.includes('<meta name="robots" content="noindex">'), 'old page forwards');
+});
+
+test('Funding Opportunities shows Find Funding and Funds Update, the same fund table as the home page', () => {
+  const read = (...p) => readFileSync(path.join(repo, ...p), 'utf8').replace(/\r\n/g, '\n');
+  const grants = read('frontend_demo', 'GrantsFunding.dc.html');
+  const order = ['id="funding-news"', '<h2 id="gf-types-title">Find Funding</h2>', 'data-fundsae-slot="grants-programmes"', 'href="FundingDirectory.dc.html">Browse the full directory', '<section class="gf-funds" id="funds-update"', '<section class="gf-cta"'].map((s) => grants.indexOf(s));
+  assert.ok(order.every((n, i) => n > 0 && (i === 0 || n > order[i - 1])), 'news, Find Funding, then Funds Update');
+  assert.ok(grants.includes('<h2 id="gf-funds-title">Funds Update</h2><a class="hm-more" href="News.dc.html#private-capital">All private capital news →</a>'), 'heading and news link');
+  const block = (html) => { const s = html.indexOf('<div class="hm-fi" data-fundsae-slot="fund-tracker">'); return html.slice(s, html.indexOf('</section>', s)).replace(/<\/div>\s*$/, '').replace(/\s+/g, ' ').replace(/( <\/div>)+ ?$/, ''); };
+  assert.ok(block(grants).includes('data-hm-tracker-more') && block(grants) === block(read('frontend_demo', 'this.html')), 'figures, tabs and sample rows equal the home page');
+  for (const page of ['GrantsFunding.dc.html', 'this.html']) assert.ok(read('frontend_demo', page).includes('href="funds-update.css?v=1"'), `${page} loads the shared styles`);
+  assert.ok(!read('frontend_demo', 'home.css').includes('.hm-fi-kpi') && read('js', 'fundsae-connector.js').includes("box.closest('.hm-sec, .gf-funds') || box"), 'one copy of the styles; live mode with no funds hides the whole section');
 });
 
 test('wording names the pillars; pages load Inter only', () => {

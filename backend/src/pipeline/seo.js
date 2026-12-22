@@ -13,7 +13,7 @@ export const SEO_PAGES = [
   { file: 'News.dc.html', image: 're-residential.jpg', priority: '0.9', changefreq: 'daily',
     description: 'All UAE and Gulf news on one page: real estate, funds, wealth, private capital, markets and business funding. Checked by an editor and linked to the original publishers.' },
   { file: 'GrantsFunding.dc.html', image: 'grants-hero.jpg', priority: '0.8', changefreq: 'weekly',
-    description: 'Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news.' },
+    description: 'Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news and a table of GCC fund launches and closes.' },
   { file: 'FundingDirectory.dc.html', image: 'grants-hero.jpg', priority: '0.8', changefreq: 'weekly',
     description: 'The UAE Grants & Business Funding Directory: government grants, startup support, SME financing, innovation programmes and investment, by emirate and business stage.' },
   { file: 'Events.dc.html', image: 'hero-dubai.jpg', priority: '0.7', changefreq: 'weekly',

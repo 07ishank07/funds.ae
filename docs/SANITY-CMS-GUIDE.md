@@ -42,7 +42,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
 | **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
 | **Who's Hiring** | Home Jobs & Internships: jobs under "Who's Hiring in Private Capital?" (the first twenty in the order), graduate roles and internships under "Graduate & Internship Opportunities" (the first ten) | `hiringRole` | … `whosHiring` |
-| **GCC Fund Tracker** | Home "Funds Update": figures and fund table | `trackedFund` | … `fundTracker` |
+| **GCC Fund Tracker** | "Funds Update" on the home page and Funding Opportunities: figures and fund table | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
 
@@ -116,7 +116,7 @@ backend/
 
 js/fundsae-api.js                    valid.socialHighlight / advertiseTier / page, setCopyLink
 js/fundsae-connector.js              renderHighlights, renderTiers, renderPage (createElement + textContent)
-frontend_demo/                       Slots: this.html (fund-tracker, grants-directory, whos-hiring), PartnerWithUs (advertise-tiers),
+frontend_demo/                       Slots: this.html and GrantsFunding (fund-tracker), this.html (grants-directory, whos-hiring), PartnerWithUs (advertise-tiers),
                                      About/Privacy/Terms (page-body on <main>)
 .github/workflows/publish-content.yml  repository_dispatch "cms-publish" → cms:pull → publish → commit
 .github/workflows/ci.yml             "studio" job: schema validate + build
@@ -595,7 +595,7 @@ Each card links to the provider's own https page ("Official site ↗") and has i
 
 - One document per fund (Home page → GCC Fund Tracker), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Interim close, Final close, Withdrawn), the announcement date, and the **source name and https link** (required: each fund in the table links to it). Optional: the main GCC country, themes (Climate) and the **fundraising history** (one milestone per announcement, oldest first).
 - Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund. A **Withdrawn** fund keeps its history in Sanity but never shows on the site.
-- The home page section **Funds Update** is built from these funds:
+- The section **Funds Update**, on the home page and Funding Opportunities, is built from these funds:
   - **Figures**: funds tracked; raising now (Raising, First close, Interim close); launched in the last 90 days (the first step of the history); target capital tracked and capital raised (disclosed), in US dollars for USD, AED, SAR, QAR, BHD and OMR at their fixed pegs. Funds in other currencies, such as KWD, stay out of the dollar totals. In live mode the figures show once at least 15 funds are published; below that the table shows alone.
   - **Fund table**: country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman; a country with no funds is hidden), ten rows, then *All N funds* opens the rest. Columns: fund and manager (linked to the announcement), country, asset class, target, raised, status, launched (the first step) and updated (the newest step), newest first.
 - With nothing published, demo mode shows sample figures and rows; live mode hides the section. The fund history still sets the Launched and Updated columns and the 90-day figure.

@@ -101,43 +101,11 @@ main.hm .hm-fl .hm-meta, main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .hm-re-list a { display: block; font-size: 15px; font-weight: 500; line-height: 1.4; }
 
 /* ------------------------------- 04 Funds ------------------------------- */
-/* 04 Funds Update: figures, country tabs and a full-width fund table. */
-.hm-fi-lead { margin: -8px 0 18px; font-size: 14.5px; color: var(--ink-2); }
-.hm-fi-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.hm-fi-kpi { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; }
-.hm-fi-kpi + .hm-fi-kpi { border-left: 1px solid var(--line); }
-.hm-fi-kpi b { font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.hm-fi-kpi span { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
-.hm-fi-kpi small { font-size: 12.5px; color: var(--muted); }
-.hm-fi-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
-.hm-fi-how summary { font-weight: 600; color: var(--accent); cursor: pointer; }
-.hm-fi-how[open] { flex-basis: 100%; }
-.hm-fi-how p { max-width: 860px; margin-top: 6px; line-height: 1.5; }
-.hm-tabs, .hm-fi-tabs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 22px 0 0; border-bottom: 1px solid var(--line); }
-.hm-tabs { margin: 0 0 4px; }
-.hm-tab, .hm-fi-tab { margin-bottom: -1px; padding: 8px 10px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
-.hm-tab:hover, .hm-fi-tab:hover { color: var(--accent); }
-.hm-tab[aria-pressed="true"], .hm-fi-tab[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--ink); }
-.hm-fi-n { margin-left: 2px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
-.hm-tracker { background: #FFFFFF; }
-.hm-tracker td em { font-style: italic; color: var(--muted); }
-.hm-scroll { overflow-x: auto; }
-.hm-tracker table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.hm-tracker th { padding: 9px 14px; border-bottom: 1px solid var(--line); text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.hm-mgr { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
-.hm-tracker tbody th { font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); white-space: normal; border-bottom-color: var(--line-2); }
-.hm-tracker td { padding: 10px 14px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
-.hm-num { text-align: right !important; font-variant-numeric: tabular-nums; }
-.hm-bar { display: inline-block; width: 70px; height: 6px; margin-right: 8px; border-radius: 3px; background: var(--line-2); vertical-align: middle; }
-.hm-bar i { display: block; height: 6px; border-radius: 3px; background: var(--mint); }
-.hm-st { padding: 2px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
-.hm-st--final-close { background: #E3F4EE; color: #0B7A5E; }
-.hm-st--first-close { background: #E6EEF7; color: #2F4E6D; }
-.hm-st--interim-close { background: #E4EEF2; color: #2A5967; }
-.hm-st--raising { background: #FBF1DF; color: #8A5A17; }
-.hm-st--launched { background: #ECE7F6; color: #5B4391; }
-.hm-tracker-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 12px 0 0; font-size: 12.5px; color: var(--muted); }
-.hm-tracker-foot .hm-link-btn { margin: 0 0 0 auto; font-size: 13px; }
+/* 04 Funds Update: styles in funds-update.css (Funding Opportunities shows it too). */
+.hm-tabs { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0 0 4px; border-bottom: 1px solid var(--line); }
+.hm-tab { margin-bottom: -1px; padding: 8px 10px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.hm-tab:hover { color: var(--accent); }
+.hm-tab[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--ink); }
 
 /* ------------------------------- 03 Grants ------------------------------- */
 /* Tabs by kind of funding (the Latest news tab look), then a grid: the featured card two columns wide and two rows
@@ -289,9 +257,6 @@ html[dir="rtl"] .hm-ev-go { transform: scaleX(-1); }
 }
 @media (max-width: 980px) {
   .hm-ed { grid-template-columns: minmax(0, 1fr); }
-  .hm-fi-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hm-fi-kpi:nth-child(4) { border-left: 0; }
-  .hm-fi-kpi:nth-child(n+4) { border-top: 1px solid var(--line); }
   .hm-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .hm-rail > section + section { margin-top: 0; }
   .hm-sub { grid-column: 1 / -1; }
@@ -331,12 +296,6 @@ html[dir="rtl"] .hm-ev-go { transform: scaleX(-1); }
   .hm-pick-title { font-size: 21px; }
   .hm-events { grid-template-columns: minmax(0, 1fr); }
   .hm-ev { min-height: 0; }
-  .hm-fi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hm-fi-kpi { padding: 12px 10px; }
-  .hm-fi-kpi:nth-child(odd) { border-left: 0; }
-  .hm-fi-kpi:nth-child(4) { border-left: 1px solid var(--line); }
-  .hm-fi-kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .hm-fi-kpi b { font-size: 24px; }
   .hm-wh-list { columns: 1; }
   .hm-wh:not(.is-all) .hm-wh-list li:nth-child(n+11), .hm-wh--early:not(.is-all) .hm-wh-list li:nth-child(n+6) { display: none; }
   .hm-wh:not(.is-all) .hm-showall { display: block; }

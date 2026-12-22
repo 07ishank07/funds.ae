@@ -42,7 +42,7 @@ test('every page and story/job template links site.css once, after the header st
     assert.ok(!css.includes('-10000px'), `${name}: no off-screen elements`);
   }
   const home = read('frontend_demo', 'this.html');
-  assert.ok(home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=14">'), 'the home page loads site.css then home.css');
+  assert.ok(home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=15">'), 'the home page loads site.css then home.css');
   assert.ok(!read('frontend_demo', 'home.css').includes(':root {'), 'home.css has no copy of the tokens');
 });
 

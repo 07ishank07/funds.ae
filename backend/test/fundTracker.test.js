@@ -436,5 +436,5 @@ test('the API carries country, themes and history, and never a withdrawn fund', 
 test('the home tracker shows interim closes and never a withdrawn fund', () => {
   const connector = read('js', 'fundsae-connector.js');
   assert.ok(connector.includes("var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];"), 'interim close shown, withdrawn refused');
-  assert.ok(read('frontend_demo', 'home.css').includes('.hm-st--interim-close {') && read('i18n.js').includes("'Interim close': 'إغلاق مرحلي'"));
+  assert.ok(read('frontend_demo', 'funds-update.css').includes('.hm-st--interim-close {') && read('i18n.js').includes("'Interim close': 'إغلاق مرحلي'"));
 });

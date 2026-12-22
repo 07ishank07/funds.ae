@@ -1645,7 +1645,7 @@
     slots('fund-tracker').forEach(function (box) {
       bindFundTracker(box);
       // Live mode with no funds published hides the whole section.
-      var section = box.closest('.hm-sec') || box;
+      var section = box.closest('.hm-sec, .gf-funds') || box;
       if (funds === null) {
         if (state.mode === 'live') section.hidden = true; else applyFundFilter(box);
         return;

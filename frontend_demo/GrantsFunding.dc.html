@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grants &amp; Funding · Funds.ae</title>
 <!-- SEO: written by `npm run seo` (backend/src/pipeline/seo.js) from settings.json publicBaseUrl. -->
-<meta name="description" content="Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news.">
+<meta name="description" content="Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news and a table of GCC fund launches and closes.">
 <link rel="canonical" href="https://07ishank07.github.io/funds.ae/frontend_demo/GrantsFunding.dc.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Funds.ae">
 <meta property="og:title" content="Grants &amp; Funding · Funds.ae">
-<meta property="og:description" content="Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news.">
+<meta property="og:description" content="Business grants, loans and funding programmes in the UAE by type and emirate, with the latest business funding news and a table of GCC fund launches and closes.">
 <meta property="og:url" content="https://07ishank07.github.io/funds.ae/frontend_demo/GrantsFunding.dc.html">
 <meta property="og:image" content="https://07ishank07.github.io/funds.ae/frontend_demo/img/grants-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-header.css?v=7">
 <link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="funds-update.css?v=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; color: var(--ink); line-height: 1.6; }
@@ -88,13 +89,19 @@
   .gf-disclaimer { margin-top: 22px; font-size: 12px; color: var(--ghost); max-width: 860px; }
 
   /* Business funding news: two parallel columns (same format as Real Estate News), each lead story on a brand colour. */
-  /* Jump link at the top of the page, to the funding finder (the sticky header is allowed for when it scrolls). */
+  /* Links at the top of the page to its three parts (the sticky header is allowed for when it scrolls). */
   .gf-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 28px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 15px; color: var(--muted); }
   .gf-jump a { font-weight: 600; color: var(--accent); text-decoration: none; }
   .gf-jump a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  #funding-programmes { scroll-margin-top: 84px; }
-  .gf-news { margin-bottom: 48px; padding-bottom: 36px; border-bottom: 1px solid var(--line); scroll-margin-top: 84px; }
-  .gf-news > h2 { padding-top: 12px; border-top: 2px solid var(--ink); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+  .gf-types .gf-type-grid { margin-top: 20px; }
+  /* Funds Update: the home page's figures and fund table (funds-update.css). Live mode hides it, and its link above, while no fund is published. */
+  .gf-funds { margin-top: 52px; }
+  .gf-funds[hidden], .gf:has(.gf-funds[hidden]) .gf-jump a[href="#funds-update"] { display: none; }
+  .gf-funds-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  .gf-funds-head h2 { font: inherit; }
+  .gf-funds .hm-fi-lead { margin: 8px 0 20px; font-size: 16px; color: var(--muted); }
+  .gf-news { margin-bottom: 48px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+  .gf-news > h2, .gf-types > h2, .gf-funds-head { padding-top: 12px; border-top: 2px solid var(--ink); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
   .gf-news > h2 .hm-type { margin-left: 10px; vertical-align: 5px; }
   .gf-news-lead { margin-top: 8px; max-width: 700px; font-size: 16px; color: var(--muted); }
   .gf-news .ren-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 26px; align-items: start; }
@@ -121,6 +128,8 @@
   .gf-news .ren-stories > [data-ren-demo]:nth-child(n+9) { display: none; }
   @media (max-width: 980px) { .gf-news .ren-cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
   @media (max-width: 1024px) { .gf-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-featured { grid-column: 1 / -1; } }
+  /* The header has two rows below 981px, so a jump stops a little lower. */
+  @media (max-width: 980px) { .gf-news, .gf-types, .gf-funds { scroll-margin-top: 28px; } }
   @media (max-width: 720px) {
     .gf { padding: 28px 16px 56px; }
     .gf-hero { align-items: flex-end; min-height: min(calc(100vw * 2 / 3), 500px); }
@@ -166,8 +175,8 @@
   </div>
 </section>
 <main class="gf">
-  <!-- The page's main job is the funding finder below the news: this link takes readers straight to it. -->
-  <p class="gf-jump"><span>Looking for funding?</span> <a href="#funding-programmes">Jump to funding programmes <span aria-hidden="true">&darr;</span></a></p>
+  <!-- Links to the three parts of the page: the news, the funding finder and Funds Update. -->
+  <p class="gf-jump"><span>On this page:</span> <a href="#funding-news">Business funding news</a> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a></p>
   <!-- Business funding news (the Business Funding and Finance pillar, backend/config/taxonomy.json "pillars"): two
        columns that js/fundsae-connector.js (slot "news-column") fills from the grants-funding and business-finance
        sections, laid out as on All News, at the top of the page (above the funding finder). The built-in headlines (data-ren-demo) are demo content, shown in demo
@@ -219,7 +228,8 @@
 
   <!-- Browse by type of funding: each tile filters the opportunities below (and can be linked: ?category=<id>). -->
   <section class="gf-types" id="funding-programmes" aria-labelledby="gf-types-title">
-    <h2 id="gf-types-title" class="gf-sr">Browse by type of funding</h2>
+    <h2 id="gf-types-title">Find Funding</h2>
+    <p class="gf-news-lead">Grants, loans, equity and trade finance for UAE businesses. Choose a type to filter the list.</p>
     <div class="gf-type-grid" data-fundsae-slot="grants-types">
       <button type="button" class="gf-type" data-gf-cat="sme-grants" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg>
@@ -388,6 +398,62 @@
   </section>
   <p class="gf-empty" data-gf-empty hidden>Nothing listed for this type of funding yet.</p>
   <p class="gf-dir"><a href="FundingDirectory.dc.html">Browse the full directory <span aria-hidden="true">→</span></a> <span>Search every programme by emirate, business stage and who runs it.</span></p>
+
+  <!-- Funds Update: the same section as on the home page (keep the sample rows equal; test/contract.test.js checks), filled
+       from the GCC Fund Tracker in content.json. -->
+  <section class="gf-funds" id="funds-update" aria-labelledby="gf-funds-title">
+    <div class="gf-funds-head"><h2 id="gf-funds-title">Funds Update</h2><a class="hm-more" href="News.dc.html#private-capital">All private capital news →</a></div>
+    <p class="hm-fi-lead">Fund launches, closes and capital targets across the GCC, from public announcements.</p>
+    <div class="hm-fi" data-fundsae-slot="fund-tracker">
+      <div class="hm-fi-kpis" data-hm-fi-kpis>
+        <div class="hm-fi-kpi"><b data-hm-kpi="tracked">16</b><span>Funds tracked</span><small>From public announcements</small></div>
+        <div class="hm-fi-kpi"><b data-hm-kpi="raising">11</b><span>Raising now</span><small>Raising, first or interim close</small></div>
+        <div class="hm-fi-kpi"><b data-hm-kpi="launched">3</b><span>Launched, last 90 days</span><small data-hm-kpi="since">Since 22 Sep 2026</small></div>
+        <div class="hm-fi-kpi"><b data-hm-kpi="target">$4bn</b><span>Target capital tracked</span><small>Targets, not money raised</small></div>
+        <div class="hm-fi-kpi"><b data-hm-kpi="raised">$1.7bn</b><span>Capital raised (disclosed)</span><small>Only where announced</small></div>
+      </div>
+      <div class="hm-fi-note" data-hm-fi-note>
+        <span class="hm-paid" data-hm-fi-sample>Sample figures</span>
+        <span>Worked out from the funds below, from public announcements. Not a complete record of the market.</span>
+        <details class="hm-fi-how"><summary>How we count</summary><p><span>Raising now counts funds raising or past a first or interim close. Dollar totals convert AED, SAR, QAR, BHD and OMR at their fixed US dollar pegs; funds in other currencies, such as KWD, stay out of them. Capital raised adds only the amounts managers have announced.</span> <span>Funds left out of the dollar totals:</span> <span data-hm-kpi="left">2</span></p></details>
+      </div>
+      <div class="hm-fi-tabs" role="group" aria-label="Filter by country">
+        <button type="button" class="hm-fi-tab" data-hm-country="" aria-pressed="true"><span>All</span> <span class="hm-fi-n">16</span></button>
+        <button type="button" class="hm-fi-tab" data-hm-country="AE" aria-pressed="false"><span>UAE</span> <span class="hm-fi-n">5</span></button>
+        <button type="button" class="hm-fi-tab" data-hm-country="SA" aria-pressed="false"><span>Saudi Arabia</span> <span class="hm-fi-n">3</span></button>
+        <button type="button" class="hm-fi-tab" data-hm-country="QA" aria-pressed="false"><span>Qatar</span> <span class="hm-fi-n">3</span></button>
+        <button type="button" class="hm-fi-tab" data-hm-country="KW" aria-pressed="false"><span>Kuwait</span> <span class="hm-fi-n">2</span></button>
+        <button type="button" class="hm-fi-tab" data-hm-country="BH" aria-pressed="false"><span>Bahrain</span> <span class="hm-fi-n">2</span></button>
+        <button type="button" class="hm-fi-tab" data-hm-country="OM" aria-pressed="false"><span>Oman</span> <span class="hm-fi-n">1</span></button>
+      </div>
+      <div class="hm-tracker">
+        <div class="hm-scroll">
+          <table>
+            <thead><tr><th scope="col">Fund and manager</th><th scope="col">Country</th><th scope="col">Asset class</th><th scope="col" class="hm-num">Target</th><th scope="col">Raised</th><th scope="col">Status</th><th scope="col">Launched</th><th scope="col">Updated</th></tr></thead>
+            <tbody data-hm-tracker-rows>
+                <tr data-country="AE"><th scope="row"><a href="#">Falcon Ridge Credit Fund II</a><span class="hm-mgr">Falcon Ridge Capital (demo)</span></th><td>UAE</td><td>Private credit</td><td class="hm-num">$750m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:100%"></i></span>$750m</td><td><span class="hm-st hm-st--final-close">Final close</span></td><td>Feb 2025</td><td>18 Dec</td></tr>
+                <tr data-country="SA"><th scope="row"><a href="#">Crescent Peak Secondaries I</a><span class="hm-mgr">Crescent Peak Capital (demo)</span></th><td>Saudi Arabia</td><td>Secondaries</td><td class="hm-num">$500m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:56%"></i></span>$280m</td><td><span class="hm-st hm-st--first-close">First close</span></td><td>Mar 2026</td><td>12 Dec</td></tr>
+                <tr data-country="AE"><th scope="row"><a href="#">Dune Ventures III</a><span class="hm-mgr">Dune Ventures (demo)</span></th><td>UAE</td><td>Venture capital</td><td class="hm-num">$150m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:30%"></i></span>$45m</td><td><span class="hm-st hm-st--raising">Raising</span></td><td>Sep 2026</td><td>9 Dec</td></tr>
+                <tr data-country="SA"><th scope="row"><a href="#">Najd Infrastructure Partners I</a><span class="hm-mgr">Najd Capital (demo)</span></th><td>Saudi Arabia</td><td>Infrastructure</td><td class="hm-num">SAR 2bn</td><td><span class="hm-bar" aria-hidden="true"><i style="width:0%"></i></span><em>Not disclosed</em></td><td><span class="hm-st hm-st--launched">Launched</span></td><td>Dec 2026</td><td>4 Dec</td></tr>
+                <tr data-country="QA"><th scope="row"><a href="#">Gulf Climate Fund I</a><span class="hm-mgr">Qamar Ridge Partners (demo)</span></th><td>Qatar</td><td>Infrastructure</td><td class="hm-num">$200m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:60%"></i></span>$120m</td><td><span class="hm-st hm-st--interim-close">Interim close</span></td><td>Jan 2026</td><td>28 Nov</td></tr>
+                <tr data-country="AE"><th scope="row"><a href="#">Sandhaven Build-to-Rent Fund</a><span class="hm-mgr">Sandhaven Real Estate (demo)</span></th><td>UAE</td><td>Real estate</td><td class="hm-num">AED 500m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:0%"></i></span><em>Not disclosed</em></td><td><span class="hm-st hm-st--launched">Launched</span></td><td>Nov 2026</td><td>21 Nov</td></tr>
+                <tr data-country="BH"><th scope="row"><a href="#">Pearl Coast Growth Fund</a><span class="hm-mgr">Pearl Coast Partners (demo)</span></th><td>Bahrain</td><td>Private equity</td><td class="hm-num">$300m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:40%"></i></span>$120m</td><td><span class="hm-st hm-st--first-close">First close</span></td><td>May 2026</td><td>14 Nov</td></tr>
+                <tr data-country="OM"><th scope="row"><a href="#">Muscat Mid-Market Fund</a><span class="hm-mgr">Ras Al Hadd Capital (demo)</span></th><td>Oman</td><td>Private equity</td><td class="hm-num">OMR 50m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:40%"></i></span>OMR 20m</td><td><span class="hm-st hm-st--raising">Raising</span></td><td>Jul 2026</td><td>6 Nov</td></tr>
+                <tr data-country="KW"><th scope="row"><a href="#">Liwan Kuwait Credit Fund</a><span class="hm-mgr">Liwan Investments (demo)</span></th><td>Kuwait</td><td>Private credit</td><td class="hm-num">KWD 60m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:0%"></i></span><em>Not disclosed</em></td><td><span class="hm-st hm-st--raising">Raising</span></td><td>Aug 2026</td><td>30 Oct</td></tr>
+                <tr data-country="AE"><th scope="row"><a href="#">Atlas GCC Fund of Funds</a><span class="hm-mgr">Atlas Allocators (demo)</span></th><td>UAE</td><td>Fund of funds</td><td class="hm-num">$400m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:23%"></i></span>$90m</td><td><span class="hm-st hm-st--raising">Raising</span></td><td>Jun 2026</td><td>22 Oct</td></tr>
+                <tr data-country="QA" hidden><th scope="row"><a href="#">Doha Tech Ventures II</a><span class="hm-mgr">Al Bidda Ventures (demo)</span></th><td>Qatar</td><td>Venture capital</td><td class="hm-num">$100m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:100%"></i></span>$100m</td><td><span class="hm-st hm-st--final-close">Final close</span></td><td>Sep 2025</td><td>15 Oct</td></tr>
+                <tr data-country="SA" hidden><th scope="row"><a href="#">Riyadh Real Estate Income Fund</a><span class="hm-mgr">Najd Capital (demo)</span></th><td>Saudi Arabia</td><td>Real estate</td><td class="hm-num">SAR 1.2bn</td><td><span class="hm-bar" aria-hidden="true"><i style="width:38%"></i></span>SAR 450m</td><td><span class="hm-st hm-st--interim-close">Interim close</span></td><td>Feb 2026</td><td>3 Oct</td></tr>
+                <tr data-country="AE" hidden><th scope="row"><a href="#">Marina Healthcare Fund</a><span class="hm-mgr">Marina Private Markets (demo)</span></th><td>UAE</td><td>Private equity</td><td class="hm-num">$250m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:0%"></i></span><em>Not disclosed</em></td><td><span class="hm-st hm-st--launched">Launched</span></td><td>Sep 2026</td><td>30 Sep</td></tr>
+                <tr data-country="BH" hidden><th scope="row"><a href="#">Manama Fintech Fund I</a><span class="hm-mgr">Pearl Coast Partners (demo)</span></th><td>Bahrain</td><td>Venture capital</td><td class="hm-num">BHD 30m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:40%"></i></span>BHD 12m</td><td><span class="hm-st hm-st--first-close">First close</span></td><td>Apr 2026</td><td>18 Sep</td></tr>
+                <tr data-country="KW" hidden><th scope="row"><a href="#">Kuwait Logistics Partners</a><span class="hm-mgr">Liwan Investments (demo)</span></th><td>Kuwait</td><td>Infrastructure</td><td class="hm-num">KWD 80m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:44%"></i></span>KWD 35m</td><td><span class="hm-st hm-st--first-close">First close</span></td><td>Mar 2026</td><td>5 Sep</td></tr>
+                <tr data-country="QA" hidden><th scope="row"><a href="#">Qatar Secondaries Fund</a><span class="hm-mgr">Qamar Ridge Partners (demo)</span></th><td>Qatar</td><td>Secondaries</td><td class="hm-num">QAR 600m</td><td><span class="hm-bar" aria-hidden="true"><i style="width:0%"></i></span><em>Not disclosed</em></td><td><span class="hm-st hm-st--raising">Raising</span></td><td>Jul 2026</td><td>27 Aug</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hm-tracker-foot"><span data-hm-tracker-count>Showing 10 of 16 funds (demo data)</span><span>Each fund links to its source announcement.</span><button type="button" class="hm-link-btn" data-hm-tracker-more>All 16 funds →</button></p>
+      </div>
+    </div>
+  </section>
 
   <section class="gf-cta" aria-labelledby="gf-cta-title">
     <div>
