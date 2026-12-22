@@ -1,5 +1,5 @@
 // The home page (frontend_demo/this.html): plain HTML like every other page, the shared header and the slim hero
-// strip, then seven sections (04 is Funds & Private Capital News: figures, fund table, Spotlight), filled by js/fundsae-connector.js with
+// strip, then seven sections (04 is Find Funding: figures, fund table, Spotlight), filled by js/fundsae-connector.js with
 // textContent only. Styles in frontend_demo/site.css (shared) and home.css (home layout). WebP photos, loaded lazily below the fold.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,7 +19,7 @@ const SECTIONS = [
   ['top-news', '01', 'Top News'],
   ['real-estate', '02', 'Real Estate &amp; Infrastructure'],
   ['grants', '03', 'Business Grants &amp; Funding'],
-  ['funds', '04', 'Funds &amp; Private Capital News'],
+  ['funds', '04', 'Find Funding'],
   ['markets', '05', 'GCC Economy'],
   ['discover', '06', 'Discover &amp; Connect'],
   ['watch', '07', 'Watch &amp; Learn']
@@ -123,13 +123,13 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
   assert.equal((spot.match(/<span class="fx-platinum-tag">Sponsored<\/span>/g) || []).length, 5, 'every Spotlight card says Sponsored');
   assert.ok(!/class="hm-no"/.test(home) && !css.includes('.hm-no {') && !css.includes('.hm-head p {'), 'no section numbers or intro lines');
   const fi = section('funds');
-  assert.ok(!latest.includes('class="hm-spot"') && !section('real-estate').includes('class="hm-spot"') && fi.indexOf('class="hm-spot"') > fi.indexOf('data-hm-tracker-more'), 'Spotlight ends Funds & Private Capital News, under the fund table');
+  assert.ok(!latest.includes('class="hm-spot"') && !section('real-estate').includes('class="hm-spot"') && fi.indexOf('class="hm-spot"') > fi.indexOf('data-hm-tracker-more'), 'Spotlight ends Find Funding, under the fund table');
   // The newsletter form posts the API's field names (contract.test.js checks them against the schema).
   assert.ok(latest.includes('<form method="post" data-fundsae-form="newsletter">') && latest.includes('name="email" required maxlength="254"') &&
     latest.includes('<input type="hidden" name="placement" value="home">') && latest.includes('name="website" tabindex="-1"'), 'Subscribe is a real form');
 });
 
-test('04 Funds & Private Capital News: figures, country tabs and a full-width fund table, then Spotlight', () => {
+test('04 Find Funding: figures, country tabs and a full-width fund table, then Spotlight', () => {
   const funds = section('funds');
   assert.ok(funds.includes('<a class="hm-more" href="PrivateCapitalNews.dc.html">All private capital news →</a>') && !home.includes('GCC Fund Intelligence'), 'renamed, and linked to the news page');
   assert.ok(funds.includes('<p class="hm-fi-lead">Fund launches, closes and capital targets across the GCC, from public announcements.</p>'), 'lead line');
@@ -170,7 +170,7 @@ test('04 Funds & Private Capital News: figures, country tabs and a full-width fu
   assert.deepEqual(lib.fundSteps({ ...fund, history: [] }), [{ date: '2026-12-14', status: 'final-close', raised: 750 }], 'a fund with no history is one step');
   // Arabic.
   const i18n = read('i18n.js');
-  for (const k of ['Funds & Private Capital News', 'All private capital news →', 'Funds tracked', 'Not disclosed', 'Saudi Arabia']) assert.ok(i18n.includes(`    '${k}': '`), `Arabic for ${k}`);
+  for (const k of ['Find Funding', 'All private capital news →', 'Funds tracked', 'Not disclosed', 'Saudi Arabia']) assert.ok(i18n.includes(`    '${k}': '`), `Arabic for ${k}`);
 });
 
 test("05 GCC Economy: the IMF table and Who's Hiring; no markets headlines or Featured Partners", () => {

@@ -454,8 +454,8 @@
     'Funds & Private Capital': 'الصناديق ورأس المال الخاص',
     'GCC Economy & Market Intelligence': 'اقتصاد الخليج ومعلومات الأسواق',
     'GCC Economy': 'اقتصاد الخليج',
-    // 04 Funds & Private Capital News (this.html and fundsae-connector.js)
-    'Funds & Private Capital News': 'أخبار الصناديق ورأس المال الخاص',
+    // 04 Find Funding (this.html and fundsae-connector.js)
+    'Find Funding': 'اعثر على التمويل',
     'All private capital news →': 'كل أخبار رأس المال الخاص ←',
     'Fund launches, closes and capital targets across the GCC, from public announcements.': 'إطلاق الصناديق وإغلاقاتها وأهدافها الرأسمالية في دول الخليج، من الإعلانات العامة.',
     'Funds tracked': 'صناديق نتابعها',

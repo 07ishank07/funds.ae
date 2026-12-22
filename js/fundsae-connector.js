@@ -1779,7 +1779,7 @@
     });
   }
 
-  /* 04 Funds & Private Capital News: the figures and the fund table with its country tabs.
+  /* 04 Find Funding: the figures and the fund table with its country tabs.
      Amounts are in millions. Everything is worked out here from the published funds; nothing is stored. */
   // Withdrawn funds never reach the API; one that did would fail this check and stay off the page.
   var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];
