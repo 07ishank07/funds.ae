@@ -40,6 +40,7 @@ export function toSponsorsConfig(docs) {
     for (const field of rule.colors) item[field] = doc[field];
     if (rule.kinds && doc.resourceType) item.resourceType = doc.resourceType;
     if (rule.pillar && doc.pillar) item.pillar = doc.pillar;
+    if (rule.topic && doc.topic) item.topic = doc.topic;
     for (const field of rule.images) {
       const img = doc[field];
       if (!img?.url) continue;

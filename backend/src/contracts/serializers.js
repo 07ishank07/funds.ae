@@ -188,6 +188,7 @@ export function toSponsorItemDto(item, { sponsored }) {
     colorTo: nullable(item.colorTo),
     resourceType: nullable(item.resourceType),
     pillar: nullable(item.pillar),
+    topic: nullable(item.topic),
     sponsored: Boolean(sponsored)
   };
 }

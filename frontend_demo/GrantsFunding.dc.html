@@ -101,6 +101,40 @@
   .gf-funds .hm-fi-lead { margin: 8px 0 20px; font-size: 16px; color: var(--muted); }
   .gf-types > h2, .gf-funds-head { padding-top: 12px; border-top: 2px solid var(--ink); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
   .gf-lead { margin-top: 8px; max-width: 700px; font-size: 16px; color: var(--muted); }
+  /* Sponsor spots (Sanity: Grants & Funding, Sponsors on this page; js/fundsae-connector.js, renderFundingSponsors). Every
+     one says it is sponsored. The built-in ones are examples for the demo; live mode hides a spot without a sponsor. */
+  .gf-sp-label { font-size: 12.5px; font-weight: 600; color: #7A5B12; }
+  .gf-sp-tag { padding: 1px 8px; border-radius: 4px; background: #FBF1DF; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; color: #7A5B12; }
+  .gf-sp-logo { flex: none; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; background: var(--ink); font-size: 13px; font-weight: 700; color: #FFFFFF; }
+  .gf-top { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; margin-bottom: 28px; }
+  .gf-top .gf-jump { flex: 1 1 320px; margin: 0; }
+  .gf-sp-page { display: flex; align-items: center; gap: 12px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); text-decoration: none; }
+  .gf-sp-page strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  a.gf-sp-page[href]:hover, .gf-sp-funds[href]:hover, .gf-help-list a[href]:hover { border-color: var(--accent); }
+  .gf-type-text .gf-tile-sponsor { margin-top: 6px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: #7A5B12; }
+  .gf-type-text .gf-tile-sponsor span { display: inline; margin: 0; font: inherit; color: inherit; }
+  .gf-topic-sponsor { margin-bottom: 8px; font-size: 14px; color: var(--ink-2); }
+  .gf-topic-sponsor a { font-weight: 600; color: var(--ink); }
+  .gf-topic-sponsor a[href] { color: var(--accent); }
+  .gf-sponsored { background: var(--paper); }
+  .gf-sponsored .gf-kicker { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .gf-sp-name { display: flex; align-items: center; gap: 11px; margin-top: 10px; }
+  .gf-sp-name h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .gf-help { margin-top: 48px; padding: 22px 24px 24px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+  .gf-help-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .gf-help h2 { font-size: 22px; font-weight: 600; line-height: 1.2; }
+  .gf-help > p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+  .gf-help-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .gf-help-list a { display: flex; gap: 13px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); text-decoration: none; }
+  .gf-help-list strong { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .gf-sp-brief { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  .gf-sp-go { display: block; margin-top: 9px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .gf-sp-funds { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); text-decoration: none; }
+  .gf-sp-funds strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .gf-sp-funds .gf-sp-brief { margin-top: 1px; }
+  .gf-sp-funds .gf-sp-go { margin: 0; margin-inline-start: auto; white-space: nowrap; }
+  @media (max-width: 1024px) { .gf-help-list { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .gf-top .gf-jump { flex-basis: 100%; } .gf-sp-page { flex: 1 1 100%; } .gf-help { padding: 18px 16px; } .gf-sp-funds { flex-wrap: wrap; } .gf-sp-funds > span:nth-child(2) { flex: 1 1 200px; } .gf-sp-funds .gf-sp-go { margin-inline-start: 48px; } }
   @media (max-width: 1024px) { .gf-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gf-featured { grid-column: 1 / -1; } }
   /* The header has two rows below 981px, so a jump stops a little lower. */
   @media (max-width: 980px) { .gf-types, .gf-funds { scroll-margin-top: 28px; } }
@@ -150,7 +184,11 @@
 </section>
 <main class="gf">
   <!-- Links to the two parts of the page: the funding finder and Funds Update. Business funding news is on All News. -->
-  <p class="gf-jump"><span>On this page:</span> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a></p>
+  <div class="gf-top">
+    <p class="gf-jump"><span>On this page:</span> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a></p>
+    <!-- Page sponsor (Sanity: Page sponsor). -->
+    <a class="gf-sp-page" data-fundsae-slot="grants-sponsor" href="PartnerWithUs.dc.html" title="Example sponsor: ask us about this spot"><span class="gf-sp-logo" aria-hidden="true" style="background: #123E6B">EB</span><span><span class="gf-sp-label">Grants &amp; Funding sponsor</span><strong>Example Business Bank (demo)</strong></span></a>
+  </div>
   <!-- Browse by type of funding: each tile filters the opportunities below (and can be linked: ?category=<id>). -->
   <section class="gf-types" id="funding-programmes" aria-labelledby="gf-types-title">
     <h2 id="gf-types-title">Find Funding</h2>
@@ -186,7 +224,7 @@
       </button>
       <button type="button" class="gf-type" data-gf-cat="sme-loans" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg>
-        <span class="gf-type-text"><strong>SME Loans</strong><span>Working capital, equipment and soft loans</span><small>4 programmes</small></span>
+        <span class="gf-type-text"><strong>SME Loans</strong><span>Working capital, equipment and soft loans</span><small>4 programmes</small><span class="gf-tile-sponsor" data-gf-tile-sponsor><span>Sponsored by</span> <span>Example SME Finance (demo)</span></span></span>
       </button>
       <button type="button" class="gf-type" data-gf-cat="islamic" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 10.5 4a6.3 6.3 0 0 0 9.5 10.5z"/><path d="M17 4.5l.7 1.5 1.6.3-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.3z"/></svg>
@@ -209,6 +247,10 @@
 
   <div class="gf-results" data-gf-results>
   <p class="gf-active" data-gf-active hidden>Type: <strong data-gf-active-name></strong> <button type="button" data-gf-clear aria-label="Clear the type of funding">Clear &times;</button></p>
+  <!-- Topic sponsors: one line per sponsored type, shown while that type is chosen (its tile names the sponsor too). -->
+  <div data-fundsae-slot="funding-topic-sponsors">
+    <p class="gf-topic-sponsor" data-gf-topic="sme-loans" hidden><span>Sponsored by</span> <a href="PartnerWithUs.dc.html" title="Example sponsor: ask us about this spot">Example SME Finance (demo)</a></p>
+  </div>
   <p class="gf-count" data-gf-count role="status" aria-live="polite">Showing 15 of 15 opportunities</p>
   </div>
 
@@ -249,6 +291,12 @@
         <p class="gf-brief">Working capital lines of AED 250k to 5m for SMEs with two years of audited accounts.</p>
         <p class="gf-cats">SME Loans</p>
         <a class="gf-link" href="#" aria-label="View details: Saffron Capital Bank (coming soon)">View details <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="gf-card gf-sponsored" data-gf-sponsored data-cats="export">
+        <p class="gf-kicker"><span>Trade finance · UAE-wide</span><span class="gf-sp-tag">Sponsored</span></p>
+        <div class="gf-sp-name"><span class="gf-sp-logo" aria-hidden="true" style="background: #7A3B1E">TF</span><h3>Example Trade Finance (demo)</h3></div>
+        <p class="gf-brief">Invoice finance for UAE exporters, with a decision in five working days.</p>
+        <a class="gf-link" href="PartnerWithUs.dc.html" title="Example sponsor: ask us about this spot">Visit website <span aria-hidden="true">↗</span></a>
       </article>
       <article class="gf-card" data-type="loan" data-emirate="dubai" data-cats="islamic sme-loans">
         <p class="gf-kicker">Loan · Dubai</p>
@@ -299,6 +347,12 @@
         <p class="gf-cats">Venture &amp; Angel Investment</p>
         <a class="gf-link" href="#" aria-label="View details: CrowdForge UAE (coming soon)">View details <span aria-hidden="true">&rarr;</span></a>
       </article>
+      <article class="gf-card gf-sponsored" data-gf-sponsored data-cats="green">
+        <p class="gf-kicker"><span>Loan · Dubai</span><span class="gf-sp-tag">Sponsored</span></p>
+        <div class="gf-sp-name"><span class="gf-sp-logo" aria-hidden="true" style="background: #2C6A4B">GF</span><h3>Example Green Finance (demo)</h3></div>
+        <p class="gf-brief">Equipment loans for solar, cooling and water-saving projects.</p>
+        <a class="gf-link" href="PartnerWithUs.dc.html" title="Example sponsor: ask us about this spot">Visit website <span aria-hidden="true">↗</span></a>
+      </article>
       <article class="gf-card" data-type="trade" data-emirate="dubai" data-cats="export">
         <p class="gf-kicker">Trade finance · Dubai</p>
         <h3>Falcon Trade Finance</h3>
@@ -324,11 +378,24 @@
   <p class="gf-empty" data-gf-empty hidden>Nothing listed for this type of funding yet.</p>
   <p class="gf-dir"><a href="FundingDirectory.dc.html">Browse the full directory <span aria-hidden="true">→</span></a> <span>Search every programme by emirate, business stage and who runs it.</span></p>
 
+  <!-- Application help (Sanity: Application help): up to three sponsored firms. -->
+  <section class="gf-help" aria-labelledby="gf-help-title" data-fundsae-slot="funding-advisers">
+    <div class="gf-help-head"><h2 id="gf-help-title">Get help with your application</h2><span class="gf-sp-tag">Sponsored</span></div>
+    <p>Firms that help UAE businesses prepare for funding.</p>
+    <div class="gf-help-list">
+      <a href="PartnerWithUs.dc.html" title="Example sponsor: ask us about this spot"><span class="gf-sp-logo" aria-hidden="true" style="background: #1F5C6E">AC</span><span><strong>Example Accountants (demo)</strong><span class="gf-sp-brief">Audited accounts and financial forecasts</span><span class="gf-sp-go">Contact</span></span></a>
+      <a href="PartnerWithUs.dc.html" title="Example sponsor: ask us about this spot"><span class="gf-sp-logo" aria-hidden="true" style="background: #5B4391">GA</span><span><strong>Example Grant Advisers (demo)</strong><span class="gf-sp-brief">Eligibility checks and application writing</span><span class="gf-sp-go">Contact</span></span></a>
+      <a href="PartnerWithUs.dc.html" title="Example sponsor: ask us about this spot"><span class="gf-sp-logo" aria-hidden="true" style="background: #8A3F55">BS</span><span><strong>Example Business Setup (demo)</strong><span class="gf-sp-brief">Licences, free zones and bank accounts</span><span class="gf-sp-go">Contact</span></span></a>
+    </div>
+  </section>
+
   <!-- Funds Update: the same section as on the home page (keep the sample rows equal; test/contract.test.js checks), filled
        from the GCC Fund Tracker in content.json. -->
   <section class="gf-funds" id="funds-update" aria-labelledby="gf-funds-title">
     <div class="gf-funds-head"><h2 id="gf-funds-title">Funds Update</h2><a class="hm-more" href="News.dc.html#private-capital">All private capital news →</a></div>
     <p class="hm-fi-lead">Fund launches, closes and capital targets across the GCC, from public announcements.</p>
+    <!-- Funds Update sponsor (Sanity: Funds Update sponsor). -->
+    <a class="gf-sp-funds" data-fundsae-slot="funds-update-sponsor" href="PartnerWithUs.dc.html" title="Example sponsor: ask us about this spot"><span class="gf-sp-logo" aria-hidden="true" style="background: #0B2540">FS</span><span><span class="gf-sp-label">Funds Update sponsor</span><strong>Example Fund Services (demo)</strong><span class="gf-sp-brief">Fund administration and set-up in ADGM and DIFC</span></span><span class="gf-sp-go">Visit website ↗</span></a>
     <div class="hm-fi" data-fundsae-slot="fund-tracker">
       <div class="hm-fi-kpis" data-hm-fi-kpis>
         <div class="hm-fi-kpi"><b data-hm-kpi="tracked">16</b><span>Funds tracked</span><small>From public announcements</small></div>
@@ -419,7 +486,7 @@
   // updates the count. Text is set with textContent only. The cards are read again on every change, because
   // js/fundsae-connector.js may replace them with the programmes published from Sanity (it then calls __gfRefresh).
   (function () {
-    var allCards = function () { return Array.prototype.slice.call(document.querySelectorAll('.gf-card')); };
+    var allCards = function () { return Array.prototype.slice.call(document.querySelectorAll('.gf-card:not([data-gf-sponsored])')); };
     var tiles = Array.prototype.slice.call(document.querySelectorAll('[data-gf-cat]'));
     var count = document.querySelector('[data-gf-count]');
     var empty = document.querySelector('[data-gf-empty]');
@@ -427,7 +494,15 @@
     var activeName = document.querySelector('[data-gf-active-name]');
     var results = document.querySelector('[data-gf-results]');
     var cat = '';
+    // Sponsored listings and topic sponsors follow the chosen type but are never counted as opportunities.
+    function applySponsors() {
+      document.querySelectorAll('[data-gf-sponsored]').forEach(function (card) {
+        card.hidden = !!cat && (' ' + (card.getAttribute('data-cats') || '') + ' ').indexOf(' ' + cat + ' ') === -1;
+      });
+      document.querySelectorAll('[data-gf-topic]').forEach(function (line) { line.hidden = line.getAttribute('data-gf-topic') !== cat; });
+    }
     function apply() {
+      applySponsors();
       var shown = 0;
       var cards = allCards();
       cards.forEach(function (card) {

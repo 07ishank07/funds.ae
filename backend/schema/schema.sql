@@ -168,7 +168,8 @@ CREATE INDEX IF NOT EXISTS events_start ON events (start_date);
 
 -- Editor-maintained in the Sanity Studio (written to config/sponsors.json by cms:pull).
 CREATE TABLE IF NOT EXISTS sponsor_items (
-    slot        TEXT NOT NULL CHECK (slot IN ('founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'eliteExclusive', 'careerResources', 'pillarPartners')),
+    slot        TEXT NOT NULL CHECK (slot IN ('founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'eliteExclusive', 'careerResources', 'pillarPartners',
+                    'grantsSponsor', 'fundingTopicSponsors', 'fundingListings', 'fundingAdvisers', 'fundsUpdateSponsor')),
     id          TEXT NOT NULL CHECK (id ~ '^[a-z0-9][a-z0-9-]{0,60}$'),
     position    INTEGER NOT NULL DEFAULT 0,
     enabled     BOOLEAN NOT NULL DEFAULT TRUE,
@@ -183,6 +184,7 @@ CREATE TABLE IF NOT EXISTS sponsor_items (
     color_to    TEXT CHECK (color_to IS NULL OR color_to ~* '^#[0-9a-f]{6}$'),
     resource_type TEXT CHECK (resource_type IS NULL OR resource_type IN ('Article', 'Guide', 'Career tip', 'External link')),  -- careerResources only
     pillar      TEXT CHECK (pillar IS NULL OR pillar IN ('real-estate', 'funds', 'private-capital', 'business-funding', 'wealth', 'markets')),  -- sponsoredPosts, sponsoredMedia, pillarPartners
+    topic       TEXT CHECK (topic IS NULL OR topic IN ('sme-grants', 'startup', 'rd', 'technology', 'green', 'manufacturing', 'export', 'sme-loans', 'islamic', 'emirati', 'venture', 'free-zone')),  -- fundingTopicSponsors, fundingListings
     PRIMARY KEY (slot, id)
 );
 

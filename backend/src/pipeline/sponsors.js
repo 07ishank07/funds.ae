@@ -10,7 +10,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '../config.js';
 import { log } from '../lib/logger.js';
-import { SPONSOR_SLOTS } from '../contracts/models.js';
+import { FUNDING_TYPE_IDS, SPONSOR_SLOTS } from '../contracts/models.js';
 import { toSponsorItemDto } from '../contracts/serializers.js';
 import { cleanText } from '../validation/validate.js';
 import { CAREER_RESOURCE_TYPES } from '../jobs/rules.js';
@@ -34,7 +34,13 @@ export const SLOT_RULES = {
   eliteExclusive: { maxItems: 1, sponsored: true, text: { title: 60, blurb: 140, label: 24 }, required: ['title'], images: ['image'], colors: [] },
   careerResources: { maxItems: 12, sponsored: false, text: { title: 70, logoText: 5 }, required: ['title'], images: [], colors: ['colorFrom', 'colorTo'], kinds: CAREER_RESOURCE_TYPES },
   // "In partnership with <logo>" at the top of one news pillar's page: one partner per pillar.
-  pillarPartners: { maxItems: 6, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: [], pillar: 'required' }
+  pillarPartners: { maxItems: 6, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: [], pillar: 'required' },
+  // Funding Opportunities page. topic: the type of funding, 'required' (one sponsor per type) or 'optional'.
+  grantsSponsor: { maxItems: 1, sponsored: true, text: { title: 60, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
+  fundingTopicSponsors: { maxItems: 12, sponsored: true, text: { title: 40 }, required: ['title'], images: [], colors: [], topic: 'required' },
+  fundingListings: { maxItems: 2, sponsored: true, text: { title: 60, label: 40, blurb: 140, logoText: 4 }, required: ['title', 'blurb'], images: ['image'], colors: ['colorFrom', 'colorTo'], topic: 'optional' },
+  fundingAdvisers: { maxItems: 3, sponsored: true, text: { title: 60, blurb: 80, logoText: 4 }, required: ['title', 'blurb'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
+  fundsUpdateSponsor: { maxItems: 1, sponsored: true, text: { title: 60, blurb: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] }
 };
 
 // Old field and group names, so a hand-edited file gets a helpful message.
@@ -77,9 +83,10 @@ export function validateSponsors(config) {
   for (const slot of SPONSOR_SLOTS) {
     const rule = SLOT_RULES[slot];
     const items = Array.isArray(config[slot]) ? config[slot] : [];
-    const allowed = new Set(['id', 'enabled', 'url', ...Object.keys(rule.text), ...rule.images, ...rule.colors, ...(rule.kinds ? ['resourceType'] : []), ...(rule.pillar ? ['pillar'] : [])]);
+    const allowed = new Set(['id', 'enabled', 'url', ...Object.keys(rule.text), ...rule.images, ...rule.colors, ...(rule.kinds ? ['resourceType'] : []), ...(rule.pillar ? ['pillar'] : []), ...(rule.topic ? ['topic'] : [])]);
     const ids = new Set();
     const pillarsTaken = new Set();
+    const topicsTaken = new Set();
     slots[slot] = [];
 
     items.forEach((item, i) => {
@@ -120,6 +127,17 @@ export function validateSponsors(config) {
           pillarsTaken.add(pillar);
         }
         clean.pillar = NEWS_PILLARS.includes(pillar) ? pillar : null;
+      }
+      // Type of funding: the tile a Topic sponsor sponsors (one each); the filter a Sponsored listing also shows under.
+      if (rule.topic) {
+        const topic = item.topic ?? null;
+        if (topic !== null && !FUNDING_TYPE_IDS.includes(topic)) errors.push(`${where}: "topic" must be one of ${FUNDING_TYPE_IDS.join(', ')}.`);
+        if (rule.topic === 'required' && topic === null) errors.push(`${where}: "topic" is required (which type of funding it sponsors).`);
+        if (rule.topic === 'required' && FUNDING_TYPE_IDS.includes(topic)) {
+          if (topicsTaken.has(topic)) errors.push(`${where}: the ${topic} type already has a sponsor; each type has one.`);
+          topicsTaken.add(topic);
+        }
+        clean.topic = FUNDING_TYPE_IDS.includes(topic) ? topic : null;
       }
 
       const url = checkUrl(item.url);

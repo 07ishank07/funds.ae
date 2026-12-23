@@ -232,6 +232,13 @@ export const structure = (S, context) =>
       pageGroup(S, 'page-grants', 'Grants & Funding', [
         S.listItem().id('funding-programmes').title('Programmes').child(programmes(S)),
         S.listItem().id('funding-types').title('Types of funding (tiles)').child(S.documentTypeList('fundingType').title('Types of funding').defaultOrdering(byPosition)),
+        pageGroup(S, 'funding-sponsors', 'Sponsors on this page', [
+          sponsorArea(S, 'grantsSponsor'),
+          sponsorArea(S, 'fundingTopicSponsors'),
+          sponsorArea(S, 'fundingListings'),
+          sponsorArea(S, 'fundingAdvisers'),
+          sponsorArea(S, 'fundsUpdateSponsor'),
+        ]),
       ]),
       // Watch & Learn: the Videos & Podcasts library (newest first) and its episode pages.
       pageGroup(S, 'page-media', 'Watch & Learn', [

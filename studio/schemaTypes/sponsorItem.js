@@ -3,8 +3,8 @@
 // Published as backend/config/sponsors.json -> api/v1/sponsors.json.
 
 import {defineField, defineType} from 'sanity'
-import {SPONSOR_SLOTS} from './rules.js'
-import {hexRule, httpsRule, idRule, imageRule, maxPerGroup, textRule, websiteRule} from './validators.js'
+import {FUNDING_TYPES, SPONSOR_SLOTS} from './rules.js'
+import {API_VERSION, hexRule, httpsRule, idRule, imageRule, maxPerGroup, textRule, websiteRule} from './validators.js'
 import {CAREER_RESOURCE_TYPES} from './jobRules.js'
 import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
 
@@ -16,8 +16,8 @@ const LABELS = {
   website: 'Website (shown as text)',
 }
 const HINTS = {
-  blurb: 'Hidden on phones.',
-  label: 'Sponsored Posts and Spotlight: the sponsor\'s name, shown above the headline (for example Zoho). Other slots: for example "Sponsored" or "Podcast".',
+  blurb: 'One short sentence.',
+  label: 'Sponsored Posts and Spotlight: the sponsor\'s name, shown above the headline (for example Zoho). Sponsored listings: the kind of funding and the place, for example "Trade finance · UAE-wide". Other slots: for example "Sponsored" or "Podcast".',
   logoText: 'Shown on the coloured tile when there is no logo image.',
   website: 'For example www.example.ae. Shown as text only; the link below is what people click.',
 }
@@ -115,6 +115,30 @@ export const sponsorItem = defineType({
           if (!r?.pillar) return true
           if (r.pillar === 'required' && !value) return 'Choose the pillar this partner sponsors.'
           return !value || NEWS_PILLARS.includes(value) ? true : 'Choose one of the listed pillars.'
+        }),
+    }),
+    defineField({
+      name: 'topic',
+      title: 'Type of funding',
+      type: 'string',
+      description: 'Topic sponsor: the type this firm sponsors (one firm per type). Sponsored listing: optional; it then also shows when a reader chooses this type.',
+      options: {list: FUNDING_TYPES},
+      hidden: ({document}) => !rulesFor(document)?.topic,
+      validation: (rule) =>
+        rule.custom(async (value, context) => {
+          const doc = context.document
+          const r = rulesFor(doc)
+          if (!r?.topic) return true
+          if (!value) return r.topic === 'required' ? 'Choose the type of funding this firm sponsors.' : true
+          if (!FUNDING_TYPES.some((t) => t.value === value)) return 'Choose one of the listed types.'
+          if (r.topic !== 'required' || doc.enabled === false) return true
+          // One sponsor per type: the site refuses a second one, so stop it here, before it is published.
+          const id = doc._id.replace(/^drafts\./, '')
+          const taken = await context.getClient({apiVersion: API_VERSION}).fetch(
+            'count(*[_type == "sponsorItem" && slot == $slot && topic == $topic && enabled != false && !(_id in [$id, $draftId]) && !(_id in path("drafts.**"))])',
+            {slot: doc.slot, topic: value, id, draftId: `drafts.${id}`},
+          )
+          return taken ? 'This type already has a sponsor. Switch that one off first.' : true
         }),
     }),
     textField('blurb'),

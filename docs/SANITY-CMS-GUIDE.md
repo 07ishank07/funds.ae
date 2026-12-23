@@ -34,7 +34,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
-| **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner. Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner, and the five spots on Funding Opportunities (12.1). Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page layout** | The home page itself: section headings, the line under each, link texts, the order, which sections show, and the Editor's selection (pinned story) | `homePage` (one document) | … `homePage`; the pin in `settings` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, Post a Job, every story page and every job page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Events" (the next eight, as cards), Events page | `event` | `config/events.json` → `api/v1/events.json` |
@@ -545,7 +545,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 |---|---|
 | **Home page** | In page order: **Home page at a glance** (what is live, sample or hidden), **Home page layout** (headings, order, show or hide, the pinned story), Hero banner, Top News (news queue, Sponsored Posts), Real Estate & Infrastructure, Business Grants & Funding, Spotlight, Funds Update, Jobs & Internships, Top Videos, Events |
 | **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each news topic on the All News page |
-| **Grants & Funding** | Programmes (the opportunity cards; the home page shows three, featured first) and Types of funding (the twelve tiles; on the home page, chips in two groups) |
+| **Grants & Funding** | Programmes (the opportunity cards; the home page shows three, featured first) and Types of funding (the twelve tiles; on the home page, chips in two groups); **Sponsors on this page** (the five sponsor spots) |
 | **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
 | **Events** | Events and Expos |
 | **Partner with us** | The packages and the Page copy (headline, readers, benefits, contact details, form subjects) |
@@ -553,6 +553,23 @@ The Studio's menu is organised like the website. Open the page you want to chang
 | **Not on the site** | Kept, not shown at present: Top Tweets, Thought Leaders, Banners, three unused sponsor areas, and Careers (jobs, employers, Career Resources) |
 
 ### 12.1 Grants & Funding
+
+**Sponsors on this page** (Grants & Funding → Sponsors on this page) are the five paid spots of Funding Opportunities:
+
+| Area | Where it shows | Room for |
+|---|---|---|
+| **Page sponsor** | At the top, beside "On this page" | 1 |
+| **Topic sponsors** | "Sponsored by" on one type-of-funding tile, and a link above the results when a reader chooses that type | 1 for each type |
+| **Sponsored listings** | Among the programme cards: after the 5th and the 12th | 2 |
+| **Application help** | "Get help with your application", below the programmes | 3 |
+| **Funds Update sponsor** | Above the Funds Update figures | 1 |
+
+- **Add one:** open the area, press **+**, fill in the name and the link (`https://`), add a logo (or **Logo text** and a colour) and publish. A link button shows only when there is a link.
+- **Take one down:** switch off *Show on the site*.
+- **Examples:** while the site is in demo mode, a spot without a sponsor shows an example marked "(demo)". Your first sponsor in an area replaces all of that area's examples. In live mode an empty spot is hidden.
+- **Always labelled:** every spot says it is sponsored. Sponsors never change which programmes are listed, their order, their count or the Featured choice.
+- **Funds looking for investors:** promoting funds is regulated in the UAE, so take legal advice before selling them a spot.
+
 
 - **Programmes:** programme name, what it offers (Grant, Loan, Equity, Trade finance or Support), where it applies (UAE-wide, one of the seven emirates, or Northern Emirates), one to three types of funding, a short description (20 to 200 characters) and an optional https link. With no link the card says "View details" as coming soon. Tick *Featured* to highlight it; untick *Show on the site* to hide it.
 - **Programme details (optional, shown on the home page cards):** **Amount** (as the provider states it, for example "AED 50,000 – 500,000", up to 60 characters), **Who can apply** (up to 120 characters), **Application deadline** or **Open all year** (not both), and **Last checked**: the date you last checked the programme against the provider's own page. A card shows only the details you fill in; "✓ Checked <date>" appears once Last checked is set.

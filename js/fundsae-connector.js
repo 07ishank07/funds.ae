@@ -352,6 +352,8 @@
       line.hidden = false;
     });
 
+    renderFundingSponsors(pick);
+
     slots('sponsor-companies').forEach(function (list) {
       fillList(list, ':scope > a', pick('professionalServices'), function (a, item) {
         logoBox(a.querySelector(':scope > div'), item, true);
@@ -951,6 +953,109 @@
     return art;
   }
 
+  /* Sponsor spots of the Funding Opportunities page (sponsors.json: grantsSponsor, fundingTopicSponsors, fundingListings,
+     fundingAdvisers, fundsUpdateSponsor). A published sponsor replaces the examples of its own spot; live mode hides a
+     spot without one. Nothing here touches the programmes, their order or their count. */
+  var LISTING_AFTER = [5, 12]; // sponsored listings follow the 5th and the 12th programme (or the last one)
+
+  function placeListings(list, listings) {
+    listings.forEach(function (card) { card.remove(); });
+    var programmes = children(list, '.gf-card');
+    listings.forEach(function (card, i) { list.insertBefore(card, programmes[LISTING_AFTER[i]] || null); });
+  }
+
+  function newEl(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  /** Fills one sponsor link: logo, name, line, and its call to action (hidden without a link). */
+  function fillSponsor(a, item, action) {
+    a.removeAttribute('title');
+    var logo = a.querySelector('.gf-sp-logo');
+    logo.style.background = ''; // not the example's colour
+    logoBox(logo, item, true);
+    a.querySelector('strong').textContent = item.title;
+    var brief = a.querySelector('.gf-sp-brief');
+    if (brief) { brief.textContent = item.blurb || ''; brief.hidden = !item.blurb; }
+    var linked = sponsorLink(a, item);
+    var go = a.querySelector('.gf-sp-go');
+    if (go) { go.textContent = action; go.hidden = !linked; }
+  }
+
+  function listingCard(item) {
+    var art = newEl('article', 'gf-card gf-sponsored');
+    art.setAttribute('data-gf-sponsored', '');
+    art.setAttribute('data-cats', item.topic || '');
+    var kicker = newEl('p', 'gf-kicker');
+    kicker.appendChild(newEl('span', '', item.label));
+    kicker.appendChild(newEl('span', 'gf-sp-tag', 'Sponsored'));
+    var name = newEl('div', 'gf-sp-name');
+    var logo = newEl('span', 'gf-sp-logo');
+    logoBox(logo, item, true);
+    name.appendChild(logo);
+    name.appendChild(newEl('h3', '', item.title));
+    [kicker, name, newEl('p', 'gf-brief', item.blurb)].forEach(function (el) { art.appendChild(el); });
+    var link = newEl('a', 'gf-link');
+    link.appendChild(newEl('span', '', 'Visit website'));
+    var arrow = newEl('span', '', ' \u2197');
+    arrow.setAttribute('aria-hidden', 'true');
+    link.appendChild(arrow);
+    if (sponsorLink(link, item)) art.appendChild(link);
+    return art;
+  }
+
+  function renderFundingSponsors(pick) {
+    var live = state.mode === 'live';
+    [[slots('grants-sponsor'), 'grantsSponsor'], [slots('funds-update-sponsor'), 'fundsUpdateSponsor']].forEach(function (spot) {
+      spot[0].forEach(function (a) {
+        var item = pick(spot[1])[0];
+        if (item) fillSponsor(a, item, 'Visit website \u2197');
+        if (item || live) a.hidden = !item;
+      });
+    });
+    slots('funding-advisers').forEach(function (section) {
+      var firms = pick('fundingAdvisers');
+      if (!firms.length) { if (live) section.hidden = true; return; }
+      fillList(section.querySelector('.gf-help-list'), ':scope > a', firms, function (a, item) { fillSponsor(a, item, 'Contact'); });
+      section.hidden = false;
+    });
+    slots('funding-topic-sponsors').forEach(function (box) {
+      var sponsors = pick('fundingTopicSponsors').filter(function (item) { return item.topic; });
+      if (!sponsors.length && !live) return;
+      box.textContent = '';
+      document.querySelectorAll('[data-gf-tile-sponsor]').forEach(function (el) { el.remove(); });
+      sponsors.forEach(function (item) {
+        var line = newEl('p', 'gf-topic-sponsor');
+        line.setAttribute('data-gf-topic', item.topic);
+        line.hidden = true;
+        line.appendChild(newEl('span', '', 'Sponsored by'));
+        line.appendChild(document.createTextNode(' '));
+        var a = newEl('a', '', item.title);
+        sponsorLink(a, item);
+        line.appendChild(a);
+        box.appendChild(line);
+        var words = document.querySelector('[data-gf-cat="' + item.topic + '"] .gf-type-text');
+        if (!words) return;
+        var tag = newEl('span', 'gf-tile-sponsor');
+        tag.setAttribute('data-gf-tile-sponsor', '');
+        tag.appendChild(newEl('span', '', 'Sponsored by'));
+        tag.appendChild(document.createTextNode(' '));
+        tag.appendChild(newEl('span', '', item.title));
+        words.appendChild(tag);
+      });
+    });
+    slots('grants-programmes').forEach(function (list) {
+      var listings = pick('fundingListings');
+      if (!listings.length && !live) return;
+      children(list, '[data-gf-sponsored]').forEach(function (card) { card.remove(); });
+      placeListings(list, listings.map(listingCard));
+    });
+    if (hasSlot('grants-programmes') && typeof window.__gfRefresh === 'function') window.__gfRefresh();
+  }
+
   function renderGrants(grants) {
     if (!grants || typeof grants !== 'object') return;
     var types = api.items(grants.types, validFundingType, 'funding types');
@@ -965,8 +1070,10 @@
     renderHomeProgrammes(programmes, titles);
     renderFundingDirectory(programmes);
     slots('grants-programmes').forEach(function (list) {
+      var listings = children(list, '[data-gf-sponsored]');
       list.textContent = '';
       programmes.forEach(function (p) { list.appendChild(programmeCard(p, titles)); });
+      placeListings(list, listings);
     });
     if (typeof window.__gfRefresh === 'function') window.__gfRefresh();
   }
@@ -1989,7 +2096,9 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'pillar-partner'];
+      var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'pillar-partner', 'grants-sponsor'];
+      // Live mode never shows the example sponsors, even if the sponsors cannot be loaded.
+      if (state.mode === 'live') renderFundingSponsors(function () { return []; });
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
       if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('funding-directory') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));

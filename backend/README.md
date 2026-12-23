@@ -136,7 +136,7 @@ Base URL: `https://<site>/api/v1/`, either GitHub Pages (static files) or the se
 | `jobs.json` | `GET /api/v1/jobs?q=&employer=&featured=&limit=&offset=` | Open roles, featured first |
 | `employers.json` | `GET /api/v1/employers` | Employers derived from open roles (top 15) |
 | `events.json` | `GET /api/v1/events?status=upcoming\|past&limit=&offset=` | Upcoming and recent events, soonest first |
-| `sponsors.json` | `GET /api/v1/sponsors` | `{ slots: { founding, platinum, gold, sponsoredPosts, sponsoredMedia, professionalServices, careerResources } }` |
+| `sponsors.json` | `GET /api/v1/sponsors` | `{ slots: { founding, platinum, gold, sponsoredPosts, sponsoredMedia, professionalServices, eliteExclusive, careerResources, pillarPartners, grantsSponsor, fundingTopicSponsors, fundingListings, fundingAdvisers, fundsUpdateSponsor } }` |
 | `content.json` | `GET /api/v1/content` | `{ slots: { socialHighlights, advertiseTiers }, pages: { about?, privacy?, terms? } }` (only published pages are present) |
 | `economy.json` | `GET /api/v1/economy` | Home "GCC Economy" boxes: `{ source: { name, dataset, url }, year, count, items: [{ id, country, code, gdpGrowth, inflation, year }] }`, IMF World Economic Outlook figures (percent). Written by `npm run economy` and every full run; if the IMF cannot be read the file is kept |
 | `sources.json`, `taxonomy.json` | `GET /api/v1/sources`, `/taxonomy` | Source health; categories, topics, sections |
@@ -170,7 +170,8 @@ Query parameters are validated against an allow-list (`v` is always allowed for 
 // sponsor item (every slot in sponsors.json)
 { "id": "…", "title": "…" | null, "blurb": … | null, "label": … | null, "logoText": … | null,
   "website": "www.example.ae" | null, "url": "https://…" | null, "image": "assets/sponsors/x.png" | "https://…" | null,
-  "colorFrom": "#RRGGBB" | null, "colorTo": "#RRGGBB" | null, "sponsored": true }
+  "colorFrom": "#RRGGBB" | null, "colorTo": "#RRGGBB" | null, "pillar": "funds" | null,
+  "topic": "sme-loans" | null, "sponsored": true }
 
 // social highlight (content.json slots.socialHighlights: home "Top Tweets", max 5)
 { "id": "…", "accountName": "…", "handle": "adfinance", "text": "our own one-line summary (≤ 140)",
@@ -197,6 +198,11 @@ Query parameters are validated against an allow-list (`v` is always allowed for 
 | `sponsoredMedia` | Home "Videos and Podcasts" | 15 | title, label, blurb, url, image | yes |
 | `professionalServices` | The scrolling Partners strip at the bottom of the Events and Videos & Podcasts pages (logo or initials, name, website) | 20 | title, website, logoText, url, image, colorFrom/To | yes |
 | `careerResources` | Not shown on the website (the Finance Careers page was removed); still published | 12 | title, logoText, url, colorFrom/To | no (editorial) |
+| `grantsSponsor` | Funding Opportunities, beside "On this page" | 1 | title, logoText, url, image, colorFrom/To | yes |
+| `fundingTopicSponsors` | Funding Opportunities, one type-of-funding tile and the line above its results (`topic` required, one per type) | 12 | title, topic, url | yes |
+| `fundingListings` | Funding Opportunities, among the programme cards, never counted (`topic` optional) | 2 | title, label, blurb, logoText, topic, url, image, colorFrom/To | yes |
+| `fundingAdvisers` | Funding Opportunities, "Get help with your application" | 3 | title, blurb, logoText, url, image, colorFrom/To | yes |
+| `fundsUpdateSponsor` | Funding Opportunities, above the Funds Update figures | 1 | title, blurb, logoText, url, image, colorFrom/To | yes |
 
 Unknown fields and old names (`headline`, `name`, `logo`, `thumbnail`, `logoBackground`, the `banners` group) are rejected with a message saying what they are now called.
 
@@ -233,6 +239,7 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | `whos-hiring`, `graduate-roles` | Home 05 Jobs & Internships: twenty jobs, and ten graduate roles and internships (`level`) | `content.json` `whosHiring` |
 | `events` | The Events page `Events.dc.html` (up to `data-fundsae-limit`, with event names); upcoming only | `events.json` |
 | `sponsor-platinum`, `sponsor-gold`, `sponsor-posts`, `sponsor-media`, `sponsor-companies` | Sponsor areas on both pages | `sponsors.json` slots |
+| `grants-sponsor`, `funding-topic-sponsors`, `funding-advisers`, `funds-update-sponsor` | Sponsor spots on Funding Opportunities (sponsored listings go into `grants-programmes`). Demo keeps the built-in "(demo)" examples of a spot without a sponsor; live hides it | `sponsors.json` slots |
 | `sponsor-founding` | Banner under the masthead on every page except Careers (styles in `frontend_demo/founding-banner.css`). With no `founding` sponsor it keeps its "Your firm here" advert in every mode (never "Nothing to show yet") | `sponsors.json` `founding` |
 | `economy` | Home "GCC Economy" at the end of 02 Real Estate & Infrastructure: a box per country (badge, name, Real GDP and Consumer prices, e.g. -15.6% and 3.6%), the year and the IMF credit link. If the file can't be loaded: "Figures unavailable right now." | `economy.json` |
 | `advertise-tiers` | Advertise page package cards, managed in Sanity (up to 4; defaults Featured Partner `silver`, Gold Partner `gold`, Elite Exclusive Partner `exclusive` = the dark card with `id="elite-partner"`). Each card: badge, title, price (if `showPrice`), duration, home page placements switched on, other inclusions, CTA (`ctaLabel`, `ctaUrl` or the enquiry form with `data-fundsae-tier` preselected). The enquiry form's package list is filled from the same packages, and the server accepts only published package ids. With no packages published the built-in cards stay | `content.json` `slots.advertiseTiers` |

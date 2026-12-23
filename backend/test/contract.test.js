@@ -672,11 +672,11 @@ test('Grants & Funding page: dummy funding, loan and grant opportunities, browse
   assert.ok(main.includes('data-gf-results') && main.includes('data-gf-count') && main.includes('data-gf-empty'), 'results heading, count and empty message');
   const cards = [...main.matchAll(/<article class="gf-card[^"]*" data-type="(grant|loan|equity|trade)" data-emirate="(abu-dhabi|dubai|sharjah|northern|uae)" data-cats="([a-z -]+)">/g)];
   assert.ok(cards.length >= 12, 'at least 12 opportunity cards, each with a type and an emirate');
-  assert.equal(cards.length, (main.match(/class="gf-card/g) || []).length, 'every card is filterable');
+  assert.equal(cards.length, (main.match(/class="gf-card(?! gf-sponsored)/g) || []).length, 'every programme card is filterable (sponsored listings: fundingSponsors.test.js)');
   for (const type of ['grant', 'loan', 'equity', 'trade']) assert.ok(cards.some((m) => m[1] === type), `at least one ${type}`);
   assert.ok(main.includes('not financial advice'), 'disclaimer');
   // Each card: a "TYPE · EMIRATE" line, the company name, one sentence about the funding and a details link.
-  const bodies = main.split('<article class="gf-card').slice(1).map((c) => c.slice(0, c.indexOf('</article>')));
+  const bodies = main.split(/<article class="gf-card(?! gf-sponsored)/).slice(1).map((c) => c.slice(0, c.indexOf('</article>')));
   for (const c of bodies) {
     assert.match(c, /<p class="gf-kicker">(Grant|Loan|Equity|Trade finance) · /, 'card type line');
     assert.match(c, /<h3>[^<]{3,}<\/h3>\s*<p class="gf-brief">[^<]{20,}<\/p>\s*<p class="gf-cats">[^<]+<\/p>\s*<a class="gf-link" href="#"/, 'company name, brief text, funding types, then the link');
