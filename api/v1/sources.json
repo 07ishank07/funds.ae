@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-24T09:56:28.355Z",
+  "generatedAt": "2026-12-25T09:58:39.083Z",
   "notice": "Funds.ae public data API.",
   "count": 104,
   "items": [
@@ -15,7 +15,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -45,7 +45,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 100,
       "pausedUntil": null
@@ -60,7 +60,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -105,7 +105,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -135,7 +135,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 100,
       "pausedUntil": null
@@ -150,7 +150,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -195,7 +195,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -225,7 +225,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -240,7 +240,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -255,7 +255,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -270,7 +270,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -285,7 +285,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -315,7 +315,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -330,7 +330,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 24,
       "pausedUntil": null
@@ -345,7 +345,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 24,
       "pausedUntil": null
@@ -375,7 +375,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -405,7 +405,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -420,7 +420,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -435,7 +435,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -450,7 +450,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -465,7 +465,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 25,
       "pausedUntil": null
@@ -480,7 +480,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -494,11 +494,11 @@
       "enabled": true,
       "verified": true,
       "region": "uae",
-      "status": "error",
+      "status": "paused",
       "lastSuccessAt": "2026-12-20T00:20:03.963Z",
       "lastError": "HTTP 405",
       "lastItemCount": 200,
-      "pausedUntil": null
+      "pausedUntil": "2027-01-01T02:02:07.731Z"
     },
     {
       "id": "asharq-al-awsat",
@@ -510,7 +510,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 300,
       "pausedUntil": null
@@ -524,11 +524,11 @@
       "enabled": true,
       "verified": true,
       "region": "uae",
-      "status": "error",
+      "status": "paused",
       "lastSuccessAt": "2026-12-20T00:20:03.963Z",
       "lastError": "HTTP 405",
       "lastItemCount": 60,
-      "pausedUntil": null
+      "pausedUntil": "2027-01-01T02:02:07.731Z"
     },
     {
       "id": "economy-middle-east",
@@ -540,7 +540,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -555,7 +555,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -570,9 +570,9 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 14,
+      "lastItemCount": 13,
       "pausedUntil": null
     },
     {
@@ -600,7 +600,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -615,9 +615,9 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 255,
+      "lastItemCount": 235,
       "pausedUntil": null
     },
     {
@@ -630,9 +630,9 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 100,
+      "lastItemCount": 16,
       "pausedUntil": null
     },
     {
@@ -645,9 +645,9 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 10,
+      "lastItemCount": 1,
       "pausedUntil": null
     },
     {
@@ -660,9 +660,9 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 23,
+      "lastItemCount": 2,
       "pausedUntil": null
     },
     {
@@ -675,7 +675,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 30,
       "pausedUntil": null
@@ -690,7 +690,7 @@
       "verified": true,
       "region": "uae",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -705,7 +705,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -720,7 +720,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -735,7 +735,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -750,7 +750,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -765,7 +765,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 30,
       "pausedUntil": null
@@ -780,7 +780,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 30,
       "pausedUntil": null
@@ -795,7 +795,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 30,
       "pausedUntil": null
@@ -825,7 +825,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -840,7 +840,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -855,7 +855,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -870,7 +870,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 25,
       "pausedUntil": null
@@ -885,9 +885,9 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 9,
+      "lastItemCount": 7,
       "pausedUntil": null
     },
     {
@@ -900,7 +900,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 25,
       "pausedUntil": null
@@ -915,7 +915,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -930,7 +930,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -945,7 +945,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 35,
       "pausedUntil": null
@@ -960,7 +960,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -975,7 +975,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -990,7 +990,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -1005,7 +1005,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 300,
       "pausedUntil": null
@@ -1020,7 +1020,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 100,
       "pausedUntil": null
@@ -1035,9 +1035,9 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 38,
+      "lastItemCount": 40,
       "pausedUntil": null
     },
     {
@@ -1050,7 +1050,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -1065,7 +1065,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -1080,9 +1080,9 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 24,
+      "lastItemCount": 18,
       "pausedUntil": null
     },
     {
@@ -1110,7 +1110,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 7,
       "pausedUntil": null
@@ -1140,7 +1140,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 50,
       "pausedUntil": null
@@ -1155,7 +1155,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -1170,7 +1170,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -1185,7 +1185,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 15,
       "pausedUntil": null
@@ -1200,7 +1200,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -1215,7 +1215,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -1230,7 +1230,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 437,
       "pausedUntil": null
@@ -1260,7 +1260,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 40,
       "pausedUntil": null
@@ -1275,7 +1275,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 10,
       "pausedUntil": null
@@ -1290,7 +1290,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 25,
       "pausedUntil": null
@@ -1305,7 +1305,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -1335,9 +1335,9 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 32,
+      "lastItemCount": 27,
       "pausedUntil": null
     },
     {
@@ -1350,9 +1350,9 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 7,
+      "lastItemCount": 15,
       "pausedUntil": null
     },
     {
@@ -1365,9 +1365,9 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
-      "lastItemCount": 21,
+      "lastItemCount": 22,
       "pausedUntil": null
     },
     {
@@ -1379,11 +1379,11 @@
       "enabled": true,
       "verified": true,
       "region": "global",
-      "status": "error",
+      "status": "paused",
       "lastSuccessAt": "2026-12-20T00:20:03.963Z",
       "lastError": "HTTP 403",
       "lastItemCount": 20,
-      "pausedUntil": null
+      "pausedUntil": "2027-01-01T02:02:07.731Z"
     },
     {
       "id": "globenewswire-mergers-acquisitions",
@@ -1394,11 +1394,11 @@
       "enabled": true,
       "verified": true,
       "region": "global",
-      "status": "error",
+      "status": "paused",
       "lastSuccessAt": "2026-12-20T00:20:03.963Z",
       "lastError": "HTTP 403",
       "lastItemCount": 20,
-      "pausedUntil": null
+      "pausedUntil": "2027-01-01T02:02:07.731Z"
     },
     {
       "id": "globenewswire-public-companies",
@@ -1409,11 +1409,11 @@
       "enabled": true,
       "verified": true,
       "region": "global",
-      "status": "error",
+      "status": "paused",
       "lastSuccessAt": "2026-12-20T00:20:03.963Z",
       "lastError": "HTTP 403",
       "lastItemCount": 20,
-      "pausedUntil": null
+      "pausedUntil": "2027-01-01T02:02:07.731Z"
     },
     {
       "id": "newswire-ca",
@@ -1425,7 +1425,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -1440,7 +1440,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -1455,7 +1455,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -1470,7 +1470,7 @@
       "verified": true,
       "region": "global",
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T02:07:58.926Z",
+      "lastSuccessAt": "2026-12-25T02:02:07.731Z",
       "lastError": null,
       "lastItemCount": 20,
       "pausedUntil": null
@@ -1515,7 +1515,7 @@
       "verified": null,
       "region": null,
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T09:56:28.355Z",
+      "lastSuccessAt": "2026-12-25T09:58:39.083Z",
       "lastError": null,
       "lastItemCount": 8,
       "pausedUntil": null
@@ -1530,7 +1530,7 @@
       "verified": null,
       "region": null,
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T09:56:28.355Z",
+      "lastSuccessAt": "2026-12-25T09:58:39.083Z",
       "lastError": null,
       "lastItemCount": 3,
       "pausedUntil": null
@@ -1545,7 +1545,7 @@
       "verified": null,
       "region": null,
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T09:56:28.355Z",
+      "lastSuccessAt": "2026-12-25T09:58:39.083Z",
       "lastError": null,
       "lastItemCount": 3,
       "pausedUntil": null
@@ -1560,7 +1560,7 @@
       "verified": null,
       "region": null,
       "status": "ok",
-      "lastSuccessAt": "2026-12-24T09:56:28.355Z",
+      "lastSuccessAt": "2026-12-25T09:58:39.083Z",
       "lastError": null,
       "lastItemCount": 3,
       "pausedUntil": null
