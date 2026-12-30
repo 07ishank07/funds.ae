@@ -53,7 +53,7 @@ export const CONTENT_QUERY = `{
     headline, highlight, readers, benefits, enquiriesEmail, officeName, officeAddress, subjects
   },
   "homePage": *[_id == "homePage"][0] {
-    topNewsTitle, topNewsTitleAr, "topUaeStoryId": topUaeStory->storyId,
+    "topUaeStoryId": topUaeStory->storyId,
     sections[]{ id, show, title, titleAr, intro, introAr, linkText, linkTextAr }
   },
   "settings": *[_id == "siteSettings"][0] {

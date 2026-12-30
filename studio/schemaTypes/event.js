@@ -98,7 +98,7 @@ export const event = defineType({
       name: 'featured',
       title: 'Featured',
       type: 'boolean',
-      description: 'Your own choice for the large event panel at the top of Events on the home page. The first coming featured event is used; with none, the next event. Not for paid events: the panel has no "Sponsored" label.',
+      description: 'Your own choice for "Next major event" on the home page. The first coming featured event is used; with none, the next event. Not for paid events: the panel has no "Sponsored" label.',
       initialValue: false,
     }),
     defineField({

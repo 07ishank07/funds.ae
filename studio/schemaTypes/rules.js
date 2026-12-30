@@ -15,7 +15,7 @@ export const SPONSOR_SLOTS = {
   },
   platinum: {
     label: 'Spotlight (home page)',
-    where: 'Home page, the Spotlight section: 5 sponsored cards, each a picture with a dark panel under it: the sponsor\'s name (small), the headline (large) and "Sponsored". Add an image; dummy pictures show until you do.',
+    where: 'Home page, the Spotlight section, labelled Sponsored: one large banner with a picture beside the sponsor\'s name (small) and the headline (large). Up to 5 sponsors take turns, one per visit. Add an image; without one the colours and initials show.',
     maxItems: 5, sponsored: true, text: { label: 40, title: 60 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
   },
   gold: {
@@ -25,7 +25,7 @@ export const SPONSOR_SLOTS = {
   },
   sponsoredPosts: {
     label: 'Sponsored Posts',
-    where: 'Home page, "Sponsored Posts" beside Top News. The first 8 by order show; the rest wait their turn.',
+    where: 'Home page, "Sponsored Posts" in Fund News. The first 4 by order show; the rest wait their turn.',
     maxItems: 20, sponsored: true, text: { label: 40, title: 90, blurb: 160, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'], pillar: 'optional'
   },
   sponsoredMedia: {
@@ -62,12 +62,12 @@ export const SPONSOR_SLOTS = {
   },
   fundingTopicSponsors: {
     label: 'Topic sponsors',
-    where: 'Find Funding page: "Sponsored by" on one type-of-funding tile, and a link above the results when a reader chooses that type. One sponsor per type.',
+    where: 'Find Funding page and the home page: "Sponsored by" on one type-of-funding tile, and a link above the results when a reader chooses that type. One sponsor per type.',
     maxItems: 12, sponsored: true, text: { title: 40 }, required: ['title'], images: [], colors: [], topic: 'required'
   },
   fundingListings: {
     label: 'Sponsored listings',
-    where: 'Find Funding page, among the programme cards. Labelled Sponsored and never counted as a programme. With a type of funding, it also shows when a reader chooses that type.',
+    where: 'Find Funding page, among the programme cards; the first by order also takes one of the six cards on the home page. Labelled Sponsored and never counted as a programme. With a type of funding, it also shows when a reader chooses that type.',
     maxItems: 2, sponsored: true, text: { title: 60, label: 40, blurb: 140, logoText: 4 }, required: ['title', 'blurb'], images: ['image'], colors: ['colorFrom', 'colorTo'], topic: 'optional'
   },
   fundingAdvisers: {
@@ -124,8 +124,9 @@ export const HERO_BUTTON_TARGETS = {
   news: {page: 'News.dc.html', title: 'All News'},
   videos: {page: 'Videos.dc.html', title: 'Videos & Podcasts'},
   events: {page: 'Events.dc.html', title: 'Events and Expos'},
-  careers: {page: 'this.html#jobs', title: 'Jobs & Internships (home page)'},
+  careers: {page: 'Jobs.dc.html', title: 'Jobs'},
   partner: {page: 'PartnerWithUs.dc.html', title: 'Partner with us'},
+  grants: {page: 'GrantsFunding.dc.html', title: 'Find Funding'},
 }
 export const HERO_LIMITS = { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 };
 
@@ -195,23 +196,20 @@ export const BANNER_PLACEMENTS = [
   {value: 'careers', title: 'Finance Careers banner (not shown on the site)'},
   {value: 'grants', title: 'Grants & Funding card (not shown on the site)'},
 ];
-export const BANNER_TARGETS = {
-  ...HERO_BUTTON_TARGETS,
-  grants: {page: 'GrantsFunding.dc.html', title: 'Grants & Funding'},
-};
+export const BANNER_TARGETS = {...HERO_BUTTON_TARGETS};
 
 /** Home page "UAE Thought Leaders and Influencers" (equal to CONTENT_LIMITS.leaders in the backend). The first by order
  *  is the Top voice; seven show, the rest wait for View All. A photo needs the person's consent (photoConsent). */
 export const LEADER_LIMITS = { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] };
 
-/** Home page Jobs & Internships (equal to CONTENT_LIMITS.hiring and HIRING_LEVELS in the backend): twenty jobs show under
- *  "Who's Hiring in Private Capital?" and ten graduate roles and internships beside them. */
+/** Home page Jobs & Internships (equal to CONTENT_LIMITS.hiring and HIRING_LEVELS in the backend): twelve jobs show under
+ *  "Who's Hiring in Private Capital?" and six graduate roles and internships beside them; the Jobs page shows them all. */
 export const HIRING_LEVELS = [
   {value: 'experienced', title: 'Job'},
   {value: 'graduate', title: 'Graduate role'},
   {value: 'internship', title: 'Internship'},
 ];
-export const HIRING_LIMITS = { maxItems: 60, shown: 20, earlyShown: 10, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] };
+export const HIRING_LIMITS = { maxItems: 60, shown: 12, earlyShown: 6, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] };
 
 /** Watch & Learn: the Videos & Podcasts library and its episode pages (equal to CONTENT_LIMITS.media and MEDIA_KINDS
  *  in the backend). Items link out to where they are hosted (YouTube, Spotify, Apple Podcasts); nothing is embedded. */
@@ -280,18 +278,18 @@ export const FUND_CANDIDATE_RESULTS = [
 export const FUND_EVIDENCE_FIELDS = ['name', 'manager', 'target', 'raised', 'status'];
 export const FUND_CANDIDATE_LIMITS = { quote: [3, 280], note: [0, 300], headline: [1, 300], excerpt: [0, 280], reason: [0, 200], evidence: 10, conflictTolerance: 0.05 };
 
-/** Home page layout (equal to CONTENT_LIMITS.homePage and HOME_SECTIONS in the backend). The sections under Top News in
- *  their built-in order, with the built-in wording of frontend_demo/this.html: intro is the line under the heading, link the
- *  text of the link beside it without its arrow (null: that section has none). */
-export const HOME_TOP_TITLE = 'Top News';
+/** Home page layout (equal to CONTENT_LIMITS.homePage and HOME_SECTIONS in the backend). The sections in their built-in
+ *  order, with the texts the page is built with; null: the section has no such line or link. */
 export const HOME_SECTIONS = [
-  {value: 'real-estate', title: 'Real Estate & Infrastructure', intro: null, link: 'All real estate news'},
-  {value: 'grants', title: 'Business Grants & Funding', intro: 'Grants, loans, investment and trade finance for UAE businesses, from start-up to scale-up. Every programme links to its official application.', link: 'Open the directory'},
+  {value: 'grants', title: 'Funding programmes', intro: 'Grants, loans, investment and trade finance for UAE businesses, from start-up to scale-up.', link: 'See all programmes'},
+  {value: 'browse', title: 'Browse by type', intro: null, link: null},
+  {value: 'economy', title: 'Gulf economy', intro: null, link: null},
+  {value: 'top-news', title: 'Fund News', intro: null, link: 'All News'},
   {value: 'spotlight', title: 'Spotlight', intro: null, link: null},
-  {value: 'funds', title: 'Funds Update', intro: 'Fund launches, closes and capital targets across the GCC, from public announcements.', link: 'All private capital news'},
-  {value: 'jobs', title: 'Jobs & Internships', intro: 'Find your next role, or your first one, at the Gulf’s funds, managers and advisers.', link: null},
-  {value: 'watch', title: 'Top Videos', intro: 'Build your skills with short videos and podcasts from people in the industry.', link: 'All videos & podcasts'},
-  {value: 'events', title: 'Events', intro: 'Grow your network at industry events across the GCC.', link: 'All events'},
+  {value: 'funds', title: 'Funds Update', intro: null, link: 'All funds'},
+  {value: 'jobs', title: 'Jobs & Internships', intro: null, link: 'All jobs'},
+  {value: 'watch', title: 'Top Videos', intro: null, link: 'All videos'},
+  {value: 'events', title: 'Events', intro: null, link: 'All events'},
 ];
 export const HOME_PAGE_LIMITS = { title: [2, 60], intro: [2, 160], linkText: [2, 40] };
 

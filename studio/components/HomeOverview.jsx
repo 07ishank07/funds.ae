@@ -6,11 +6,11 @@ import {useCallback, useEffect, useState} from 'react'
 import {useClient} from 'sanity'
 import {usePaneRouter} from 'sanity/structure'
 import {Badge, Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
-import {HIRING_LIMITS, HOME_SECTIONS, HOME_TOP_TITLE, SPONSOR_SLOTS} from '../schemaTypes/rules.js'
+import {HIRING_LIMITS, HOME_SECTIONS, SPONSOR_SLOTS} from '../schemaTypes/rules.js'
 
 const API_VERSION = '2025-02-19'
 // How many of each the home page has room for (js/fundsae-connector.js and js/fundsae-media.js).
-const SHOWN = {posts: 8, programmes: 6, videos: 5, sponsoredVideos: 4, events: 9}
+const SHOWN = {posts: 4, programmes: 6, types: 6, videos: 5, sponsoredVideos: 4, events: 6}
 
 const on = 'enabled != false && !(_id in path("drafts.**"))'
 const draft = '_id in path("drafts.**")'
@@ -20,6 +20,7 @@ const TYPES = {
   hero: '_type == "homeHero"',
   posts: sponsors('sponsoredPosts'),
   programmes: '_type == "fundingProgramme"',
+  types: '_type == "fundingType"',
   spotlight: sponsors('platinum'),
   funds: '_type == "trackedFund"',
   jobs: `_type == "hiringRole" && !(${EARLY})`,
@@ -36,7 +37,7 @@ const LIVE = {
   events: ' && coalesce(endDate, startDate) >= $today',
 }
 const QUERY = `{
-  "layout": *[_id == "homePage"][0]{topNewsTitle, sections[]{id, show, title}},
+  "layout": *[_id == "homePage"][0]{sections[]{id, show, title}},
   "layoutDraft": defined(*[_id == "drafts.homePage"][0]._id),
   "stories": count(*[_type == "newsArticle" && _id in path("queue.*") && status == "published"]),
   "pending": count(*[_type == "newsArticle" && _id in path("queue.*") && status == "pending_review"]),
@@ -66,12 +67,14 @@ function describe(id, d) {
         notes: [d.pending ? `${plural(d.pending, 'story', 'stories')} waiting for review` : null, live.posts ? null : 'No Sponsored Posts: sample ones show', waiting('posts')],
         edit: [['news', 'News queue'], ['posts', 'Sponsored Posts']],
       }
-    case 'real-estate':
-      return {info: 'Filled from published UAE real estate news', sample: !d.stories, notes: [], edit: [['news', 'News queue']]}
     case 'grants':
       return {info: of(live.programmes, SHOWN.programmes, 'cards'), sample: !live.programmes, notes: [waiting('programmes')], edit: [['programmes', 'Edit']]}
+    case 'browse':
+      return {info: live.types ? 'The six types on the page, in your words' : 'The built-in types of funding', sample: false, builtIn: !live.types, notes: [waiting('types')], edit: [['types', 'Types of funding']]}
+    case 'economy':
+      return {info: 'IMF figures, updated by the site itself', sample: false, notes: [], edit: []}
     case 'spotlight':
-      return {info: of(live.spotlight, SPONSOR_SLOTS.platinum.maxItems, 'cards'), sample: !live.spotlight, notes: [waiting('spotlight')], edit: [['spotlight', 'Edit']]}
+      return {info: `${of(live.spotlight, SPONSOR_SLOTS.platinum.maxItems, 'sponsors')}, one shown per visit`, sample: !live.spotlight, notes: [waiting('spotlight')], edit: [['spotlight', 'Edit']]}
     case 'funds':
       return {
         info: plural(live.funds, 'fund'),
@@ -167,7 +170,6 @@ export function HomeOverview() {
   const sections = saved.length ? saved : HOME_SECTIONS.map((s) => ({id: s.value, show: true, title: s.title}))
   const rows = [
     {id: 'hero', title: 'Hero banner'},
-    {id: 'top-news', title: data.layout?.topNewsTitle || HOME_TOP_TITLE},
     ...sections,
   ].map((s) => {
     const section = describe(s.id, data)

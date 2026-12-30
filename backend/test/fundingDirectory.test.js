@@ -111,7 +111,7 @@ test('every page footer links to the directory; Find Funding and the home sectio
   for (const f of ['story.html', 'job.html']) assert.ok(read('backend', 'templates', f).includes('<a href="../FundingDirectory.dc.html">Funding directory</a>'), f);
   const grants = read('frontend_demo', 'GrantsFunding.dc.html');
   assert.ok(grants.includes('<a class="gf-hero-btn" href="FundingDirectory.dc.html">') && grants.includes('<p class="gf-dir"><a href="FundingDirectory.dc.html">'), 'hero button and link under the cards');
-  assert.ok(read('frontend_demo', 'this.html').includes('<a class="hm-more" href="FundingDirectory.dc.html">Open the directory →</a>'), 'home section');
+  assert.ok(read('frontend_demo', 'this.html').includes('<a href="FundingDirectory.dc.html#p-'), 'home cards open their entry');
 });
 
 test('the directory is in the SEO list and the sitemap; its text has Arabic', () => {

@@ -349,8 +349,6 @@ export function toPartnerPageDto(p) {
 /** The home page layout: headings, order and show/hide. A section only carries the texts it has a place for. */
 export function toHomePageDto(p) {
   return {
-    topNewsTitle: p.topNewsTitle,
-    topNewsTitleAr: nullable(p.topNewsTitleAr),
     sections: p.sections.map((s) => {
       const has = HOME_SECTIONS[s.id];
       return {

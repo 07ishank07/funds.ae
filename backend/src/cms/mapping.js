@@ -183,8 +183,6 @@ export function toFundTracker(docs = []) {
 export function toHomePage(doc) {
   if (!doc) return undefined;
   return compact({
-    topNewsTitle: doc.topNewsTitle,
-    topNewsTitleAr: doc.topNewsTitleAr,
     sections: (Array.isArray(doc.sections) ? doc.sections : []).map((s) => compact({
       id: s?.id, show: s?.show !== false, title: s?.title, titleAr: s?.titleAr, intro: s?.intro, introAr: s?.introAr, linkText: s?.linkText, linkTextAr: s?.linkTextAr
     }))

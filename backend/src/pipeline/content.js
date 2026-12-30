@@ -42,7 +42,7 @@ export const CONTENT_LIMITS = {
   homePage: { title: [2, 60], intro: [2, 160], linkText: [2, 40] },
   settings: { footerTagline: [2, 60] },
   leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
-  hiring: { maxItems: 60, shown: 20, earlyShown: 10, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] },
+  hiring: { maxItems: 60, shown: 12, earlyShown: 6, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] },
   media: { maxItems: 200, series: [2, 60], title: [8, 140], duration: [1, 20], label: [2, 60], summary: [0, 600], topics: 8, topic: [2, 120], thumbs: 7 },
   fundTracker: { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000], historyItems: 30 },
   partnerPage: { headline: [8, 90], highlight: [0, 40], readers: [1, 12], reader: [2, 60], benefits: [1, 8], benefit: [2, 60], officeName: [2, 80], officeAddress: [2, 160], subjects: [1, 6], subject: [2, 60] }
@@ -383,7 +383,7 @@ const BANNER_SCHEMA = {
   }
 };
 
-// The home page layout. Every section under Top News is listed exactly once (hidden ones too), so none is lost by mistake.
+// The home page layout. Every section is listed exactly once (hidden ones too), so none is lost by mistake.
 const homeText = (key, required = false) => text({ min: L.homePage[key][0], max: L.homePage[key][1], required });
 const HOME_SECTION_SCHEMA = {
   fields: {
@@ -397,19 +397,17 @@ const HOME_SECTION_SCHEMA = {
     linkTextAr: homeText('linkText')
   }
 };
-const HOME_PAGE_SCHEMA = { fields: { topNewsTitle: homeText('title', true), topNewsTitleAr: homeText('title') } };
 
 /** content.json homePage, or null when absent (the page keeps its built-in headings and order). */
 function validateHomePage(homePage, { now }) {
   if (homePage === undefined || homePage === null) return { errors: [], homePage: null };
   if (typeof homePage !== 'object' || Array.isArray(homePage)) return { errors: ['homePage: must be an object.'], homePage: null };
-  const { sections, ...top } = homePage;
-  const head = validate(HOME_PAGE_SCHEMA, top, { now });
+  const { sections, ...other } = homePage;
   const list = validateList(sections ?? [], HOME_SECTION_SCHEMA, 'homePage sections', { now });
-  const errors = [...(head.ok ? [] : Object.entries(head.fields).map(([field, message]) => `homePage: "${field}" ${message}`)), ...list.errors];
+  const errors = [...Object.keys(other).map((field) => `homePage: "${field}" is not a known field.`), ...list.errors];
   const missing = Object.keys(HOME_SECTIONS).filter((id) => !(Array.isArray(sections) ? sections : []).some((s) => s?.id === id));
   if (missing.length) errors.push(`homePage sections: missing ${missing.join(', ')}. Every section must be listed; switch off "Show on the site" to hide one.`);
-  return { errors, homePage: errors.length ? null : toHomePageDto({ ...head.value, sections: list.items }) };
+  return { errors, homePage: errors.length ? null : toHomePageDto({ sections: list.items }) };
 }
 
 // Site settings: a story id (as in news.json) and a short footer line; both optional.

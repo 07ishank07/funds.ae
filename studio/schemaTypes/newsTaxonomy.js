@@ -144,7 +144,7 @@ export const assetClass = defineType({
       name: 'homeSection',
       title: 'Home page box',
       type: 'string',
-      description: 'Stories with this Asset Class also appear in this home page box.',
+      description: 'Not shown at present: these boxes left the home page in December 2026. The choice is kept.',
       options: {
         list: [
           ...NEWS_HOME_SECTIONS.map((value) => ({value, title: NEWS_HOME_SECTION_LABELS[value]})),

@@ -6,8 +6,9 @@ Photos used on the site that Funds.ae did not create. Illustrations (SVG) in thi
 licence as the original listed below): `re/*.webp` (480 px wide), `hero-1440x320.webp` and `hero-750x500.webp` (the hero
 banner on wide screens and on phones, cropped from `hero-dubai.jpg`), `careers-banner.webp` (1280 px) and `*-card.webp`, `events/featured-event.webp`,
 `influencers/top-voice.webp` (640 px), and the Top Videos stock pictures `videos/screens.webp`, `boardroom.webp`, `port.webp`, `desk.webp` and
-`skyline.webp` (from `pillars/funds-asset-managers.jpg`, `pillars/funds-institutional.jpg`, `pillars/markets-economy.jpg`, `pillars/business-finance.jpg`
-and `partner-banner.jpg`). The originals stay for the other pages and for share previews. To remake one
+`office.webp` (from `pillars/funds-asset-managers.jpg`, `pillars/funds-institutional.jpg`, `pillars/markets-economy.jpg`, `pillars/business-finance.jpg`
+and `pillars/wealth-family-offices.jpg`), the small `pillars/*.webp` (480 px) of Fund News, and the home page banner
+`home-hero-1400x880.webp` and `home-hero-1035x880.webp` (cropped from `partner-banner.jpg`, a little brighter). The originals stay for the other pages and for share previews. To remake one
 with ffmpeg: `ffmpeg -i re/res-01-dubai-skyline.jpg -vf "scale='min(480,iw)':-2" -c:v libwebp -quality 72 -compression_level 6 -map_metadata -1 re/res-01-dubai-skyline.webp`
 (the hero: `-vf "crop=1920:700:0:213,scale=1600:-2" -quality 66`).
 

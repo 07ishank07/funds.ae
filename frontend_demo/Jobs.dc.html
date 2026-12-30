@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs &amp; Internships · Funds.ae</title>
+<!-- SEO: written by `npm run seo` (backend/src/pipeline/seo.js) from settings.json publicBaseUrl. -->
+<meta name="description" content="Private capital jobs, graduate roles and internships in the UAE and the Gulf, each linking to the employer's own site.">
+<link rel="canonical" href="https://07ishank07.github.io/funds.ae/frontend_demo/Jobs.dc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Funds.ae">
+<meta property="og:title" content="Jobs &amp; Internships · Funds.ae">
+<meta property="og:description" content="Private capital jobs, graduate roles and internships in the UAE and the Gulf, each linking to the employer's own site.">
+<meta property="og:url" content="https://07ishank07.github.io/funds.ae/frontend_demo/Jobs.dc.html">
+<meta property="og:image" content="https://07ishank07.github.io/funds.ae/frontend_demo/img/hero-dubai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /SEO -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-header.css?v=8">
+<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="home.css?v=18">
+</head>
+<body>
+<!-- The Jobs page: every role published in the Studio (Home page > Jobs), in the home page's two lists. Each opens the
+     employer's own page in a new tab. js/fundsae-connector.js fills both lists (slots "whos-hiring" and
+     "graduate-roles"; textContent only). The built-in roles are samples: their employers are invented, so they open
+     example.com. -->
+<div class="fxb-top"><div class="fxb-in"><span data-fundsae-date data-fundsae-badge></span><span class="fxb-tagline">Business funding and fund news for the UAE and Gulf</span></div></div>
+<header class="fxb">
+  <div class="fxb-in">
+    <a href="this.html" class="fxb-brand" aria-label="Funds.ae home"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="53.03" cy="86.97" r="38.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="42.54" cy="97.46" r="29" fill="#1FA37C"/></svg><span class="fxb-word">Funds<span class="dot">.</span>ae</span></a>
+    <nav class="fx-catbar fxb-nav" aria-label="News categories">
+      <div class="fx-catbar-row">
+        <a href="GrantsFunding.dc.html">Find Funding</a>
+        <a href="News.dc.html">All News</a>
+        <a href="Jobs.dc.html" aria-current="page">Jobs</a>
+        <a href="Videos.dc.html">Watch &amp; Learn</a>
+        <a href="Events.dc.html">Events</a>
+      </div>
+    </nav>
+    <div class="fxb-tools">
+      <span class="fxb-lang"></span>
+      <a class="fxb-cta" href="PartnerWithUs.dc.html">Partner with us</a>
+      <button type="button" class="fxb-menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="hm">
+<section class="hm-sec" id="jobs" aria-labelledby="jobs-title">
+  <div class="hm-in">
+    <div class="hm-chead"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></span><div><h1 id="jobs-title">Jobs &amp; Internships</h1><p>Open roles at the Gulf’s funds, managers and advisers. Each one opens on the employer’s own site, where you apply.</p></div></div>
+    <p class="hm-empty" data-hm-no-roles hidden>No open roles right now. Check back soon.</p>
+    <div class="hm-roles">
+      <div class="hm-dc-col hm-wh is-all" data-fundsae-slot="whos-hiring">
+        <div class="hm-dc-head"><h2 id="whos-hiring-title">Who’s Hiring in Private Capital?</h2><span class="hm-sample" data-hm-sample>Sample roles</span></div>
+        <ul class="hm-wh-list" aria-labelledby="whos-hiring-title">
+          <li><span class="hm-wh-logo" style="background:#0B3D5C" aria-hidden="true">FR</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Vice President, Private Credit</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Falcon Ridge Capital (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0B7A5E" aria-hidden="true">CP</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Associate, Secondaries</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Crescent Peak (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0E5C3A" aria-hidden="true">DV</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Investment Associate, Seed</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Dune Ventures (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#7A1F2B" aria-hidden="true">QR</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Director, Infrastructure</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Qamar Ridge (demo) <span class="hm-wh-city">· Doha</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#5B2A6E" aria-hidden="true">TH</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Real Estate Investment Analyst</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Tidewell Holdings (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#2F4E6D" aria-hidden="true">CF</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Fund Accountant</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Creekside Fund Services (demo) <span class="hm-wh-city">· DIFC</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#1E1E1E" aria-hidden="true">SH</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Head of Fund Finance</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Sandhaven (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#8A5A17" aria-hidden="true">MP</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Investor Relations Manager</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Marina Private Markets (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#C2410C" aria-hidden="true">GG</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Principal, Growth Equity</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Gulf Growth Capital (demo) <span class="hm-wh-city">· Doha</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AA</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Data Analyst, Portfolio</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Atlas Analytics (demo) <span class="hm-wh-city">· Manama</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#3B5B2A" aria-hidden="true">NC</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Senior Associate, Infrastructure</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Najd Capital (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#6B3A1F" aria-hidden="true">PC</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Analyst, Private Equity</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Pearl Coast Partners (demo) <span class="hm-wh-city">· Manama</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#24476B" aria-hidden="true">RH</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Portfolio Manager, Credit</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Ras Al Hadd Capital (demo) <span class="hm-wh-city">· Muscat</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#5C2E4F" aria-hidden="true">LI</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Compliance Officer, Funds</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Liwan Investments (demo) <span class="hm-wh-city">· Kuwait City</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0F5257" aria-hidden="true">MT</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Venture Partner</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Marina Tech Growth (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0B3D5C" aria-hidden="true">FR</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Legal Counsel, Fund Formation</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Falcon Ridge Capital (demo) <span class="hm-wh-city">· ADGM</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#0B7A5E" aria-hidden="true">CP</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Head of Investor Relations</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Crescent Peak (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#7A4A12" aria-hidden="true">SR</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Asset Manager, Logistics</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Sandhaven (demo) <span class="hm-wh-city">· Dubai</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#C2410C" aria-hidden="true">GG</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Operating Partner</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Gulf Growth Capital (demo) <span class="hm-wh-city">· Riyadh</span></span></a></li>
+          <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AT</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Associate, Fund Investments</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Atlas Analytics (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a></li>
+        </ul>
+        <p class="hm-dc-foot"><span>Each role opens on the employer’s own site.</span></p>
+      </div>
+      <div class="hm-dc-col hm-wh hm-wh--early is-all" id="graduates" data-fundsae-slot="graduate-roles">
+        <div class="hm-dc-head"><h2 id="graduate-roles-title">Graduate &amp; Internship Opportunities</h2><span class="hm-sample" data-hm-sample>Sample roles</span></div>
+        <ul class="hm-wh-list" aria-labelledby="graduate-roles-title">
+          <li><span class="hm-wh-logo" style="background:#0B3D5C" aria-hidden="true">FR</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Summer Analyst, Private Credit</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Falcon Ridge Capital (demo) <span class="hm-wh-city">· Abu Dhabi</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#0B7A5E" aria-hidden="true">CP</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Graduate Analyst Programme 2027</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Crescent Peak (demo) <span class="hm-wh-city">· Riyadh</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+          <li><span class="hm-wh-logo" style="background:#0E5C3A" aria-hidden="true">DV</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Venture Capital Intern</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Dune Ventures (demo) <span class="hm-wh-city">· Dubai</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#7A1F2B" aria-hidden="true">QR</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Graduate Trainee, Infrastructure</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Qamar Ridge (demo) <span class="hm-wh-city">· Doha</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+          <li><span class="hm-wh-logo" style="background:#5B2A6E" aria-hidden="true">TH</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Real Estate Research Intern</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Tidewell Holdings (demo) <span class="hm-wh-city">· Riyadh</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#2F4E6D" aria-hidden="true">CF</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Graduate Fund Accountant</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Creekside Fund Services (demo) <span class="hm-wh-city">· DIFC</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+          <li><span class="hm-wh-logo" style="background:#8A5A17" aria-hidden="true">MP</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Investor Relations Intern</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Marina Private Markets (demo) <span class="hm-wh-city">· Dubai</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#155E75" aria-hidden="true">AA</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Graduate Data Analyst</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Atlas Analytics (demo) <span class="hm-wh-city">· Manama</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+          <li><span class="hm-wh-logo" style="background:#5C2E4F" aria-hidden="true">LI</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Compliance Intern, Funds</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Liwan Investments (demo) <span class="hm-wh-city">· Kuwait City</span></span></a><span class="hm-wh-kind">Internship</span></li>
+          <li><span class="hm-wh-logo" style="background:#24476B" aria-hidden="true">RH</span><a href="https://example.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">Graduate Credit Analyst</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">Ras Al Hadd Capital (demo) <span class="hm-wh-city">· Muscat</span></span></a><span class="hm-wh-kind hm-wh-kind--grad">Graduate</span></li>
+        </ul>
+        <p class="hm-dc-foot"><span>For students and recent graduates.</span></p>
+      </div>
+    </div>
+    <p class="hm-dc-foot hm-dc-foot--rule"><span>Hiring in private capital? Tell us about your role.</span><a class="hm-more" href="PartnerWithUs.dc.html#contact">Contact us →</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <a href="this.html" class="foot-brand" aria-label="Funds.ae home">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="53.03" cy="86.97" r="38.83" fill="none" stroke="#0B2540" stroke-width="10"/><circle cx="42.54" cy="97.46" r="29" fill="#12876A"/></svg>
+      <span>Funds<span class="dot">.</span>ae</span>
+    </a>
+    <span class="foot-note">Discover. Connect. Grow.</span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="FundingDirectory.dc.html">Funding directory</a>
+      <a href="About.dc.html">About</a>
+      <a href="PartnerWithUs.dc.html#contact">Contact us</a>
+      <a href="Terms.dc.html">Terms of Service</a>
+      <a href="Privacy.dc.html">Privacy Policy</a>
+    </nav>
+    <div class="foot-bottom">
+      <span class="foot-note">© 2026 Funds.ae. All rights reserved.</span>
+      <span class="foot-note">Headlines link to the original publishers.</span>
+    </div>
+  </div>
+</footer>
+<script src="../i18n.js"></script>
+<script src="../js/fundsae-api.js" defer></script>
+<script src="../js/fundsae-connector.js" defer></script>
+<script src="../js/fundsae-header.js" defer></script>
+</body>
+</html>

@@ -95,6 +95,8 @@ html[lang="ar"] .fx-catbar a { font-family: inherit; }
 }
 /* ---- small phones: the logo and the tools keep to one line ---- */
 @media (max-width: 420px) {
+  .fx-catbar-row { justify-content: space-between; gap: 10px; } /* all five sections fit a 375 px phone */
+  .fx-catbar a { font-size: 12.5px; }
   .fxb > .fxb-in { gap: 0 8px; }
   .fxb-brand { gap: 8px; }
   .fxb-word { font-size: 20px; }

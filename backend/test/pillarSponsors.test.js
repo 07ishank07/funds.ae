@@ -72,7 +72,7 @@ test('the site shows the partner line of every pillar on All News and labels spo
   assert.ok(js.includes('line.hidden = false;'), 'a sold partner shows its line');
   const partnerCode = js.slice(js.indexOf("slots('pillar-partner')"), js.indexOf("slots('sponsor-companies')"));
   assert.ok(partnerCode.includes("item.pillar === line.getAttribute('data-pillar')") && partnerCode.includes('sponsorLink(a, partner);') && !partnerCode.includes('innerHTML'), 'partner from the sponsor data, sponsored link, textContent only');
-  assert.ok(js.includes("'sponsor-companies', 'pillar-partner', 'grants-sponsor'];"), 'pillar pages load the sponsor data');
+  assert.ok(js.includes("'sponsor-companies', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];"), 'pillar pages load the sponsor data');
   assert.ok(js.includes('pillarTag(li, a, item.pillar);') && js.includes('pillarTag(li, name || type, ev.pillar);'), 'labels on posts and events');
   const partnerPage = page('PartnerWithUs.dc.html');
   assert.ok(partnerPage.includes('<strong>Pillar partnership</strong><span class="detail">Your logo as the partner of one news pillar (Real Estate, the flagship, is priced highest)</span>'), 'Elite Partner offers it');
@@ -94,25 +94,22 @@ test('Sponsored Posts: the sponsor name (label) is kept, up to 40 characters, an
     home.includes('<a class="fx-sp-title" href="#">') && home.includes('<span class="fx-sp-blurb"> \u2014 '), 'each post: sponsor name, logo, headline, " — message"');
   const css = readFileSync(path.join(repo, 'frontend_demo', 'home.css'), 'utf8');
   assert.ok(!/\.hm-sp-list[^{]*\{ display: none/.test(css) && !home.includes('data-hm-sp-more') &&
-    js.includes('var SPONSORED_POSTS_SHOWN = 8;') && fill.includes("pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN)"), 'all posts show, up to eight, with no See all button');
+    js.includes('var SPONSORED_POSTS_SHOWN = 4;') && fill.includes("pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN)"), 'up to four posts show, with no See all button');
   assert.ok(fill.includes("sponsor.textContent = item.label ? item.label + ':' : '';") && fill.includes('sponsor.hidden = !item.label;') &&
     fill.includes("blurb.hidden = !item.blurb;") && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent, sponsored links, empty parts hidden');
 });
 
-test('Spotlight: sponsored cards with the sponsor name (label), a large headline and "Sponsored", like a sponsored post card', () => {
+test('Spotlight: one banner with the sponsor name (label), a large headline and "Sponsored"', () => {
   const r = validateSponsors({ platinum: [{ id: 's1', label: 'Malaysia Airlines', title: 'Book now, pay later' }, { id: 's2', title: 'No name' }] });
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.slots.platinum.map((p) => p.label), ['Malaysia Airlines', null]);
   assert.ok(validateSponsors({ platinum: [{ id: 'p', label: 'x'.repeat(41), title: 'Spot' }] }).errors.length > 0, 'a name over 40 characters is refused');
   assert.ok(validateSponsors({ platinum: [{ id: 'p', title: 'x'.repeat(61) }] }).errors.length > 0, 'a headline over 60 characters is refused');
   const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
-  const cards = [...home.matchAll(/<a href="#" class="fx-platinum-tile" aria-label="Sponsored: [^"]+"><span class="fx-platinum-img" aria-hidden="true" data-partner="[a-z-]+" style="[^"]+"><\/span><span class="fx-platinum-body"><span class="fx-platinum-sponsor">[^<]+<\/span><span class="fx-platinum-name">[^<]+<\/span><span class="fx-platinum-tag">Sponsored<\/span><\/span><\/a>/g)];
-  assert.equal(cards.length, 5, 'five cards: picture, then sponsor name, headline and "Sponsored"');
-  const css = readFileSync(path.join(repo, 'frontend_demo', 'home.css'), 'utf8');
-  assert.ok(css.includes('.fx-platinum-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; background: #0B2540;') &&
-    css.includes('.fx-platinum-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));'), 'dark panels, five across under the news');
+  assert.ok(home.includes('<h2 id="platinum-sponsors-title">Spotlight</h2><span class="hm-tag hm-tag--gold">Sponsored</span>') && /<a class="hm-spot" data-hm-spot>.*hm-spot-by.*hm-spot-title.*hm-spot-go/.test(home), 'always labelled: picture, sponsor name, headline, link');
   const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
-  const fill = js.slice(js.indexOf("slots('sponsor-platinum')"), js.indexOf("slots('sponsor-posts')"));
-  assert.ok(fill.includes("sponsor.textContent = item.label || '';") && fill.includes('sponsor.hidden = !item.label;') &&
-    fill.includes('name.textContent = item.title;') && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent; no name, no name line');
+  const fill = js.slice(js.indexOf('function renderSpotlight('), js.indexOf('function renderSponsors('));
+  assert.ok(fill.includes("by.textContent = item.label || '';") && fill.includes('by.hidden = !item.label;') &&
+    fill.includes("querySelector('.hm-spot-title').textContent = item.title;") && fill.includes('!sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent; no name, no name line; no link, no Visit website');
+  assert.ok(fill.includes("if (state.mode === 'live')"), 'live mode with no sponsor hides it');
 });

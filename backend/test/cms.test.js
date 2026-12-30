@@ -764,7 +764,7 @@ test('banners from Sanity: checked, then published by placement with a site page
   const { errors, content } = validateContent(mapped.content, { now: NOW });
   assert.deepEqual(errors, []);
   sameKeys(content.banners.careers, DTO_FIELDS.banner, 'careers banner');
-  assert.equal(content.banners.careers.buttonHref, 'this.html#jobs', 'Jobs & Internships on the home page');
+  assert.equal(content.banners.careers.buttonHref, 'Jobs.dc.html', 'the Jobs page');
   assert.equal(content.banners.grants, null, 'no grants banner: the built-in card shows');
   assert.ok(mapSanityContent({ ...base, banners: [{ ...doc, image: { ...doc.image, mimeType: 'image/svg+xml' } }] }).errors.some((e) => /PNG, JPG or WebP/.test(e)), 'no SVG photos');
   assert.ok(mapSanityContent({ ...base, banners: [{ ...doc, image: { ...doc.image, size: 3000000 } }] }).errors.some((e) => /limit/.test(e)), 'photo size limit');
@@ -821,7 +821,7 @@ test('home page layout from Sanity: headings, order and hidden sections, every s
   assert.deepEqual(studio.HOME_PAGE_LIMITS, CONTENT_LIMITS.homePage);
   // The document a new "Home page layout" starts with, as the query returns it.
   const sections = (change = {}) => studio.HOME_SECTIONS.map((s) => ({ id: s.value, show: true, title: s.title, titleAr: null, intro: s.intro, introAr: null, linkText: s.link, linkTextAr: null, ...change[s.value] }));
-  const doc = (over) => ({ topNewsTitle: studio.HOME_TOP_TITLE, topNewsTitleAr: null, topUaeStoryId: null, sections: sections(), ...over });
+  const doc = (over) => ({ topUaeStoryId: null, sections: sections(), ...over });
   const check = (homePage) => {
     const mapped = mapSanityContent({ homePage });
     assert.deepEqual(mapped.errors, []);
@@ -833,20 +833,21 @@ test('home page layout from Sanity: headings, order and hidden sections, every s
   assert.deepEqual(start.content.homePage.sections.map((s) => s.id), Object.keys(HOME_SECTIONS), 'the built-in order');
   for (const s of start.content.homePage.sections) sameKeys(s, DTO_FIELDS.homeSection, s.id);
   // Renamed, reordered and hidden.
-  const changed = check(doc({ topNewsTitle: 'Headlines', sections: sections({ funds: { title: 'Fund Watch', titleAr: 'متابعة الصناديق', intro: null }, watch: { show: false }, spotlight: { intro: 'Not shown' } }).reverse() }));
+  const changed = check(doc({ sections: sections({ 'top-news': { title: 'Headlines' },  funds: { title: 'Fund Watch', titleAr: 'متابعة الصناديق' }, watch: { show: false }, spotlight: { intro: 'Not shown' } }).reverse() }));
   assert.deepEqual(changed.errors, []);
   const by = Object.fromEntries(changed.content.homePage.sections.map((s) => [s.id, s]));
   assert.deepEqual(changed.content.homePage.sections.map((s) => s.id), Object.keys(HOME_SECTIONS).reverse(), 'the editor\'s order');
-  assert.deepEqual([changed.content.homePage.topNewsTitle, by.funds.title, by.funds.titleAr, by.funds.intro, by.watch.show, by.events.show], ['Headlines', 'Fund Watch', 'متابعة الصناديق', null, false, true]);
+  assert.deepEqual([by['top-news'].title, by.funds.title, by.funds.titleAr, by.funds.intro, by.watch.show, by.events.show], ['Headlines', 'Fund Watch', 'متابعة الصناديق', null, false, true]);
+  assert.deepEqual(by.grants.intro, studio.HOME_SECTIONS[0].intro);
   assert.equal(by.spotlight.intro, null, 'no text where the section has no place for it');
   // Refused in plain language.
   const refused = (list) => check(doc({ sections: list })).errors.join('\n');
-  assert.match(refused(sections().slice(1)), /missing real-estate\. Every section must be listed/);
+  assert.match(refused(sections().slice(1)), /missing grants\. Every section must be listed/);
   assert.match(refused([...sections(), sections()[0]]), /duplicate id/);
   assert.match(refused([...sections(), { ...sections()[0], id: 'careers' }]), /"id"/);
   assert.match(refused(sections({ jobs: { title: 'x'.repeat(61) } })), /"title"/);
   assert.match(refused(sections({ jobs: { title: null } })), /"title"/);
-  assert.ok(validateContent({ homePage: { topNewsTitle: 'Top News', sections: sections(), email: 'a@b.ae' } }, { now: NOW }).errors.some((e) => /email/.test(e)), 'no extra fields');
+  assert.ok(validateContent({ homePage: { sections: sections(), email: 'a@b.ae' } }, { now: NOW }).errors.some((e) => /email/.test(e)), 'no extra fields');
   assert.equal(validateContent({}, { now: NOW }).content.homePage, null, 'nothing published: the built-in page');
   assert.equal(mapSanityContent({ homePage: null }).content.homePage, undefined);
 });

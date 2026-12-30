@@ -8,14 +8,16 @@ import path from 'node:path';
 
 /** Public pages: description and share image (a licensed photo in frontend_demo/img, see CREDITS.md). */
 export const SEO_PAGES = [
-  { file: 'this.html', image: 'hero-dubai.jpg', priority: '1.0', changefreq: 'daily',
-    description: 'UAE real estate, funds and private capital news, checked by editors and linked to the original publishers, with business funding, events and finance careers.' },
+  { file: 'this.html', image: 'partner-banner.jpg', priority: '1.0', changefreq: 'daily',
+    description: 'Find grants, loans and other funding for your UAE business, with fund news checked by editors and linked to the original publishers, plus jobs and events.' },
   { file: 'News.dc.html', image: 're-residential.jpg', priority: '0.9', changefreq: 'daily',
     description: 'All UAE and Gulf news on one page: real estate, funds, wealth, private capital, markets and business funding. Checked by an editor and linked to the original publishers.' },
   { file: 'GrantsFunding.dc.html', image: 'grants-hero.jpg', priority: '0.8', changefreq: 'weekly',
     description: 'Business grants, loans and funding programmes in the UAE by type and emirate, with a table of GCC fund launches and closes.' },
   { file: 'FundingDirectory.dc.html', image: 'grants-hero.jpg', priority: '0.8', changefreq: 'weekly',
     description: 'The UAE Grants & Business Funding Directory: government grants, startup support, SME financing, innovation programmes and investment, by emirate and business stage.' },
+  { file: 'Jobs.dc.html', image: 'hero-dubai.jpg', priority: '0.7', changefreq: 'daily',
+    description: 'Private capital jobs, graduate roles and internships in the UAE and the Gulf, each linking to the employer\'s own site.' },
   { file: 'Events.dc.html', image: 'hero-dubai.jpg', priority: '0.7', changefreq: 'weekly',
     description: 'Industry events and expos for real estate, funds and private capital in the UAE and the Gulf: summits, forums and conferences by date and city.' },
   { file: 'Videos.dc.html', image: 'hero-dubai.jpg', priority: '0.6', changefreq: 'weekly',

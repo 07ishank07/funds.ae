@@ -71,11 +71,9 @@ test('the website uses newsLive for news boxes and the site mode for everything 
     "if (!story) { if (state.newsLive) box.hidden = true; return; }",
     'if (!stories.length && !state.newsLive) return;',
     "if (!stories.length) { if (state.newsLive) list.closest('.hm-ts').hidden = true; return; }",
-    "if (!stories.length) { if (state.newsLive) box.hidden = true; return; }",
-    'if (!state.newsLive) built.slice(stories.length - 1).forEach(function (li) { list.appendChild(li); });',
     'if (!state.newsLive) {\n      var demo = columnDemoEntries(box);'
   ]) assert.ok(js.replace(/\r\n/g, '\n').includes(line), line);
-  // Home sections 01 and 02 are news: with news live they never fall back to built-in stories.
+  // Fund News on the home page: with news live they never fall back to built-in stories.
   assert.equal((js.match(/if \(!stories\.length && !state\.newsLive\) return;/g) || []).length, 1, 'latest news keeps the built-in rows only before news is live');
   assert.ok(js.includes("var live = opts.live !== undefined ? opts.live : state.mode === 'live';"), 'other lists follow the site mode');
 });

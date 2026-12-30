@@ -1,5 +1,5 @@
-// One role in the home page section "Jobs & Internships": jobs under "Who's Hiring in Private Capital?" (twenty show),
-// graduate roles and internships under "Graduate & Internship Opportunities" (ten show), lowest order first. Each opens the employer's own job or careers page in a new tab. Published as
+// One role in the home page section "Jobs & Internships": jobs under "Who's Hiring in Private Capital?" (twelve show),
+// graduate roles and internships under "Graduate & Internship Opportunities" (six show), lowest order first. The Jobs page shows all of them. Each opens the employer's own job or careers page in a new tab. Published as
 // backend/config/content.json -> api/v1/content.json (whosHiring).
 //
 // Typed in by editors from the employer's own careers page: never copied from job boards or job feeds.
@@ -55,7 +55,7 @@ export const hiringRole = defineType({
     }),
     defineField({name: 'color', title: 'Square colour', type: 'string', description: 'Optional, for example #0B3D5C.', validation: hexRule}),
     defineField({name: 'endDate', title: 'Take down after', type: 'date', description: 'Optional: the closing date. The role leaves the site the day after.'}),
-    defineField({name: 'position', title: 'Order', type: 'number', initialValue: 10, description: 'Lowest first; the first twenty jobs and the first ten graduate roles and internships show.', validation: (rule) => rule.integer().min(0).max(999)}),
+    defineField({name: 'position', title: 'Order', type: 'number', initialValue: 10, description: 'Lowest first; the first twelve jobs and the first six graduate roles and internships show on the home page, and all of them on the Jobs page.', validation: (rule) => rule.integer().min(0).max(999)}),
     defineField({name: 'enabled', title: 'Show on the site', type: 'boolean', initialValue: true}),
   ],
   orderings: [{title: 'Order', name: 'position', by: [{field: 'position', direction: 'asc'}]}],

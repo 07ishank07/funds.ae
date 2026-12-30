@@ -52,24 +52,27 @@ export const HERO_BUTTON_TARGETS = {
   news: 'News.dc.html', // All News (one page for every news topic)
   videos: 'Videos.dc.html',
   events: 'Events.dc.html',
-  careers: 'this.html#jobs', // Jobs & Internships on the home page (the Finance Careers page was removed)
-  partner: 'PartnerWithUs.dc.html'
+  careers: 'Jobs.dc.html', // the Jobs page (it replaced the Finance Careers page)
+  partner: 'PartnerWithUs.dc.html',
+  grants: 'GrantsFunding.dc.html' // Find Funding
 };
-// The home page sections under Top News, in their built-in order (ids of frontend_demo/this.html): whether each has a line
-// under its heading and a link beside it. Sanity's "Home page layout" (homePage) renames, orders and hides them. Mirrored in
+// The home page sections in their built-in order (ids of frontend_demo/this.html): whether each has a line under its
+// heading and a link beside it. Sanity's "Home page layout" (homePage) renames, orders and hides them. Mirrored in
 // studio/schemaTypes/rules.js.
 export const HOME_SECTIONS = {
-  'real-estate': { intro: false, link: true },
   grants: { intro: true, link: true },
+  browse: { intro: false, link: false },
+  economy: { intro: false, link: false },
+  'top-news': { intro: false, link: true }, // Fund News
   spotlight: { intro: false, link: false },
-  funds: { intro: true, link: true },
-  jobs: { intro: true, link: false },
-  watch: { intro: true, link: true },
-  events: { intro: true, link: true }
+  funds: { intro: false, link: true },
+  jobs: { intro: false, link: true },
+  watch: { intro: false, link: true },
+  events: { intro: false, link: true }
 };
 // Reusable banners (Sanity "banner", content.json banners): one per placement; the button opens a site page.
 export const BANNER_PLACEMENTS = ['careers', 'grants'];
-export const BANNER_TARGETS = { ...HERO_BUTTON_TARGETS, grants: 'GrantsFunding.dc.html' };
+export const BANNER_TARGETS = { ...HERO_BUTTON_TARGETS };
 // Editorial content managed in Sanity (studio/) and published as api/v1/content.json.
 export const CONTENT_SLOTS = ['socialHighlights', 'advertiseTiers'];
 // Grants & Funding (content.json "grants", edited in Sanity): the twelve funding types (each id has its own icon on
@@ -465,7 +468,7 @@ export const DB_MODELS = {
   // Home page layout (Sanity singleton "homePage"): public, headings and order only.
   homePage: {
     table: 'home_page',
-    fields: ['topNewsTitle', 'topNewsTitleAr', 'sections']
+    fields: ['sections']
   },
   // Site settings (Sanity singletons "siteSettings", and "homePage" for the pinned story): public, no personal data.
   siteSettings: {
@@ -543,9 +546,9 @@ export const DTO_FIELDS = {
   // content.json banners.<placement> (null: the built-in banner shows). Dates are checked by the website on the day.
   // content.json settings (null: today's defaults: featured or newest UAE story, built-in footer tagline).
   siteSettings: ['topUaeStoryId', 'footerTagline'],
-  // content.json homePage (null: the page keeps its built-in headings and order). sections: every section under Top News,
+  // content.json homePage (null: the page keeps its built-in headings and order). sections: every section,
   // in the order to show them; null texts: no line or no link. The *Ar texts are the editor's own Arabic (null: none).
-  homePage: ['topNewsTitle', 'topNewsTitleAr', 'sections'],
+  homePage: ['sections'],
   homeSection: ['id', 'show', 'title', 'titleAr', 'intro', 'introAr', 'linkText', 'linkTextAr'],
   // content.json thoughtLeaders (null: built-in demo list, or the box hidden in live mode); the first is the Top voice.
   thoughtLeader: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored'],

@@ -138,7 +138,7 @@ Base URL: `https://<site>/api/v1/`, either GitHub Pages (static files) or the se
 | `events.json` | `GET /api/v1/events?status=upcoming\|past&limit=&offset=` | Upcoming and recent events, soonest first |
 | `sponsors.json` | `GET /api/v1/sponsors` | `{ slots: { founding, platinum, gold, sponsoredPosts, sponsoredMedia, professionalServices, eliteExclusive, careerResources, pillarPartners, grantsSponsor, fundingTopicSponsors, fundingListings, fundingAdvisers, fundsUpdateSponsor } }` |
 | `content.json` | `GET /api/v1/content` | `{ slots: { socialHighlights, advertiseTiers }, pages: { about?, privacy?, terms? } }` (only published pages are present) |
-| `economy.json` | `GET /api/v1/economy` | Home "GCC Economy" boxes: `{ source: { name, dataset, url }, year, count, items: [{ id, country, code, gdpGrowth, inflation, year }] }`, IMF World Economic Outlook figures (percent). Written by `npm run economy` and every full run; if the IMF cannot be read the file is kept |
+| `economy.json` | `GET /api/v1/economy` | Home "Gulf economy" strip: `{ source: { name, dataset, url }, year, count, items: [{ id, country, code, gdpGrowth, inflation, year }] }`, IMF World Economic Outlook figures (percent). Written by `npm run economy` and every full run; if the IMF cannot be read the file is kept |
 | `sources.json`, `taxonomy.json` | `GET /api/v1/sources`, `/taxonomy` | Source health; categories, topics, sections |
 
 Query parameters are validated against an allow-list (`v` is always allowed for cache-busting). `category`, `topic` and `section` must exist in `taxonomy.json`; `q` ≤ 100 characters; `limit` 1–100 (default 20); `offset` 0–10000. Anything else returns 400.
@@ -192,15 +192,15 @@ Query parameters are validated against an allow-list (`v` is always allowed for 
 | Slot | Page area | Max | Fields used | `sponsored` |
 |---|---|---|---|---|
 | `founding` | "Elite Founding Sponsor" banner under the masthead on every page except Careers. Empty shows the "Your firm here" advert for the slot | 1 | title, blurb, url, image (logo) | yes |
-| `platinum` | "Gold Partners" box: Home, third column, 5 picture tiles (dummy pictures until an image is set) | 5 | title, url, image, colorFrom/To | yes |
+| `platinum` | Home Spotlight: one large banner, one sponsor per visit (demo pictures by id until an image is set) | 5 | title, label, url, image, logoText, colorFrom/To | yes |
 | `gold` | Not shown on the website (the home page "Gold Sponsors" box was removed); still published | 10 | title, label, url, image, colorFrom/To | yes |
-| `sponsoredPosts` | Home "Sponsored Posts" | 20 | title, blurb, logoText, url, image, colorFrom/To | yes |
+| `sponsoredPosts` | Home "Sponsored Posts" in Fund News (4 show) | 20 | title, blurb, logoText, url, image, colorFrom/To | yes |
 | `sponsoredMedia` | Home "Videos and Podcasts" | 15 | title, label, blurb, url, image | yes |
 | `professionalServices` | The scrolling Partners strip at the bottom of the Events and Videos & Podcasts pages (logo or initials, name, website) | 20 | title, website, logoText, url, image, colorFrom/To | yes |
 | `careerResources` | Not shown on the website (the Finance Careers page was removed); still published | 12 | title, logoText, url, colorFrom/To | no (editorial) |
 | `grantsSponsor` | Find Funding, beside "On this page" | 1 | title, logoText, url, image, colorFrom/To | yes |
-| `fundingTopicSponsors` | Find Funding, one type-of-funding tile and the line above its results (`topic` required, one per type) | 12 | title, topic, url | yes |
-| `fundingListings` | Find Funding, among the programme cards, never counted (`topic` optional) | 2 | title, label, blurb, logoText, topic, url, image, colorFrom/To | yes |
+| `fundingTopicSponsors` | Find Funding and home, one type-of-funding tile, and the line above its results on Find Funding (`topic` required, one per type) | 12 | title, topic, url | yes |
+| `fundingListings` | Find Funding, among the programme cards, never counted; the first also takes the third card on the home page (`topic` optional) | 2 | title, label, blurb, logoText, topic, url, image, colorFrom/To | yes |
 | `fundingAdvisers` | Find Funding, "Get help with your application" | 3 | title, blurb, logoText, url, image, colorFrom/To | yes |
 | `fundsUpdateSponsor` | Find Funding, above the Funds Update figures | 1 | title, blurb, logoText, url, image, colorFrom/To | yes |
 
@@ -231,17 +231,19 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 
 | Slot | Where | Data |
 |---|---|---|
-| `home-editors-pick`, `home-top-stories`, `home-latest` | Home 01 Top News & Latest News: the Editor's selection (the pin from site settings, else the first featured story, else the newest), five Top stories, and Latest news with region chips (UAE `News`, GCC, International `Global`), topic chips (the pillars), a search box and "More news" | `news.json`, `content.json` `settings` |
-| `home-re` (four, each with `data-fundsae-sections`) | Home 02 Real Estate & Infrastructure (Residential, Commercial, Infrastructure, Alternative Assets: UAE stories, a photo lead and two headlines) | `news/sections/*.json` |
-| `fund-tracker`, `market-figures` | Home GCC Fund Tracker table (6, then Show all) and the three figures worked out from it (money raised by funds announced in the last 90 days, fund closes, funds raising now). Live mode hides both with nothing published | `content.json` `fundTracker` |
-| `grants-types-home`, `grants-directory` | Home 04: the funding-type chips in two groups and three programme cards (featured first) with amount, who can apply, where, deadline and "Checked" date | `content.json` `grants` |
-| `home-events` | Home 07 Events: one large event (the first coming one marked `featured`, else the next), a month calendar of every coming event, and the next two months with events (up to four each); "Add to calendar" makes an .ics file in the browser | `events.json` |
-| `whos-hiring`, `graduate-roles` | Home 05 Jobs & Internships: twenty jobs, and ten graduate roles and internships (`level`) | `content.json` `whosHiring` |
+| `home-hero` (`data-hm-hero`) | Home banner: headline, subtitle, button and picture from the hero; its ticks (`data-hm-tick`) show only while true of every published programme. The other pages' banners use the same hero | `content.json` `hero`, `grants` |
+| `home-editors-pick`, `home-top-stories`, `home-latest` | Home Fund News: the Editor's selection (the pin from site settings, else the first featured story, else the newest), four Top stories with pictures (the publisher's only when `imageUrl` is given, else our library's, without repeats) and Latest by country with "More news" | `news.json`, `content.json` `settings` |
+| `funding-types` | Home Browse by type: six tiles (`data-hm-type`) opening `GrantsFunding.dc.html?category=<id>`, with "Sponsored by" for a topic sponsor | `content.json` `grants`, `sponsors.json` slots |
+| `fund-list` | Home Funds Update: the six newest funds. Live mode hides it with nothing published | `content.json` `fundTracker` |
+| `fund-tracker`, `market-figures` | Find Funding, Funds Update: the figures and the fund table with country tabs. Live mode hides both with nothing published | `content.json` `fundTracker` |
+| `grants-directory` | Home Funding programmes: six cards, featured first; amount and who can apply (else the description), "Last checked" and the official link; "Sample" in demo mode without a link | `content.json` `grants`, `sponsors.json` `fundingListings` |
+| `home-events` | Home Events: the next major event (the first coming one marked `featured`, else the next), the five after it and a month calendar of every coming event; "Add to calendar" makes an .ics file in the browser | `events.json` |
+| `whos-hiring`, `graduate-roles` | Home Jobs & Internships: twelve jobs, and six graduate roles and internships (`level`); all of them on `Jobs.dc.html` (`data-fundsae-limit`) | `content.json` `whosHiring` |
 | `events` | The Events page `Events.dc.html` (up to `data-fundsae-limit`, with event names); upcoming only | `events.json` |
 | `sponsor-platinum`, `sponsor-gold`, `sponsor-posts`, `sponsor-media`, `sponsor-companies` | Sponsor areas on both pages | `sponsors.json` slots |
 | `grants-sponsor`, `funding-topic-sponsors`, `funding-advisers`, `funds-update-sponsor` | Sponsor spots on Find Funding (sponsored listings go into `grants-programmes`). Demo keeps the built-in "(demo)" examples of a spot without a sponsor; live hides it | `sponsors.json` slots |
 | `sponsor-founding` | Banner under the masthead on every page except Careers (styles in `frontend_demo/founding-banner.css`). With no `founding` sponsor it keeps its "Your firm here" advert in every mode (never "Nothing to show yet") | `sponsors.json` `founding` |
-| `economy` | Home "GCC Economy" at the end of 02 Real Estate & Infrastructure: a box per country (badge, name, Real GDP and Consumer prices, e.g. -15.6% and 3.6%), the year and the IMF credit link. If the file can't be loaded: "Figures unavailable right now." | `economy.json` |
+| `economy` | Home Gulf economy strip: growth (real GDP) and inflation (consumer prices) per country, e.g. -15.6% and 3.6%, the year and the IMF credit link. If the file can't be loaded: "Figures unavailable right now." | `economy.json` |
 | `advertise-tiers` | Advertise page package cards, managed in Sanity (up to 4; defaults Featured Partner `silver`, Gold Partner `gold`, Elite Exclusive Partner `exclusive` = the dark card with `id="elite-partner"`). Each card: badge, title, price (if `showPrice`), duration, home page placements switched on, other inclusions, CTA (`ctaLabel`, `ctaUrl` or the enquiry form with `data-fundsae-tier` preselected). The enquiry form's package list is filled from the same packages, and the server accepts only published package ids. With no packages published the built-in cards stay | `content.json` `slots.advertiseTiers` |
 | `page-body` (`data-fundsae-page="about\|privacy\|terms"` on `<main>`) | Title, lead, "Last updated" and the body `<section>`s (sections marked `data-fundsae-keep`, such as About's team grid, stay). With no page published the built-in copy stays, in every mode | `content.json` `pages` |
 | `data-fundsae-date`, `data-fundsae-badge` | Masthead date, "Demo data" badge | `meta.json` |
@@ -313,7 +315,7 @@ Record shapes are defined once in `src/contracts/models.js`. `schema/schema.sql`
 ## 8. Operations
 
 - **Commands:**
-  - `npm run ingest` (everything), `ingest:news`, `ingest:jobs`, `publish:sponsors`, `publish:events`, `publish:content`, `economy` (IMF figures for the home GCC Economy boxes)
+  - `npm run ingest` (everything), `ingest:news`, `ingest:jobs`, `publish:sponsors`, `publish:events`, `publish:content`, `economy` (IMF figures for the home Gulf economy strip)
   - `news:publish` (stories approvers published; `-- --allow-drop` passes the safety stop), `news:prune`, `cms:pull`, `cms:seed`
   - `validate`, `check-sources -- --config`, `reset-feed -- <id>`, `submissions:prune`
   - `serve`

@@ -224,7 +224,7 @@ Source changes reach the importer after the next **Publish content** run, which 
 Each category has a name, description, **Keywords for automatic tagging** (each with a weight from 1 to 5) and a **Display order**.
 
 - Capital Types with **Show in the category bar** appear in the bar on every page, labelled with **Category bar label**. At most 12.
-- Asset Classes with a **Home page box** feed that box on the home page.
+- **Home page box** on an Asset Class is kept, but those boxes left the home page in December 2026.
 - A category's id is fixed once it is created, because links and published stories use it. To retire a category, remove it from the bar instead of deleting it.
 
 ### 7.5 Fetch News Now

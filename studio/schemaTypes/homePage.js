@@ -1,13 +1,12 @@
 // The home page layout: one fixed document ("homePage"). It holds the page itself, not its content: the heading, line
-// under it and link text of every section, the order of the sections and which ones show. Top News always comes first and
-// also takes the pinned story. Published as backend/config/content.json -> api/v1/content.json (homePage), which
+// under it and link text of every section, the order of the sections and which ones show, and the story pinned in Fund News. Published as backend/config/content.json -> api/v1/content.json (homePage), which
 // js/fundsae-connector.js applies to frontend_demo/this.html. With nothing published the page keeps its built-in layout,
 // which is also what a new document starts with (HOME_SECTIONS in rules.js; backend/test/homePage.test.js compares them).
 //
 // Privacy: public content (readable by anyone). The story pin stores only the story's reference; no personal details.
 
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {HOME_PAGE_LIMITS, HOME_SECTIONS, HOME_TOP_TITLE} from './rules.js'
+import {HOME_PAGE_LIMITS, HOME_SECTIONS} from './rules.js'
 import {textRule} from './validators.js'
 
 const sectionOf = (id) => HOME_SECTIONS.find((s) => s.value === id)
@@ -77,26 +76,17 @@ export const homePage = defineType({
   description: 'The headings and the order of the home page. Readable by anyone: no personal details.',
   fields: [
     defineField({
-      name: 'topNewsTitle',
-      title: 'Top News: heading',
-      type: 'string',
-      description: 'Top News is always the first section.',
-      initialValue: HOME_TOP_TITLE,
-      validation: (rule) => textRule(rule, HOME_PAGE_LIMITS.title),
-    }),
-    defineField({name: 'topNewsTitleAr', title: 'Top News: heading in Arabic', type: 'string', description: ARABIC_HINT, validation: (rule) => textRule(rule, HOME_PAGE_LIMITS.title, {required: false})}),
-    defineField({
       name: 'topUaeStory',
-      title: "Top News: Editor's selection",
+      title: "Fund News: Editor's selection",
       type: 'reference',
       to: [{type: 'newsArticle'}],
       weak: true,
-      description: 'Optional. Pick a published UAE story for the large place at the top. Leave empty to show the first featured story, or else the newest.',
+      description: 'Optional. Pick a published UAE story for the large place in Fund News. Leave empty to show the first featured story, or else the newest.',
       options: {filter: 'status == "published" && defined(storyId)', disableNew: true},
     }),
     defineField({
       name: 'sections',
-      title: 'The other sections, from top to bottom',
+      title: 'Sections, from top to bottom',
       type: 'array',
       description: 'Drag to change the order. Open one to rename or hide it. What each section shows is edited in its own place under Home page.',
       of: [homeSection],

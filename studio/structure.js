@@ -156,6 +156,7 @@ const fundQueue = (S) =>
     ),
   )
 const sponsorList = (S, slot) => sponsorArea(S, slot).getChild()
+const fundingTypes = (S) => S.documentTypeList('fundingType').title('Types of funding').defaultOrdering(byPosition)
 const layoutDoc = (S) => S.document().schemaType('homePage').documentId('homePage').initialValueTemplate('homePage')
 const heroDoc = (S) => S.document().schemaType('homeHero').documentId('homeHero').initialValueTemplate('homeHero')
 
@@ -166,6 +167,7 @@ const OVERVIEW_TARGETS = {
   news: (S) => newsQueue(S).getChild(),
   posts: (S) => sponsorList(S, 'sponsoredPosts'),
   programmes,
+  types: fundingTypes,
   spotlight: (S) => sponsorList(S, 'platinum'),
   funds,
   'fund-queue': fundQueue,
@@ -208,15 +210,16 @@ export const structure = (S, context) =>
         S.divider(),
         // One fixed document: the banner at the top of the home page. Unpublish it to show the built-in banner.
         S.listItem().id('home-hero').title('Hero banner').child(heroDoc(S)),
-        pageGroup(S, 'home-top-news', 'Top News', [newsQueue(S), sponsorArea(S, 'sponsoredPosts')]),
-        pageGroup(S, 'home-real-estate', 'Real Estate & Infrastructure', [newsQueue(S)]),
-        S.listItem().id('home-grants').title('Business Grants & Funding').child(programmes(S)),
+        S.listItem().id('home-grants').title('Funding programmes').child(programmes(S)),
+        S.listItem().id('home-types').title('Browse by type').child(fundingTypes(S)),
+        pageGroup(S, 'home-top-news', 'Fund News', [newsQueue(S), sponsorArea(S, 'sponsoredPosts')]),
         sponsorArea(S, 'platinum').title('Spotlight'),
         pageGroup(S, 'home-funds', 'Funds Update', [
           S.listItem().id('fund-tracker').title('Funds').child(funds(S)),
           S.listItem().id('fund-queue').title('Funds to review').child(fundQueue(S)),
         ]),
-        // Twenty jobs, and ten graduate roles and internships, each linking to the employer's own page.
+        // Twelve jobs and six graduate roles and internships show here, and all of them on the Jobs page; each links to the
+        // employer's own page.
         pageGroup(S, 'home-jobs', 'Jobs & Internships', [
           S.listItem().id('whos-hiring').title('Jobs').child(jobRoles(S)),
           S.listItem().id('graduate-roles').title('Graduate roles and internships').child(earlyRoles(S)),
@@ -231,7 +234,7 @@ export const structure = (S, context) =>
       pageGroup(S, 'page-news', 'News (six pillars)', [newsQueue(S), newsSettings(S), sponsorArea(S, 'pillarPartners')]),
       pageGroup(S, 'page-grants', 'Grants & Funding', [
         S.listItem().id('funding-programmes').title('Programmes').child(programmes(S)),
-        S.listItem().id('funding-types').title('Types of funding (tiles)').child(S.documentTypeList('fundingType').title('Types of funding').defaultOrdering(byPosition)),
+        S.listItem().id('funding-types').title('Types of funding (tiles)').child(fundingTypes(S)),
         pageGroup(S, 'funding-sponsors', 'Sponsors on this page', [
           sponsorArea(S, 'grantsSponsor'),
           sponsorArea(S, 'fundingTopicSponsors'),
@@ -285,7 +288,7 @@ export const structure = (S, context) =>
         sponsorArea(S, 'gold'),
         sponsorArea(S, 'eliteExclusive'),
         S.divider(),
-        // The Finance Careers and Post a Job pages were removed. Roles for the home page go in Home page > Jobs & Internships.
+        // The Finance Careers and Post a Job pages were removed. Roles for the home page and the Jobs page go in Home page > Jobs & Internships.
         careers(S, context),
         sponsorArea(S, 'careerResources'),
       ]),

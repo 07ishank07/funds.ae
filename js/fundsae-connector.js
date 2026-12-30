@@ -26,7 +26,7 @@
   var LIMITS = { tileHeadline: 110, eventsPerList: 10, eventsMax: 100 };
   // The six news pillars (backend/config/taxonomy.json "pillars"): short labels for source lines, events and tags.
   var PILLAR_SHORT = { 'real-estate': 'Real Estate', funds: 'Funds', 'private-capital': 'Private Capital', 'business-funding': 'SME Funding', wealth: 'Wealth', markets: 'Markets' };
-  var SPONSORED_POSTS_SHOWN = 8; // home Sponsored Posts box (the page CSS hides any ninth row as well)
+  var SPONSORED_POSTS_SHOWN = 4; // home Sponsored Posts box
   // Home Latest News regions: UAE (key "News"), GCC ("GCC": the other five GCC states, no UAE) and International
   // ("Global": no GCC country). regionOf() puts every story in exactly one region.
   var REGIONS = { uae: 'News', world: 'Global' };
@@ -265,42 +265,54 @@
 
   /* ---------------------------------- sponsors --------------------------------- */
 
+  /** Which sponsor's turn it is: one step further on every visit, remembered in this browser only. */
+  function spotlightTurn(count) {
+    var turn = Math.floor(Math.random() * count);
+    try {
+      var last = parseInt(window.localStorage.getItem('fundsae-spotlight'), 10);
+      if (last >= 0) turn = (last + 1) % count;
+      window.localStorage.setItem('fundsae-spotlight', String(turn));
+    } catch (e) { /* storage is off: a random sponsor */ }
+    return turn;
+  }
+
+  /** Spotlight (home page): one sponsor at a time, always labelled. Its own image wins; then the demo picture for its id
+      (data-hm-pictures); then its colours and initials. Live mode with no sponsor hides the section. */
+  function renderSpotlight(box, items) {
+    if (!items.length) { if (state.mode === 'live') (box.closest('.hm-sec') || box).hidden = true; return; }
+    var item = items[spotlightTurn(items.length)];
+    var a = box.querySelector('[data-hm-spot]');
+    var by = a.querySelector('.hm-spot-by');
+    by.textContent = item.label || '';
+    by.hidden = !item.label;
+    a.querySelector('.hm-spot-title').textContent = item.title;
+    var picture = a.querySelector('.hm-spot-pic');
+    var src = api.imageUrl(item.image) || ((box.getAttribute('data-hm-pictures') || '').split(' ').indexOf(item.id) !== -1 ? 'img/partners/' + item.id + '.png' : null);
+    picture.textContent = '';
+    if (src) {
+      var img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = src;
+      picture.appendChild(img);
+    } else {
+      logoBox(picture, item, true);
+    }
+    a.querySelector('.hm-spot-go').hidden = !sponsorLink(a, item);
+    a.setAttribute('aria-label', 'Sponsored: ' + (item.label ? item.label + ', ' : '') + item.title);
+  }
+
   function renderSponsors(doc) {
     var s = doc.slots || {};
     var pick = function (name) { return api.items(s[name], api.valid.sponsorItem, name + ' items'); };
 
-    // Spotlight (home page): sponsored cards. The sponsor's name (the item's label, hidden when empty), the headline (title)
-    // and "Sponsored" (kept from the page). A sponsor's own image wins; then the page's dummy picture for that sponsor id
-    // (data-partner); then the dummy pictures in turn; then the sponsor's colours.
-    slots('sponsor-platinum').forEach(function (box) {
-      var dummies = children(box, ':scope > a > .fx-platinum-img');
-      var pictures = dummies.map(function (n) { return n.style.backgroundImage; }).filter(Boolean);
-      var byId = {};
-      dummies.forEach(function (n) { if (n.dataset.partner && n.style.backgroundImage) byId[n.dataset.partner] = n.style.backgroundImage; });
-      fillList(box, ':scope > a', pick('platinum'), function (a, item, i) {
-        var sponsor = a.querySelector('.fx-platinum-sponsor');
-        if (sponsor) {
-          sponsor.textContent = item.label || '';
-          sponsor.hidden = !item.label;
-        }
-        var name = a.querySelector('.fx-platinum-name') || a;
-        name.textContent = item.title;
-        a.setAttribute('aria-label', 'Sponsored: ' + (item.label ? item.label + ', ' : '') + item.title);
-        var picture = a.querySelector('.fx-platinum-img') || a;
-        var image = api.imageUrl(item.image);
-        var from = api.hex(item.colorFrom);
-        var to = api.hex(item.colorTo);
-        if (image) picture.style.backgroundImage = 'url("' + image + '")';
-        else if (Object.prototype.hasOwnProperty.call(byId, item.id)) picture.style.backgroundImage = byId[item.id];
-        else if (pictures.length) picture.style.backgroundImage = pictures[i % pictures.length];
-        else if (from && to) picture.style.background = 'linear-gradient(145deg, ' + from + ', ' + to + ')';
-        sponsorLink(a, item);
-      });
-    });
+    slots('sponsor-platinum').forEach(function (box) { renderSpotlight(box, pick('platinum')); });
 
     // Sponsored Posts (home): the sponsor's name ("Zoho:", the item's label), the logo (or initials tile), the
-    // headline and " — message". The first eight show; the rest stay published for when earlier ones end.
+    // headline and " — message". The first four show; the rest stay published for when earlier ones end.
     slots('sponsor-posts').forEach(function (list) {
+      var aside = list.closest('.hm-sp');
+      if (aside && state.mode === 'live') aside.hidden = !pick('sponsoredPosts').length;
       fillList(list, ':scope > li', pick('sponsoredPosts').slice(0, SPONSORED_POSTS_SHOWN), function (li, item) {
         var sponsor = li.querySelector('.fx-sp-sponsor');
         if (sponsor) {
@@ -552,7 +564,7 @@
   /** Home page hero banner (content.json "hero", the Studio's "Home page hero banner"). With none published the
    *  page keeps its built-in banner. The gold word is a span; everything goes in with textContent. */
   // The pages the hero's button may open (HERO_BUTTON_TARGETS in backend/src/contracts/models.js).
-  var HERO_PAGES = ['News.dc.html', 'Videos.dc.html', 'Events.dc.html', 'this.html#jobs', 'PartnerWithUs.dc.html'];
+  var HERO_PAGES = ['News.dc.html', 'Videos.dc.html', 'Events.dc.html', 'Jobs.dc.html', 'PartnerWithUs.dc.html', 'GrantsFunding.dc.html'];
   // Built-in pictures, beside the page's own (img/ or ../img/). Photo keeps the page's 1440 × 320 and 750 × 500 pair.
   var HERO_ART = { photo: 'hero-1440x320.webp', minimal: 'hero-skyline-warm.svg', classic: 'hero-skyline.svg' };
   /** A Sanity picture cut to the banner sizes, or null for any other address. */
@@ -582,16 +594,33 @@
     return false;
   }
 
+  /** The home page banner (data-hm-hero) has its own photo and layout: a banner style changes only the other pages, and
+      its button stays unless Sanity names another. */
+  function renderHomeHero(box, hero) {
+    var btn = box.querySelector('.fx-hero-btn');
+    if (!heroButton(btn, hero.buttonLabel, hero.buttonHref, true)) btn.hidden = false;
+    var img = box.querySelector('.fx-hero-art img');
+    var src = api.httpUrl(hero.image, true);
+    if (!img || !src) return;
+    var base = /^https:\/\/cdn\.sanity\.io\//.test(src) ? src.split('?')[0] : null;
+    var phone = box.querySelector('.fx-hero-art source');
+    if (phone && base) phone.setAttribute('srcset', base + '?w=1035&h=880&fit=crop&fm=webp&q=80');
+    else if (phone) phone.remove();
+    img.src = base ? base + '?w=1400&h=880&fit=crop&fm=webp&q=80' : src;
+    img.alt = typeof hero.imageAlt === 'string' ? hero.imageAlt : '';
+  }
+
   function renderHero(hero) {
     if (!hero || typeof hero !== 'object' || typeof hero.title !== 'string' || !hero.title) return;
     var style = hero.style === 'classic' || hero.style === 'minimal' ? hero.style : 'photo';
     slots('home-hero').forEach(function (box) {
       // Banner style (Sanity "Banner style"): Photo is the built-in look; Minimal is light; Classic is the teal banner.
-      // The home page banner has no buttons in its markup, so heroButton finds none and shows nothing.
+      var home = box.hasAttribute('data-hm-hero');
+      if (home) renderHomeHero(box, hero);
       box.classList.toggle('fx-hero--photo', style === 'photo');
       box.classList.toggle('fx-hero--minimal', style === 'minimal');
       var buttons = style !== 'classic';
-      var one = heroButton(box.querySelector('.fx-hero-btn'), hero.buttonLabel, hero.buttonHref, buttons);
+      var one = !home && heroButton(box.querySelector('.fx-hero-btn'), hero.buttonLabel, hero.buttonHref, buttons);
       var two = heroButton(box.querySelector('.fx-hero-btn2'), hero.button2Label, hero.button2Href, buttons);
       var acts = box.querySelector('.fx-hero-acts');
       if (acts) acts.hidden = !one && !two;
@@ -616,6 +645,7 @@
         if (typeof hero.subtitle === 'string' && hero.subtitle) sub.textContent = hero.subtitle;
         else sub.remove();
       }
+      if (home) return;
       var img = box.querySelector('.fx-hero-art img');
       var src = api.httpUrl(hero.image, true);
       var phone = img && img.parentNode && img.parentNode.tagName === 'PICTURE' ? img.parentNode.querySelector('source') : null;
@@ -1022,6 +1052,19 @@
       fillList(section.querySelector('.gf-help-list'), ':scope > a', firms, function (a, item) { fillSponsor(a, item, 'Contact'); });
       section.hidden = false;
     });
+    // Home page: one sponsored listing among the programme cards, and "Sponsored by" on the type tiles.
+    if (hasSlot('grants-directory')) { homeGrants.listing = pick('fundingListings')[0] || null; drawHomeGrants(); }
+    slots('funding-types').forEach(function (list) {
+      list.querySelectorAll('.hm-types-by').forEach(function (el) { el.remove(); });
+      pick('fundingTopicSponsors').forEach(function (item) {
+        var tile = children(list, '[data-hm-type]').filter(function (li) { return li.getAttribute('data-hm-type') === item.topic; })[0];
+        if (!tile) return;
+        var by = newEl('span', 'hm-types-by');
+        by.appendChild(newEl('span', '', 'Sponsored by'));
+        by.appendChild(document.createTextNode(' ' + item.title));
+        tile.querySelector('a').appendChild(by);
+      });
+    });
     slots('funding-topic-sponsors').forEach(function (box) {
       var sponsors = pick('fundingTopicSponsors').filter(function (item) { return item.topic; });
       if (!sponsors.length && !live) return;
@@ -1067,7 +1110,8 @@
       fillTypeTiles(grid, children(grid, '[data-gf-cat]'), function (tile) { return tile.getAttribute('data-gf-cat'); }, types,
         { title: 'strong', description: '.gf-type-text > span', count: 'small' });
     });
-    renderHomeProgrammes(programmes, titles);
+    renderHomeProgrammes(programmes);
+    renderHomeTypes(types);
     renderFundingDirectory(programmes);
     slots('grants-programmes').forEach(function (list) {
       var listings = children(list, '[data-gf-sponsored]');
@@ -1204,8 +1248,8 @@
   // hidden section carries data-hm-off (home.css), because the other scripts set and clear "hidden" as they fill sections.
   // Without it, or if anything is missing, the page keeps its built-in layout.
 
-  var HOME_INTRO = ':scope > .hm-in > .hm-gx-lead, :scope > .hm-in > .hm-fi-lead, :scope > .hm-in > .hm-chead p';
-  var HOME_LINK = ':scope > .hm-in > .hm-head > .hm-more, :scope > .hm-in > .hm-chead > .hm-more';
+  var HOME_INTRO = ':scope > .hm-in > .hm-lead';
+  var HOME_LINK = ':scope > .hm-in > .hm-head > .hm-more';
   var homeLayout = null;
 
   /** The editor's own Arabic in Arabic; otherwise the English, which i18n.js translates when it knows the wording. */
@@ -1221,8 +1265,7 @@
 
   function writeHomeLayout() {
     if (!homeLayout) return;
-    homeLine(document.querySelector('#top-news h2'), homeLayout.topNewsTitle, homeLayout.topNewsTitleAr);
-    homeLayout.sections.forEach(function (s) {
+    homeLayout.forEach(function (s) {
       var box = document.getElementById(s.id);
       homeLine(box.querySelector('h2'), s.title, s.titleAr);
       homeLine(box.querySelector(HOME_INTRO), s.intro, s.introAr);
@@ -1231,30 +1274,25 @@
   }
 
   function renderHomeLayout(layout) {
-    var top = document.getElementById('top-news');
-    if (!top || !layout || typeof layout !== 'object' || !Array.isArray(layout.sections)) return;
-    var built = children(top.parentNode, ':scope > .hm-sec').filter(function (el) { return el !== top; });
+    var main = document.querySelector('main.hm');
+    if (!main || !document.getElementById('top-news') || !layout || typeof layout !== 'object' || !Array.isArray(layout.sections)) return;
+    var built = children(main, ':scope > .hm-sec');
     var words = function (v) { return typeof v === 'string' && v.trim() ? v.trim() : null; };
     var sections = layout.sections.filter(function (s) { return s && words(s.title) && built.some(function (el) { return el.id === s.id; }); });
     var ids = sections.map(function (s) { return s.id; });
     // Every built-in section exactly once, or the layout is not for this page.
-    if (!words(layout.topNewsTitle) || ids.length !== built.length || ids.some(function (id, i) { return ids.indexOf(id) !== i; })) {
+    if (ids.length !== built.length || ids.some(function (id, i) { return ids.indexOf(id) !== i; })) {
       api.warn('The home page layout does not match this page; keeping the built-in layout');
       return;
     }
-    homeLayout = {
-      topNewsTitle: words(layout.topNewsTitle),
-      topNewsTitleAr: words(layout.topNewsTitleAr),
-      sections: sections.map(function (s) {
-        return { id: s.id, title: words(s.title), titleAr: words(s.titleAr), intro: words(s.intro), introAr: words(s.introAr), linkText: words(s.linkText), linkTextAr: words(s.linkTextAr) };
-      })
-    };
+    homeLayout = sections.map(function (s) {
+      return { id: s.id, title: words(s.title), titleAr: words(s.titleAr), intro: words(s.intro), introAr: words(s.introAr), linkText: words(s.linkText), linkTextAr: words(s.linkTextAr) };
+    });
     // Move only when the order differs, so an unchanged page never jumps.
     var moved = built.some(function (el, i) { return el.id !== ids[i]; });
-    var last = top;
     sections.forEach(function (s) {
       var el = document.getElementById(s.id);
-      if (moved) { last.parentNode.insertBefore(el, last.nextSibling); last = el; }
+      if (moved) main.appendChild(el);
       if (s.show === false) el.setAttribute('data-hm-off', ''); else el.removeAttribute('data-hm-off');
     });
     writeHomeLayout();
@@ -1269,8 +1307,8 @@
   });
 
   /* ------------------------------- Gulf Economy ------------------------------- */
-  // Home page, "GCC Economy" at the end of Real Estate & Infrastructure: a box per country with the IMF's projected real
-  // GDP growth and consumer prices (api/v1/economy.json). The boxes and the IMF credit are built with textContent; the
+  // Home page, the "Gulf economy" strip: the IMF's projected real GDP growth and consumer prices for each country
+  // (api/v1/economy.json). The figures and the IMF credit are built with textContent; the
   // source link is fixed to imf.org.
 
   var IMF_URL = 'https://www.imf.org/external/datamapper/datasets/WEO';
@@ -1318,17 +1356,12 @@
         var li = document.createElement('li');
         li.setAttribute('data-econ-country', item.id);
         var name = document.createElement('p');
-        var badge = document.createElement('span');
-        badge.className = 'fx-econ-code';
-        badge.setAttribute('aria-hidden', 'true');
-        badge.textContent = item.code;
-        name.appendChild(badge);
         name.appendChild(document.createTextNode(item.country));
         // A country whose newest figures are for another year says so.
         if (item.year !== doc.year) name.appendChild(document.createTextNode(' (' + item.year + ')'));
         var dl = document.createElement('dl');
-        dl.appendChild(economyFigure('Real GDP', item.gdpGrowth, item.gdpGrowth < 0));
-        dl.appendChild(economyFigure('Consumer prices', item.inflation, false));
+        dl.appendChild(economyFigure('Growth', item.gdpGrowth, item.gdpGrowth < 0));
+        dl.appendChild(economyFigure('Inflation', item.inflation, false));
         li.appendChild(name);
         li.appendChild(dl);
         rows.appendChild(li);
@@ -1340,27 +1373,29 @@
     });
   }
 
-  /* --------------------------- Home page: seven sections --------------------------- */
+  /* --------------------------- Home page: its sections --------------------------- */
   // frontend_demo/this.html. Every filler builds with textContent only. Demo mode with no data keeps the page's
   // built-in content; live mode (or live news) replaces it, and hides a part that has nothing real to show.
 
-  var HOME_PICK_TOPIC_PHOTOS = {
-    'private-credit': 'img/pillars/pc-private-credit.jpg', 'venture-capital': 'img/pillars/pc-venture.jpg',
-    'private-equity': 'img/pillars/pc-private-equity.jpg', 'family-offices': 'img/pillars/wealth-family-offices.jpg',
-    'institutional-investors': 'img/pillars/funds-institutional.jpg', 'grants-funding': 'img/pillars/grants-programmes.jpg',
-    'commercial-real-estate': 'img/re/com-01-offices.webp', infrastructure: 'img/re/alt-05-infra-funds.webp',
-    'residential-real-estate': 'img/re/res-05-waterfront.webp'
+  // Our own pictures for a story without one we may show, by asset class, topic and then pillar (img/CREDITS.md). Each has a large
+  // .jpg for the Editor's selection and a small .webp for the list.
+  var HOME_PHOTOS = {
+    'data-centres': ['re/alt-01-data-centres'], 'industrial-logistics': ['re/com-08-warehousing', 're/com-06-industrial'], 'student-accommodation': ['re/alt-02-student-housing'],
+    'infrastructure-energy': ['re/alt-07-renewables', 're/alt-05-infra-funds'],
+    'private-credit': ['pillars/pc-private-credit'], 'venture-capital': ['pillars/pc-venture'], 'private-equity': ['pillars/pc-private-equity'],
+    'family-offices': ['pillars/wealth-family-offices'], 'institutional-investors': ['pillars/markets-banking'], 'grants-funding': ['pillars/grants-programmes', 're/com-09-flexible-offices'],
+    'residential-real-estate': ['re/res-05-waterfront', 're/res-02-abu-dhabi-homes', 're/res-06-villas'], reits: ['re-commercial', 're/com-04-reits'],
+    'commercial-real-estate': ['re-commercial', 're/com-07-business-parks'], infrastructure: ['re/alt-07-renewables', 're/alt-05-infra-funds', 're/alt-11-rail'],
+    'real-estate': ['re/res-05-waterfront', 're/com-04-reits', 're/com-07-business-parks'], funds: ['re-commercial', 're/com-12-cre-debt', 'pillars/markets-banking'],
+    'private-capital': ['pillars/pc-private-equity', 'pillars/pc-private-credit', 'pillars/pc-venture'], 'business-funding': ['pillars/grants-programmes', 're/com-09-flexible-offices', 're/com-06-industrial'],
+    wealth: ['pillars/wealth-management', 'pillars/wealth-family-offices'], markets: ['pillars/markets-banking', 're/com-12-cre-debt']
   };
-  var HOME_PICK_PILLAR_PHOTOS = {
-    'real-estate': 'img/re/res-01-dubai-skyline.webp', funds: 'img/pillars/funds-asset-managers.jpg',
-    'private-capital': 'img/pillars/pc-private-equity.jpg', 'business-funding': 'img/pillars/business-finance.jpg',
-    wealth: 'img/pillars/wealth-management.jpg', markets: 'img/pillars/markets-economy.jpg'
-  };
-  var HOME_TOP_STORIES = 5;
+  var HOME_ANY_PHOTO = ['re-commercial', 're/com-12-cre-debt', 're/com-04-reits', 're/com-07-business-parks', 're/com-01-offices'];
+  var HOME_TOP_STORIES = 4;
   var HOME_LATEST_STEP = 6;
   var HOME_LATEST_MAX = 60;
   var homeNews = { stories: null, country: '', shown: HOME_LATEST_STEP, wired: false };
-  // Latest news country tabs. UAE and Saudi Arabia come from the story's geography; every country also from the place
+  // The country buttons. UAE and Saudi Arabia come from the story's geography; every country also from the place
   // names in its headline and summary (the taxonomy has no separate Qatar, Kuwait, Bahrain or Oman).
   var HOME_COUNTRY_WORDS = {
     AE: /\b(uae|emirates?|emirati|dubai|abu dhabi|sharjah|ajman|ras al khaimah|fujairah|umm al quwain|difc|adgm)\b/i,
@@ -1434,7 +1469,28 @@
     return pinned || stories.filter(function (s) { return s.featured; })[0] || stories[0] || null;
   }
 
-  function renderHomePick(box, story) {
+  /** The next library picture for a story that is not on the page yet ("used" collects them). */
+  function libraryPhoto(story, used) {
+    var asset = Array.isArray(story.assetClasses) && story.assetClasses[0];
+    var all = [asset && asset.id, story.topic].concat(story.topics || [], story.pillar).reduce(function (list, key) {
+      return list.concat(has(HOME_PHOTOS, key) ? HOME_PHOTOS[key] : []);
+    }, []).concat(HOME_ANY_PHOTO);
+    var name = all.filter(function (p) { return used.indexOf(p) === -1; })[0] || all[0];
+    used.push(name);
+    return name;
+  }
+
+  /** The publisher's picture (only from sources that allow it: the API sends no other), else ours. */
+  function storyPicture(img, story, used, large) {
+    var name = libraryPhoto(story, used);
+    var ours = 'img/' + name + (large ? '.jpg' : name === 're-commercial' ? '-card.webp' : '.webp');
+    var theirs = api.imageUrl(story.imageUrl);
+    img.onerror = theirs ? function () { img.onerror = null; img.src = ours; } : null;
+    if (theirs) img.referrerPolicy = 'no-referrer';
+    img.src = theirs || ours;
+  }
+
+  function renderHomePick(box, story, used) {
     if (!story) { if (state.newsLive) box.hidden = true; return; }
     box.hidden = false;
     var title = box.querySelector('.hm-pick-title a');
@@ -1442,13 +1498,7 @@
     var media = box.querySelector('.hm-pick-media');
     if (media) {
       storyLink(media, story);
-      var img = media.querySelector('img');
-      var picture = api.imageUrl(story.imageUrl);
-      var stock = HOME_PICK_TOPIC_PHOTOS[story.topic] || (story.topics || []).map(function (t) { return HOME_PICK_TOPIC_PHOTOS[t]; }).filter(Boolean)[0] || HOME_PICK_PILLAR_PHOTOS[story.pillar];
-      if (img && picture) { img.src = picture; img.referrerPolicy = 'no-referrer'; }
-      else if (img && stock) img.setAttribute('src', stock);
-      var pill = media.querySelector('.hm-pill');
-      if (pill) pill.textContent = storyTag(story);
+      storyPicture(media.querySelector('img'), story, used, true);
     }
     var sum = box.querySelector('.hm-pick-sum');
     if (sum) { sum.textContent = story.summary ? truncate(story.summary, 220) : ''; sum.hidden = !story.summary; }
@@ -1459,22 +1509,34 @@
     if (more) { storyLink(more, story); more.setAttribute('aria-label', 'Read story: ' + story.headline); }
   }
 
-  function renderHomeTopStories(list, stories) {
+  /** Top stories: a small picture, the category, the headline and its publisher. */
+  function renderHomeTopStories(list, stories, used) {
     list.textContent = '';
     if (!stories.length) { if (state.newsLive) list.closest('.hm-ts').hidden = true; return; }
     list.closest('.hm-ts').hidden = false;
-    stories.forEach(function (story, i) {
-      var li = document.createElement('li');
-      var rank = document.createElement('span');
-      rank.className = 'hm-rank';
-      rank.setAttribute('aria-hidden', 'true');
-      rank.textContent = String(i + 1);
-      var div = document.createElement('div');
+    stories.forEach(function (story) {
       var row = headlineRow(story, '');
+      var pic = document.createElement('a');
+      pic.className = 'hm-ts-pic';
+      pic.tabIndex = -1;
+      pic.setAttribute('aria-hidden', 'true');
+      storyLink(pic, story);
+      var img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      storyPicture(img, story, used, false);
+      pic.appendChild(img);
+      var div = document.createElement('div');
+      if (storyTag(story)) {
+        var tag = document.createElement('span');
+        tag.className = 'hm-cat';
+        tag.textContent = storyTag(story);
+        div.appendChild(tag);
+      }
       while (row.firstChild) div.appendChild(row.firstChild);
-      li.appendChild(rank);
-      li.appendChild(div);
-      list.appendChild(li);
+      row.appendChild(pic);
+      row.appendChild(div);
+      list.appendChild(row);
     });
   }
 
@@ -1488,7 +1550,7 @@
     });
   }
 
-  /** Latest news: the country tabs filter the rows; "More news" shows six more. */
+  /** Latest by country: the buttons filter the rows; "More news" shows six more. */
   function applyHomeLatest(box) {
     var rows = children(box.querySelector('.hm-feed'), ':scope > li[data-country]');
     var matches = rows.filter(function (li) {
@@ -1534,7 +1596,7 @@
     applyHomeLatest(box);
   }
 
-  /** 01: the Editor's selection, Top Stories (featured first, then newest) and Latest News (the rest, newest first). */
+  /** Fund News: the Editor's selection, Top stories (featured first, then newest) and the rest, newest first. */
   function renderHomeNews(doc) {
     var stories = newestFirst(api.items(doc.items, api.valid.story, 'stories'));
     if (!stories.length && !state.newsLive) return;
@@ -1542,69 +1604,15 @@
     var pick = homePick(stories);
     var rest = stories.filter(function (s) { return s !== pick; });
     var top = rest.filter(function (s) { return s.featured; }).concat(rest.filter(function (s) { return !s.featured; })).slice(0, HOME_TOP_STORIES);
-    slots('home-editors-pick').forEach(function (box) { renderHomePick(box, pick); });
-    slots('home-top-stories').forEach(function (list) { renderHomeTopStories(list, top); });
+    var used = [];
+    slots('home-editors-pick').forEach(function (box) { renderHomePick(box, pick, used); });
+    slots('home-top-stories').forEach(function (list) { renderHomeTopStories(list, top, used); });
     var latest = rest.filter(function (s) { return top.indexOf(s) === -1; });
     slots('home-latest').forEach(function (box) { renderHomeLatest(box, latest); });
   }
 
-  function loadSections(box) {
-    return Promise.all(columnSections(box).map(function (id) {
-      return load('news/sections/' + id + '.json', 'news').catch(function () { return null; });
-    })).then(function (docs) { return newestFirst(api.items(mergeStoryDocs(docs).items, api.valid.story, 'stories')); });
-  }
-
-  /** "Also" tags: the story's other asset classes and capital types (two at most). */
-  function alsoTags(p, story, own) {
-    var labels = [].concat(story.assetClasses || [], story.capitalTypes || [])
-      .map(function (c) { return c && typeof c.label === 'string' ? c.label : ''; })
-      .filter(function (label, i, all) { return label && label.toLowerCase() !== own && all.indexOf(label) === i; })
-      .slice(0, 2);
-    p.textContent = labels.length ? 'Also ' : '';
-    labels.forEach(function (label) {
-      var span = document.createElement('span');
-      span.textContent = label;
-      p.appendChild(span);
-      p.appendChild(document.createTextNode(' '));
-    });
-    p.hidden = !labels.length;
-  }
-
-  /** 02: one column per real estate section, UAE stories only: a lead story with a photo, then two headlines. */
-  function renderHomeRealEstate(box) {
-    return loadSections(box).then(function (all) {
-      var stories = all.filter(function (s) { return regionOf(s) === 'News'; }).slice(0, 3);
-      if (!stories.length) { if (state.newsLive) box.hidden = true; return; }
-      var heading = box.querySelector('h3');
-      var own = heading ? heading.textContent.trim().toLowerCase() : '';
-      var lead = box.querySelector('.hm-re-lead');
-      if (lead) {
-        var story = stories[0];
-        var a = lead.querySelector('h4 a');
-        if (a) { a.textContent = truncate(story.headline, LIMITS.tileHeadline); a.title = story.headline; storyLink(a, story); }
-        var media = lead.querySelector('.hm-re-media');
-        if (media) {
-          storyLink(media, story);
-          var picture = api.imageUrl(story.imageUrl);
-          var img = media.querySelector('img');
-          if (picture && img) { img.src = picture; img.referrerPolicy = 'no-referrer'; }
-        }
-        var meta = lead.querySelector('.hm-meta');
-        if (meta) storyMeta(meta, story, '');
-        var also = lead.querySelector('.hm-also');
-        if (also) alsoTags(also, story, own);
-      }
-      var list = box.querySelector('.hm-re-list');
-      if (!list) return;
-      var built = children(list, ':scope > li');
-      list.textContent = '';
-      stories.slice(1).forEach(function (s) { list.appendChild(headlineRow(s, '')); });
-      // Demo mode keeps the built-in headlines under a short real list.
-      if (!state.newsLive) built.slice(stories.length - 1).forEach(function (li) { list.appendChild(li); });
-    });
-  }
-
-  /* 04 Funds Update: the figures and the fund table with its country tabs.
+  /* Funds Update: on Find Funding the figures and the fund table with its country tabs; on the home page the six funds
+     updated last (slot "fund-list").
      Amounts are in millions. Everything is worked out here from the published funds; nothing is stored. */
   // Withdrawn funds never reach the API; one that did would fail this check and stay off the page.
   var FUND_STATUS_IDS = ['launched', 'raising', 'first-close', 'interim-close', 'final-close'];
@@ -1791,12 +1799,42 @@
     });
   }
 
+  /** Home page: fund and manager, type, target, raised and stage, each fund linking to its announcement. */
+  function renderFundList(box, funds) {
+    var section = box.closest('.hm-sec') || box;
+    if (funds === null) { if (state.mode === 'live') section.hidden = true; return; }
+    section.hidden = !funds.length;
+    var rows = box.querySelector('[data-hm-fund-rows]');
+    rows.textContent = '';
+    funds.slice(0, parseInt(box.getAttribute('data-fundsae-limit'), 10) || FUND_SHOWN).forEach(function (f) {
+      var tr = document.createElement('tr');
+      var name = document.createElement('th');
+      name.scope = 'row';
+      var a = document.createElement('a');
+      a.textContent = f.name;
+      api.setLink(a, f.sourceUrl, { httpsOnly: true });
+      name.appendChild(a);
+      name.appendChild(newEl('span', 'hm-mgr', f.manager));
+      tr.appendChild(name);
+      tr.appendChild(newEl('td', '', f.strategyLabel));
+      tr.appendChild(newEl('td', '', fundAmount(f.target, f.currency)));
+      var raised = newEl('td');
+      raised.appendChild(f.raised === null ? newEl('em', '', 'Not disclosed') : document.createTextNode(fundAmount(f.raised, f.currency)));
+      tr.appendChild(raised);
+      tr.appendChild(newEl('td', '', FUND_STATUS_LABELS[f.status]));
+      rows.appendChild(tr);
+    });
+    var sample = box.querySelector('[data-hm-sample]');
+    if (sample) sample.hidden = true;
+  }
+
   function renderFundTracker(list) {
     var funds = list === null || list === undefined ? null : api.items(list, validTrackedFund, 'GCC Fund Tracker');
     if (funds) {
       funds = funds.slice().sort(function (a, b) { var x = fundUpdated(a); var y = fundUpdated(b); return x < y ? 1 : x > y ? -1 : 0; });
       fundList = list;
     }
+    slots('fund-list').forEach(function (box) { renderFundList(box, funds); });
     slots('fund-tracker').forEach(function (box) {
       bindFundTracker(box);
       // Live mode with no funds published hides the whole section.
@@ -1815,133 +1853,109 @@
     });
   }
 
-  /* 03 Business Grants & Funding: tabs by kind of funding (with counts) and six programme cards, featured first; the
-     featured card is the large one. A tab shows the first six of that kind. Without programmes the built-in cards stay
-     (demo) and the tabs filter them; live mode hides the cards. */
+  /* Funding programmes: six cards, featured first. A published sponsored listing takes the third place, so five
+     programmes show beside it. Without programmes the built-in samples stay (demo); live mode hides the section. */
   var HOME_PROGRAMMES = 6;
-  var homeGrants = { list: null, titles: {}, kind: '', wired: false };
+  var HOME_LISTING_AT = 2;
+  var homeGrants = { list: null, listing: null };
 
-  function homeProgrammeCard(p, titles, big) {
-    var art = document.createElement('article');
-    art.className = 'hm-gx-card' + (big ? ' hm-gx-card--feat' : '');
-    art.setAttribute('data-kind', p.kind);
-    var k = document.createElement('p');
-    k.className = 'hm-gx-k hm-gx-k--' + p.kind;
-    k.textContent = GRANT_KINDS[p.kind] + ' \u00b7 ' + GRANT_PLACES[p.place];
-    if (p.featured) {
-      k.appendChild(document.createTextNode(' \u00b7 '));
-      var pick = document.createElement('span');
-      pick.className = 'hm-gx-pick';
-      pick.textContent = 'Featured';
-      k.appendChild(pick);
+  function homeProgrammeCard(p) {
+    var art = newEl('article', 'hm-fp');
+    var top = newEl('p', 'hm-fp-k');
+    top.appendChild(newEl('span', '', GRANT_KINDS[p.kind]));
+    top.appendChild(document.createTextNode(' \u00b7 '));
+    top.appendChild(newEl('span', '', GRANT_PLACES[p.place]));
+    art.appendChild(top);
+    var link = newEl('a');
+    var official = api.setLink(link, p.url, { httpsOnly: true });
+    // Demo mode: a programme with no official link is not a checked one, and says so.
+    if (!official && state.mode === 'demo') art.appendChild(newEl('span', 'hm-tag', 'Sample'));
+    art.appendChild(newEl('h3', '', p.provider));
+    if (typeof p.organisation === 'string' && p.organisation) art.appendChild(newEl('p', 'hm-fp-org', p.organisation));
+    var facts = [['Amount', p.amount], ['Who can apply', p.eligibility]].filter(function (f) { return typeof f[1] === 'string' && f[1]; });
+    if (facts.length) {
+      var dl = newEl('dl');
+      facts.forEach(function (f) {
+        var div = newEl('div');
+        div.appendChild(newEl('dt', '', f[0]));
+        div.appendChild(newEl('dd', '', f[1]));
+        dl.appendChild(div);
+      });
+      art.appendChild(dl);
+    } else {
+      art.appendChild(newEl('p', 'hm-fp-msg', truncate(p.description, 140)));
     }
-    var h3 = document.createElement('h3');
-    h3.textContent = p.provider;
-    var brief = document.createElement('p');
-    brief.className = 'hm-gx-brief';
-    brief.textContent = truncate(p.description, big ? 240 : 140);
-    [k, h3, brief].forEach(function (el) { art.appendChild(el); });
-    if (big) {
-      // The large card: what the editor filled in (amount, who can apply), where, and the kind.
-      var facts = document.createElement('div');
-      facts.className = 'hm-gx-facts';
-      var fact = function (term, value) {
-        if (!value) return;
-        var box = document.createElement('div');
-        var t = document.createElement('span');
-        t.textContent = term;
-        var v = document.createElement('b');
-        v.textContent = value;
-        box.appendChild(t);
-        box.appendChild(v);
-        facts.appendChild(box);
-      };
-      fact('Amount', typeof p.amount === 'string' ? p.amount : '');
-      fact('Who can apply', typeof p.eligibility === 'string' ? p.eligibility : '');
-      fact('Available in', GRANT_PLACES[p.place]);
-      fact('Type', GRANT_KINDS[p.kind]);
-      art.appendChild(facts);
-    }
-    var tags = document.createElement('p');
-    tags.className = 'hm-gx-tags';
-    tags.textContent = p.types.map(function (t) { return titles[t]; }).filter(Boolean).join(' \u00b7 ');
-    art.appendChild(tags);
-    var foot = document.createElement('p');
-    foot.className = 'hm-gx-foot';
-    var more = document.createElement('a');
-    more.className = 'hm-gx-more';
-    more.href = 'FundingDirectory.dc.html#p-' + p.id;
-    more.textContent = 'View details ';
-    var arrow = document.createElement('span');
+    var foot = newEl('p', 'hm-fp-foot');
+    var when = directoryDate(p.lastChecked);
+    if (when) foot.appendChild(newEl('span', '', 'Last checked: ' + when));
+    link.appendChild(newEl('span', '', official ? 'Official page' : 'View details'));
+    link.appendChild(document.createTextNode(' '));
+    var arrow = newEl('span', '', official ? '\u2197' : '\u2192');
     arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = '\u2192';
-    more.appendChild(arrow);
-    foot.appendChild(more);
-    if (big) {
-      var apply = document.createElement('a');
-      apply.className = 'hm-gx-apply';
-      if (api.setLink(apply, p.url, { httpsOnly: true })) {
-        apply.textContent = 'Apply \u2197';
-        apply.setAttribute('aria-label', 'Apply: ' + p.provider + ' (opens the provider\'s site)');
-        foot.appendChild(apply);
-      }
-    }
+    link.appendChild(arrow);
+    if (!official) link.href = 'FundingDirectory.dc.html#p-' + p.id;
+    link.setAttribute('aria-label', (official ? 'Official page: ' : 'View details: ') + p.provider);
+    foot.appendChild(link);
     art.appendChild(foot);
     return art;
   }
 
-  /** Shows the cards for the chosen tab: from the programmes when published, else by hiding built-in cards. */
-  function applyHomeGrants(box) {
-    var grid = box.querySelector('[data-hm-gx-cards]');
-    if (!grid) return;
-    var kind = homeGrants.kind;
-    children(box, 'button[data-hm-kind]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-kind') === kind)); });
-    if (!homeGrants.list) {
-      children(grid, ':scope > [data-kind]').forEach(function (card) { card.hidden = !!kind && card.getAttribute('data-kind') !== kind; });
-      return;
-    }
-    var list = homeGrants.list.filter(function (p) { return !kind || p.kind === kind; });
-    var picked = list.filter(function (p) { return p.featured; }).concat(list.filter(function (p) { return !p.featured; })).slice(0, HOME_PROGRAMMES);
-    grid.textContent = '';
-    picked.forEach(function (p, i) { grid.appendChild(homeProgrammeCard(p, homeGrants.titles, i === 0 && p.featured)); });
+  function homeListingCard(item) {
+    var art = newEl('article', 'hm-fp hm-fp--paid');
+    art.appendChild(newEl('p', 'hm-fp-k', item.label || 'Advertisement'));
+    art.appendChild(newEl('span', 'hm-tag hm-tag--gold', 'Sponsored'));
+    art.appendChild(newEl('h3', '', item.title));
+    if (item.blurb) art.appendChild(newEl('p', 'hm-fp-msg', item.blurb));
+    var foot = newEl('p', 'hm-fp-foot');
+    var link = newEl('a', '', 'Visit website \u2197');
+    if (sponsorLink(link, item)) foot.appendChild(link);
+    art.appendChild(foot);
+    return art;
   }
 
-  function bindHomeGrants(box) {
-    if (homeGrants.wired) return;
-    homeGrants.wired = true;
-    box.addEventListener('click', function (event) {
-      var tab = event.target.closest ? event.target.closest('button[data-hm-kind]') : null;
-      if (!tab) return;
-      homeGrants.kind = tab.getAttribute('data-hm-kind');
-      applyHomeGrants(box);
+  function drawHomeGrants() {
+    var list = homeGrants.list;
+    if (!list) return;
+    var picked = list.filter(function (p) { return p.featured; }).concat(list.filter(function (p) { return !p.featured; }))
+      .slice(0, HOME_PROGRAMMES - (homeGrants.listing ? 1 : 0));
+    slots('grants-directory').forEach(function (grid) {
+      var cards = picked.map(homeProgrammeCard);
+      if (homeGrants.listing) cards.splice(HOME_LISTING_AT, 0, homeListingCard(homeGrants.listing));
+      grid.textContent = '';
+      cards.forEach(function (card) { grid.appendChild(card); });
     });
   }
 
-  function renderHomeProgrammes(programmes, titles) {
-    slots('grants-directory').forEach(function (box) {
-      bindHomeGrants(box);
-      if (!programmes.length) { if (state.mode === 'live') box.hidden = true; return; }
-      homeGrants.list = programmes;
-      homeGrants.titles = titles;
-      // Tab counts, and a tab with nothing in it is hidden.
-      children(box, 'button[data-hm-kind]').forEach(function (b) {
-        var k = b.getAttribute('data-hm-kind');
-        var n = programmes.filter(function (p) { return !k || p.kind === k; }).length;
-        var count = b.querySelector('.hm-tab-n');
-        if (count) count.textContent = String(n);
-        b.hidden = !n;
+  function renderHomeProgrammes(programmes) {
+    slots('grants-directory').forEach(function (grid) {
+      if (!programmes.length && state.mode === 'live') grid.closest('.hm-sec').hidden = true;
+    });
+    if (!programmes.length) return;
+    homeGrants.list = programmes;
+    drawHomeGrants();
+    // The banner's promises show only while they are true of every published programme.
+    var ticks = { links: function (p) { return !!api.httpUrl(p.url, true); }, checked: function (p) { return !!directoryDate(p.lastChecked); } };
+    document.querySelectorAll('[data-hm-tick]').forEach(function (li) { li.hidden = !programmes.every(ticks[li.getAttribute('data-hm-tick')]); });
+  }
+
+  /** Browse by type: the words of each type from Sanity; a tile whose type is not published goes. */
+  function renderHomeTypes(types) {
+    if (!types.length) return;
+    slots('funding-types').forEach(function (list) {
+      children(list, '[data-hm-type]').forEach(function (li) {
+        var type = types.filter(function (t) { return t.id === li.getAttribute('data-hm-type'); })[0];
+        li.hidden = !type;
+        if (!type) return;
+        li.querySelector('strong').textContent = type.title;
+        li.querySelector('a > span').textContent = type.description;
       });
-      var all = box.querySelector('[data-hm-gx-all]');
-      if (all) all.textContent = String(programmes.length);
-      applyHomeGrants(box);
     });
   }
 
-  /* 07 Events: one large event (the first coming event marked Featured in Sanity, else the next one), a month calendar,
-     and the next two months with events, up to four each. The calendar covers every coming event; it is hidden below
-     1180px (home.css). Text is written with textContent only. */
-  var HOME_EVENT_MONTHS = 2;
-  var HOME_EVENTS_A_MONTH = 4;
+  /* Events: the next major event (the first coming one marked Featured in Sanity, else the next one), one list of the five
+     after it, and a small month calendar over every coming event, hidden below 900px (home.css). Text is written with
+     textContent only. */
+  var HOME_EVENTS_LISTED = 5;
   var homeEvents = null; // the coming events, kept for a language switch
 
   /** Text for a YYYY-MM-DD date in the reader's language. */
@@ -1950,33 +1964,25 @@
     return new Intl.DateTimeFormat(api.lang() === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', opts).format(new Date(iso + 'T00:00:00Z'));
   }
 
-  /** "11–15" and "Mon–Fri", or "28 Dec" and "to 1 Jan" across two months. The large event uses the long forms. */
+  /** "11–15 Jan" and "Mon–Fri", or "28 Dec – 1 Jan" across two months. The large event reads "11–15 January 2027". */
   function eventWhen(ev, long) {
     var end = ev.endDate && ev.endDate > ev.startDate ? ev.endDate : null;
-    var month = long ? 'long' : 'short';
-    var from = String(Number(ev.startDate.slice(8)));
-    if (end && end.slice(0, 7) !== ev.startDate.slice(0, 7)) {
-      return { day: eventText(ev.startDate, { day: 'numeric', month: 'short' }),
-        week: homeWords('to ', 'إلى ') + eventText(end, long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' }) };
-    }
-    var day = end ? from + '–' + Number(end.slice(8)) : from;
-    var week = eventText(ev.startDate, { weekday: month });
-    if (end) week += (long ? homeWords(' to ', ' إلى ') : homeWords('–', ' – ')) + eventText(end, { weekday: month });
-    return { day: long ? day + ' ' + eventText(ev.startDate, { month: 'short' }) : day, week: week };
+    var last = end || ev.startDate;
+    var date = function (iso, year) {
+      return eventText(iso, year ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: long ? 'long' : 'short' });
+    };
+    var day = date(last, long);
+    if (end && end.slice(0, 7) === ev.startDate.slice(0, 7)) day = Number(ev.startDate.slice(8)) + '–' + day;
+    else if (end) day = date(ev.startDate, long && end.slice(0, 4) !== ev.startDate.slice(0, 4)) + ' – ' + day;
+    var week = eventText(ev.startDate, { weekday: 'short' });
+    if (end) week += homeWords('–', ' – ') + eventText(end, { weekday: 'short' });
+    return { day: day, week: week };
   }
 
-  /** The large event, and the month lists. An event that began in an earlier month counts in this month. */
-  function planHomeEvents(events, today) {
+  /** The large event, and the next ones for the list. */
+  function planHomeEvents(events) {
     var lead = events.filter(function (ev) { return ev.featured === true; })[0] || events[0] || null;
-    var months = [];
-    events.forEach(function (ev) {
-      if (ev === lead) return;
-      var key = (ev.startDate < today ? today : ev.startDate).slice(0, 7);
-      var month = months.filter(function (m) { return m.key === key; })[0];
-      if (!month) months.push(month = { key: key, events: [] });
-      if (month.events.length < HOME_EVENTS_A_MONTH) month.events.push(ev);
-    });
-    return { lead: lead, months: months.slice(0, HOME_EVENT_MONTHS) };
+    return { lead: lead, next: events.filter(function (ev) { return ev !== lead; }).slice(0, HOME_EVENTS_LISTED) };
   }
 
   /** The days a month's calendar shows, Monday first, each with the events on it. */
@@ -2052,24 +2058,22 @@
     date.appendChild(document.createTextNode(when.week));
     var body = eventNode('span', 'hm-ev-what');
     body.appendChild(eventNode('strong', '', ev.title));
-    body.appendChild(eventNode('span', '', [api.tr(ev.city), api.tr(ev.eventType)].join(' \u00b7 ')));
-    a.appendChild(date);
-    a.appendChild(body);
+    body.appendChild(eventNode('span', '', api.tr(ev.eventType)));
+    var arrow = eventNode('span', '', '\u2192');
+    arrow.setAttribute('aria-hidden', 'true');
+    [date, body, eventNode('span', 'hm-ev-city', api.tr(ev.city)), arrow].forEach(function (el) { a.appendChild(el); });
     li.appendChild(a);
     return li;
   }
 
   function writeHomeLeadEvent(box, ev, today) {
     var part = function (name) { return box.querySelector('[data-hm-ev-' + name + ']'); };
-    var when = eventWhen(ev, true);
     part('lead').setAttribute('data-ev', ev.id);
-    part('day').textContent = when.day;
-    part('week').textContent = when.week;
-    part('state').textContent = ev.startDate <= today ? homeWords('On now', 'تقام الآن') : ev.featured ? homeWords('Featured', 'فعالية مميزة') : homeWords('Next up', 'الفعالية القادمة');
-    part('city').textContent = homeWords(' in ', ' في ') + api.tr(ev.city);
+    part('state').textContent = ev.startDate <= today ? homeWords('On now', 'تقام الآن') : ev.featured ? homeWords('Next major event', 'الفعالية الكبرى القادمة') : homeWords('Next event', 'الفعالية القادمة');
     part('title').textContent = ev.title;
-    part('about').textContent = api.tr(ev.eventType) + (ev.venue ? homeWords(' at ', ' في ') + ev.venue : '') + '.' +
-      (ev.organiser ? homeWords(' Organised by ', ' تنظيم ') + ev.organiser.replace(/\.$/, '') + '.' : '');
+    part('date').textContent = eventWhen(ev, true).day;
+    part('place').textContent = (ev.venue ? ev.venue + homeWords(', ', '، ') : '') + api.tr(ev.city);
+    part('about').textContent = api.tr(ev.eventType) + '.' + (ev.organiser ? homeWords(' Organised by ', ' تنظيم ') + ev.organiser.replace(/\.$/, '') + '.' : '');
     // Without the organiser's page, a real event's button opens our list and says so.
     part('visit').textContent = api.tr(eventLink(part('visit'), ev) || state.mode !== 'live' ? 'Visit event page' : 'See all events');
     part('save').hidden = false;
@@ -2085,9 +2089,9 @@
     var step = function (by) { return new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)) - 1 + by, 1)).toISOString().slice(0, 7); };
     var light = function (ids) {
       days.forEach(function (d) { d.node.classList.toggle('is-on', d.events.some(function (ev) { return ids.indexOf(ev.id) >= 0; })); });
-      box.querySelectorAll('.hm-ev').forEach(function (a) { a.classList.toggle('is-on', ids.indexOf(a.getAttribute('data-ev')) >= 0); });
+      box.querySelectorAll('[data-ev]').forEach(function (a) { a.classList.toggle('is-on', ids.indexOf(a.getAttribute('data-ev')) >= 0); });
       var named = homeEvents.filter(function (ev) { return ids.indexOf(ev.id) >= 0; }).map(function (ev) { return ev.title; });
-      part('note').textContent = named.join('; ') || homeWords('Shaded days have an event.', 'الأيام المظللة فيها فعالية.');
+      part('note').textContent = named.join('; ') || homeWords('Dots mark event days. Choose one to find it in the list.', 'النقاط تشير إلى أيام الفعاليات. اختر يومًا لتجد فعاليته في القائمة.');
     };
     var draw = function () {
       var today = api.dubaiToday();
@@ -2102,19 +2106,16 @@
       var grid = part('days');
       week.textContent = '';
       grid.textContent = '';
-      days.slice(0, 7).forEach(function (d) { week.appendChild(eventNode('span', '', eventText(d.date, { weekday: api.lang() === 'ar' ? 'narrow' : 'short' }))); });
+      days.slice(0, 7).forEach(function (d) { week.appendChild(eventNode('span', '', eventText(d.date, { weekday: 'narrow' }))); });
       days.forEach(function (d, i) {
         var ev = d.events[0];
         var node = eventNode(ev ? 'button' : 'span', 'hm-cal-day', String(Number(d.date.slice(8))));
-        if (d.out) node.classList.add('is-out');
+        if (d.out) { node.classList.add('is-out'); node.tabIndex = -1; }
         if (d.date === today) node.classList.add('is-today');
         if (ev) {
           node.type = 'button';
           node.setAttribute('aria-label', eventText(d.date, { day: 'numeric', month: 'long' }) + ': ' + d.events.map(function (x) { return x.title; }).join('; '));
-          var same = function (other) { return !!other && other.events[0] === ev; };
-          if (i % 7 === 0 || !same(days[i - 1])) node.classList.add('is-start');
-          if (i % 7 === 6 || !same(days[i + 1])) node.classList.add('is-end');
-          if (i > 0 && same(days[i - 1])) node.tabIndex = -1; // one Tab stop per event
+          if (i > 0 && !days[i - 1].out && days[i - 1].events[0] === ev) node.tabIndex = -1; // one Tab stop per event
         }
         d.node = node;
         grid.appendChild(node);
@@ -2138,27 +2139,21 @@
   function writeHomeEvents() {
     if (!homeEvents) return;
     var today = api.dubaiToday();
-    var plan = planHomeEvents(homeEvents, today);
+    var plan = planHomeEvents(homeEvents);
     slots('home-events').forEach(function (box) {
       var lead = box.querySelector('[data-hm-ev-lead]');
       var body = box.querySelector('[data-hm-ev-body]');
       if (!lead || !body) return;
       box.querySelector('[data-hm-ev-none]').hidden = !!plan.lead;
       lead.hidden = !plan.lead;
-      body.hidden = !plan.months.length;
+      body.hidden = !plan.next.length;
       if (plan.lead) writeHomeLeadEvent(box, plan.lead, today);
-      body.querySelectorAll('.hm-ev-month').forEach(function (old) { old.remove(); });
-      plan.months.forEach(function (m) {
-        var col = eventNode('div', 'hm-ev-month');
-        var list = document.createElement('ol');
-        m.events.forEach(function (ev) { list.appendChild(homeEventRow(ev)); });
-        col.appendChild(eventNode('h3', '', eventText(m.key + '-01', { month: 'long' })));
-        col.appendChild(list);
-        body.appendChild(col);
-      });
-      if (!plan.months.length) return;
+      if (!plan.next.length) return;
+      var list = box.querySelector('[data-hm-ev-list]');
+      list.textContent = '';
+      plan.next.forEach(function (ev) { list.appendChild(homeEventRow(ev)); });
       drawEventCalendar = drawEventCalendar || bindEventCalendar(box);
-      drawEventCalendar(plan.months[0].key);
+      drawEventCalendar(plan.lead.startDate.slice(0, 7));
     });
   }
 
@@ -2170,11 +2165,10 @@
     writeHomeEvents();
   }
 
-  /* 05 Jobs & Internships, in the Studio's order, each role opening the employer's own page in a new tab: the first twenty
-     jobs (two lists of ten) and the first ten graduate roles and internships. A role leaves the site the day after its
-     endDate. */
-  var WHOS_HIRING_SHOWN = 20;
-  var EARLY_ROLES_SHOWN = 10;
+  /* Jobs & Internships, in the Studio's order, each role opening the employer's own page in a new tab. The Jobs page lists
+     every role; the home page shows the first few (data-fundsae-limit on each list). A role leaves the site the day after
+     its endDate. The "Sample roles" label goes once real roles are published. */
+  var HIRING_SHOWN_MAX = 60; // HIRING_LIMITS.maxItems
   var EARLY_LABEL = { graduate: 'Graduate', internship: 'Internship' };
 
   function hiringRow(r) {
@@ -2223,8 +2217,9 @@
 
   function renderWhosHiring(list) {
     var today = new Date().toISOString().slice(0, 10);
-    var fill = function (slot, shown, wanted) {
+    var fill = function (slot, wanted) {
       slots(slot).forEach(function (box) {
+        var shown = parseInt(box.getAttribute('data-fundsae-limit'), 10) || HIRING_SHOWN_MAX;
         if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }
         var rows = api.items(list, api.valid.hiringRole, "Who's Hiring")
           .filter(function (r) { return wanted(r) && (!r.endDate || r.endDate >= today); })
@@ -2234,13 +2229,18 @@
         if (!ul) return;
         ul.textContent = '';
         rows.forEach(function (li) { ul.appendChild(li); });
+        var sample = box.querySelector('[data-hm-sample]');
+        if (sample) sample.hidden = true;
       });
     };
-    fill('whos-hiring', WHOS_HIRING_SHOWN, function (r) { return !EARLY_LABEL[r.level]; });
-    fill('graduate-roles', EARLY_ROLES_SHOWN, function (r) { return !!EARLY_LABEL[r.level]; });
-    // Nothing in either list: no section.
+    fill('whos-hiring', function (r) { return !EARLY_LABEL[r.level]; });
+    fill('graduate-roles', function (r) { return !!EARLY_LABEL[r.level]; });
+    // Nothing in either list: no section on the home page, and a line that says so on the Jobs page.
     var section = document.getElementById('jobs');
-    if (section && hasSlot('whos-hiring')) section.hidden = slots('whos-hiring').concat(slots('graduate-roles')).every(function (box) { return box.hidden; });
+    if (!section || !hasSlot('whos-hiring')) return;
+    var none = slots('whos-hiring').concat(slots('graduate-roles')).every(function (box) { return box.hidden; });
+    var empty = section.querySelector('[data-hm-no-roles]');
+    if (empty) empty.hidden = !none; else section.hidden = none;
   }
 
   /* ------------------------------------ main ----------------------------------- */
@@ -2264,9 +2264,8 @@
       renderBadge();
 
       if (hasSlot('events')) guard('Events', load('events.json', 'events').then(renderEvents));
-      // Home page (this.html): 01 Top News, 02 Real Estate & Infrastructure and 07 Events.
+      // Home page (this.html): Fund News and Events.
       if (hasSlot('home-latest') || hasSlot('home-editors-pick') || hasSlot('home-top-stories')) guard('Home news', load('news.json', 'news').then(renderHomeNews));
-      slots('home-re').forEach(function (box) { guard('Real estate column', renderHomeRealEstate(box)); });
       if (hasSlot('home-events')) guard('Home events', load('events.json', 'events').then(renderHomeEvents));
       keepNewsTarget(slots('news-column').map(function (box) {
         var drawn = Promise.all(columnSections(box).map(function (id) { return load('news/sections/' + id + '.json', 'news'); }))
@@ -2277,11 +2276,11 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'pillar-partner', 'grants-sponsor'];
+      var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];
       // Live mode never shows the example sponsors, even if the sponsors cannot be loaded.
       if (state.mode === 'live') renderFundingSponsors(function () { return []; });
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
-      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('funding-directory') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
+      if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('funding-directory') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('fund-list') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
       }
     }).catch(function (err) {

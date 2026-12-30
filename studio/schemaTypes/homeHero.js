@@ -1,7 +1,8 @@
 // The hero banner: one fixed document ("homeHero"). Published as backend/config/content.json ->
 // api/v1/content.json (hero), which js/fundsae-connector.js puts into the banner under the header bar on the home
-// page. With nothing published the page keeps its built-in banner. The banner has no buttons: the button fields are
-// hidden (their values are kept, so buttons can come back without a data change).
+// page and, without the button, into the banner of the inner pages. With nothing published every page keeps its built-in
+// banner. The home page has its own layout and photo size (1400 x 880), so the style changes only the inner pages, and
+// it shows no small line above the headline. The second button is hidden (its values are kept).
 // Limits: HERO_LIMITS in rules.js; styles and button pages: HERO_STYLES and HERO_BUTTON_TARGETS.
 
 import {defineField, defineType} from 'sanity'
@@ -47,7 +48,7 @@ export const homeHero = defineType({
       name: 'title',
       title: 'Headline',
       type: 'string',
-      initialValue: 'Capital. Markets. Opportunity.',
+      initialValue: 'Find funding for your UAE business',
       validation: (rule) => textRule(rule, HERO_LIMITS.title),
     }),
     defineField({
@@ -65,15 +66,14 @@ export const homeHero = defineType({
       title: 'Subtitle',
       type: 'text',
       rows: 3,
-      initialValue: 'Daily intelligence on the deals, funds and investors shaping Dubai and the Gulf.',
+      initialValue: 'Loans, grants and guarantees for UAE businesses, with the latest news on the funds investing here.',
       validation: (rule) => textRule(rule, HERO_LIMITS.subtitle, {required: false}),
     }),
     defineField({
       name: 'buttonLabel',
       title: 'Button text',
       type: 'string',
-      description: 'The main button (Photo and Minimal styles). Leave empty for no button.',
-      hidden: true, // the banner has no buttons (stored values are kept)
+      description: 'The button on the home page. Leave empty for the built-in one, which goes to the programmes.',
       validation: (rule) =>
         textRule(rule, HERO_LIMITS.buttonLabel, {required: false}).custom((value, {document}) =>
           !value || document?.buttonTarget ? true : 'Choose the page the button opens.',
@@ -84,7 +84,6 @@ export const homeHero = defineType({
       title: 'Button opens',
       type: 'string',
       options: {list: Object.entries(HERO_BUTTON_TARGETS).map(([value, t]) => ({value, title: t.title}))},
-      hidden: true,
       validation: (rule) => rule.custom((value, {document}) => (value || !document?.buttonLabel ? true : 'Choose the page the button opens.')),
     }),
     defineField({
@@ -92,7 +91,7 @@ export const homeHero = defineType({
       title: 'Second button text',
       type: 'string',
       description: 'An outlined button next to the main one (Photo and Minimal styles). Leave empty for none.',
-      hidden: true, // the banner has no buttons (stored values are kept)
+      hidden: true, // the banner has one button (stored values are kept)
       validation: (rule) =>
         textRule(rule, HERO_LIMITS.button2Label, {required: false}).custom((value, {document}) =>
           !value || document?.button2Target ? true : 'Choose the page the second button opens.',

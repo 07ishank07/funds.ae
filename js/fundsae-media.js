@@ -259,10 +259,10 @@
 
   /* --------------------------- Home page: Top Videos (this.html) --------------------------- */
 
-  var TOP_ITEMS = 5; // one large, a second beside it, three under them
+  var TOP_ITEMS = 5; // one large, four beside it
   var TOP_SPONSORED = 4; // at most four paid "Videos and Podcasts" placements (sponsors.json sponsoredMedia)
   // Shown when an item has no picture of its own, by place (licensed stock photos: frontend_demo/img/CREDITS.md).
-  var TOP_PHOTOS = ['img/videos/screens.webp', 'img/videos/boardroom.webp', 'img/videos/port.webp', 'img/videos/desk.webp', 'img/videos/skyline.webp'];
+  var TOP_PHOTOS = ['img/videos/screens.webp', 'img/videos/boardroom.webp', 'img/videos/port.webp', 'img/videos/desk.webp', 'img/videos/office.webp'];
   var sponsoredMedia = []; // set by start() from sponsors.json
 
   /** Where one of our cards goes: its own page, where it is hosted, or (no link yet) its section of the Videos page. */
@@ -298,12 +298,9 @@
     img.alt = '';
     img.src = (api && api.imageUrl(v.image)) || TOP_PHOTOS[place];
     pic.appendChild(img);
-    var tab = el('span', 'hm-vd-tab');
-    tab.setAttribute('aria-hidden', 'true');
-    if (place === 0) tab.appendChild(el('b', null, v.audio ? 'Listen now' : 'Watch now'));
-    tab.appendChild(el('i', v.audio ? 'is-audio' : null));
-    pic.appendChild(tab);
-    if (v.series) pic.appendChild(el('span', 'hm-vd-series', v.series));
+    var play = el('span', 'hm-vd-play' + (v.audio ? ' is-audio' : ''));
+    play.setAttribute('aria-hidden', 'true');
+    pic.appendChild(play);
     if (v.length) pic.appendChild(el('span', 'hm-vd-len', v.length));
     node.appendChild(pic);
     node.appendChild(el('h3', 'hm-vd-title', v.title));
