@@ -37,7 +37,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('href="site-header.css?v=7"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=16">\n<link rel="stylesheet" href="funds-update.css?v=1">'), 'shared header, hero, site and home styles');
+  assert.ok(home.includes('href="site-header.css?v=7"') && home.includes('href="hero-banner.css?v=8"') && home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=17">\n<link rel="stylesheet" href="funds-update.css?v=1">'), 'shared header, hero, site and home styles');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -117,7 +117,7 @@ test('the layout and hero forms open filled in, not empty', () => {
 test('the layout from Sanity renames, orders and hides sections, and a hidden one stays hidden', () => {
   const code = connector.slice(connector.indexOf('Home page layout ---'), connector.indexOf('Gulf Economy ---'));
   assert.ok(code.length > 1000 && !/innerHTML|insertAdjacentHTML|outerHTML/.test(code), 'textContent only');
-  assert.ok(connector.includes('renderHomeLayout(doc.homePage);') && connector.includes('writeHomeLayout();\n    if (fundList)'), 'applied with the content, rewritten when the language changes');
+  assert.ok(connector.includes('renderHomeLayout(doc.homePage);') && connector.includes('writeHomeLayout();\n    writeHomeEvents();\n    if (fundList)'), 'applied with the content, rewritten when the language changes');
   assert.ok(code.includes("el.setAttribute('data-hm-off', '')") && css.includes('.hm-sec[data-hm-off] { display: none; }'), 'its own marker: other scripts clear "hidden" as they fill sections');
   for (const file of [connector.replace(code, ''), read('js', 'fundsae-media.js')]) assert.ok(!file.includes('data-hm-off'), 'nothing else touches the marker');
   assert.ok(code.includes('keeping the built-in layout'), 'a layout that does not match the page is ignored');
@@ -259,22 +259,73 @@ test('06 Top Videos: five cards, our own item large, paid ones labelled Sponsore
   }
 });
 
-test('07 Events: eight cards four a row, with no filters', () => {
+test('07 Events: one large event, a month calendar and two months of events, with no filters', () => {
   const events = section('events');
-  const cards = [...events.matchAll(/<li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>[0-9-]+<\/b>[A-Z][a-z]{2}<\/span><span class="hm-ev-body"><strong>([^<]+)<\/strong><span class="hm-meta">[^<]+<\/span><span class="hm-ev-tag">[^<]+<\/span><\/span><span class="hm-ev-go" aria-hidden="true">→<\/span><\/a><\/li>/g)];
-  assert.equal(cards.length, 8, 'eight demo events');
-  for (const [, title] of cards) assert.ok(title.endsWith(' (demo)'), `${title} is marked demo`);
-  assert.ok(css.includes('.hm-events { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));'), 'four a row');
-  assert.ok(!events.includes('<select') && !events.includes('data-hm-city') && !css.includes('.hm-ev-bar') && !homeJs.includes('eventCityTab'), 'no city tabs, no Date or Industry menus');
-  assert.ok(homeJs.includes('var HOME_EVENTS = 8;') && homeJs.includes("tag.textContent = PILLAR_SHORT[ev.pillar] || ev.eventType;") && homeJs.includes("meta.textContent = [ev.city, ev.venue].filter(Boolean).join(' \\u00b7 ');"), 'eight events, with venue and industry');
+  const rows = [...events.matchAll(/<li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-when"><b>[0-9–]+<\/b>[A-Z][a-z]{2}<\/span><span class="hm-ev-what"><strong>([^<]+)<\/strong><span>[^<]+ · [^<]+<\/span><\/span><\/a><\/li>/g)];
+  assert.equal(rows.length, 7, 'built-in sample events');
+  for (const title of [...rows.map((m) => m[1]), events.match(/data-hm-ev-title>([^<]+)</)[1]]) assert.ok(title.endsWith(' (demo)'), `${title} is marked demo`);
+  assert.ok(events.includes('data-hm-ev-cal hidden>') && events.includes('data-hm-ev-save hidden>'), 'the calendar and Add to calendar wait for the script');
+  assert.ok(css.includes('.hm-ev-body { display: grid; grid-template-columns: 312px repeat(2, minmax(0, 1fr));') && css.includes('  .hm-cal { display: none; }'), 'calendar and two lists; no calendar on small screens');
+  assert.ok(!events.includes('<select') && !events.includes('data-hm-city') && !homeJs.includes('eventCityTab'), 'no city tabs, no Date or Industry menus');
   assert.ok(events.includes('href="Events.dc.html#submit-event">List your event →'), 'events can be sent in');
+  const fill = homeJs.slice(homeJs.indexOf('/* 07 Events'), homeJs.indexOf('/* 05 Jobs'));
+  assert.ok(!/innerHTML|insertAdjacentHTML/.test(fill) && fill.includes('api.setLink(a, ev.url, { httpsOnly: true })'), 'textContent and https links only');
+});
+
+/** The connector's own event functions, run in the given language. */
+function eventLib(lang = 'en') {
+  const code = homeJs.slice(homeJs.indexOf('var HOME_EVENT_MONTHS'), homeJs.indexOf('function saveEvent'));
+  return new Function('api', 'homeWords', `${code}; return { eventWhen, planHomeEvents, calendarDays, eventCalendarFile };`)({ lang: () => lang }, (en, ar) => (lang === 'ar' ? ar : en));
+}
+const ev = (id, startDate, endDate = null, more = {}) => ({ id, title: id, eventType: 'Forum', city: 'Dubai', venue: null, organiser: null, url: null, featured: false, startDate, endDate, ...more });
+
+test('07 Events: which event is large and how the months fill', () => {
+  const { planHomeEvents } = eventLib();
+  const list = [ev('late', '2026-12-28', '2027-01-06'), ev('a', '2027-01-04'), ev('b', '2027-01-11', null, { featured: true }), ev('c', '2027-03-01'), ev('d', '2027-04-01')];
+  const plan = planHomeEvents(list, '2027-01-02');
+  assert.equal(plan.lead.id, 'b', 'the first coming event marked Featured');
+  assert.deepEqual(plan.months.map((m) => [m.key, m.events.map((e) => e.id)]), [['2027-01', ['late', 'a']], ['2027-03', ['c']]], 'an event still running counts in this month; empty months are skipped; two months');
+  assert.equal(planHomeEvents([ev('x', '2027-01-04'), ev('y', '2027-01-05')], '2027-01-02').lead.id, 'x', 'otherwise the next event');
+  const many = Array.from({ length: 7 }, (_, i) => ev(`m${i}`, `2027-01-1${i}`));
+  assert.equal(planHomeEvents(many, '2027-01-02').months[0].events.length, 4, 'four a month');
+  assert.deepEqual(planHomeEvents([], '2027-01-02'), { lead: null, months: [] });
+});
+
+test('07 Events: dates read correctly on one day, over days and across months', () => {
+  const { eventWhen } = eventLib();
+  assert.deepEqual(eventWhen(ev('a', '2027-01-25'), false), { day: '25', week: 'Mon' });
+  assert.deepEqual(eventWhen(ev('a', '2027-01-11', '2027-01-15'), false), { day: '11–15', week: 'Mon–Fri' });
+  assert.deepEqual(eventWhen(ev('a', '2027-01-11', '2027-01-15'), true), { day: '11–15 Jan', week: 'Monday to Friday' });
+  assert.deepEqual(eventWhen(ev('a', '2026-12-28', '2027-01-01'), false), { day: '28 Dec', week: 'to 1 Jan' });
+  assert.deepEqual(eventWhen(ev('a', '2026-12-28', '2027-01-01'), true), { day: '28 Dec', week: 'to Friday 1 January' });
+  assert.match(eventLib('ar').eventWhen(ev('a', '2027-01-11', '2027-01-15'), true).week, /[؀-ۿ]+ إلى [؀-ۿ]+/, 'Arabic weekdays');
+});
+
+test('07 Events: the calendar starts on Monday and marks every day of an event', () => {
+  const { calendarDays } = eventLib();
+  const days = calendarDays('2027-01', [ev('a', '2026-12-30', '2027-01-01'), ev('b', '2027-01-31')]);
+  assert.equal(days.length, 35);
+  assert.equal(days[0].date, '2026-12-28');
+  assert.deepEqual(days.filter((d) => d.events.length).map((d) => d.date), ['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-31']);
+  assert.equal(days.filter((d) => !d.out).length, 31);
+  assert.equal(calendarDays('2027-02', []).length, 28, 'February 2027 fits four weeks exactly');
+});
+
+test('07 Events: the calendar file is valid and safe', () => {
+  const { eventCalendarFile } = eventLib();
+  const file = eventCalendarFile(ev('forum', '2027-01-28', '2027-01-31', { title: 'Funds, Credit; and\nCapital ' + 'منتدى '.repeat(20), venue: 'Hall 1', organiser: 'Demo Co', url: 'https://example.com/e' }), new Date('2026-12-30T09:00:00.123Z'));
+  assert.ok(file.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n') && file.endsWith('END:VEVENT\r\nEND:VCALENDAR\r\n'));
+  assert.ok(file.includes('DTSTAMP:20261230T090000Z\r\n') && file.includes('DTSTART;VALUE=DATE:20270128\r\nDTEND;VALUE=DATE:20270201\r\n'), 'all-day dates, the end is the day after');
+  assert.ok(file.includes('SUMMARY:Funds\\, Credit\\; and Capital') && file.includes('LOCATION:Hall 1\\, Dubai\r\n') && file.includes('URL:https://example.com/e\r\n'), 'escaped, one line per field');
+  for (const line of file.split('\r\n')) assert.ok(Buffer.byteLength(line) <= 75, 'at most 75 bytes a line');
+  assert.ok(!eventCalendarFile(ev('x', '2027-01-28', null, { url: 'javascript:alert(1)' }), new Date()).includes('URL:'), 'https links only');
 });
 
 test('every new line on the lower half of the page has Arabic', () => {
   const i18n = read('i18n.js');
   const lower = home.slice(home.indexOf('<div class="hm-eco"'), home.indexOf('<!-- 03 Business')) + home.slice(home.indexOf('<!-- 05 Jobs'), home.indexOf('</main>'));
-  const text = lower.replace(/<!--[^]*?-->/g, '').replace(/<ul class="hm-(?:wh-list|events|eco-row)"[^]*?<\/ul>/g, '').replace(/<[^>]+>/g, '\n').replace(/&amp;/g, '&').split('\n').map((x) => x.trim()).filter((x) => /[A-Za-z]{2}/.test(x) && !/^International Monetary Fund/.test(x));
-  for (const line of [...text, 'Real GDP', 'Consumer prices', 'Graduate', 'Internship', 'Watch now', 'Listen now', 'Video', 'Podcast', 'Interview', 'Event']) assert.ok(i18n.includes(`'${line}': `), `Arabic for "${line}"`);
+  const text = lower.replace(/<!--[^]*?-->/g, '').replace(/<ul class="hm-(?:wh-list|eco-row)"[^]*?<\/ul>/g, '').replace(/<article class="hm-ev-lead"[^]*?<\/article>|<ol>[^]*?<\/ol>/g, '').replace(/<[^>]+>/g, '\n').replace(/&amp;/g, '&').split('\n').map((x) => x.trim()).filter((x) => /[A-Za-z]{2}/.test(x) && !/^International Monetary Fund/.test(x));
+  for (const line of [...text, 'Visit event page', 'Add to calendar', 'See all events', 'Real GDP', 'Consumer prices', 'Graduate', 'Internship', 'Watch now', 'Listen now', 'Video', 'Podcast', 'Interview', 'Event']) assert.ok(i18n.includes(`'${line}': `), `Arabic for "${line}"`);
 });
 
 test('03 Business Grants & Funding: a lead line, tabs by kind with counts, six cards with the featured one large', () => {

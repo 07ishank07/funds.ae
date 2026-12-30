@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="site-header.css?v=7">
 <link rel="stylesheet" href="hero-banner.css?v=8">
 <link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="home.css?v=16">
+<link rel="stylesheet" href="home.css?v=17">
 <link rel="stylesheet" href="funds-update.css?v=1">
 </head>
 <body>
@@ -401,21 +401,46 @@
   </div>
 </section>
 
-<!-- 07 Events: the next eight Industry Events. -->
+<!-- 07 Events: one large event, a month calendar (drawn by the script) and the next two months with events. -->
 <section class="hm-sec hm-sec--last" id="events" aria-labelledby="hm-07-title">
   <div class="hm-in" data-fundsae-slot="home-events">
     <div class="hm-chead"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 6.2a3.2 3.2 0 0 1 0 5.8M17 13.9c2.4.6 4 2.5 4 5.1"/></svg></span><div><h2 id="hm-07-title">Events</h2><p>Grow your network at industry events across the GCC.</p></div><a class="hm-more" href="Events.dc.html">All events →</a></div>
-    <ul class="hm-events" data-hm-ev-list aria-labelledby="hm-07-title">
-      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>14</b>Jan</span><span class="hm-ev-body"><strong>GCC Private Credit Forum (demo)</strong><span class="hm-meta">Dubai · Jumeirah Emirates Towers</span><span class="hm-ev-tag">Funds</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
-      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>28</b>Jan</span><span class="hm-ev-body"><strong>Abu Dhabi Real Estate Investment Summit (demo)</strong><span class="hm-meta">Abu Dhabi · ADNEC</span><span class="hm-ev-tag">Real Estate</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
-      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>2-3</b>Feb</span><span class="hm-ev-body"><strong>Gulf Fintech Summit (demo)</strong><span class="hm-meta">Dubai · DIFC</span><span class="hm-ev-tag">Private Capital</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
-      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>10</b>Feb</span><span class="hm-ev-body"><strong>SME Funding Expo (demo)</strong><span class="hm-meta">Sharjah · Expo Centre</span><span class="hm-ev-tag">SME Funding</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
-      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>24</b>Feb</span><span class="hm-ev-body"><strong>Family Office Gathering (demo)</strong><span class="hm-meta">Riyadh · KAFD</span><span class="hm-ev-tag">Wealth</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
-      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>9-13</b>Mar</span><span class="hm-ev-body"><strong>Capital Markets Week (demo)</strong><span class="hm-meta">Abu Dhabi · ADGM</span><span class="hm-ev-tag">Markets</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
-      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>18</b>Mar</span><span class="hm-ev-body"><strong>Venture Capital Week (demo)</strong><span class="hm-meta">Doha · QFC</span><span class="hm-ev-tag">Private Capital</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
-      <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-date"><b>26-27</b>Mar</span><span class="hm-ev-body"><strong>Infrastructure Investors Gulf (demo)</strong><span class="hm-meta">Dubai · Expo City</span><span class="hm-ev-tag">Funds</span></span><span class="hm-ev-go" aria-hidden="true">→</span></a></li>
-    </ul>
-    <p class="hm-dc-foot"><span>Conferences, forums and summits across the GCC.</span><a class="hm-more" href="Events.dc.html#submit-event">List your event →</a></p>
+    <article class="hm-ev-lead" data-hm-ev-lead>
+      <p class="hm-ev-date"><b data-hm-ev-day>4–8 Jan</b><span data-hm-ev-week>Monday to Friday</span></p>
+      <div>
+        <p class="hm-ev-state"><b data-hm-ev-state>Featured</b><span data-hm-ev-city> in Dubai</span></p>
+        <h3 data-hm-ev-title>Fund Managers Forum (demo)</h3>
+        <p class="hm-ev-about" data-hm-ev-about>Finance week at Demo Conference Hall. Organised by Demo Events Co.</p>
+      </div>
+      <div class="hm-ev-act"><a class="hm-ev-btn" href="Events.dc.html" data-hm-ev-visit>Visit event page</a><button type="button" class="hm-ev-btn hm-ev-btn--line" data-hm-ev-save hidden>Add to calendar</button></div>
+    </article>
+    <div class="hm-ev-body" data-hm-ev-body>
+      <div class="hm-cal" role="group" aria-labelledby="hm-cal-title" data-hm-ev-cal hidden>
+        <div class="hm-cal-head"><h3 id="hm-cal-title" aria-live="polite" data-hm-cal-title></h3><button type="button" aria-label="Previous month" data-hm-cal-back>‹</button><button type="button" aria-label="Next month" data-hm-cal-next>›</button></div>
+        <div class="hm-cal-week" aria-hidden="true" data-hm-cal-week></div>
+        <div class="hm-cal-days" data-hm-cal-days></div>
+        <p class="hm-cal-note" data-hm-cal-note></p>
+      </div>
+      <div class="hm-ev-month">
+        <h3>January</h3>
+        <ol>
+          <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-when"><b>11–12</b>Jan</span><span class="hm-ev-what"><strong>Gulf Fintech Summit (demo)</strong><span>Dubai · Fintech summit</span></span></a></li>
+          <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-when"><b>18–22</b>Jan</span><span class="hm-ev-what"><strong>Capital Markets Week (demo)</strong><span>Abu Dhabi · Finance week</span></span></a></li>
+          <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-when"><b>25–28</b>Jan</span><span class="hm-ev-what"><strong>Finance Technology Expo (demo)</strong><span>Dubai · Technology expo</span></span></a></li>
+        </ol>
+      </div>
+      <div class="hm-ev-month">
+        <h3>February</h3>
+        <ol>
+          <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-when"><b>1</b>Feb</span><span class="hm-ev-what"><strong>Investor Networking Evening (demo)</strong><span>Dubai · Networking</span></span></a></li>
+          <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-when"><b>8–9</b>Feb</span><span class="hm-ev-what"><strong>Private Wealth Congress (demo)</strong><span>Dubai · Wealth summit</span></span></a></li>
+          <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-when"><b>15–16</b>Feb</span><span class="hm-ev-what"><strong>Sustainable Finance Expo (demo)</strong><span>Abu Dhabi · Sustainability expo</span></span></a></li>
+          <li><a class="hm-ev" href="Events.dc.html"><span class="hm-ev-when"><b>22</b>Feb</span><span class="hm-ev-what"><strong>Capital Markets Roundtable (demo)</strong><span>Dubai · Roundtable</span></span></a></li>
+        </ol>
+      </div>
+    </div>
+    <p class="hm-empty" data-hm-ev-none hidden>No upcoming events yet. Check back soon.</p>
+    <p class="hm-dc-foot"><span>Hosting a conference, forum or summit in the GCC?</span><a class="hm-more" href="Events.dc.html#submit-event">List your event →</a></p>
   </div>
 </section>
 

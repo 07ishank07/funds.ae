@@ -37,7 +37,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 | **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner, and the five spots on Funding Opportunities (12.1). Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page layout** | The home page itself: section headings, the line under each, link texts, the order, which sections show, and the Editor's selection (pinned story) | `homePage` (one document) | … `homePage`; the pin in `settings` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, Post a Job, every story page and every job page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
-| **Events** | Home "Events" (the next eight, as cards), Events page | `event` | `config/events.json` → `api/v1/events.json` |
+| **Events** | Home "Events" (one large event, a calendar and the next two months), Events page | `event` | `config/events.json` → `api/v1/events.json` |
 | **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
@@ -654,7 +654,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 | 04 Funds Update | GCC Fund Tracker (figures, fund table with country tabs); private capital headlines are on the page its link opens (All private capital news). |
 | 05 Jobs & Internships | Who's Hiring: twenty jobs, and ten graduate roles and internships |
 | 06 Top Videos | Our newest video large, then up to four sponsored Videos and Podcasts, then more of the Videos & Podcasts library (five in all) |
-| 07 Events | Events: the next eight, four a row |
+| 07 Events | Events: the large panel is the first coming event with **Featured** ticked (with none, the next event); then a calendar of every coming event and the next two months with events, up to four each. The calendar shows on wide screens only. Fill in the organiser's page: "Visit event page" opens it, and without it the button says "See all events". Do not tick Featured for a paid event, because the panel has no "Sponsored" label |
 
 ### 12.4c Who's Hiring
 

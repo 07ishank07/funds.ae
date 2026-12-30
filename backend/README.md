@@ -235,7 +235,7 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | `home-re` (four, each with `data-fundsae-sections`) | Home 02 Real Estate & Infrastructure (Residential, Commercial, Infrastructure, Alternative Assets: UAE stories, a photo lead and two headlines) | `news/sections/*.json` |
 | `fund-tracker`, `market-figures` | Home GCC Fund Tracker table (6, then Show all) and the three figures worked out from it (money raised by funds announced in the last 90 days, fund closes, funds raising now). Live mode hides both with nothing published | `content.json` `fundTracker` |
 | `grants-types-home`, `grants-directory` | Home 04: the funding-type chips in two groups and three programme cards (featured first) with amount, who can apply, where, deadline and "Checked" date | `content.json` `grants` |
-| `home-events` | Home 07 Events: the next eight events | `events.json` |
+| `home-events` | Home 07 Events: one large event (the first coming one marked `featured`, else the next), a month calendar of every coming event, and the next two months with events (up to four each); "Add to calendar" makes an .ics file in the browser | `events.json` |
 | `whos-hiring`, `graduate-roles` | Home 05 Jobs & Internships: twenty jobs, and ten graduate roles and internships (`level`) | `content.json` `whosHiring` |
 | `events` | The Events page `Events.dc.html` (up to `data-fundsae-limit`, with event names); upcoming only | `events.json` |
 | `sponsor-platinum`, `sponsor-gold`, `sponsor-posts`, `sponsor-media`, `sponsor-companies` | Sponsor areas on both pages | `sponsors.json` slots |

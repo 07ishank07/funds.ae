@@ -1937,56 +1937,237 @@
     });
   }
 
-  /* 07 Events: the next eight. */
-  var HOME_EVENTS = 8;
+  /* 07 Events: one large event (the first coming event marked Featured in Sanity, else the next one), a month calendar,
+     and the next two months with events, up to four each. The calendar covers every coming event; it is hidden below
+     1180px (home.css). Text is written with textContent only. */
+  var HOME_EVENT_MONTHS = 2;
+  var HOME_EVENTS_A_MONTH = 4;
+  var homeEvents = null; // the coming events, kept for a language switch
+
+  /** Text for a YYYY-MM-DD date in the reader's language. */
+  function eventText(iso, opts) {
+    opts.timeZone = 'UTC';
+    return new Intl.DateTimeFormat(api.lang() === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', opts).format(new Date(iso + 'T00:00:00Z'));
+  }
+
+  /** "11–15" and "Mon–Fri", or "28 Dec" and "to 1 Jan" across two months. The large event uses the long forms. */
+  function eventWhen(ev, long) {
+    var end = ev.endDate && ev.endDate > ev.startDate ? ev.endDate : null;
+    var month = long ? 'long' : 'short';
+    var from = String(Number(ev.startDate.slice(8)));
+    if (end && end.slice(0, 7) !== ev.startDate.slice(0, 7)) {
+      return { day: eventText(ev.startDate, { day: 'numeric', month: 'short' }),
+        week: homeWords('to ', 'إلى ') + eventText(end, long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' }) };
+    }
+    var day = end ? from + '–' + Number(end.slice(8)) : from;
+    var week = eventText(ev.startDate, { weekday: month });
+    if (end) week += (long ? homeWords(' to ', ' إلى ') : homeWords('–', ' – ')) + eventText(end, { weekday: month });
+    return { day: long ? day + ' ' + eventText(ev.startDate, { month: 'short' }) : day, week: week };
+  }
+
+  /** The large event, and the month lists. An event that began in an earlier month counts in this month. */
+  function planHomeEvents(events, today) {
+    var lead = events.filter(function (ev) { return ev.featured === true; })[0] || events[0] || null;
+    var months = [];
+    events.forEach(function (ev) {
+      if (ev === lead) return;
+      var key = (ev.startDate < today ? today : ev.startDate).slice(0, 7);
+      var month = months.filter(function (m) { return m.key === key; })[0];
+      if (!month) months.push(month = { key: key, events: [] });
+      if (month.events.length < HOME_EVENTS_A_MONTH) month.events.push(ev);
+    });
+    return { lead: lead, months: months.slice(0, HOME_EVENT_MONTHS) };
+  }
+
+  /** The days a month's calendar shows, Monday first, each with the events on it. */
+  function calendarDays(ym, events) {
+    var first = Date.parse(ym + '-01T00:00:00Z');
+    var before = (new Date(first).getUTCDay() + 6) % 7;
+    var length = new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5)), 0)).getUTCDate();
+    var days = [];
+    for (var i = 0; i < Math.ceil((before + length) / 7) * 7; i++) {
+      var date = new Date(first + (i - before) * 86400000).toISOString().slice(0, 10);
+      days.push({ date: date, out: date.slice(0, 7) !== ym, events: events.filter(function (ev) { return ev.startDate <= date && date <= (ev.endDate || ev.startDate); }) });
+    }
+    return days;
+  }
+
+  /** An all-day calendar file (iCalendar, RFC 5545) for one event. Its end date is the day after the last day. */
+  function eventCalendarFile(ev, now) {
+    var safe = function (s) { return String(s).replace(/[\\;,]/g, '\\$&').replace(/\s*[\r\n]+\s*/g, ' '); };
+    var plain = function (iso) { return iso.replace(/-/g, ''); };
+    var after = new Date(Date.parse((ev.endDate || ev.startDate) + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10);
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Funds.ae//Events//EN', 'BEGIN:VEVENT', 'UID:' + ev.id + '@funds.ae',
+      'DTSTAMP:' + now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+      'DTSTART;VALUE=DATE:' + plain(ev.startDate), 'DTEND;VALUE=DATE:' + plain(after), 'SUMMARY:' + safe(ev.title),
+      'LOCATION:' + safe([ev.venue, ev.city].filter(Boolean).join(', '))];
+    if (ev.organiser) lines.push('DESCRIPTION:' + safe('Organised by ' + ev.organiser));
+    if (/^https:\/\/\S+$/.test(ev.url || '')) lines.push('URL:' + ev.url);
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    // A line holds at most 75 bytes; longer ones continue on the next line after a space.
+    return lines.map(function (line) {
+      var out = '';
+      var used = 0;
+      Array.from(line).forEach(function (ch) {
+        var size = new TextEncoder().encode(ch).length;
+        if (used + size > 75) { out += '\r\n '; used = 1; }
+        out += ch;
+        used += size;
+      });
+      return out;
+    }).join('\r\n') + '\r\n';
+  }
+
+  function saveEvent(ev) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([eventCalendarFile(ev, new Date())], { type: 'text/calendar;charset=utf-8' }));
+    a.download = ev.id + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+  }
+
+  function eventNode(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function eventLink(a, ev) {
+    var own = api.setLink(a, ev.url, { httpsOnly: true });
+    if (!own) a.href = 'Events.dc.html';
+    return own;
+  }
 
   function homeEventRow(ev) {
     var li = document.createElement('li');
-    var a = document.createElement('a');
-    a.className = 'hm-ev';
-    if (!api.setLink(a, ev.url, { httpsOnly: true })) a.href = 'Events.dc.html';
-    var when = eventDate(ev);
-    var date = document.createElement('span');
-    date.className = 'hm-ev-date';
-    var day = document.createElement('b');
-    day.textContent = when.day;
-    date.appendChild(day);
-    date.appendChild(document.createTextNode(when.month));
-    var body = document.createElement('span');
-    body.className = 'hm-ev-body';
-    var title = document.createElement('strong');
-    title.textContent = ev.title;
-    var meta = document.createElement('span');
-    meta.className = 'hm-meta';
-    meta.textContent = [ev.city, ev.venue].filter(Boolean).join(' \u00b7 ');
-    var tag = document.createElement('span');
-    tag.className = 'hm-ev-tag';
-    tag.textContent = PILLAR_SHORT[ev.pillar] || ev.eventType;
-    var go = document.createElement('span');
-    go.className = 'hm-ev-go';
-    go.setAttribute('aria-hidden', 'true');
-    go.textContent = '\u2192';
-    body.appendChild(title);
-    body.appendChild(meta);
-    body.appendChild(tag);
+    var a = eventNode('a', 'hm-ev');
+    eventLink(a, ev);
+    a.setAttribute('data-ev', ev.id);
+    var when = eventWhen(ev, false);
+    var date = eventNode('span', 'hm-ev-when');
+    date.appendChild(eventNode('b', '', when.day));
+    date.appendChild(document.createTextNode(when.week));
+    var body = eventNode('span', 'hm-ev-what');
+    body.appendChild(eventNode('strong', '', ev.title));
+    body.appendChild(eventNode('span', '', [api.tr(ev.city), api.tr(ev.eventType)].join(' \u00b7 ')));
     a.appendChild(date);
     a.appendChild(body);
-    a.appendChild(go);
     li.appendChild(a);
     return li;
+  }
+
+  function writeHomeLeadEvent(box, ev, today) {
+    var part = function (name) { return box.querySelector('[data-hm-ev-' + name + ']'); };
+    var when = eventWhen(ev, true);
+    part('lead').setAttribute('data-ev', ev.id);
+    part('day').textContent = when.day;
+    part('week').textContent = when.week;
+    part('state').textContent = ev.startDate <= today ? homeWords('On now', 'تقام الآن') : ev.featured ? homeWords('Featured', 'فعالية مميزة') : homeWords('Next up', 'الفعالية القادمة');
+    part('city').textContent = homeWords(' in ', ' في ') + api.tr(ev.city);
+    part('title').textContent = ev.title;
+    part('about').textContent = api.tr(ev.eventType) + (ev.venue ? homeWords(' at ', ' في ') + ev.venue : '') + '.' +
+      (ev.organiser ? homeWords(' Organised by ', ' تنظيم ') + ev.organiser.replace(/\.$/, '') + '.' : '');
+    // Without the organiser's page, a real event's button opens our list and says so.
+    part('visit').textContent = api.tr(eventLink(part('visit'), ev) || state.mode !== 'live' ? 'Visit event page' : 'See all events');
+    part('save').hidden = false;
+    part('save').onclick = function () { saveEvent(ev); };
+  }
+
+  /** The month calendar, and the link between it and the events beside it: pointing at one marks the other. */
+  function bindEventCalendar(box) {
+    var cal = box.querySelector('[data-hm-ev-cal]');
+    var part = function (name) { return cal.querySelector('[data-hm-cal-' + name + ']'); };
+    var month = null;
+    var days = [];
+    var step = function (by) { return new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)) - 1 + by, 1)).toISOString().slice(0, 7); };
+    var light = function (ids) {
+      days.forEach(function (d) { d.node.classList.toggle('is-on', d.events.some(function (ev) { return ids.indexOf(ev.id) >= 0; })); });
+      box.querySelectorAll('.hm-ev').forEach(function (a) { a.classList.toggle('is-on', ids.indexOf(a.getAttribute('data-ev')) >= 0); });
+      var named = homeEvents.filter(function (ev) { return ids.indexOf(ev.id) >= 0; }).map(function (ev) { return ev.title; });
+      part('note').textContent = named.join('; ') || homeWords('Shaded days have an event.', 'الأيام المظللة فيها فعالية.');
+    };
+    var draw = function () {
+      var today = api.dubaiToday();
+      var last = homeEvents.reduce(function (max, ev) { return (ev.endDate || ev.startDate) > max ? ev.endDate || ev.startDate : max; }, today).slice(0, 7);
+      if (month < today.slice(0, 7)) month = today.slice(0, 7);
+      if (month > last) month = last;
+      part('title').textContent = eventText(month + '-01', { month: 'long', year: 'numeric' });
+      part('back').disabled = month <= today.slice(0, 7);
+      part('next').disabled = month >= last;
+      days = calendarDays(month, homeEvents);
+      var week = part('week');
+      var grid = part('days');
+      week.textContent = '';
+      grid.textContent = '';
+      days.slice(0, 7).forEach(function (d) { week.appendChild(eventNode('span', '', eventText(d.date, { weekday: api.lang() === 'ar' ? 'narrow' : 'short' }))); });
+      days.forEach(function (d, i) {
+        var ev = d.events[0];
+        var node = eventNode(ev ? 'button' : 'span', 'hm-cal-day', String(Number(d.date.slice(8))));
+        if (d.out) node.classList.add('is-out');
+        if (d.date === today) node.classList.add('is-today');
+        if (ev) {
+          node.type = 'button';
+          node.setAttribute('aria-label', eventText(d.date, { day: 'numeric', month: 'long' }) + ': ' + d.events.map(function (x) { return x.title; }).join('; '));
+          var same = function (other) { return !!other && other.events[0] === ev; };
+          if (i % 7 === 0 || !same(days[i - 1])) node.classList.add('is-start');
+          if (i % 7 === 6 || !same(days[i + 1])) node.classList.add('is-end');
+          if (i > 0 && same(days[i - 1])) node.tabIndex = -1; // one Tab stop per event
+        }
+        d.node = node;
+        grid.appendChild(node);
+      });
+      light([]);
+    };
+    var point = function (event) {
+      var day = days.filter(function (d) { return d.node === event.target; })[0];
+      var item = event.target.closest ? event.target.closest('[data-ev]') : null;
+      if (day && day.events.length) light(day.events.map(function (ev) { return ev.id; }));
+      else if (item) light([item.getAttribute('data-ev')]);
+    };
+    ['mouseover', 'focusin', 'click'].forEach(function (type) { box.addEventListener(type, point); });
+    box.addEventListener('mouseleave', function () { if (month) light([]); });
+    part('back').addEventListener('click', function () { month = step(-1); draw(); });
+    part('next').addEventListener('click', function () { month = step(1); draw(); });
+    return function (start) { month = month || start; cal.hidden = false; draw(); };
+  }
+
+  var drawEventCalendar = null;
+  function writeHomeEvents() {
+    if (!homeEvents) return;
+    var today = api.dubaiToday();
+    var plan = planHomeEvents(homeEvents, today);
+    slots('home-events').forEach(function (box) {
+      var lead = box.querySelector('[data-hm-ev-lead]');
+      var body = box.querySelector('[data-hm-ev-body]');
+      if (!lead || !body) return;
+      box.querySelector('[data-hm-ev-none]').hidden = !!plan.lead;
+      lead.hidden = !plan.lead;
+      body.hidden = !plan.months.length;
+      if (plan.lead) writeHomeLeadEvent(box, plan.lead, today);
+      body.querySelectorAll('.hm-ev-month').forEach(function (old) { old.remove(); });
+      plan.months.forEach(function (m) {
+        var col = eventNode('div', 'hm-ev-month');
+        var list = document.createElement('ol');
+        m.events.forEach(function (ev) { list.appendChild(homeEventRow(ev)); });
+        col.appendChild(eventNode('h3', '', eventText(m.key + '-01', { month: 'long' })));
+        col.appendChild(list);
+        body.appendChild(col);
+      });
+      if (!plan.months.length) return;
+      drawEventCalendar = drawEventCalendar || bindEventCalendar(box);
+      drawEventCalendar(plan.months[0].key);
+    });
   }
 
   function renderHomeEvents(doc) {
     var today = api.dubaiToday();
     var upcoming = api.items(doc.items, api.valid.event, 'events').filter(function (ev) { return (ev.endDate || ev.startDate) >= today; });
     if (!upcoming.length && state.mode !== 'live') return;
-    slots('home-events').forEach(function (box) {
-      var list = box.querySelector('[data-hm-ev-list]');
-      if (!list) return;
-      list.textContent = '';
-      if (!upcoming.length) list.appendChild(emptyRow('No upcoming events yet. Check back soon.'));
-      upcoming.slice(0, HOME_EVENTS).forEach(function (ev) { list.appendChild(homeEventRow(ev)); });
-    });
+    homeEvents = upcoming.sort(function (a, b) { return a.startDate < b.startDate ? -1 : a.startDate > b.startDate ? 1 : 0; });
+    writeHomeEvents();
   }
 
   /* 05 Jobs & Internships, in the Studio's order, each role opening the employer's own page in a new tab: the first twenty
@@ -2113,6 +2294,7 @@
   api.onLanguageChange(function () {
     renderDate();
     writeHomeLayout();
+    writeHomeEvents();
     if (fundList) renderFundTracker(fundList);
     else slots('fund-tracker').forEach(applyFundFilter);
   });

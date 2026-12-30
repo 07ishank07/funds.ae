@@ -10,7 +10,7 @@ import {HIRING_LIMITS, HOME_SECTIONS, HOME_TOP_TITLE, SPONSOR_SLOTS} from '../sc
 
 const API_VERSION = '2025-02-19'
 // How many of each the home page has room for (js/fundsae-connector.js and js/fundsae-media.js).
-const SHOWN = {posts: 8, programmes: 6, videos: 5, sponsoredVideos: 4, events: 8}
+const SHOWN = {posts: 8, programmes: 6, videos: 5, sponsoredVideos: 4, events: 9}
 
 const on = 'enabled != false && !(_id in path("drafts.**"))'
 const draft = '_id in path("drafts.**")'
