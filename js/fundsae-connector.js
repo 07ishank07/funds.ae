@@ -326,16 +326,6 @@
     });
 
     renderFundingSponsors(pick);
-
-    slots('sponsor-companies').forEach(function (list) {
-      fillList(list, ':scope > a', pick('professionalServices'), function (a, item) {
-        logoBox(a.querySelector(':scope > div'), item, true);
-        var lines = a.querySelectorAll(':scope > span > span');
-        if (lines[0]) lines[0].textContent = item.title;
-        if (lines[1]) lines[1].textContent = item.website || '';
-        sponsorLink(a, item);
-      });
-    });
   }
 
   /* ------------------------- editorial content (Sanity) ------------------------ */
@@ -2237,7 +2227,7 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-posts', 'sponsor-companies', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];
+      var sponsorSlots = ['sponsor-posts', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];
       // Live mode never shows the example sponsors, even if the sponsors cannot be loaded.
       if (state.mode === 'live') renderFundingSponsors(function () { return []; });
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));

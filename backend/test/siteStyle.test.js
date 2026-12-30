@@ -66,8 +66,6 @@ test('filters are home chips, and paid places carry the home paid label', () => 
   for (const n of ['Events.dc.html', 'Videos.dc.html']) {
     assert.ok(/\.ad-label \{ position: absolute; z-index: 2; top: (14|16)px; (left|right): (14|16)px; padding: 1px 6px; border: 1px solid rgba\(231, 207, 169, 0\.7\);/.test(page(n)), `${n}: advert labelled like a paid place`);
   }
-  const partners = read('js', 'fundsae-partners.js');
-  assert.ok(partners.includes("var paid = el('span', 'hm-paid hm-paid--dark', 'Sponsored');") && partners.includes("paid.setAttribute('aria-hidden', 'true');"), 'Partners wall on other pages: Sponsored');
   assert.ok(site.includes('.fx-pillar-partner > span { padding: 1px 6px; border: 1px solid #E7CFA9;'), 'Pillar partner label is the paid pill');
   for (const [name, html] of PAGES) assert.ok(!inlineStyle(html).includes('#C9A961; transform: none;'), `${name}: no gold heading lines`);
 });

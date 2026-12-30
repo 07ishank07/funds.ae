@@ -244,11 +244,9 @@ export const structure = (S, context) =>
       // Watch & Learn: the Videos & Podcasts library (newest first) and its episode pages.
       pageGroup(S, 'page-media', 'Watch & Learn', [
         S.listItem().id('media').title('Videos & Podcasts').child(videos(S)),
-        sponsorArea(S, 'professionalServices'),
       ]),
       pageGroup(S, 'page-events', 'Events', [
         S.listItem().id('events').title('Events').child(events(S)),
-        sponsorArea(S, 'professionalServices'),
       ]),
       pageGroup(S, 'page-partner', 'Partner with us', [
         S.listItem().id('packages').title('Packages').child(S.documentTypeList('advertiseTier').title('Partner with us packages').defaultOrdering(byPosition)),
@@ -285,6 +283,7 @@ export const structure = (S, context) =>
         sponsorArea(S, 'founding'),
         sponsorArea(S, 'platinum'),
         sponsorArea(S, 'gold'),
+        sponsorArea(S, 'professionalServices'),
         sponsorArea(S, 'eliteExclusive'),
         S.divider(),
         // The Finance Careers and Post a Job pages were removed. Roles for the home page and the Jobs page go in Home page > Jobs & Internships.

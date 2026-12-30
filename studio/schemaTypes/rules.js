@@ -34,8 +34,8 @@ export const SPONSOR_SLOTS = {
     maxItems: 15, sponsored: true, text: { label: 20, title: 90, blurb: 160 }, required: ['title'], images: ['image'], colors: [], pillar: 'optional'
   },
   professionalServices: {
-    label: 'Featured Partners',
-    where: 'The scrolling Partners strip at the foot of the Events and Videos & Podcasts pages.',
+    label: 'Featured Partners (not shown)',
+    where: 'Not shown on the website: the scrolling Partners strip was removed.',
     maxItems: 20, sponsored: true, text: { title: 70, website: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
   },
   eliteExclusive: {

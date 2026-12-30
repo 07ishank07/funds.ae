@@ -311,9 +311,7 @@ test('the website scripts and pages agree on data slots', () => {
     // this.html tags its runtime-built sections in script: tag(element, 'slot-name', ...)
     ...[...pages.matchAll(/\btag\([^;]*'([a-z-]+)'(?:, true)?\);/g)].map((m) => m[1]),
     // ...or sets the attribute on an element it builds (the home hero).
-    ...[...pages.matchAll(/setAttribute\('data-fundsae-slot', '([a-z-]+)'\)/g)].map((m) => m[1]),
-    // The Partners wall (Events, Videos & Podcasts) is built by its own script.
-    ...[...readFileSync(path.join(repo, 'js', 'fundsae-partners.js'), 'utf8').matchAll(/setAttribute\('data-fundsae-slot', '([a-z-]+)'\)/g)].map((m) => m[1])
+    ...[...pages.matchAll(/setAttribute\('data-fundsae-slot', '([a-z-]+)'\)/g)].map((m) => m[1])
   ]);
   for (const slot of used) assert.ok(declared.has(slot), `connector uses slot "${slot}" that no page declares`);
   for (const slot of declared) assert.ok(used.has(slot), `page declares slot "${slot}" that the connector never fills`);
@@ -521,20 +519,10 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'ad-travel.jpg')).size < 200 * 1024 && readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8').includes('| `ad-travel.jpg` |'), 'advert photo is light and credited');
   const sponsorConnector = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   assert.ok(!sponsorConnector.includes("slots('sponsor-elite-exclusive')") && !sponsorConnector.includes("pick('eliteExclusive')"), 'connector no longer fills the box');
-  // Partners: a dark logo wall (partners-wall.css, js/fundsae-partners.js), two rows of white logos gliding right to left,
-  // above the footer on the Events & Expos and Videos & Podcasts pages. Still for reduced motion.
-  const wall = readFileSync(path.join(repo, 'frontend_demo', 'partners-wall.css'), 'utf8');
-  const wallJs = readFileSync(path.join(repo, 'js', 'fundsae-partners.js'), 'utf8');
-  assert.ok(wall.includes('grid-template-rows: repeat(2, 76px)') && wall.includes('background: #0B2A30') && wall.includes('.partner .logo:not([style*="url("])'), 'partners logo wall');
-  assert.ok(/@media \(prefers-reduced-motion: reduce\) \{\s*\.partners-viewport/.test(wall), 'the wall stands still for reduced motion');
-  assert.ok(!/innerHTML/.test(wallJs) && wallJs.includes("list.setAttribute('data-fundsae-slot', 'sponsor-companies');") && wallJs.includes("copy.setAttribute('aria-hidden', 'true');"), 'the script builds the wall with textContent and keeps the loop copy hidden');
-  for (const page of ['Events.dc.html', 'Videos.dc.html']) {
-    const html = read(page);
-    assert.ok(html.includes('<link rel="stylesheet" href="partners-wall.css?v=2">'), `${page} loads partners-wall.css`);
-    assert.ok(html.indexOf('src="../js/fundsae-partners.js"') > 0 && html.indexOf('src="../js/fundsae-partners.js"') < html.indexOf('src="../js/fundsae-connector.js"'), `${page} builds the wall before the connector fills it`);
-    assert.match(html, /<section class="partners"[^>]*>[\s\S]*?<\/section>\s*<footer class="site-footer">/, `${page}: the wall sits just above the footer`);
-  }
-  assert.ok(!read('this.html').includes('data-fundsae-partners'), 'the home page has no Partners strip (Featured Partners sits in Discover & Connect)');
+  // The scrolling Partners strip is gone from every page, with its script and stylesheet.
+  for (const page of readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html'))) assert.ok(!/data-fundsae-partners|partners-wall|fundsae-partners/.test(read(page)), `${page} has no Partners strip`);
+  for (const f of ['js/fundsae-partners.js', 'frontend_demo/partners-wall.css']) assert.ok(!existsSync(path.join(repo, f)), `${f} is removed`);
+  assert.ok(!sponsorConnector.includes("slots('sponsor-companies')"), 'the connector no longer fills it');
   // Partner with us: one package card button per API tier (each opens Contact us), and the Exclusive Partner card is #elite-partner.
   const advertise = read('PartnerWithUs.dc.html');
   const cardTiers = [...advertise.matchAll(/data-fundsae-tier="([a-z]+)"/g)].map((m) => m[1]);

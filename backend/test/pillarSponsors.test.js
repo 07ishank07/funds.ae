@@ -70,9 +70,9 @@ test('the site shows the partner line of every pillar on All News and labels spo
   assert.equal(page('News.dc.html').split('Become the ').length, 2, 'their invitations are gone');
   const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   assert.ok(js.includes('line.hidden = false;'), 'a sold partner shows its line');
-  const partnerCode = js.slice(js.indexOf("slots('pillar-partner')"), js.indexOf("slots('sponsor-companies')"));
+  const partnerCode = js.slice(js.indexOf("slots('pillar-partner')"), js.indexOf('renderFundingSponsors(pick);'));
   assert.ok(partnerCode.includes("item.pillar === line.getAttribute('data-pillar')") && partnerCode.includes('sponsorLink(a, partner);') && !partnerCode.includes('innerHTML'), 'partner from the sponsor data, sponsored link, textContent only');
-  assert.ok(js.includes("'sponsor-companies', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];"), 'pillar pages load the sponsor data');
+  assert.ok(js.includes("'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];"), 'pillar pages load the sponsor data');
   assert.ok(js.includes('pillarTag(li, a, item.pillar);') && js.includes('pillarTag(li, name || type, ev.pillar);'), 'labels on posts and events');
   const partnerPage = page('PartnerWithUs.dc.html');
   assert.ok(partnerPage.includes('<strong>Pillar partnership</strong><span class="detail">Your logo as the partner of one news pillar (Real Estate, the flagship, is priced highest)</span>'), 'Elite Partner offers it');

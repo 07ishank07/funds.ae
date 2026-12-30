@@ -34,7 +34,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
-| **Sponsors**, grouped by area | Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner, and the five spots on Find Funding (12.1). Spotlight, Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Sponsors**, grouped by area | Sponsored Posts, Videos and Podcasts, Career Resources, each news pillar's partner, and the five spots on Find Funding (12.1). Spotlight, Featured Partners, Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page layout** | The home page itself: section headings, the line under each, link texts, the order, which sections show, and the Editor's selection (pinned story) | `homePage` (one document) | … `homePage`; the pin in `settings` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, every story page and every job page: headline, subtitle, button and image on the home page; headline with a gold word on the others | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Events" (the next major event, the five after it and a calendar), Events page | `event` | `config/events.json` → `api/v1/events.json` |
@@ -577,7 +577,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 #### UAE Grants & Business Funding Directory
 
-The directory page (`FundingDirectory.dc.html`, linked from the home section, Find Funding and every footer) lists every published programme, featured first. Readers filter by **group**, emirate, business stage and who runs it, search by keyword, and tick *Open now* or *Open to non-nationals*. The filters stay in the address, so a filtered view can be shared. Choosing an emirate also shows the UAE-wide programmes (and, for Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah, the Northern Emirates ones).
+The directory page (`FundingDirectory.dc.html`, linked from the home page's programme cards and Find Funding) lists every published programme, featured first. Readers filter by **group**, emirate, business stage and who runs it, search by keyword, and tick *Open now* or *Open to non-nationals*. The filters stay in the address, so a filtered view can be shared. Choosing an emirate also shows the UAE-wide programmes (and, for Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah, the Northern Emirates ones).
 
 Fields that feed it (all optional; fill in only what the provider's own page says):
 - **Directory group:** Government grants, Startup support, SME financing, Innovation programmes or Investment. Left empty, the programme is grouped by *What it offers* (grant: Government grants; loan or trade finance: SME financing; equity: Investment; support: Startup support).
