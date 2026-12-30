@@ -648,9 +648,9 @@ Claude can propose funds and updates from the news, so the tracker does not have
 | Hero banner | Home page hero banner: headline, subtitle, one button and a photo |
 | Funding programmes | Grants & Funding: Programmes, six cards, featured first. With a published **Sponsored listing**, the first one takes the third card, labelled Sponsored. A programme without an official link carries a "Sample" label while the site is in demo mode |
 | Browse by type | Grants & Funding: Types of funding. Six tiles, each opening Find Funding on that type, with "Sponsored by" when the type has a **Topic sponsor** |
-| Gulf economy | IMF growth and inflation for six countries (`npm run economy`) |
 | Fund News | Published news: the pin in Home page layout, then featured, then newest; four Top stories; Latest by country (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); the newsletter; Sponsored Posts. A publisher's picture shows only when the source allows it; every other story gets a picture from the site's own library |
 | Funds Update | GCC Fund Tracker: the six newest funds. The figures, country tabs and full table are on Find Funding |
+| Gulf economy | IMF growth and inflation for six countries (`npm run economy`) |
 | Jobs & Internships | Who's Hiring: twelve jobs, and six graduate roles and internships; "All jobs" opens the Jobs page with all of them |
 | Top Videos | Our newest video large, then up to four sponsored Videos and Podcasts, then more of the Videos & Podcasts library (five in all) |
 | Events | Events: "Next major event" is the first coming event with **Featured** ticked (with none, the next event), then the five after it and a small calendar of every coming event (wide screens only). Fill in the organiser's page: "Visit event page" opens it, and without it the button says "See all events". Do not tick Featured for a paid event, because the panel has no "Sponsored" label |

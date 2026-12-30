@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="home.css?v=19">
 </head>
 <body>
-<!-- The home page, led by funding: banner, funding programmes, types, Gulf economy, Fund News, Funds Update, jobs,
+<!-- The home page, led by funding: banner, funding programmes, types, Fund News, Funds Update, Gulf economy, jobs,
      videos and events. Plain markup with built-in demo content; js/fundsae-connector.js fills every data-fundsae-slot
      from the API (textContent only) and js/fundsae-media.js fills Top Videos. Styles: home.css. -->
 <div class="fxb-top"><div class="fxb-in"><span data-fundsae-date data-fundsae-badge></span><span class="fxb-tagline">Business funding and fund news for the UAE and Gulf</span></div></div>
@@ -127,22 +127,6 @@
   </div>
 </section>
 
-<!-- Gulf economy: the IMF's figures per country (api/v1/economy.json). -->
-<section class="hm-sec" id="economy" aria-labelledby="hm-economy-title">
-  <div class="hm-in hm-eco" data-fundsae-slot="economy">
-    <div class="hm-eco-head"><h2 id="hm-economy-title">Gulf economy</h2><p><span>IMF projections for</span> <span data-econ-year>2026</span></p></div>
-    <ul class="hm-eco-row" data-econ-rows aria-labelledby="hm-economy-title">
-        <li><p>UAE</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−3.9%</dd></div><div><dt>Inflation</dt><dd>4.5%</dd></div></dl></li>
-        <li><p>Saudi Arabia</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−3.3%</dd></div><div><dt>Inflation</dt><dd>1.9%</dd></div></dl></li>
-        <li><p>Qatar</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−15.6%</dd></div><div><dt>Inflation</dt><dd>3.6%</dd></div></dl></li>
-        <li><p>Kuwait</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−16.7%</dd></div><div><dt>Inflation</dt><dd>2.2%</dd></div></dl></li>
-        <li><p>Oman</p><dl><div><dt>Growth</dt><dd>4.1%</dd></div><div><dt>Inflation</dt><dd>3.2%</dd></div></dl></li>
-        <li><p>Bahrain</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−11.3%</dd></div><div><dt>Inflation</dt><dd>2.2%</dd></div></dl></li>
-    </ul>
-    <p class="hm-meta"><span>Growth is real GDP; inflation is consumer prices.</span> <span>Source:</span> <a data-econ-source href="https://www.imf.org/external/datamapper/datasets/WEO" target="_blank" rel="noopener noreferrer">International Monetary Fund, World Economic Outlook</a></p>
-  </div>
-</section>
-
 <!-- Fund News. Editor's selection: the story pinned in Sanity (Home page layout), else the first featured story,
      else the newest. Top stories: the next four, featured first. Latest by country: the rest. A story without a
      picture we may show takes one from our own library. -->
@@ -239,6 +223,22 @@
       </tbody>
     </table>
     <p class="hm-note">Figures as reported in public announcements.</p>
+  </div>
+</section>
+
+<!-- Gulf economy: the IMF's figures per country (api/v1/economy.json). -->
+<section class="hm-sec" id="economy" aria-labelledby="hm-economy-title">
+  <div class="hm-in hm-eco" data-fundsae-slot="economy">
+    <div class="hm-eco-head"><h2 id="hm-economy-title">Gulf economy</h2><p><span>IMF projections for</span> <span data-econ-year>2026</span></p></div>
+    <ul class="hm-eco-row" data-econ-rows aria-labelledby="hm-economy-title">
+        <li><p>UAE</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−3.9%</dd></div><div><dt>Inflation</dt><dd>4.5%</dd></div></dl></li>
+        <li><p>Saudi Arabia</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−3.3%</dd></div><div><dt>Inflation</dt><dd>1.9%</dd></div></dl></li>
+        <li><p>Qatar</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−15.6%</dd></div><div><dt>Inflation</dt><dd>3.6%</dd></div></dl></li>
+        <li><p>Kuwait</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−16.7%</dd></div><div><dt>Inflation</dt><dd>2.2%</dd></div></dl></li>
+        <li><p>Oman</p><dl><div><dt>Growth</dt><dd>4.1%</dd></div><div><dt>Inflation</dt><dd>3.2%</dd></div></dl></li>
+        <li><p>Bahrain</p><dl><div><dt>Growth</dt><dd class="fx-econ-neg">−11.3%</dd></div><div><dt>Inflation</dt><dd>2.2%</dd></div></dl></li>
+    </ul>
+    <p class="hm-meta"><span>Growth is real GDP; inflation is consumer prices.</span> <span>Source:</span> <a data-econ-source href="https://www.imf.org/external/datamapper/datasets/WEO" target="_blank" rel="noopener noreferrer">International Monetary Fund, World Economic Outlook</a></p>
   </div>
 </section>
 

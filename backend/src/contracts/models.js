@@ -62,9 +62,9 @@ export const HERO_BUTTON_TARGETS = {
 export const HOME_SECTIONS = {
   grants: { intro: true, link: true },
   browse: { intro: false, link: false },
-  economy: { intro: false, link: false },
   'top-news': { intro: false, link: true }, // Fund News
   funds: { intro: false, link: true },
+  economy: { intro: false, link: false },
   jobs: { intro: false, link: true },
   watch: { intro: false, link: true },
   events: { intro: false, link: true }

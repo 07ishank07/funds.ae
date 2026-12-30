@@ -18,9 +18,9 @@ const homeJs = connector.slice(connector.indexOf('/* ---------------------------
 const SECTIONS = [
   ['grants', 'Funding programmes'],
   ['browse', 'Browse by type'],
-  ['economy', 'Gulf economy'],
   ['top-news', 'Fund News'],
   ['funds', 'Funds Update'],
+  ['economy', 'Gulf economy'],
   ['jobs', 'Jobs &amp; Internships'],
   ['watch', 'Top Videos'],
   ['events', 'Events']

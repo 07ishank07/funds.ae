@@ -283,9 +283,9 @@ export const FUND_CANDIDATE_LIMITS = { quote: [3, 280], note: [0, 300], headline
 export const HOME_SECTIONS = [
   {value: 'grants', title: 'Funding programmes', intro: 'Grants, loans, investment and trade finance for UAE businesses, from start-up to scale-up.', link: 'See all programmes'},
   {value: 'browse', title: 'Browse by type', intro: null, link: null},
-  {value: 'economy', title: 'Gulf economy', intro: null, link: null},
   {value: 'top-news', title: 'Fund News', intro: null, link: 'All News'},
   {value: 'funds', title: 'Funds Update', intro: null, link: 'All funds'},
+  {value: 'economy', title: 'Gulf economy', intro: null, link: null},
   {value: 'jobs', title: 'Jobs & Internships', intro: null, link: 'All jobs'},
   {value: 'watch', title: 'Top Videos', intro: null, link: 'All videos'},
   {value: 'events', title: 'Events', intro: null, link: 'All events'},
