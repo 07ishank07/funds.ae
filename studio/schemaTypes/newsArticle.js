@@ -193,6 +193,7 @@ export const newsArticle = defineType({
     defineField({name: 'originalHeadline', title: 'Publisher\'s headline', type: 'string', group: 'source', ...locked}),
     defineField({name: 'originalUrl', title: 'Original article', type: 'url', group: 'source', ...locked, description: 'Open it to read the full story at the publisher.'}),
     defineField({name: 'sourceName', title: 'Source', type: 'string', group: 'source', ...locked}),
+    defineField({name: 'sourceId', title: 'Source id', type: 'string', group: 'source', ...locked}),
     defineField({name: 'source', title: 'Source settings', type: 'reference', to: [{type: 'newsSource'}], weak: true, group: 'source', ...locked}),
     defineField({name: 'sourcePublishedAt', title: 'Published by the source', type: 'datetime', group: 'source', ...locked}),
     defineField({name: 'dateEstimated', title: 'Publication date estimated (the feed gave none)', type: 'boolean', group: 'source', ...locked}),

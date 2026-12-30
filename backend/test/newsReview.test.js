@@ -2,7 +2,7 @@
 // guard, pruning, the file queue, and the public filter that decides what reaches the site.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -138,6 +138,12 @@ test('the importer can never publish, approve or edit what editors own', () => {
   refused({ createIfNotExists: doc, patch: {} }, /one operation/);
   for (const field of NEWS_INGEST_FIELDS) assert.ok(!NEWS_WORKFLOW_FIELDS.includes(field), `${field} is not a workflow field`);
   for (const field of NEWS_PREFILL_FIELDS) assert.ok(!NEWS_WORKFLOW_FIELDS.includes(field), `${field} is not a workflow field`);
+});
+
+test('the Studio knows every field the importer writes on a story', () => {
+  const form = readFileSync(new URL('../../studio/schemaTypes/newsArticle.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const known = new Set([...form.matchAll(/^    defineField\(\{(?:\n      )?name: '([A-Za-z]+)'/gm)].map((m) => m[1]));
+  for (const field of [...NEWS_INGEST_FIELDS, ...NEWS_PREFILL_FIELDS]) assert.ok(known.has(field), `newsArticle has "${field}"`);
 });
 
 test('pruning removes only stale pending and rejected stories', () => {
