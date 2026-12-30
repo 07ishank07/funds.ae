@@ -265,48 +265,9 @@
 
   /* ---------------------------------- sponsors --------------------------------- */
 
-  /** Which sponsor's turn it is: one step further on every visit, remembered in this browser only. */
-  function spotlightTurn(count) {
-    var turn = Math.floor(Math.random() * count);
-    try {
-      var last = parseInt(window.localStorage.getItem('fundsae-spotlight'), 10);
-      if (last >= 0) turn = (last + 1) % count;
-      window.localStorage.setItem('fundsae-spotlight', String(turn));
-    } catch (e) { /* storage is off: a random sponsor */ }
-    return turn;
-  }
-
-  /** Spotlight (home page): one sponsor at a time, always labelled. Its own image wins; then the demo picture for its id
-      (data-hm-pictures); then its colours and initials. Live mode with no sponsor hides the section. */
-  function renderSpotlight(box, items) {
-    if (!items.length) { if (state.mode === 'live') (box.closest('.hm-sec') || box).hidden = true; return; }
-    var item = items[spotlightTurn(items.length)];
-    var a = box.querySelector('[data-hm-spot]');
-    var by = a.querySelector('.hm-spot-by');
-    by.textContent = item.label || '';
-    by.hidden = !item.label;
-    a.querySelector('.hm-spot-title').textContent = item.title;
-    var picture = a.querySelector('.hm-spot-pic');
-    var src = api.imageUrl(item.image) || ((box.getAttribute('data-hm-pictures') || '').split(' ').indexOf(item.id) !== -1 ? 'img/partners/' + item.id + '.png' : null);
-    picture.textContent = '';
-    if (src) {
-      var img = document.createElement('img');
-      img.alt = '';
-      img.loading = 'lazy';
-      img.src = src;
-      picture.appendChild(img);
-    } else {
-      logoBox(picture, item, true);
-    }
-    a.querySelector('.hm-spot-go').hidden = !sponsorLink(a, item);
-    a.setAttribute('aria-label', 'Sponsored: ' + (item.label ? item.label + ', ' : '') + item.title);
-  }
-
   function renderSponsors(doc) {
     var s = doc.slots || {};
     var pick = function (name) { return api.items(s[name], api.valid.sponsorItem, name + ' items'); };
-
-    slots('sponsor-platinum').forEach(function (box) { renderSpotlight(box, pick('platinum')); });
 
     // Sponsored Posts (home): the sponsor's name ("Zoho:", the item's label), the logo (or initials tile), the
     // headline and " — message". The first four show; the rest stay published for when earlier ones end.
@@ -2276,7 +2237,7 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-platinum', 'sponsor-posts', 'sponsor-companies', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];
+      var sponsorSlots = ['sponsor-posts', 'sponsor-companies', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];
       // Live mode never shows the example sponsors, even if the sponsors cannot be loaded.
       if (state.mode === 'live') renderFundingSponsors(function () { return []; });
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));

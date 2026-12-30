@@ -1,5 +1,5 @@
 // The home page (frontend_demo/this.html), led by funding: plain HTML like every other page, the shared header and a photo
-// banner, then nine sections filled by js/fundsae-connector.js (Top Videos by js/fundsae-media.js) with textContent only.
+// banner, then eight sections filled by js/fundsae-connector.js (Top Videos by js/fundsae-media.js) with textContent only.
 // Styles in frontend_demo/site.css (shared) and home.css (home page and Jobs page).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +20,6 @@ const SECTIONS = [
   ['browse', 'Browse by type'],
   ['economy', 'Gulf economy'],
   ['top-news', 'Fund News'],
-  ['spotlight', 'Spotlight'],
   ['funds', 'Funds Update'],
   ['jobs', 'Jobs &amp; Internships'],
   ['watch', 'Top Videos'],
@@ -39,7 +38,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('<link rel="stylesheet" href="site-header.css?v=8">\n<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=18">') && !home.includes('href="hero-banner.css') && !home.includes('href="funds-update.css'), 'shared header, site and home styles only');
+  assert.ok(home.includes('<link rel="stylesheet" href="site-header.css?v=8">\n<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=19">') && !home.includes('href="hero-banner.css') && !home.includes('href="funds-update.css'), 'shared header, site and home styles only');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -87,7 +86,7 @@ test('the banner sits under the header: photo, headline, one button, and only pr
   assert.ok(fill.includes("cdn\\.sanity\\.io") && fill.includes("'?w=1400&h=880&fit=crop&fm=webp&q=80'") && fill.includes('btn.hidden = false'), 'a Sanity photo is cut to size; without a button in Sanity the built-in one stays');
 });
 
-test('nine sections in order, funding first, each with a plain heading', () => {
+test('eight sections in order, funding first, each with a plain heading', () => {
   assert.deepEqual([...home.matchAll(/<section class="hm-sec[^"]*" id="([a-z-]+)"/g)].map((m) => m[1]), SECTIONS.map(([id]) => id));
   for (const [id, title] of SECTIONS) assert.match(section(id), new RegExp(`<h2 id="[a-z-]+">${title}</h2>`), `${id}: heading`);
   assert.ok(!/class="hm-no"|Paid placement/.test(home), 'no section numbers, no Paid placement text');
@@ -99,7 +98,6 @@ test('every section has its data hooks, and the connector fills each one', () =>
   assert.deepEqual(slotsOn('browse'), ['funding-types']);
   assert.deepEqual(slotsOn('economy'), ['economy']);
   assert.deepEqual(slotsOn('top-news'), ['home-editors-pick', 'home-top-stories', 'home-latest', 'sponsor-posts']);
-  assert.deepEqual(slotsOn('spotlight'), ['sponsor-platinum']);
   assert.deepEqual(slotsOn('funds'), ['fund-list']);
   assert.deepEqual(slotsOn('jobs'), ['whos-hiring', 'graduate-roles']);
   assert.deepEqual(slotsOn('events'), ['home-events']);
@@ -142,11 +140,11 @@ test('the layout from Sanity renames, orders and hides sections, and a hidden on
   assert.ok(code.includes('keeping the built-in layout'), 'a layout that does not match the page is ignored');
 });
 
-test('the old home boxes are gone: Real Estate & Infrastructure, Top Tweets, Careers and Grants banners, Partners strip', () => {
-  for (const gone of ['tweets-title', 'social-highlights', 'fx-careers-banner', 'gf-promo', 'data-fundsae-partners', 'fx-pillars', 'Beyond Real Estate', 'fx-founding', 'UAE Stories', 'thought-leaders', 'home-voice', 'Industry Voices', 'market-figures', 'Investment data', 'Discover &amp; Connect', 'Watch &amp; Learn</h2>', 'data-vp-strip', 'home-re', 'GCC Economy', 'Top News', 'hm-gx', 'hm-fi', 'fx-platinum']) {
+test('the old home boxes are gone: Spotlight, Real Estate & Infrastructure, Top Tweets, Careers and Grants banners, Partners strip', () => {
+  for (const gone of ['tweets-title', 'social-highlights', 'fx-careers-banner', 'gf-promo', 'data-fundsae-partners', 'fx-pillars', 'Beyond Real Estate', 'fx-founding', 'UAE Stories', 'thought-leaders', 'home-voice', 'Industry Voices', 'market-figures', 'Investment data', 'Discover &amp; Connect', 'Watch &amp; Learn</h2>', 'data-vp-strip', 'home-re', 'GCC Economy', 'Top News', 'hm-gx', 'hm-fi', 'fx-platinum', 'Spotlight', 'hm-spot', 'sponsor-platinum']) {
     assert.ok(!home.includes(gone), `no ${gone}`);
   }
-  for (const fn of ['function renderNews(', 'function renderTiles(', 'function renderPillarTiles(', 'function renderGccEconomy(', 'function renderHighlights(', 'function renderThoughtLeaders(', 'function renderHomeVoice(', "slots('events-feature')", "slots('market-figures')", 'function renderHomeRealEstate(', "slots('home-re')"]) {
+  for (const fn of ['function renderNews(', 'function renderTiles(', 'function renderPillarTiles(', 'function renderGccEconomy(', 'function renderHighlights(', 'function renderThoughtLeaders(', 'function renderHomeVoice(', "slots('events-feature')", "slots('market-figures')", 'function renderHomeRealEstate(', "slots('home-re')", 'function renderSpotlight(', "slots('sponsor-platinum')"]) {
     assert.ok(!connector.includes(fn), `connector no longer has ${fn}`);
   }
 });
@@ -193,21 +191,6 @@ test('story pictures: the publisher\'s only when the API gives one, else our own
   for (const name of new Set([...Object.values(pick.HOME_PHOTOS).flat(), ...pick.HOME_ANY_PHOTO])) {
     for (const f of [`${name}.jpg`, name === 're-commercial' ? 're-commercial-card.webp' : `${name}.webp`]) assert.ok(existsSync(path.join(repo, 'frontend_demo', 'img', f)), `${f} exists`);
   }
-});
-
-test('Spotlight: one labelled sponsor at a time, the next one on each visit', () => {
-  const spot = section('spotlight');
-  assert.ok(spot.includes('<span class="hm-tag hm-tag--gold">Sponsored</span>') && (spot.match(/data-hm-spot>/g) || []).length === 1, 'one banner, labelled');
-  const turnCode = connector.slice(connector.indexOf('function spotlightTurn('), connector.indexOf('/** Spotlight (home page): one sponsor'));
-  const store = {};
-  const turn = (localStorage) => new Function('window', `${turnCode}; return spotlightTurn;`)({ localStorage });
-  const saved = turn({ getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } });
-  const visits = Array.from({ length: 6 }, () => saved(5));
-  assert.equal(new Set(visits.slice(0, 5)).size, 5, 'five visits, five sponsors');
-  assert.equal(visits[5], visits[0], 'then round again');
-  assert.ok([0, 1].includes(saved(2)), 'fewer sponsors than last time');
-  const blocked = () => { throw new Error('blocked'); };
-  assert.ok([0, 1, 2].includes(turn({ getItem: blocked, setItem: blocked })(3)), 'works without storage');
 });
 
 test('Funds Update: six sample funds, marked as samples, with the full table on Find Funding', () => {
@@ -432,7 +415,7 @@ test('home fillers build with textContent and validated data only', () => {
 
 test('home page photos are light, and lazy below the banner', () => {
   const imgs = [...home.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
-  assert.ok(imgs.length >= 7, 'photos found');
+  assert.equal(imgs.length, 6, 'the banner, the large story and four top stories');
   for (const tag of imgs) {
     const src = tag.match(/src="([^"]+)"/)[1];
     if (!src.includes('home-hero')) assert.ok(tag.includes('loading="lazy"'), `lazy: ${src}`);

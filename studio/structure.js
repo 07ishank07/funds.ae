@@ -168,7 +168,6 @@ const OVERVIEW_TARGETS = {
   posts: (S) => sponsorList(S, 'sponsoredPosts'),
   programmes,
   types: fundingTypes,
-  spotlight: (S) => sponsorList(S, 'platinum'),
   funds,
   'fund-queue': fundQueue,
   jobs: jobRoles,
@@ -213,7 +212,6 @@ export const structure = (S, context) =>
         S.listItem().id('home-grants').title('Funding programmes').child(programmes(S)),
         S.listItem().id('home-types').title('Browse by type').child(fundingTypes(S)),
         pageGroup(S, 'home-top-news', 'Fund News', [newsQueue(S), sponsorArea(S, 'sponsoredPosts')]),
-        sponsorArea(S, 'platinum').title('Spotlight'),
         pageGroup(S, 'home-funds', 'Funds Update', [
           S.listItem().id('fund-tracker').title('Funds').child(funds(S)),
           S.listItem().id('fund-queue').title('Funds to review').child(fundQueue(S)),
@@ -285,6 +283,7 @@ export const structure = (S, context) =>
         S.listItem().id('banners-list').title('Banners').child(S.documentTypeList('banner').title('Banners')),
         S.divider(),
         sponsorArea(S, 'founding'),
+        sponsorArea(S, 'platinum'),
         sponsorArea(S, 'gold'),
         sponsorArea(S, 'eliteExclusive'),
         S.divider(),

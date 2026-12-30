@@ -137,17 +137,6 @@ main.hm .hm-feed .hm-meta { margin-top: 6px; }
 .fx-sp-blurb { color: var(--muted); }
 .fx-pillar-tag { display: inline-block; margin-inline-start: 6px; padding: 0 6px; border: 1px solid #E8DAB6; border-radius: 999px; font-size: 12px; color: var(--muted); }
 
-/* ------------------------------ Spotlight: one sponsor ------------------------------ */
-#spotlight .hm-tag { margin-inline-start: auto; }
-.hm-spot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); overflow: hidden; border-radius: 10px; background: var(--ink); color: #FFFFFF; text-decoration: none !important; }
-.hm-spot-pic { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #17405F center / cover; font-size: 40px; font-weight: 800; }
-.hm-spot-pic img { width: 100%; height: 100%; object-fit: cover; }
-.hm-spot-body { align-self: center; padding: 28px 32px; }
-.hm-spot-by { display: block; margin-bottom: 6px; font-size: 14px; color: #CFDCE8; }
-.hm-spot-title { display: block; font-size: 24px; font-weight: 700; line-height: 1.25; }
-.hm-spot-go { display: block; margin-top: 16px; font-size: 14px; font-weight: 700; color: #6FE0BC; }
-.hm-spot[href]:hover .hm-spot-title { text-decoration: underline; text-underline-offset: 4px; }
-
 /* ------------------------------ Funds Update ------------------------------ */
 .hm-funds { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
 .hm-funds th, .hm-funds td { padding: 13px 0; padding-inline-end: 12px; border-top: 1px solid var(--line-2); text-align: start; }
@@ -290,8 +279,6 @@ html[dir="rtl"] :is(.hm-hero-ticks, .hm-types, .hm-eco-row, .hm-feed, .hm-ts ol,
   .hm-hero h1 { max-width: none; font-size: 33px; }
   .hm-hero .fx-hero-sub { max-width: none; font-size: 15.5px; }
   .hm-hero .fx-hero-btn { display: block; }
-  .hm-spot { grid-template-columns: minmax(0, 1fr); }
-  .hm-spot-body { padding: 18px; }
   .hm-funds { font-size: 14px; }
   .hm-funds :is(th, td):nth-child(4) { display: none; }
   .hm-funds :is(th, td):last-child { padding-inline-end: 0; }

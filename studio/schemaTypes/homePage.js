@@ -100,16 +100,12 @@ export const homePage = defineType({
         ...(s.intro ? {intro: s.intro} : {}),
         ...(s.link ? {linkText: s.link} : {}),
       })),
-      validation: (rule) => [
+      validation: (rule) =>
         rule.required().custom((value) => {
           const ids = (value || []).map((s) => s?.id)
           const complete = ids.length === HOME_SECTIONS.length && HOME_SECTIONS.every((s) => ids.includes(s.value))
           return complete ? true : 'Every section must be here exactly once. Switch off "Show on the site" to hide one.'
         }),
-        rule
-          .custom((value) => ((value || []).some((s) => s?.id === 'spotlight' && s.show === false) ? 'Spotlight is hidden: the sponsors who paid for it will not show on the home page.' : true))
-          .warning(),
-      ],
     }),
   ],
   preview: {prepare: () => ({title: 'Home page layout'})},

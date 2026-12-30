@@ -14,8 +14,8 @@ export const SPONSOR_SLOTS = {
     maxItems: 1, sponsored: true, text: { title: 60, blurb: 140 }, required: ['title'], images: ['image'], colors: []
   },
   platinum: {
-    label: 'Spotlight (home page)',
-    where: 'Home page, the Spotlight section, labelled Sponsored: one large banner with a picture beside the sponsor\'s name (small) and the headline (large). Up to 5 sponsors take turns, one per visit. Add an image; without one the colours and initials show.',
+    label: 'Spotlight (not shown)',
+    where: 'Not shown on the website: the home page Spotlight section was removed.',
     maxItems: 5, sponsored: true, text: { label: 40, title: 60 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
   },
   gold: {
@@ -285,7 +285,6 @@ export const HOME_SECTIONS = [
   {value: 'browse', title: 'Browse by type', intro: null, link: null},
   {value: 'economy', title: 'Gulf economy', intro: null, link: null},
   {value: 'top-news', title: 'Fund News', intro: null, link: 'All News'},
-  {value: 'spotlight', title: 'Spotlight', intro: null, link: null},
   {value: 'funds', title: 'Funds Update', intro: null, link: 'All funds'},
   {value: 'jobs', title: 'Jobs & Internships', intro: null, link: 'All jobs'},
   {value: 'watch', title: 'Top Videos', intro: null, link: 'All videos'},

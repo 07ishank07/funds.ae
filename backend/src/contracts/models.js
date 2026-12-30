@@ -64,7 +64,6 @@ export const HOME_SECTIONS = {
   browse: { intro: false, link: false },
   economy: { intro: false, link: false },
   'top-news': { intro: false, link: true }, // Fund News
-  spotlight: { intro: false, link: false },
   funds: { intro: false, link: true },
   jobs: { intro: false, link: true },
   watch: { intro: false, link: true },

@@ -99,17 +99,10 @@ test('Sponsored Posts: the sponsor name (label) is kept, up to 40 characters, an
     fill.includes("blurb.hidden = !item.blurb;") && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent, sponsored links, empty parts hidden');
 });
 
-test('Spotlight: one banner with the sponsor name (label), a large headline and "Sponsored"', () => {
+test('the Spotlight slot keeps its rules, so stored sponsors stay valid (it is not on the site)', () => {
   const r = validateSponsors({ platinum: [{ id: 's1', label: 'Malaysia Airlines', title: 'Book now, pay later' }, { id: 's2', title: 'No name' }] });
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.slots.platinum.map((p) => p.label), ['Malaysia Airlines', null]);
   assert.ok(validateSponsors({ platinum: [{ id: 'p', label: 'x'.repeat(41), title: 'Spot' }] }).errors.length > 0, 'a name over 40 characters is refused');
   assert.ok(validateSponsors({ platinum: [{ id: 'p', title: 'x'.repeat(61) }] }).errors.length > 0, 'a headline over 60 characters is refused');
-  const home = readFileSync(path.join(repo, 'frontend_demo', 'this.html'), 'utf8');
-  assert.ok(home.includes('<h2 id="platinum-sponsors-title">Spotlight</h2><span class="hm-tag hm-tag--gold">Sponsored</span>') && /<a class="hm-spot" data-hm-spot>.*hm-spot-by.*hm-spot-title.*hm-spot-go/.test(home), 'always labelled: picture, sponsor name, headline, link');
-  const js = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
-  const fill = js.slice(js.indexOf('function renderSpotlight('), js.indexOf('function renderSponsors('));
-  assert.ok(fill.includes("by.textContent = item.label || '';") && fill.includes('by.hidden = !item.label;') &&
-    fill.includes("querySelector('.hm-spot-title').textContent = item.title;") && fill.includes('!sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent; no name, no name line; no link, no Visit website');
-  assert.ok(fill.includes("if (state.mode === 'live')"), 'live mode with no sponsor hides it');
 });

@@ -17,7 +17,7 @@ const LABELS = {
 }
 const HINTS = {
   blurb: 'One short sentence.',
-  label: 'Sponsored Posts and Spotlight: the sponsor\'s name, shown above the headline (for example Zoho). Sponsored listings: the kind of funding and the place, for example "Trade finance · UAE-wide". Other slots: for example "Sponsored" or "Podcast".',
+  label: 'Sponsored Posts: the sponsor\'s name, shown above the headline (for example Zoho). Sponsored listings: the kind of funding and the place, for example "Trade finance · UAE-wide". Other slots: for example "Sponsored" or "Podcast".',
   logoText: 'Shown on the coloured tile when there is no logo image.',
   website: 'For example www.example.ae. Shown as text only; the link below is what people click.',
 }

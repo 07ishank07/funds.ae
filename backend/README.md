@@ -192,7 +192,7 @@ Query parameters are validated against an allow-list (`v` is always allowed for 
 | Slot | Page area | Max | Fields used | `sponsored` |
 |---|---|---|---|---|
 | `founding` | "Elite Founding Sponsor" banner under the masthead on every page except Careers. Empty shows the "Your firm here" advert for the slot | 1 | title, blurb, url, image (logo) | yes |
-| `platinum` | Home Spotlight: one large banner, one sponsor per visit (demo pictures by id until an image is set) | 5 | title, label, url, image, logoText, colorFrom/To | yes |
+| `platinum` | Not shown on the website (the home page Spotlight was removed); still published | 5 | title, label, url, image, logoText, colorFrom/To | yes |
 | `gold` | Not shown on the website (the home page "Gold Sponsors" box was removed); still published | 10 | title, label, url, image, colorFrom/To | yes |
 | `sponsoredPosts` | Home "Sponsored Posts" in Fund News (4 show) | 20 | title, blurb, logoText, url, image, colorFrom/To | yes |
 | `sponsoredMedia` | Home "Videos and Podcasts" | 15 | title, label, blurb, url, image | yes |
@@ -240,7 +240,7 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | `home-events` | Home Events: the next major event (the first coming one marked `featured`, else the next), the five after it and a month calendar of every coming event; "Add to calendar" makes an .ics file in the browser | `events.json` |
 | `whos-hiring`, `graduate-roles` | Home Jobs & Internships: twelve jobs, and six graduate roles and internships (`level`); all of them on `Jobs.dc.html` (`data-fundsae-limit`) | `content.json` `whosHiring` |
 | `events` | The Events page `Events.dc.html` (up to `data-fundsae-limit`, with event names); upcoming only | `events.json` |
-| `sponsor-platinum`, `sponsor-gold`, `sponsor-posts`, `sponsor-media`, `sponsor-companies` | Sponsor areas on both pages | `sponsors.json` slots |
+| `sponsor-gold`, `sponsor-posts`, `sponsor-media`, `sponsor-companies` | Sponsor areas on both pages | `sponsors.json` slots |
 | `grants-sponsor`, `funding-topic-sponsors`, `funding-advisers`, `funds-update-sponsor` | Sponsor spots on Find Funding (sponsored listings go into `grants-programmes`). Demo keeps the built-in "(demo)" examples of a spot without a sponsor; live hides it | `sponsors.json` slots |
 | `sponsor-founding` | Banner under the masthead on every page except Careers (styles in `frontend_demo/founding-banner.css`). With no `founding` sponsor it keeps its "Your firm here" advert in every mode (never "Nothing to show yet") | `sponsors.json` `founding` |
 | `economy` | Home Gulf economy strip: growth (real GDP) and inflation (consumer prices) per country, e.g. -15.6% and 3.6%, the year and the IMF credit link. If the file can't be loaded: "Figures unavailable right now." | `economy.json` |

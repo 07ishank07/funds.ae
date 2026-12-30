@@ -438,15 +438,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   for (const p of heroPages) assert.ok(existsSync(path.join(repo, 'frontend_demo', p.split('#')[0])), `${p} exists`);
   // The connector (the home page news regions are checked in homePage.test.js).
   const connector = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
-  assert.ok(home.includes('<h2 id="platinum-sponsors-title">Spotlight</h2>') && home.includes('src="img/partners/'), 'Spotlight with a dummy picture');
   assert.ok(!home.includes('gold-sponsors-title') && !home.includes("'sponsor-gold'"), 'home has no Gold Sponsors box');
-  // Every Gold Partner in sponsors.json has its own dummy picture, and the page lists the same ids.
-  const partnerIds = JSON.parse(readFileSync(path.join(backend, 'config', 'sponsors.json'), 'utf8')).platinum.map((p) => p.id);
-  const pictured = home.match(/data-hm-pictures="([^"]+)"/)[1].split(' ');
-  for (const id of partnerIds) {
-    assert.ok(existsSync(path.join(repo, 'frontend_demo', 'img', 'partners', `${id}.png`)), `dummy picture for ${id}`);
-    assert.ok(pictured.includes(id), `home lists ${id}`);
-  }
   // The site menu is in the footer on every page, not in the header.
   // The site menu is in the footer on every page (the home page too), not in the header.
   for (const page of ['this', 'Jobs', 'About', 'PartnerWithUs', 'Events', 'GrantsFunding', 'PodcastEpisode', 'Privacy', 'News', 'Terms', 'Videos', 'FundingDirectory']) {

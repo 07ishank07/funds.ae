@@ -6,7 +6,7 @@ import {useCallback, useEffect, useState} from 'react'
 import {useClient} from 'sanity'
 import {usePaneRouter} from 'sanity/structure'
 import {Badge, Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
-import {HIRING_LIMITS, HOME_SECTIONS, SPONSOR_SLOTS} from '../schemaTypes/rules.js'
+import {HIRING_LIMITS, HOME_SECTIONS} from '../schemaTypes/rules.js'
 
 const API_VERSION = '2025-02-19'
 // How many of each the home page has room for (js/fundsae-connector.js and js/fundsae-media.js).
@@ -21,7 +21,6 @@ const TYPES = {
   posts: sponsors('sponsoredPosts'),
   programmes: '_type == "fundingProgramme"',
   types: '_type == "fundingType"',
-  spotlight: sponsors('platinum'),
   funds: '_type == "trackedFund"',
   jobs: `_type == "hiringRole" && !(${EARLY})`,
   early: `_type == "hiringRole" && ${EARLY}`,
@@ -73,8 +72,6 @@ function describe(id, d) {
       return {info: live.types ? 'The six types on the page, in your words' : 'The built-in types of funding', sample: false, builtIn: !live.types, notes: [waiting('types')], edit: [['types', 'Types of funding']]}
     case 'economy':
       return {info: 'IMF figures, updated by the site itself', sample: false, notes: [], edit: []}
-    case 'spotlight':
-      return {info: `${of(live.spotlight, SPONSOR_SLOTS.platinum.maxItems, 'sponsors')}, one shown per visit`, sample: !live.spotlight, notes: [waiting('spotlight')], edit: [['spotlight', 'Edit']]}
     case 'funds':
       return {
         info: plural(live.funds, 'fund'),

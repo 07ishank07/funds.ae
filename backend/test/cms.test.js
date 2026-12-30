@@ -833,13 +833,13 @@ test('home page layout from Sanity: headings, order and hidden sections, every s
   assert.deepEqual(start.content.homePage.sections.map((s) => s.id), Object.keys(HOME_SECTIONS), 'the built-in order');
   for (const s of start.content.homePage.sections) sameKeys(s, DTO_FIELDS.homeSection, s.id);
   // Renamed, reordered and hidden.
-  const changed = check(doc({ sections: sections({ 'top-news': { title: 'Headlines' },  funds: { title: 'Fund Watch', titleAr: 'متابعة الصناديق' }, watch: { show: false }, spotlight: { intro: 'Not shown' } }).reverse() }));
+  const changed = check(doc({ sections: sections({ 'top-news': { title: 'Headlines' },  funds: { title: 'Fund Watch', titleAr: 'متابعة الصناديق' }, watch: { show: false }, economy: { intro: 'Not shown' } }).reverse() }));
   assert.deepEqual(changed.errors, []);
   const by = Object.fromEntries(changed.content.homePage.sections.map((s) => [s.id, s]));
   assert.deepEqual(changed.content.homePage.sections.map((s) => s.id), Object.keys(HOME_SECTIONS).reverse(), 'the editor\'s order');
   assert.deepEqual([by['top-news'].title, by.funds.title, by.funds.titleAr, by.funds.intro, by.watch.show, by.events.show], ['Headlines', 'Fund Watch', 'متابعة الصناديق', null, false, true]);
   assert.deepEqual(by.grants.intro, studio.HOME_SECTIONS[0].intro);
-  assert.equal(by.spotlight.intro, null, 'no text where the section has no place for it');
+  assert.equal(by.economy.intro, null, 'no text where the section has no place for it');
   // Refused in plain language.
   const refused = (list) => check(doc({ sections: list })).errors.join('\n');
   assert.match(refused(sections().slice(1)), /missing grants\. Every section must be listed/);

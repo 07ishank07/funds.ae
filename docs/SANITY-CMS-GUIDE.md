@@ -34,7 +34,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
-| **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner, and the five spots on Find Funding (12.1). Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Sponsors**, grouped by area | Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner, and the five spots on Find Funding (12.1). Spotlight, Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page layout** | The home page itself: section headings, the line under each, link texts, the order, which sections show, and the Editor's selection (pinned story) | `homePage` (one document) | … `homePage`; the pin in `settings` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, every story page and every job page: headline, subtitle, button and image on the home page; headline with a gold word on the others | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Events" (the next major event, the five after it and a calendar), Events page | `event` | `config/events.json` → `api/v1/events.json` |
@@ -420,7 +420,7 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   4. Drafts, meaning unpublished changes, are never shown.
 - **Take something down without deleting it:** switch off **Show on the site** and publish.
 - **Order:** lower **Order** numbers show first.
-- **Limits:** the Studio tells you when a field is too long or an area is full. Each area holds only as many items as the page has room for: 5 Spotlight sponsors, 5 Top Tweets, 4 Partner with us packages.
+- **Limits:** the Studio tells you when a field is too long or an area is full. Each area holds only as many items as the page has room for: 5 Top Tweets, 4 Partner with us packages.
 - **Top Tweets:** write one line in your own words about the post, then paste the link to the post. Don't paste the post's text.
 - **Partner with us packages** (Partner with us packages in the Studio menu). Each document is one card on the Partner with us page and one choice in its enquiry form:
   - **Add** a package: create a document, give it a **Package id** (for example `silver-plus`; lowercase letters, numbers and dashes; keep it once the package is live, because enquiries record it), a title and a price. The page has room for 4 packages.
@@ -429,7 +429,6 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
   - The package with id `exclusive` is the dark Elite Partner card (id `elite-partner` on the page). The id `silver` is the Gold Partner card: ids stay fixed when titles change.
 - **Home page hero banner** (in the Studio menu). On the **home page** it is the large photo banner: the headline, the subtitle, one **button** (text and the page it opens; leave both empty for the built-in button, which goes to Funding programmes) and the photo on the right. The three short ticks under the button are part of the page: "Links to official pages" and "Every listing shows when it was checked" appear by themselves once **every** published programme has an official link and a *Last checked* date. The site cuts your picture to 1400 × 880 and, for phones, 1035 × 880 (WebP) through Sanity's image service. The **same document** also feeds the slim banner on About, Privacy, Terms and every story and job page: there it shows the headline as a plain line with the **Banner style** (Photo, Minimal or Classic) and the **Word to highlight**, and cuts the picture to 1440 × 320 and 750 × 500, so keep the subject away from the edges. Upload only a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB; best as WebP under 250 KB, landscape, at least 1440 px wide), with a description. Unpublish the document to go back to the built-in banners (licensed photos of Downtown Dubai, credited in frontend_demo/img/CREDITS.md).
-- **Spotlight** (Home page → Spotlight; home page, one large banner between Fund News and Funds Update, labelled Sponsored): up to 5 sponsors take turns, a different one on each visit. It shows the **Image** (wide, 16:9) beside **Small label or sponsor name** (for example Malaysia Airlines) and **Name or headline** (for example Book now, pay later; up to 60 characters), with "Visit website" when there is a link. Leave the sponsor name empty and the headline shows alone. Without an image its colours and initials show.
 - **Sponsored Posts** (Home page → Fund News → Sponsored Posts; home page, beside the news; four show): each post shows **Small label or sponsor name**
   as "Zoho:" above the headline (up to 40 characters; left empty, the line is hidden), the logo image (or the
   **Logo text** initials on the tile colour) on the right, and **Name or headline** followed by " — **One-line message**".
@@ -543,7 +542,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 | Menu group | What you edit there |
 |---|---|
-| **Home page** | In page order: **Home page at a glance** (what is live, sample or hidden), **Home page layout** (headings, order, show or hide, the pinned story), Hero banner, Funding programmes, Browse by type, Fund News (news queue, Sponsored Posts), Spotlight, Funds Update, Jobs & Internships, Top Videos, Events |
+| **Home page** | In page order: **Home page at a glance** (what is live, sample or hidden), **Home page layout** (headings, order, show or hide, the pinned story), Hero banner, Funding programmes, Browse by type, Fund News (news queue, Sponsored Posts), Funds Update, Jobs & Internships, Top Videos, Events |
 | **News (six pillars)** | The News Review Queue; news sources, Capital Types and Asset Classes; the Pillar partner of each news topic on the All News page |
 | **Grants & Funding** | Programmes (the opportunity cards; the home page shows six, featured first) and Types of funding (the twelve tiles; six of them on the home page); **Sponsors on this page** (the five sponsor spots) |
 | **Watch & Learn** | Videos & Podcasts: the library on the Videos & Podcasts page and each item's own page |
@@ -636,7 +635,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 **See how it stands:** Home page → **Home page at a glance** lists every section in the order the site shows it: *Live*, *Sample content* (nothing of yours is published there), *Built-in* (the hero banner) or *Hidden*, how much is filled, drafts and proposals waiting, and buttons to the right place. It changes nothing. In demo mode the site always shows sample events: yours appear once `mode` in `settings.json` is `live`.
 
 **Change the page:** Home page → **Home page layout**, one document that starts with today's page.
-- **Order:** drag the sections. **Hide:** open a section and switch off *Show on the site*; its content is kept. Hiding Spotlight takes paid sponsors off the home page, so the Studio warns you.
+- **Order:** drag the sections. **Hide:** open a section and switch off *Show on the site*; its content is kept.
 - **Words:** the heading, the line under it and the link text (the page a link opens stays the same). An empty line or link text removes it.
 - **Arabic:** the site only knows the Arabic for the original wording. When you change a text, fill in its Arabic field too, or Arabic readers see it in English.
 - **Editor's selection:** choose a published UAE story for the large place in Fund News. Leave it empty for the automatic choice (the first featured story, or else the newest). A story that is no longer live, or is not a UAE story, is ignored.
@@ -651,7 +650,6 @@ Claude can propose funds and updates from the news, so the tracker does not have
 | Browse by type | Grants & Funding: Types of funding. Six tiles, each opening Find Funding on that type, with "Sponsored by" when the type has a **Topic sponsor** |
 | Gulf economy | IMF growth and inflation for six countries (`npm run economy`) |
 | Fund News | Published news: the pin in Home page layout, then featured, then newest; four Top stories; Latest by country (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); the newsletter; Sponsored Posts. A publisher's picture shows only when the source allows it; every other story gets a picture from the site's own library |
-| Spotlight | Sponsors: Spotlight, one sponsor per visit |
 | Funds Update | GCC Fund Tracker: the six newest funds. The figures, country tabs and full table are on Find Funding |
 | Jobs & Internships | Who's Hiring: twelve jobs, and six graduate roles and internships; "All jobs" opens the Jobs page with all of them |
 | Top Videos | Our newest video large, then up to four sponsored Videos and Podcasts, then more of the Videos & Podcasts library (five in all) |
