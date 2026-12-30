@@ -47,9 +47,9 @@ The two packages on **Partner with us** still promise places the website no long
 
 | Package | Remove or switch off | You could offer instead |
 |---|---|---|
-| Gold Partner | "Featured Partner link", "Partners logo scroll", "Top hiring companies", "Career Resources", "Logo on job postings", and the Top Tweets line | "Application help: your firm under Get help with your application on Find Funding" · "Sponsored listing: your programme among the funding programmes" |
+| Gold Partner | "Featured Partner link", "Partners logo scroll", "Top hiring companies", "Career Resources", "Logo on job postings" | "Application help: your firm under Get help with your application on Find Funding" · "Sponsored listing: your programme among the funding programmes" |
 | Gold Partner | "Job posts: 10 job posts a month, 1 pinned in Top Jobs" | "Job posts: up to 10 open roles on the Jobs page" |
-| Elite Partner | "Spotlight logo on Home Page", and the Thought Leaders line | "Page sponsor: your logo at the top of Find Funding" · "Watch & Learn advert" or "Events page advert" |
+| Elite Partner | "Spotlight logo on Home Page" | "Page sponsor: your logo at the top of Find Funding" · "Watch & Learn advert" or "Events page advert" |
 | Elite Partner | "Job posts: 20 job posts a month, 2 pinned in Top Jobs" | "Job posts: up to 20 open roles on the Jobs page" |
 | Elite Partner | "Home page banner: your brand in the banner on the home page" (the banner has no sponsor place) | "Topic sponsor: your name on one type of funding" |
 

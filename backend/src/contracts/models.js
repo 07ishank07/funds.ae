@@ -19,25 +19,25 @@ export const API_VERSION = 1;
 export const CATEGORY_IDS = ['uae', 'world'];
 export const EMPLOYMENT_TYPES = ['Full-time', 'Part-time', 'Contract', 'Internship', 'Temporary'];
 export const JOB_STATUSES = ['open', 'closed', 'expired'];
-export const SPONSOR_SLOTS = ['founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'eliteExclusive', 'careerResources', 'pillarPartners',
+export const SPONSOR_SLOTS = ['sponsoredPosts', 'sponsoredMedia', 'pillarPartners',
   // Find Funding page (GrantsFunding.dc.html)
   'grantsSponsor', 'fundingTopicSponsors', 'fundingListings', 'fundingAdvisers', 'fundsUpdateSponsor',
   // The photo adverts of Watch & Learn (Videos.dc.html) and Events (Events.dc.html)
   'watchBanner', 'eventsBanner'];
-export const SUBMISSION_KINDS = ['contact', 'newsletter', 'advertise', 'event', 'job'];
+export const SUBMISSION_KINDS = ['contact', 'newsletter', 'advertise', 'event'];
 export const SUBMISSION_STATUSES = ['new', 'pending-review', 'approved', 'rejected', 'spam'];
 // Partner with us packages are editor-defined in Sanity (any id like 'gold' or 'silver-plus'). These are the default
 // packages: the seed, the page's built-in fallback cards and the enquiry form's fallback list.
 export const ADVERTISING_TIERS = ['silver', 'gold', 'exclusive'];
 // Home page placements a package can include, each switched on and described per package (Partner with us cards).
-export const ADVERTISE_PLACEMENTS = ['sponsoredPosts', 'videos', 'events', 'influencers', 'tweets'];
+export const ADVERTISE_PLACEMENTS = ['sponsoredPosts', 'videos', 'events'];
 export const ADVERTISE_PLACEMENT_LABELS = {
   sponsoredPosts: 'Sponsored Posts',
   videos: 'Videos and Podcasts',
-  events: 'Events and Expos',
-  influencers: 'Thought Leaders and Influencers',
-  tweets: 'Top Tweets (X posts)'
+  events: 'Events and Expos'
 };
+// Placements whose home page box was removed. One still listed on a package in Sanity is skipped, never an error.
+export const RETIRED_ADVERTISE_PLACEMENTS = ['influencers', 'tweets'];
 // Packages no longer offered. An entry still in Sanity is skipped when content is published (not an error),
 // and the enquiry form no longer accepts it. 'platinum' was the Elite Partner package.
 export const RETIRED_ADVERTISING_TIERS = ['platinum'];
@@ -73,14 +73,11 @@ export const HOME_SECTIONS = {
   events: { intro: false, link: true, count: true }
 };
 export const HOME_COUNTS = [3, 6, 9, 12];
-// Reusable banners (Sanity "banner", content.json banners): one per placement. The photo banners of All News, Jobs and
-// Watch & Learn (PAGE_BANNER_PLACEMENTS) keep their own button, which moves down the page; only its words change. The
-// button of the other two, which no page shows, opens a site page.
-export const PAGE_BANNER_PLACEMENTS = ['news', 'jobs', 'watch'];
-export const BANNER_PLACEMENTS = ['careers', 'grants', ...PAGE_BANNER_PLACEMENTS];
-export const BANNER_TARGETS = { ...HERO_BUTTON_TARGETS };
+// Page banners (Sanity "banner", content.json banners): the photo banners of All News, Jobs and Watch & Learn. Each keeps
+// its own button, which moves down the page; only its words change.
+export const BANNER_PLACEMENTS = ['news', 'jobs', 'watch'];
 // Editorial content managed in Sanity (studio/) and published as api/v1/content.json.
-export const CONTENT_SLOTS = ['socialHighlights', 'advertiseTiers'];
+export const CONTENT_SLOTS = ['advertiseTiers'];
 // Grants & Funding (content.json "grants", edited in Sanity): the twelve funding types (each id has its own icon on
 // the site, so the list is fixed), what a programme is, and where it applies. Equal to studio/schemaTypes/rules.js.
 export const FUNDING_TYPE_IDS = ['sme-grants', 'startup', 'rd', 'technology', 'green', 'manufacturing', 'export', 'sme-loans', 'islamic', 'emirati', 'venture', 'free-zone'];
@@ -221,18 +218,6 @@ export { NEWS_STATUSES, NEWS_GEOGRAPHIES, NEWS_TRANSACTION_TYPES, NEWS_HOME_SECT
  * @property {string} firstSeenAt
  * @property {string} lastSeenAt
  * @property {string|null} [closedAt]
- * Jobs posted through the Careers section of Sanity also carry (src/jobs/publicFilter.js toPublicJob):
- * @property {string} [slug]          job page frontend_demo/jobs/<slug>.html
- * @property {string} [companyUrl]
- * @property {string} [workMode]      one of JOB_FORM_OPTIONS.workMode
- * @property {string} [seniority]
- * @property {string} [regulator]
- * @property {{from:number, to:number|null, currency:string, period:string}} [salary]
- * @property {string} [visa]
- * @property {string} [description]   plain paragraphs (job page only)
- * @property {string[]} [requirements] (job page only)
- * @property {string} [logoUrl]       the employer's logo (Sanity CDN)
- * @property {string} [employerKey]   the employer document's id
  */
 
 /**
@@ -257,39 +242,11 @@ export { NEWS_STATUSES, NEWS_GEOGRAPHIES, NEWS_TRANSACTION_TYPES, NEWS_HOME_SECT
  * @property {string|null} blurb
  * @property {string|null} label
  * @property {string|null} logoText
- * @property {string|null} website   display text such as "www.example.ae", never a link
  * @property {string|null} url       https only; null renders as a non-link placeholder
  * @property {string|null} image     assets/sponsors/*.png|jpg|webp or https URL
  * @property {string|null} colorFrom #RRGGBB
  * @property {string|null} colorTo   #RRGGBB
  * @property {string|null} endDate   last day (UAE), YYYY-MM-DD; the website hides the item after it
- */
-
-/**
- * @typedef {Object} SocialHighlightRecord  (config/content.json "socialHighlights"; home "Top Tweets")
- * @property {string} id
- * @property {boolean} [enabled]
- * @property {string} accountName
- * @property {string} handle        without the @
- * @property {string} text          editor-written line about the post, never the post itself
- * @property {string} url           https link to one post on x.com / twitter.com
- * @property {string} initials      avatar text, 1-3 capitals
- * @property {string|null} color    avatar #RRGGBB
- */
-
-/**
- * @typedef {Object} ThoughtLeaderRecord  (config/content.json "thoughtLeaders"; home "UAE Thought Leaders and Influencers")
- * @property {string} id
- * @property {boolean} [enabled]
- * @property {string} name          as publicly known; only people who agreed to be listed
- * @property {string} role
- * @property {string|null} initials avatar text, 1-3 capitals (null: the site uses the name's first letters)
- * @property {string|null} color    avatar #RRGGBB
- * @property {string|null} url      https public profile
- * @property {string|null} photo    https image url, only with the person's consent (checked by cms:pull)
- * @property {string|null} photoAlt
- * @property {boolean} sponsored    part of a paid package: labelled "Sponsored"
- * @property {number|null} position the lowest is the Top voice
  */
 
 /**
@@ -423,8 +380,7 @@ export const DB_MODELS = {
     fields: [
       'jobId', 'employerId', 'sourceId', 'sourceName', 'externalId', 'title', 'company', 'location', 'url',
       'canonicalUrl', 'department', 'employmentType', 'featured', 'status', 'postedAt', 'expiresAt',
-      'firstSeenAt', 'lastSeenAt', 'closedAt', 'slug', 'companyUrl', 'workMode', 'seniority', 'regulator', 'salary',
-      'visa', 'description', 'requirements', 'logoUrl', 'employerKey'
+      'firstSeenAt', 'lastSeenAt', 'closedAt'
     ]
   },
   events: {
@@ -433,11 +389,7 @@ export const DB_MODELS = {
   },
   sponsorItems: {
     table: 'sponsor_items',
-    fields: ['id', 'slot', 'position', 'enabled', 'title', 'blurb', 'label', 'logoText', 'website', 'url', 'image', 'colorFrom', 'colorTo', 'resourceType', 'pillar', 'topic', 'endDate']
-  },
-  socialHighlights: {
-    table: 'social_highlights',
-    fields: ['id', 'position', 'enabled', 'accountName', 'handle', 'text', 'url', 'initials', 'color']
+    fields: ['id', 'slot', 'position', 'enabled', 'title', 'blurb', 'label', 'logoText', 'url', 'image', 'colorFrom', 'colorTo', 'pillar', 'topic', 'endDate']
   },
   advertiseTiers: {
     table: 'advertise_tiers',
@@ -467,25 +419,20 @@ export const DB_MODELS = {
     table: 'tracked_funds',
     fields: ['id', 'name', 'manager', 'strategy', 'currency', 'target', 'raised', 'status', 'announcedAt', 'sourceName', 'sourceUrl', 'country', 'themes', 'history', 'enabled']
   },
-  // Reusable banners (Sanity "banner"): public content, a photo carries its credit and licence.
+  // Page banners (Sanity "banner"): public content, a photo carries its credit and licence.
   siteBanners: {
     table: 'site_banners',
-    fields: ['placement', 'eyebrow', 'title', 'titleAr', 'text', 'textAr', 'buttonLabel', 'buttonLabelAr', 'buttonTarget', 'image', 'imageAlt', 'credit', 'startDate', 'endDate', 'enabled']
+    fields: ['placement', 'title', 'titleAr', 'text', 'textAr', 'buttonLabel', 'buttonLabelAr', 'image', 'imageAlt', 'credit', 'startDate', 'endDate', 'enabled']
   },
   // Home page layout (Sanity singleton "homePage"): public, headings and order only.
   homePage: {
     table: 'home_page',
     fields: ['sections']
   },
-  // Site settings (Sanity singletons "siteSettings", and "homePage" for the pinned story): public, no personal data.
+  // Site settings (Sanity singletons "siteSettings" for the footer line, "homePage" for the pinned story): public, no personal data.
   siteSettings: {
     table: 'site_settings',
     fields: ['topUaeStoryId', 'footerTagline']
-  },
-  // Thought Leaders (Sanity "thoughtLeader"): public, people who agreed to be listed; a photo only with consent.
-  thoughtLeaders: {
-    table: 'thought_leaders',
-    fields: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored', 'position', 'enabled']
   },
   // Who's Hiring (Sanity "hiringRole"): public; firms' open roles linking to the employers' own pages.
   hiringRoles: {
@@ -532,12 +479,11 @@ export const DTO_FIELDS = {
   storyTag: ['id', 'label'],
   job: [
     'id', 'title', 'company', 'employerId', 'location', 'url', 'postedAt', 'department', 'employmentType',
-    'featured', 'source', 'sourceId', 'slug', 'salary', 'visa', 'seniority', 'workMode', 'regulator', 'logoUrl'
+    'featured', 'source', 'sourceId'
   ],
-  employer: ['id', 'name', 'initials', 'openJobs', 'featured', 'logoUrl', 'description', 'website'],
+  employer: ['id', 'name', 'initials', 'openJobs', 'featured'],
   event: ['id', 'title', 'eventType', 'startDate', 'endDate', 'city', 'venue', 'url', 'organiser', 'featured', 'pillar'],
-  sponsorItem: ['id', 'title', 'blurb', 'label', 'logoText', 'website', 'url', 'image', 'colorFrom', 'colorTo', 'resourceType', 'pillar', 'topic', 'endDate', 'sponsored'],
-  socialHighlight: ['id', 'accountName', 'handle', 'text', 'url', 'initials', 'color'],
+  sponsorItem: ['id', 'title', 'blurb', 'label', 'logoText', 'url', 'image', 'colorFrom', 'colorTo', 'pillar', 'topic', 'endDate', 'sponsored'],
   advertiseTier: ['id', 'name', 'badge', 'price', 'priceNote', 'showPrice', 'duration', 'placements', 'features', 'ctaLabel', 'ctaUrl', 'featured'],
   // content.json grants.types (count = shown programmes of that type) and grants.programmes (url null = "coming soon").
   fundingType: ['id', 'title', 'description', 'count'],
@@ -558,8 +504,6 @@ export const DTO_FIELDS = {
   homePage: ['sections'],
   // count: one of HOME_COUNTS, or null for the usual number.
   homeSection: ['id', 'show', 'title', 'titleAr', 'intro', 'introAr', 'linkText', 'linkTextAr', 'count'],
-  // content.json thoughtLeaders (null: built-in demo list, or the box hidden in live mode); the first is the Top voice.
-  thoughtLeader: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored'],
   // content.json whosHiring (null: built-in demo roles, or the box hidden in live mode), lowest order first. endDate
   // YYYY-MM-DD or null: the website hides the role after that day. level: one of HIRING_LEVELS ('experienced' when not given).
   hiringRole: ['id', 'role', 'level', 'city', 'employer', 'url', 'initials', 'color', 'endDate'],
@@ -567,7 +511,7 @@ export const DTO_FIELDS = {
   mediaItem: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'image', 'thumb'],
   // content.json partnerPage (null: the page keeps its built-in copy).
   partnerPage: ['headline', 'highlight', 'readers', 'benefits', 'enquiriesEmail', 'officeName', 'officeAddress', 'subjects'],
-  banner: ['placement', 'eyebrow', 'title', 'titleAr', 'text', 'textAr', 'buttonLabel', 'buttonLabelAr', 'buttonHref', 'image', 'imageAlt', 'credit', 'startDate', 'endDate'],
+  banner: ['placement', 'title', 'titleAr', 'text', 'textAr', 'buttonLabel', 'buttonLabelAr', 'image', 'imageAlt', 'credit', 'startDate', 'endDate'],
   advertisePlacement: ['type', 'label', 'detail'],
   page: ['slug', 'title', 'intro', 'updatedAt', 'blocks'],
   hero: ['eyebrow', 'title', 'highlight', 'subtitle', 'image', 'imageAlt', 'style', 'buttonLabel', 'buttonHref', 'button2Label', 'button2Href'],

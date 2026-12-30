@@ -5,7 +5,6 @@
 import { HEX_COLOR, ID_PATTERN, IMAGE_MAX_BYTES, IMAGE_TYPES } from './rules.js'
 
 const API_VERSION = '2025-02-19'
-const WEBSITE = /^(?:www\.)?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i
 
 /** Text with a [min, max] length; required when min > 0. */
 export function textRule(rule, [min, max], {required = min > 0} = {}) {
@@ -35,12 +34,6 @@ export function httpsRule(rule, {required = false} = {}) {
 
 export function hexRule(rule) {
   return rule.custom((value) => (!value || HEX_COLOR.test(value) ? true : 'Use a hex colour such as #137A72.'))
-}
-
-export function websiteRule(rule, max) {
-  return rule.max(max).custom((value) =>
-    !value || WEBSITE.test(value) ? true : 'Write it like www.example.ae (it is shown as text, not a link).',
-  )
 }
 
 /** PNG, JPG or WebP up to 500 KB. SVG is refused because it can carry scripts. */

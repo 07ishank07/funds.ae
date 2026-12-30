@@ -24,9 +24,9 @@ export const uaeToday = (now) => new Intl.DateTimeFormat('en-CA', { timeZone: 'A
 export const GENERATED_NOTE = 'Written by `npm run cms:pull` from Sanity. Edit the content in the Studio (studio/), not here: the next publish overwrites this file. See docs/SANITY-CMS-GUIDE.md.';
 
 const CONTENT_HELP = [
-  'Editorial content shown on the website: socialHighlights (home "Top Tweets"), advertiseTiers (Partner with us page packages), pages (About, Privacy, Terms body copy), hero (home banner), grants (Grants & Funding types and programmes) banners (Finance Careers banner, Grants & Funding card) and settings (pinned Top UAE Story, footer tagline).',
+  'Editorial content shown on the website: advertiseTiers (Partner with us page packages), pages (About, Privacy, Terms body copy), hero (home banner), grants (Grants & Funding types and programmes) banners (All News, Jobs and Watch & Learn) and settings (pinned Top UAE Story, footer tagline).',
   'Normally written from Sanity by `npm run cms:pull`. While settings.json content.source is "file" you can edit it by hand; `npm run publish:content` validates and publishes it.',
-  'An empty list keeps the page\'s built-in content (Partner with us packages, page copy) or, in live mode, shows a short "nothing yet" note (Top Tweets).'
+  'An empty list keeps the page\'s built-in content (Partner with us packages, page copy).'
 ];
 
 function readIfExists(file) {
@@ -74,7 +74,6 @@ export async function pullFromSanity({ settings, now = new Date(), env = process
     counts: {
       sponsors: Object.fromEntries(Object.entries(sponsors.slots).map(([k, v]) => [k, v.length])),
       events: events.events.length,
-      socialHighlights: content.content.slots.socialHighlights.length,
       advertiseTiers: content.content.slots.advertiseTiers.length,
       pages: Object.keys(content.content.pages)
     }

@@ -8,21 +8,6 @@
 
 /** One entry per sponsor area on the website, in the order the Studio lists them. */
 export const SPONSOR_SLOTS = {
-  founding: {
-    label: 'Elite Founding Sponsor (not shown)',
-    where: 'Not shown on the website: the hero banner replaced this banner. Kept so the documents stay valid.',
-    maxItems: 1, sponsored: true, text: { title: 60, blurb: 140 }, required: ['title'], images: ['image'], colors: []
-  },
-  platinum: {
-    label: 'Spotlight (not shown)',
-    where: 'Not shown on the website: the home page Spotlight section was removed.',
-    maxItems: 5, sponsored: true, text: { label: 40, title: 60 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
-  },
-  gold: {
-    label: 'Gold Sponsors (not shown)',
-    where: 'Not shown on the website: the home page Gold Sponsors box was removed.',
-    maxItems: 10, sponsored: true, text: { title: 70, label: 20 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
-  },
   sponsoredPosts: {
     label: 'Sponsored Posts',
     where: 'Home page, "Sponsored Posts" in Fund News. The first 4 by order show; the rest wait their turn.',
@@ -32,23 +17,6 @@ export const SPONSOR_SLOTS = {
     label: 'Sponsored videos and podcasts',
     where: 'Home page, Top Videos: the first 4 by order show, labelled Sponsored, beside our own newest video.',
     maxItems: 15, sponsored: true, text: { label: 20, title: 90, blurb: 160 }, required: ['title'], images: ['image'], colors: [], pillar: 'optional'
-  },
-  professionalServices: {
-    label: 'Featured Partners (not shown)',
-    where: 'Not shown on the website: the scrolling Partners strip was removed.',
-    maxItems: 20, sponsored: true, text: { title: 70, website: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
-  },
-  eliteExclusive: {
-    label: 'Exclusive Elite Sponsor (not shown on the site)',
-    where: 'Not shown on the site at present: the Careers page box was removed. Kept so the data and Sanity documents stay valid if the box returns.',
-    maxItems: 1, sponsored: true, text: { title: 60, blurb: 140, label: 24 }, required: ['title'], images: ['image'], colors: []
-  },
-  careerResources: {
-    label: 'Career Resources (editorial)',
-    where: 'Not shown on the site at present: the Finance Careers page was removed. Editorial links, not paid placements.',
-    maxItems: 12, sponsored: false, text: { title: 70, logoText: 5 }, required: ['title'], images: [], colors: ['colorFrom', 'colorTo'],
-    // The kind of resource shown as a label (equals CAREER_RESOURCE_TYPES in jobRules.js).
-    kinds: ['Article', 'Guide', 'Career tip', 'External link']
   },
   pillarPartners: {
     label: 'Pillar partner',
@@ -104,19 +72,14 @@ export const EVENT_LIMITS = {
   endDateDays: [-3650, 1130]
 };
 
-/** Top Tweets box on the home page. */
-export const HIGHLIGHT_LIMITS = { maxItems: 5, accountName: [2, 40], handle: [2, 16], text: [10, 140], initials: [1, 3] };
-
 /** Partner with us page packages. Package ids are editor-defined (ID_PATTERN); the defaults are ADVERTISING_TIERS in
  *  backend/src/contracts/models.js. Placement types and labels equal ADVERTISE_PLACEMENTS / ADVERTISE_PLACEMENT_LABELS. */
 export const TIER_LIMITS = { maxItems: 4, name: [2, 40], badge: [2, 30], price: [2, 30], priceNote: [2, 40], duration: [2, 40], features: 12, feature: [2, 120], ctaLabel: [2, 30], placementDetail: [2, 120] };
-export const PLACEMENT_TYPES = ['sponsoredPosts', 'videos', 'events', 'influencers', 'tweets'];
+export const PLACEMENT_TYPES = ['sponsoredPosts', 'videos', 'events'];
 export const PLACEMENT_LABELS = {
   sponsoredPosts: 'Sponsored Posts',
   videos: 'Videos and Podcasts',
-  events: 'Events and Expos',
-  influencers: 'Thought Leaders and Influencers',
-  tweets: 'Top Tweets (X posts)'
+  events: 'Events and Expos'
 };
 
 /** About, Privacy and Terms page copy. */
@@ -201,11 +164,9 @@ export const FUNDING_PLACES = [
   {value: 'northern', title: 'Northern Emirates'},
 ];
 
-/** Reusable banners (equal to CONTENT_LIMITS.banners, BANNER_PLACEMENTS and BANNER_TARGETS in the backend). */
-export const BANNER_LIMITS = { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 };
+/** Page banners (equal to CONTENT_LIMITS.banners and BANNER_PLACEMENTS in the backend). */
+export const BANNER_LIMITS = { title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 };
 export const BANNER_PLACEMENTS = [
-  {value: 'careers', title: 'Finance Careers banner (not shown on the site)'},
-  {value: 'grants', title: 'Grants & Funding card (not shown on the site)'},
   {value: 'news', title: 'All News banner'},
   {value: 'jobs', title: 'Jobs banner'},
   {value: 'watch', title: 'Watch & Learn banner'},
@@ -217,11 +178,6 @@ export const PAGE_BANNERS = {
   jobs: {title: 'Jobs and internships in Gulf finance', text: 'Open roles at the Gulf’s funds, managers and advisers.', buttonLabel: 'See open roles', photo: 'jobs-hero-1200x531.webp'},
   watch: {title: 'Watch and learn from Gulf private capital', text: 'Videos, podcasts, interviews and events.', buttonLabel: 'Watch the latest', photo: 'watch-hero-1200x531.webp'},
 };
-export const BANNER_TARGETS = {...HERO_BUTTON_TARGETS};
-
-/** Home page "UAE Thought Leaders and Influencers" (equal to CONTENT_LIMITS.leaders in the backend). The first by order
- *  is the Top voice; seven show, the rest wait for View All. A photo needs the person's consent (photoConsent). */
-export const LEADER_LIMITS = { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] };
 
 /** Home page Jobs & Internships (equal to CONTENT_LIMITS.hiring and HIRING_LEVELS in the backend): twelve jobs show under
  *  "Who's Hiring in Private Capital?" and six graduate roles and internships beside them; the Jobs page shows them all. */

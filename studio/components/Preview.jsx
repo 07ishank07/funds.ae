@@ -99,7 +99,7 @@ export function BannerPreview({document}) {
   const doc = document.displayed
   const client = useClient({apiVersion: '2025-02-19'})
   const own = PAGE_BANNERS[doc.placement]
-  if (!own) return <Frame note="This banner is not on the site." />
+  if (!own) return null
   const photo = imageUrl(client, doc.image, '?w=1200&h=531&fit=crop') || SITE + own.photo
   const button = doc.buttonLabel || own.buttonLabel
   return (

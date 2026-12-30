@@ -1,4 +1,4 @@
-# Nightly backup of the Sanity production dataset: every document, drafts and private queue.* / jobs.* documents
+# Nightly backup of the Sanity production dataset: every document, drafts and private queue.* / sponsors.* documents
 # included. The export holds private data and this repository (and its artifacts) is public, so the file is
 # gzipped and encrypted with SANITY_BACKUP_PASSPHRASE before it is uploaded; nothing is committed. Each backup is
 # kept 30 days under the run's Artifacts. A failed run opens an alert issue (alerts.yml).

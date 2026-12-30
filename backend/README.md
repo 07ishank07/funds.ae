@@ -92,7 +92,7 @@ Each source is fetched independently: one broken feed never stops the others. A 
 | `events.json` | Events for "Events and Expos" (`events` for live, `demoFixture` for demo) |
 | `taxonomy.json` | Categories, UAE terms, topics and keywords, **sections**, filters, job rules |
 | `sponsors.json` | Sponsor slots (written from Sanity by `npm run cms:pull`, or by hand while `content.source` is `"file"`) |
-| `content.json` | Editorial content from the Sanity Studio: `socialHighlights` (home "Top Tweets"), `advertiseTiers` (Advertise packages), `pages` (About, Privacy, Terms copy) |
+| `content.json` | Editorial content from the Sanity Studio: `advertiseTiers` (Partner with us packages), `pages` (About, Privacy, Terms copy) |
 
 `settings.json` `content.source` says where `sponsors.json`, `events.json` and `content.json` come from: `"file"` (default; edit them by hand) or `"sanity"` (the Studio in `studio/` is the source and `npm run cms:pull` overwrites them). See [`../docs/SANITY-CMS-GUIDE.md`](../docs/SANITY-CMS-GUIDE.md).
 
@@ -136,8 +136,8 @@ Base URL: `https://<site>/api/v1/`, either GitHub Pages (static files) or the se
 | `jobs.json` | `GET /api/v1/jobs?q=&employer=&featured=&limit=&offset=` | Open roles, featured first |
 | `employers.json` | `GET /api/v1/employers` | Employers derived from open roles (top 15) |
 | `events.json` | `GET /api/v1/events?status=upcoming\|past&limit=&offset=` | Upcoming and recent events, soonest first |
-| `sponsors.json` | `GET /api/v1/sponsors` | `{ slots: { founding, platinum, gold, sponsoredPosts, sponsoredMedia, professionalServices, eliteExclusive, careerResources, pillarPartners, grantsSponsor, fundingTopicSponsors, fundingListings, fundingAdvisers, fundsUpdateSponsor } }` |
-| `content.json` | `GET /api/v1/content` | `{ slots: { socialHighlights, advertiseTiers }, pages: { about?, privacy?, terms? } }` (only published pages are present) |
+| `sponsors.json` | `GET /api/v1/sponsors` | `{ slots: { sponsoredPosts, sponsoredMedia, pillarPartners, grantsSponsor, fundingTopicSponsors, fundingListings, fundingAdvisers, fundsUpdateSponsor, watchBanner, eventsBanner } }` |
+| `content.json` | `GET /api/v1/content` | `{ slots: { advertiseTiers }, pages: { about?, privacy?, terms? } }` (only published pages are present) |
 | `economy.json` | `GET /api/v1/economy` | Home "Gulf economy" strip: `{ source: { name, dataset, url }, year, count, items: [{ id, country, code, gdpGrowth, inflation, year }] }`, IMF World Economic Outlook figures (percent). Written by `npm run economy` and every full run; if the IMF cannot be read the file is kept |
 | `sources.json`, `taxonomy.json` | `GET /api/v1/sources`, `/taxonomy` | Source health; categories, topics, sections |
 
@@ -169,13 +169,9 @@ Query parameters are validated against an allow-list (`v` is always allowed for 
 
 // sponsor item (every slot in sponsors.json)
 { "id": "…", "title": "…" | null, "blurb": … | null, "label": … | null, "logoText": … | null,
-  "website": "www.example.ae" | null, "url": "https://…" | null, "image": "assets/sponsors/x.png" | "https://…" | null,
+  "url": "https://…" | null, "image": "assets/sponsors/x.png" | "https://…" | null,
   "colorFrom": "#RRGGBB" | null, "colorTo": "#RRGGBB" | null, "pillar": "funds" | null,
   "topic": "sme-loans" | null, "sponsored": true }
-
-// social highlight (content.json slots.socialHighlights: home "Top Tweets", max 5)
-{ "id": "…", "accountName": "…", "handle": "adfinance", "text": "our own one-line summary (≤ 140)",
-  "url": "https://x.com/<handle>/status/<n>", "initials": "AF", "color": "#RRGGBB" | null }
 
 // advertise tier (content.json slots.advertiseTiers; id is the enquiry form's tier)
 { "id": "silver" | "gold" | "platinum" | "exclusive", "name": "…", "badge": "…" | null, "price": "AED 9,500",
@@ -191,20 +187,15 @@ Query parameters are validated against an allow-list (`v` is always allowed for 
 
 | Slot | Page area | Max | Fields used | `sponsored` |
 |---|---|---|---|---|
-| `founding` | "Elite Founding Sponsor" banner under the masthead on every page except Careers. Empty shows the "Your firm here" advert for the slot | 1 | title, blurb, url, image (logo) | yes |
-| `platinum` | Not shown on the website (the home page Spotlight was removed); still published | 5 | title, label, url, image, logoText, colorFrom/To | yes |
-| `gold` | Not shown on the website (the home page "Gold Sponsors" box was removed); still published | 10 | title, label, url, image, colorFrom/To | yes |
 | `sponsoredPosts` | Home "Sponsored Posts" in Fund News (4 show) | 20 | title, blurb, logoText, url, image, colorFrom/To | yes |
 | `sponsoredMedia` | Home "Videos and Podcasts" | 15 | title, label, blurb, url, image | yes |
-| `professionalServices` | Not shown on the website (the scrolling Partners strip was removed); still published | 20 | title, website, logoText, url, image, colorFrom/To | yes |
-| `careerResources` | Not shown on the website (the Finance Careers page was removed); still published | 12 | title, logoText, url, colorFrom/To | no (editorial) |
 | `grantsSponsor` | Find Funding, beside "On this page" | 1 | title, logoText, url, image, colorFrom/To | yes |
 | `fundingTopicSponsors` | Find Funding and home, one type-of-funding tile, and the line above its results on Find Funding (`topic` required, one per type) | 12 | title, topic, url | yes |
 | `fundingListings` | Find Funding, among the programme cards, never counted; the first also takes the third card on the home page (`topic` optional) | 2 | title, label, blurb, logoText, topic, url, image, colorFrom/To | yes |
 | `fundingAdvisers` | Find Funding, "Get help with your application" | 3 | title, blurb, logoText, url, image, colorFrom/To | yes |
 | `fundsUpdateSponsor` | Find Funding, above the Funds Update figures | 1 | title, blurb, logoText, url, image, colorFrom/To | yes |
 
-Unknown fields and old names (`headline`, `name`, `logo`, `thumbnail`, `logoBackground`, the `banners` group) are rejected with a message saying what they are now called.
+Unknown fields and old names (`headline`, `name`, `logo`, `thumbnail`, `logoBackground`) are rejected with a message saying what they are now called.
 
 ### Form endpoints (server only)
 
@@ -213,10 +204,9 @@ Unknown fields and old names (`headline`, `name`, `logo`, `thumbnail`, `logoBack
 | Kind | Fields (limits) | Stored status |
 |---|---|---|
 | `contact` | `name` 2–80, `email`, `subject` 2–120, `message` 10–4000 | `new` |
-| `newsletter` | `email`, `placement` `home`\|`careers` (one sign-up per address) | `new` |
+| `newsletter` | `email`, `placement` `home` (one sign-up per address) | `new` |
 | `advertise` | `name`, `email`, `company` 2–120, `tier` `silver`\|`gold`\|`platinum`\|`exclusive` (shown as Partner, Gold Partner, Elite Partner, Elite Exclusive Partner), `message` ≤ 2000 (optional) | `new` |
 | `event` | `title` 3–90, `eventType` 2–40, `startDate`, `endDate` (optional, ≥ start, ≤ ~2 years ahead), `city` 2–60, `url` (optional, https), `organiser` 2–120, `email` | `pending-review` |
-| `job` | `title` 3–160, `company` 2–120, `location` 2–160, `url` (https), `employmentType` (optional, enum), `email` | `pending-review` |
 
 - **202** `{ "ok": true, "status": "received", "mode": "demo"|"live" }`. The same answer is given for a new sign-up, a repeat newsletter sign-up and a honeypot hit, and submitted data is never echoed.
 - **400** `validation_failed` with `fields: { name: "message" }`. **403** foreign origin. **413** too large. **415** not JSON. **429** rate limited (`Retry-After`). **503** forms turned off.
@@ -240,15 +230,14 @@ The connector fills elements marked `data-fundsae-slot`. For each slot it clones
 | `home-events` | Home Events: the next major event (the first coming one marked `featured`, else the next), the five after it and a month calendar of every coming event; "Add to calendar" makes an .ics file in the browser | `events.json` |
 | `whos-hiring`, `graduate-roles` | Home Jobs & Internships: twelve jobs, and six graduate roles and internships (`level`); all of them on `Jobs.dc.html` (`data-fundsae-limit`) | `content.json` `whosHiring` |
 | `events` | The Events page `Events.dc.html` (up to `data-fundsae-limit`, with event names); upcoming only | `events.json` |
-| `sponsor-gold`, `sponsor-posts`, `sponsor-media` | Sponsor areas on both pages | `sponsors.json` slots |
+| `sponsor-posts`, `sponsor-media` | Sponsor areas on both pages | `sponsors.json` slots |
 | `grants-sponsor`, `funding-topic-sponsors`, `funding-advisers`, `funds-update-sponsor` | Sponsor spots on Find Funding (sponsored listings go into `grants-programmes`). Demo keeps the built-in "(demo)" examples of a spot without a sponsor; live hides it | `sponsors.json` slots |
-| `sponsor-founding` | Banner under the masthead on every page except Careers (styles in `frontend_demo/founding-banner.css`). With no `founding` sponsor it keeps its "Your firm here" advert in every mode (never "Nothing to show yet") | `sponsors.json` `founding` |
 | `economy` | Home Gulf economy strip: growth (real GDP) and inflation (consumer prices) per country, e.g. -15.6% and 3.6%, the year and the IMF credit link. If the file can't be loaded: "Figures unavailable right now." | `economy.json` |
 | `advertise-tiers` | Advertise page package cards, managed in Sanity (up to 4; defaults Featured Partner `silver`, Gold Partner `gold`, Elite Exclusive Partner `exclusive` = the dark card with `id="elite-partner"`). Each card: badge, title, price (if `showPrice`), duration, home page placements switched on, other inclusions, CTA (`ctaLabel`, `ctaUrl` or the enquiry form with `data-fundsae-tier` preselected). The enquiry form's package list is filled from the same packages, and the server accepts only published package ids. With no packages published the built-in cards stay | `content.json` `slots.advertiseTiers` |
 | `page-body` (`data-fundsae-page="about\|privacy\|terms"` on `<main>`) | Title, lead, "Last updated" and the body `<section>`s (sections marked `data-fundsae-keep`, such as About's team grid, stay). With no page published the built-in copy stays, in every mode | `content.json` `pages` |
 | `data-fundsae-date`, `data-fundsae-badge` | Masthead date, "Demo data" badge | `meta.json` |
 
-`data-fundsae-hide-placeholders` marks lists rendered by the home page's own component: placeholders there are hidden rather than removed. Forms are `<form data-fundsae-form="contact|newsletter|advertise|event|job">`, and their `name` attributes are exactly the API field names.
+`data-fundsae-hide-placeholders` marks lists rendered by the home page's own component: placeholders there are hidden rather than removed. Forms are `<form data-fundsae-form="contact|newsletter|advertise|event">`, and their `name` attributes are exactly the API field names.
 
 Demo data never passes as real. In **live** mode every slot's placeholders are replaced, and an empty slot shows "Nothing to show yet". In **demo** mode a "Demo data" badge is shown. If the API is unreachable, the page keeps its built-in content. Forms check `meta.capabilities.submissions` first; when it is false (GitHub Pages) they say so and send nothing.
 

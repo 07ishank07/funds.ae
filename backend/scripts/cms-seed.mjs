@@ -11,17 +11,16 @@
 //         About/Privacy/Terms (sections marked data-fundsae-keep are skipped).
 // Writes: studio/seed/fundsae-seed.ndjson (git-ignored). Nothing is sent anywhere.
 //
-// The Top Tweets box is not seeded: its dummy rows have no real post links.
 // Today's sponsors and copy are placeholders ("demo", "dummy"): import into the
 // `development` dataset to try the Studio, and put only real content in `production`.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { SPONSOR_SLOTS } from '../src/contracts/models.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(here, '..', '..');
-const SLOTS = ['founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'careerResources'];
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', larr: '←', rarr: '→', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', hellip: '…' };
 
 let keySeq = 0;
@@ -160,7 +159,7 @@ function imageField(value) {
 
 export function sponsorDocs(config) {
   const docs = [];
-  for (const slot of SLOTS) {
+  for (const slot of SPONSOR_SLOTS) {
     (config[slot] || []).forEach((item, i) => {
       const { id, enabled, url, image, ...fields } = item;
       docs.push(compact({
@@ -202,24 +201,11 @@ export function grantDocs(grants) {
   ];
 }
 
-// Today's banner photos (licensed Unsplash photos, credited in frontend_demo/img/CREDITS.md).
-const BANNER_PHOTOS = {
-  careers: { file: 'frontend_demo/img/careers-banner.jpg', alt: 'People talking by tall office windows over a city skyline', credit: 'Photo: Charles Forerunner, Unsplash (Unsplash Licence)' },
-  grants: { file: 'frontend_demo/img/grants-hero.jpg', alt: 'Downtown Dubai and the Burj Khalifa above a highway at sunrise', credit: 'Photo: Unsplash, photo Fr6zexbmjmc (Unsplash Licence)' }
-};
-
-/** Reusable banners: one document per placement, with today's photo, its description and credit. */
-export function bannerDocs(banners, root = REPO_ROOT) {
-  return (banners || []).map((b) => {
-    const photo = BANNER_PHOTOS[b.placement];
-    const file = photo && path.join(root, photo.file);
-    const image = file && existsSync(file) ? { _type: 'image', _sanityAsset: `image@${pathToFileURL(file).href}` } : undefined;
-    return compact({
-      _id: `banner-${b.placement}`, _type: 'banner', placement: b.placement, eyebrow: b.eyebrow, title: b.title, text: b.text,
-      buttonLabel: b.buttonLabel, buttonTarget: b.buttonTarget, image, imageAlt: image ? photo.alt : undefined,
-      credit: image ? photo.credit : undefined, startDate: b.startDate, endDate: b.endDate, enabled: b.enabled !== false
-    });
-  });
+/** The page banners that have been changed in the Studio. A photo is an https address of the Sanity picture store. */
+export function bannerDocs(banners) {
+  return (banners || []).map(({ image, enabled, ...fields }) => compact({
+    _id: `banner-${fields.placement}`, _type: 'banner', ...fields, image: imageField(image), enabled: enabled !== false
+  }));
 }
 
 /**
@@ -260,7 +246,7 @@ export function buildSeed({ root = REPO_ROOT, siteUrl = 'https://funds.ae/fronte
     ...eventDocs(events),
     ...tierDocs(JSON.parse(read('backend/config/content.json')).advertiseTiers),
     ...grantDocs(JSON.parse(read('backend/config/content.json')).grants),
-    ...bannerDocs(JSON.parse(read('backend/config/content.json')).banners, root),
+    ...bannerDocs(JSON.parse(read('backend/config/content.json')).banners),
     // Site settings: the footer tagline (the Top UAE Story pin is chosen in the Studio, from published stories).
     compact({ _id: 'siteSettings', _type: 'siteSettings', footerTagline: JSON.parse(read('backend/config/content.json')).settings?.footerTagline }),
     partnerPageDoc(read('frontend_demo/PartnerWithUs.dc.html')),
@@ -316,9 +302,9 @@ export function sourceDocs(sourcesConfig) {
 }
 
 /**
- * Everything the News Review Queue and Careers need to start in the Studio: the source registry, both category
- * systems, the aggregator's three fixed documents and the (empty) Top Employers / Top Jobs document. Import it with --missing, which adds these
- * documents and never replaces anything already there.
+ * Everything the News Review Queue needs to start in the Studio: the source registry, both category systems and the
+ * aggregator's three fixed documents. Import it with --missing, which adds these documents and never replaces anything
+ * already there.
  */
 export function buildNewsSeed({ root = REPO_ROOT } = {}) {
   const read = (rel) => JSON.parse(readFileSync(path.join(root, rel), 'utf8'));
@@ -327,8 +313,7 @@ export function buildNewsSeed({ root = REPO_ROOT } = {}) {
     ...taxonomyDocs(read('backend/config/news-taxonomy.json')),
     { _id: 'newsAggregator', _type: 'newsAggregator', help: 'Sources are fetched once a day at 9:00 am Sydney time. Press "Fetch News Now" (bottom right) to fetch them now; new stories arrive in Pending review within a few minutes.' },
     { _id: 'newsAggregatorState', _type: 'newsAggregatorState', sources: [] },
-    { _id: 'newsPublishSignal', _type: 'newsPublishSignal' },
-    { _id: 'careersPage', _type: 'careersPage', topEmployers: [], topJobs: [] }
+    { _id: 'newsPublishSignal', _type: 'newsPublishSignal' }
   ];
 }
 
@@ -351,6 +336,6 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const newsOut = path.join(REPO_ROOT, 'studio', 'seed', 'fundsae-news-seed.ndjson');
   writeFileSync(newsOut, news.map((d) => JSON.stringify(d)).join('\n') + '\n', 'utf8');
   const n = (type) => news.filter((d) => d._type === type).length;
-  console.log(`Wrote ${path.relative(REPO_ROOT, newsOut)}: ${n('newsSource')} news sources, ${n('capitalType')} Capital Types, ${n('assetClass')} Asset Classes, 3 aggregator documents, the Careers Top lists.`);
+  console.log(`Wrote ${path.relative(REPO_ROOT, newsOut)}: ${n('newsSource')} news sources, ${n('capitalType')} Capital Types, ${n('assetClass')} Asset Classes, 3 aggregator documents.`);
   console.log('Add it without replacing anything:  cd studio && npx sanity datasets import seed/fundsae-news-seed.ndjson production --missing');
 }

@@ -9,11 +9,10 @@ import { API_VERSION } from './models.js';
 export const NOTICES = {
   news: 'Headlines and short publisher-supplied excerpts only. Every item links to the original publisher.',
   jobs: 'Job listings link to the employer or original job board to apply.',
-  sponsors: 'Sponsored placements are marked and link with rel="sponsored". Career resources are editorial.',
+  sponsors: 'Sponsored placements are marked and link with rel="sponsored".',
   events: 'Event details are supplied by organisers. Check with the organiser before you travel.',
   employers: 'Employers are derived from the open roles listed on Funds.ae.',
-  careers: 'The Top Employers and Top Jobs on the Careers page, in the order the Funds.ae editors chose.',
-  content: 'Editorial content written by the Funds.ae team. Top Tweets items link to the original posts.',
+  content: 'Editorial content written by the Funds.ae team.',
   economy: 'Source: International Monetary Fund, World Economic Outlook (estimates and forecasts, annual percent change), https://www.imf.org/external/datamapper/datasets/WEO. Shown as published by the IMF.',
   general: 'Funds.ae public data API.'
 };

@@ -2,7 +2,7 @@
 // validate and publish:
 //   sponsors   -> config/sponsors.json   (validated by pipeline/sponsors.js)
 //   events     -> config/events.json     (validated by pipeline/events.js)
-//   highlights, tiers, pages -> config/content.json (validated by pipeline/content.js)
+//   tiers, pages and the rest -> config/content.json (validated by pipeline/content.js)
 //
 // The news review queue's documents (newsArticle, newsAggregatorState) are mapped at the end.
 //
@@ -10,7 +10,7 @@
 // the fields it uses (a field hidden in the Studio can still hold an old value).
 // Pure functions: no I/O, so tests can feed them fixtures.
 
-import { SPONSOR_SLOTS, PAGE_LIST_TYPES, DB_MODELS } from '../contracts/models.js';
+import { SPONSOR_SLOTS, PAGE_LIST_TYPES, DB_MODELS, RETIRED_ADVERTISE_PLACEMENTS } from '../contracts/models.js';
 import { SLOT_RULES } from '../pipeline/sponsors.js';
 import { safeHref } from '../pipeline/content.js';
 import { cleanInline } from '../validation/validate.js';
@@ -25,7 +25,7 @@ function compact(obj) {
   return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== null && v !== undefined && v !== ''));
 }
 
-const name = (doc, fallback) => doc?.id || doc?.title || doc?.accountName || fallback;
+const name = (doc, fallback) => doc?.id || doc?.title || fallback;
 
 /**
  * Campaigns with a sponsor come first in their place, and an example (no sponsor) keeps only the room they leave. A place is
@@ -64,7 +64,6 @@ export function toSponsorsConfig(docs) {
     const item = { id: doc.id, enabled: true, url: doc.url || doc.sponsorUrl, endDate: doc.endDate };
     for (const field of Object.keys(rule.text)) item[field] = doc[field];
     for (const field of rule.colors) item[field] = doc[field];
-    if (rule.kinds && doc.resourceType) item.resourceType = doc.resourceType;
     if (rule.pillar && doc.pillar) item.pillar = doc.pillar;
     if (rule.topic && doc.topic) item.topic = doc.topic;
     for (const field of rule.images) {
@@ -95,18 +94,6 @@ export function toEventsList(docs) {
   }));
 }
 
-export function toHighlights(docs) {
-  return (docs || []).map((doc) => compact({
-    id: doc.id,
-    accountName: doc.accountName,
-    handle: doc.handle,
-    text: doc.text,
-    url: doc.url,
-    initials: doc.initials,
-    color: doc.color
-  }));
-}
-
 export function toTiers(docs) {
   return (docs || []).map((doc) => compact({
     id: doc.tier,
@@ -117,7 +104,7 @@ export function toTiers(docs) {
     showPrice: doc.showPrice !== false,
     duration: doc.duration,
     placements: Array.isArray(doc.placements)
-      ? doc.placements.map((p) => compact({ placement: p?.placement, enabled: p?.enabled !== false, detail: p?.detail }))
+      ? doc.placements.filter((p) => !RETIRED_ADVERTISE_PLACEMENTS.includes(p?.placement)).map((p) => compact({ placement: p?.placement, enabled: p?.enabled !== false, detail: p?.detail }))
       : [],
     features: Array.isArray(doc.features) ? doc.features : [],
     ctaLabel: doc.ctaLabel,
@@ -217,22 +204,22 @@ export function toHomePage(doc) {
 
 /**
  * Site settings (Sanity singleton "siteSettings"), or undefined when nothing is set. The pinned story is chosen in the home
- * page layout; one still set in its old place, site settings, counts until then.
+ * page layout.
  */
 export function toSettings(doc, homePage) {
   if (!doc && !homePage) return undefined;
-  const settings = compact({ topUaeStoryId: homePage?.topUaeStoryId || doc?.topUaeStoryId, footerTagline: doc?.footerTagline });
+  const settings = compact({ topUaeStoryId: homePage?.topUaeStoryId, footerTagline: doc?.footerTagline });
   return Object.keys(settings).length ? settings : undefined;
 }
 
-/** Banners (Sanity "banner"), or undefined when none is published. Photo: PNG, JPG or WebP up to 1.5 MB. */
+/** Page banners (Sanity "banner"), or undefined when none is published. Photo: PNG, JPG or WebP up to 1.5 MB. */
 export function toBanners(docs = [], errors = []) {
   if (!docs.length) return undefined;
   return docs.map((doc) => {
     const b = compact({
-      placement: doc.placement, eyebrow: doc.eyebrow, title: doc.title, titleAr: doc.titleAr, text: doc.text, textAr: doc.textAr,
+      placement: doc.placement, title: doc.title, titleAr: doc.titleAr, text: doc.text, textAr: doc.textAr,
       buttonLabel: doc.buttonLabel, buttonLabelAr: doc.buttonLabelAr,
-      buttonTarget: doc.buttonTarget, imageAlt: doc.imageAlt, credit: doc.credit, startDate: doc.startDate, endDate: doc.endDate
+      imageAlt: doc.imageAlt, credit: doc.credit, startDate: doc.startDate, endDate: doc.endDate
     });
     const img = doc.image;
     if (img?.url) {
@@ -241,29 +228,6 @@ export function toBanners(docs = [], errors = []) {
       else b.image = img.url;
     }
     return b;
-  });
-}
-
-/**
- * Thought Leaders (Sanity "thoughtLeader"), or undefined when none is published. A photo is copied only when the
- * person's consent is ticked; otherwise the pull fails, so a photo never reaches the site without it.
- */
-export function toThoughtLeaders(docs = [], errors = []) {
-  if (!docs.length) return undefined;
-  return docs.map((doc) => {
-    const p = compact({
-      id: doc.id, name: doc.name, role: doc.role, initials: doc.initials, color: doc.color, url: doc.url,
-      sponsored: Boolean(doc.sponsored), position: doc.position
-    });
-    const img = doc.photo;
-    if (img?.url) {
-      const where = `Sanity thought leader "${doc.name || doc.id}"`;
-      if (doc.photoConsent !== true) errors.push(`${where}: tick "This person agreed to be listed and we may use this photo", or remove the photo.`);
-      else if (!IMAGE_TYPES.includes(img.mimeType)) errors.push(`${where}: the photo must be PNG, JPG or WebP (it is ${img.mimeType || 'unknown'}).`);
-      else if (img.size > IMAGE_MAX_BYTES) errors.push(`${where}: the photo is ${Math.round(img.size / 1024)} KB; the limit is 500 KB.`);
-      else Object.assign(p, compact({ photo: img.url, photoAlt: doc.photoAlt }));
-    }
-    return p;
   });
 }
 
@@ -334,7 +298,6 @@ export function mapSanityContent(result) {
   const banners = toBanners(r.banners || [], errors);
   const homePage = toHomePage(r.homePage);
   const siteSettings = toSettings(r.settings, r.homePage);
-  const thoughtLeaders = toThoughtLeaders(r.thoughtLeaders || [], errors);
   const media = toMedia(r.media || [], errors);
   const partnerPage = toPartnerPage(r.partnerPage);
   const fundTracker = toFundTracker(r.fundTracker || []);
@@ -342,8 +305,8 @@ export function mapSanityContent(result) {
   return {
     sponsors: sponsors.config,
     events: toEventsList(r.events),
-    content: { socialHighlights: toHighlights(r.highlights), advertiseTiers: toTiers(r.tiers), pages: toPages(r.pages), ...(hero ? { hero } : {}), ...(grants ? { grants } : {}), ...(banners ? { banners } : {}), ...(homePage ? { homePage } : {}), ...(siteSettings ? { settings: siteSettings } : {}),
-      ...(thoughtLeaders ? { thoughtLeaders } : {}), ...(media ? { media } : {}), ...(partnerPage ? { partnerPage } : {}), ...(fundTracker ? { fundTracker } : {}), ...(whosHiring ? { whosHiring } : {}) },
+    content: { advertiseTiers: toTiers(r.tiers), pages: toPages(r.pages), ...(hero ? { hero } : {}), ...(grants ? { grants } : {}), ...(banners ? { banners } : {}), ...(homePage ? { homePage } : {}), ...(siteSettings ? { settings: siteSettings } : {}),
+      ...(media ? { media } : {}), ...(partnerPage ? { partnerPage } : {}), ...(fundTracker ? { fundTracker } : {}), ...(whosHiring ? { whosHiring } : {}) },
     errors
   };
 }

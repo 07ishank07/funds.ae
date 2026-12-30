@@ -115,10 +115,7 @@ test('demo pipeline end to end', async (t) => {
   await t.test('publishes sponsors and health', () => {
     const sponsors = api('sponsors.json');
     assert.equal(sponsors.slots.sponsoredPosts.length, 20);
-    assert.equal(sponsors.slots.platinum.length, 5);
-    assert.deepEqual(sponsors.slots.founding, [], 'no founding sponsor yet, so the home banner shows its own advert');
-    assert.ok(sponsors.slots.careerResources.every((i) => i.sponsored === false));
-    assert.ok(sponsors.slots.gold.every((i) => i.sponsored === true && i.url === null));
+    assert.ok(Object.values(sponsors.slots).flat().every((i) => i.sponsored === true), 'every paid item is labelled');
     assert.ok(api('sources.json').items.every((s) => s.status === 'ok' || s.status === 'disabled'));
     assert.equal(api('meta.json').lastRun.status, 'ok');
   });

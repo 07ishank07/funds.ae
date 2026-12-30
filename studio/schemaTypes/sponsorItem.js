@@ -9,9 +9,8 @@
 import {defineField, defineType} from 'sanity'
 import {withMoreOptions} from './simple.js'
 import {FUNDING_TYPES, SPONSOR_SLOTS} from './rules.js'
-import {API_VERSION, hexRule, httpsRule, idRule, imageRule, websiteRule} from './validators.js'
-import {BOOKABLE_SLOTS, RETIRED_SLOTS, SHOWN_AT_ONCE, campaignStatus, checkRoom, roomProblem} from './campaignRules.js'
-import {CAREER_RESOURCE_TYPES} from './jobRules.js'
+import {API_VERSION, hexRule, httpsRule, idRule, imageRule} from './validators.js'
+import {BOOKABLE_SLOTS, SHOWN_AT_ONCE, campaignStatus, checkRoom, roomProblem} from './campaignRules.js'
 import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
 
 const LABELS = {
@@ -19,13 +18,11 @@ const LABELS = {
   blurb: 'One-line message',
   label: 'Small label or sponsor name',
   logoText: 'Logo text (initials)',
-  website: 'Website (shown as text)',
 }
 const HINTS = {
   blurb: 'One short sentence.',
   label: 'Page adverts: the small line above the headline, for example "Executive education". Sponsored Posts: the sponsor\'s name, shown above the headline (for example Zoho). Sponsored listings: the kind of funding and the place, for example "Trade finance · UAE-wide". Other slots: for example "Sponsored" or "Podcast".',
   logoText: 'Shown on the coloured tile when there is no logo image.',
-  website: 'For example www.example.ae. Shown as text only; the link below is what people click.',
 }
 
 const rulesFor = (doc) => SPONSOR_SLOTS[doc?.slot]
@@ -86,8 +83,6 @@ export const sponsorItem = withMoreOptions(defineType({
         list: BOOKABLE_SLOTS.map((value) => ({value, title: SPONSOR_SLOTS[value].label})),
       },
       description: 'Each place uses different fields. Places and availability shows what is free.',
-      // A place the site no longer shows keeps its value; it is not offered for new campaigns.
-      hidden: ({document}) => RETIRED_SLOTS.includes(document?.slot),
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -126,14 +121,6 @@ export const sponsorItem = withMoreOptions(defineType({
     }),
     textField('title'),
     defineField({
-      name: 'resourceType',
-      title: 'Kind of resource',
-      type: 'string',
-      description: 'Shown as a small label on the Careers page.',
-      options: {list: CAREER_RESOURCE_TYPES.map((value) => ({value, title: value})), layout: 'radio'},
-      hidden: ({document}) => document?.slot !== 'careerResources',
-    }),
-    defineField({
       name: 'pillar',
       title: 'News pillar',
       type: 'string',
@@ -168,14 +155,6 @@ export const sponsorItem = withMoreOptions(defineType({
     textField('blurb'),
     textField('label'),
     textField('logoText'),
-    defineField({
-      name: 'website',
-      title: LABELS.website,
-      type: 'string',
-      description: HINTS.website,
-      hidden: ({document}) => !uses(document, 'website'),
-      validation: (rule) => websiteRule(rule, 80),
-    }),
     defineField({
       name: 'url',
       title: 'Link',
@@ -217,4 +196,4 @@ export const sponsorItem = withMoreOptions(defineType({
       media,
     }),
   },
-}), ['resourceType', 'position', 'logoText', 'website', 'colorFrom', 'colorTo', 'id'], {idPrefix: 'sponsor'})
+}), ['position', 'logoText', 'colorFrom', 'colorTo', 'id'], {idPrefix: 'sponsor'})

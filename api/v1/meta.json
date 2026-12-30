@@ -1,9 +1,9 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-30T10:24:57.303Z",
+  "generatedAt": "2026-12-30T11:25:42.910Z",
   "notice": "Funds.ae public data API.",
-  "buildId": "20261230102457303",
+  "buildId": "20261230112542910",
   "counts": {
     "stories": 22,
     "uae": 13,
@@ -14,7 +14,7 @@
     "economy": 6
   },
   "lastRun": {
-    "at": "2026-12-30T10:24:56.730Z",
+    "at": "2026-12-30T11:25:42.948Z",
     "status": "ok",
     "failedSources": 0,
     "skippedSources": 0,
@@ -23,12 +23,11 @@
   "newsLive": true,
   "versions": {
     "events": "0fa21db6f0bf",
-    "sponsors": "7f13e4fada8a",
+    "sponsors": "5980556d1797",
     "news": "07b99218ac1e",
-    "jobs": "992829c53d52",
-    "employers": "a6561c0a69c0",
-    "content": "9e376f672776",
-    "careers": "73289200e8db",
+    "jobs": "e1a1bbf2c7e1",
+    "employers": "2841573265f2",
+    "content": "4ac155a1925e",
     "economy": "6c2cf075b3cd"
   },
   "capabilities": {
@@ -45,7 +44,6 @@
     "realEstate": "news/real-estate.json",
     "jobs": "jobs.json",
     "employers": "employers.json",
-    "careers": "careers.json",
     "events": "events.json",
     "sponsors": "sponsors.json",
     "content": "content.json",

@@ -103,7 +103,7 @@ test('Sanity mapping copies the new fields and leaves empty ones out', () => {
 
 test('no footer links to the directory; Find Funding and the home cards point at it', () => {
   const pages = readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html')).map((f) => [f, read('frontend_demo', f)]);
-  for (const f of ['story.html', 'job.html']) pages.push([f, read('backend', 'templates', f)]);
+  pages.push(['story.html', read('backend', 'templates', 'story.html')]);
   for (const [f, html] of pages) assert.ok(!/<nav class="foot-nav"[^]*?FundingDirectory[^]*?<\/nav>/.test(html), f);
   const grants = read('frontend_demo', 'GrantsFunding.dc.html');
   assert.ok(grants.includes('<a class="gf-hero-btn" href="FundingDirectory.dc.html">') && grants.includes('<p class="gf-dir"><a href="FundingDirectory.dc.html">'), 'hero button and link under the cards');

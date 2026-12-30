@@ -3,7 +3,7 @@
 //   GET  /health
 //   GET  /api/v1/meta | news | news/:id | jobs | employers | events | sponsors | content | sources | taxonomy
 //   GET  /api/v1/<static file name>.json          (same names as GitHub Pages)
-//   POST /api/v1/submissions/:kind                 (contact, newsletter, advertise, event, job)
+//   POST /api/v1/submissions/:kind                 (contact, newsletter, advertise, event)
 //   GET  /api/v1/admin/submissions                 (bearer token)
 //   GET  /frontend_demo/*, /js/*, /assets/*, /i18n.js, /   (the website, when SERVE_STATIC is on)
 

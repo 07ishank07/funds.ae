@@ -1,11 +1,10 @@
 // The Studio's left-hand menu: one entry for each thing the owner manages, in the order it is used, and each list in one
-// place only. "Start here" links to all of them. "Archive" holds what the site does not show at present.
+// place only. "Start here" links to all of them. Everything here is on the site or needed to run it.
 
 import {PAGE_TITLES} from './schemaTypes/page.js'
 import {PAGE_BANNERS, PAGE_SLUGS, SPONSOR_SLOTS} from './schemaTypes/rules.js'
-import {BOOKABLE_SLOTS, ENDING_SOON_DAYS, RETIRED_SLOTS, addDays, uaeToday} from './schemaTypes/campaignRules.js'
+import {BOOKABLE_SLOTS, ENDING_SOON_DAYS, addDays, uaeToday} from './schemaTypes/campaignRules.js'
 import {PROGRAMME_CHECK_DAYS} from './schemaTypes/grants.js'
-import {JOB_ID_PATH} from './schemaTypes/jobRules.js'
 import {SPONSOR_ID_PATH} from './schemaTypes/sponsor.js'
 import {StartHere} from './components/StartHere.jsx'
 import {Places} from './components/Places.jsx'
@@ -77,53 +76,22 @@ const newsSettings = (S) =>
         ]),
     )
 
-const JOB = '_type == "jobPosting"'
-/** One Careers list: jobs with a status. Jobs are added with "Add a job", never with the list's own create button. */
-const jobList = (S, id, title, filter, ordering = [{field: '_createdAt', direction: 'desc'}]) =>
-  S.listItem()
-    .id(id)
-    .title(title)
-    .child(S.documentTypeList('jobPosting').title(title).filter(`${JOB} && ${filter}`).defaultOrdering(ordering).initialValueTemplates([]))
-
-// Jobs and sponsors live under a private id ("jobs.<id>", "sponsors.<id>"), which a public dataset never shows to anonymous
-// readers. Their "Add" item opens a new document with such an id; the same id is offered until that document has been saved,
+// Sponsors live under a private id ("sponsors.<id>"), which a public dataset never shows to anonymous readers. "Add a
+// sponsor" opens a new document with such an id; the same id is offered until that document has been saved,
 // so reopening the item does not scatter empty documents.
-const pendingIds = {}
-const addPrivate = (S, context, {id, title, type, path, docTitle}) =>
+let pendingSponsor = null
+const addSponsor = (S, context) =>
   S.listItem()
-    .id(id)
-    .title(title)
+    .id('sponsor-add')
+    .title('Add a sponsor')
     .child(async () => {
-      if (pendingIds[type]) {
-        const saved = await context.getClient({apiVersion: '2025-02-19'}).fetch('count(*[_id in [$id, "drafts." + $id]])', {id: pendingIds[type]}, {perspective: 'raw'})
-        if (saved > 0) pendingIds[type] = null
+      if (pendingSponsor) {
+        const saved = await context.getClient({apiVersion: '2025-02-19'}).fetch('count(*[_id in [$id, "drafts." + $id]])', {id: pendingSponsor}, {perspective: 'raw'})
+        if (saved > 0) pendingSponsor = null
       }
-      pendingIds[type] = pendingIds[type] || `${path}.${crypto.randomUUID()}`
-      return S.document().schemaType(type).documentId(pendingIds[type]).title(docTitle)
+      pendingSponsor = pendingSponsor || `${SPONSOR_ID_PATH}.${crypto.randomUUID()}`
+      return S.document().schemaType('sponsor').documentId(pendingSponsor).title('New sponsor')
     })
-const addJob = (S, context) => addPrivate(S, context, {id: 'jobs-add', title: 'Add a job', type: 'jobPosting', path: JOB_ID_PATH, docTitle: 'New job'})
-const addSponsor = (S, context) => addPrivate(S, context, {id: 'sponsor-add', title: 'Add a sponsor', type: 'sponsor', path: SPONSOR_ID_PATH, docTitle: 'New sponsor'})
-
-const careers = (S, context) =>
-  S.listItem()
-    .id('careers')
-    .title('Careers (old page)')
-    .child(
-      S.list()
-        .title('Careers')
-        .items([
-          addJob(S, context),
-          S.divider(),
-          jobList(S, 'jobs-pending', 'Jobs: pending review', '(status == "pending_review" || !defined(status))'),
-          jobList(S, 'jobs-published', 'Jobs: published', 'status == "published"', [{field: 'publishedAt', direction: 'desc'}]),
-          jobList(S, 'jobs-rejected', 'Jobs: rejected', 'status == "rejected"'),
-          jobList(S, 'jobs-archived', 'Jobs: archived', 'status == "archived"'),
-          jobList(S, 'jobs-all', 'All jobs', 'true'),
-          S.divider(),
-          S.listItem().id('employers').title('Employers').child(S.documentTypeList('employer').title('Employers').defaultOrdering([{field: 'name', direction: 'asc'}])),
-          S.listItem().id('careers-top').title('Top Employers and Top Jobs').child(S.document().schemaType('careersPage').documentId('careersPage')),
-        ]),
-    )
 
 /** "New document" templates: a campaign, and one for each place that pre-fills it. */
 export const sponsorTemplates = [
@@ -209,7 +177,7 @@ const placeList = (S, slot) =>
     .filter('_type == "sponsorItem" && slot == $slot')
     .params({slot})
     .defaultOrdering(byPosition)
-    .initialValueTemplates(RETIRED_SLOTS.includes(slot) ? [] : [S.initialValueTemplateItem(`sponsorItem-${slot}`)])
+    .initialValueTemplates([S.initialValueTemplateItem(`sponsorItem-${slot}`)])
 const places = (S) => S.component(Places).id('places').title('Places and availability').child((slot) => (BOOKABLE_SLOTS.includes(slot) ? placeList(S, slot) : undefined))
 
 /* ------------------------------------- "Start here" ------------------------------------- */
@@ -309,18 +277,6 @@ export const structure = (S, context) =>
           S.listItem().id(slug).title(PAGE_TITLES[slug]).child(S.document().schemaType('page').documentId(`page-${slug}`).initialValueTemplate(`page-${slug}`)),
         ),
         S.listItem().id('site-settings').title('Footer line').child(S.document().schemaType('siteSettings').documentId('siteSettings')),
-      ]),
-      // Kept so stored documents stay valid and can come back; nothing here shows on the site at present.
-      group(S, 'archive', 'Archive (not on the site)', [
-        S.listItem().id('top-tweets').title('Top Tweets').child(S.documentTypeList('socialHighlight').title('Top Tweets').defaultOrdering(byPosition)),
-        S.listItem().id('thought-leaders').title('Thought Leaders').child(S.documentTypeList('thoughtLeader').title('Thought Leaders').defaultOrdering(byPosition)),
-        S.listItem().id('banners-list').title('Old banners').child(
-          S.documentTypeList('banner').title('Old banners').filter('_type == "banner" && !(placement in $onPage)').params({onPage: Object.keys(PAGE_BANNERS)}).initialValueTemplates([]),
-        ),
-        // The Finance Careers and Post a Job pages were removed. Roles for the site go in Jobs & internships.
-        careers(S, context),
-        S.divider(),
-        ...RETIRED_SLOTS.map((slot) => S.listItem().id(slot).title(SPONSOR_SLOTS[slot].label.replace(/ \(.*\)$/, '')).child(placeList(S, slot))),
       ]),
     ])
 

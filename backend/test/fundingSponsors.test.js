@@ -52,7 +52,7 @@ test('Sanity carries the topic, and the Studio stops a second sponsor for a type
   assert.deepEqual(errors, []);
   assert.equal(config.fundingTopicSponsors[0].topic, 'islamic');
   assert.equal(config.grantsSponsor[0].topic, undefined, 'areas without a topic drop it');
-  assert.ok(CONTENT_QUERY.includes('resourceType, pillar, topic,'));
+  assert.ok(CONTENT_QUERY.includes('colorTo, pillar, topic,'));
   assert.deepEqual(studio.FUNDING_TYPES.map((t) => t.value), FUNDING_TYPE_IDS);
   assert.ok(read('studio', 'schemaTypes', 'sponsorItem.js').includes('roomProblem(doc, await sameSlot(doc, context))'), 'a clash is blocked (campaigns.test.js has the rules)');
   for (const a of AREAS) assert.ok(campaigns.BOOKABLE_SLOTS.includes(a), `${a} can be booked (Places and availability)`);

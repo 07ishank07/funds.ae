@@ -397,7 +397,7 @@
     return lead;
   }
 
-  /** Home "Top Tweets": avatar initials, account name, @handle, our one-line summary, link to the post. */
+  /** Partner with us: the package cards. */
   function renderTiers(tiers) {
     if (!tiers.length) return;
     slots('advertise-tiers').forEach(function (box) {

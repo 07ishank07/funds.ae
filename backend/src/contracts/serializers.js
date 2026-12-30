@@ -5,7 +5,7 @@
 // Rule: every DTO key in models.js DTO_FIELDS is always present; optional
 // values are null, never "".
 
-import { FUNDING_CATEGORY_BY_KIND, ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_SECTIONS, BANNER_TARGETS, PAGE_BANNER_PLACEMENTS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
+import { FUNDING_CATEGORY_BY_KIND, ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_SECTIONS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
 import { NEWS_PILLAR_LABELS,
   NEWS_GEOGRAPHIES, NEWS_GEOGRAPHY_LABELS, NEWS_TRANSACTION_LABELS, NEWS_TRANSACTION_TYPES, PUBLISHABLE_LICENSE_STATUSES
 } from '../news/rules.js';
@@ -118,17 +118,7 @@ export function toJobDto(job) {
     employmentType: nullable(job.employmentType),
     featured: Boolean(job.featured),
     source: job.sourceName,
-    sourceId: job.sourceId,
-    // Jobs posted through Sanity: their page, pay, visa line and the employer's logo (null for other jobs).
-    slug: nullable(job.slug),
-    salary: job.salary && Number.isInteger(job.salary.from)
-      ? { from: job.salary.from, to: Number.isInteger(job.salary.to) ? job.salary.to : null, currency: job.salary.currency, period: job.salary.period }
-      : null,
-    visa: nullable(job.visa),
-    seniority: nullable(job.seniority),
-    workMode: nullable(job.workMode),
-    regulator: nullable(job.regulator),
-    logoUrl: httpsOnly(job.logoUrl)
+    sourceId: job.sourceId
   };
 }
 
@@ -138,11 +128,7 @@ export function toEmployerDto(employer) {
     name: employer.name,
     initials: employer.initials,
     openJobs: employer.openJobs,
-    featured: Boolean(employer.featured),
-    // From the employer's document in Sanity, when there is one.
-    logoUrl: httpsOnly(employer.logoUrl),
-    description: nullable(employer.description),
-    website: httpsOnly(employer.website)
+    featured: Boolean(employer.featured)
   };
 }
 
@@ -181,28 +167,14 @@ export function toSponsorItemDto(item, { sponsored }) {
     blurb: nullable(item.blurb),
     label: nullable(item.label),
     logoText: nullable(item.logoText),
-    website: nullable(item.website),
     url: nullable(item.url),
     image: nullable(item.image),
     colorFrom: nullable(item.colorFrom),
     colorTo: nullable(item.colorTo),
-    resourceType: nullable(item.resourceType),
     pillar: nullable(item.pillar),
     topic: nullable(item.topic),
     endDate: nullable(item.endDate),
     sponsored: Boolean(sponsored)
-  };
-}
-
-export function toSocialHighlightDto(item) {
-  return {
-    id: item.id,
-    accountName: item.accountName,
-    handle: item.handle,
-    text: item.text,
-    url: item.url,
-    initials: item.initials,
-    color: nullable(item.color)
   };
 }
 
@@ -281,7 +253,6 @@ export function toTrackedFundDto(f) {
   };
 }
 
-/** One Thought Leader; initials fall back to the name's first letters. A photo comes with its description. */
 /** One Who's Hiring role (content.json whosHiring). initials: the given ones, else the employer's first letters. */
 export function toHiringRoleDto(r) {
   const initials = r.initials || r.employer.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || null;
@@ -295,21 +266,6 @@ export function toHiringRoleDto(r) {
     initials,
     color: nullable(r.color),
     endDate: nullable(r.endDate)
-  };
-}
-
-export function toThoughtLeaderDto(p) {
-  const initials = p.initials || p.name.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || null;
-  return {
-    id: p.id,
-    name: p.name,
-    role: p.role,
-    initials,
-    color: nullable(p.color),
-    url: nullable(p.url),
-    photo: nullable(p.photo),
-    photoAlt: p.photo ? nullable(p.photoAlt) : null,
-    sponsored: Boolean(p.sponsored)
   };
 }
 
@@ -372,20 +328,16 @@ export function toSiteSettingsDto(s) {
   return { topUaeStoryId: nullable(s.topUaeStoryId), footerTagline: nullable(s.footerTagline) };
 }
 
-/** One banner. A page banner's button keeps its place on the page; the others open a site page (text and page go together). */
+/** One page banner. Its button keeps its place on the page; only the words change. */
 export function toBannerDto(b) {
-  const href = Object.hasOwn(BANNER_TARGETS, b.buttonTarget || '') ? BANNER_TARGETS[b.buttonTarget] : null;
-  const onPage = PAGE_BANNER_PLACEMENTS.includes(b.placement);
   return {
     placement: b.placement,
-    eyebrow: nullable(b.eyebrow),
     title: b.title,
     titleAr: nullable(b.titleAr),
     text: nullable(b.text),
     textAr: b.text ? nullable(b.textAr) : null,
-    buttonLabel: href || onPage ? nullable(b.buttonLabel) : null,
-    buttonLabelAr: onPage && b.buttonLabel ? nullable(b.buttonLabelAr) : null,
-    buttonHref: !onPage && nullable(b.buttonLabel) ? href : null,
+    buttonLabel: nullable(b.buttonLabel),
+    buttonLabelAr: b.buttonLabel ? nullable(b.buttonLabelAr) : null,
     image: nullable(b.image),
     imageAlt: nullable(b.imageAlt),
     credit: nullable(b.credit),

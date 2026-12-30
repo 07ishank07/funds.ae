@@ -137,12 +137,6 @@
         (s.category === 'uae' || s.category === 'world') && Array.isArray(s.topics) && optStr(s.topicLabel) &&
         (s.pillar === undefined || optStr(s.pillar));
     },
-    job: function (j) {
-      return !!j && str(j.id) && str(j.title) && str(j.company) && str(j.url) && str(j.employerId) && optStr(j.location);
-    },
-    employer: function (e) {
-      return !!e && str(e.id) && str(e.name) && str(e.initials) && typeof e.openJobs === 'number';
-    },
     event: function (e) {
       return !!e && str(e.id) && str(e.title) && str(e.eventType) && str(e.city) &&
         DATE.test(e.startDate) && (e.endDate === null || DATE.test(e.endDate));
@@ -150,9 +144,6 @@
     sponsorItem: function (i) {
       return !!i && str(i.id) && optStr(i.title) && optStr(i.url) && typeof i.sponsored === 'boolean' && (i.pillar === undefined || optStr(i.pillar)) && (i.topic === undefined || (optStr(i.topic) && /^[a-z-]*$/.test(i.topic || ''))) &&
         (i.endDate === undefined || i.endDate === null || DATE.test(i.endDate));
-    },
-    socialHighlight: function (h) {
-      return !!h && str(h.id) && str(h.accountName) && str(h.handle) && str(h.text) && str(h.url) && str(h.initials) && optStr(h.color);
     },
     advertiseTier: function (t) {
       return !!t && /^[a-z0-9][a-z0-9-]{1,60}$/.test(t.id) && str(t.name) && str(t.price) && optStr(t.badge) &&
@@ -165,10 +156,6 @@
       var pct = function (n) { return typeof n === 'number' && isFinite(n); };
       return !!e && /^[A-Z]{3}$/.test(e.id) && str(e.country) && /^[A-Z]{2}$/.test(e.code) && pct(e.gdpGrowth) && pct(e.inflation) &&
         typeof e.year === 'number' && e.year > 1999 && e.year < 2101;
-    },
-    thoughtLeader: function (p) {
-      return !!p && str(p.id) && str(p.name) && str(p.role) && optStr(p.initials) && optStr(p.color) && optStr(p.url) &&
-        optStr(p.photo) && optStr(p.photoAlt) && typeof p.sponsored === 'boolean';
     },
     hiringRole: function (r) {
       return !!r && str(r.id) && str(r.role) && str(r.city) && str(r.employer) && typeof r.url === 'string' && /^https:\/\//.test(r.url) &&

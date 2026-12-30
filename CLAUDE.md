@@ -53,15 +53,9 @@ Items marked "(Phase N)" below do not exist yet.
   excerpt, code clears any figure without a quote from them). A trackedFund changes only by an approver's Add to
   tracker / Apply update (studio/schemaTypes/fundWorkflow.js) or an editor's own edit; withdrawn funds never reach the
   site.
-- Posted jobs follow the same gate: their rules and workflow are studio/schemaTypes/jobRules.js and
-  jobWorkflow.js, mirrored in backend/src/jobs/. The submissions server may only create pending_review
-  jobs (src/jobs/submissionMutations.js); a job reaches api/v1/jobs.json only if published, approved by a
-  review approver, unchanged since approval and unexpired (src/jobs/publicFilter.js). The filer's name and
-  email never leave Sanity.
-- Sanity (studio/) holds hand-written content (the home page layout: section headings, order and show/hide; sponsors, events, Top Tweets, Advertise packages,
-  About/Privacy/Terms copy, Thought Leaders, the home page's Who's Hiring roles, the Videos & Podcasts library, the Partner with us page copy), the news review queue (stories under private `queue.*` ids, news
-  sources, Capital Types, Asset Classes) and the Careers section (posted jobs, submissions under private
-  `jobs.*` ids, employers, the Top Employers/Top Jobs lists). Never jobs from job feeds. A campaign is a `sponsorItem`
+- Sanity (studio/) holds hand-written content (the home page layout: section headings, order and show/hide; sponsors, events, Partner with us packages,
+  About/Privacy/Terms copy, the home page's Who's Hiring roles, the Videos & Podcasts library, the Partner with us page copy), the news review queue (stories under private `queue.*` ids, news
+  sources, Capital Types, Asset Classes). Never jobs from job feeds. A campaign is a `sponsorItem`
   with a sponsor and dates (rules: studio/schemaTypes/campaignRules.js); the `sponsor` record is private (`sponsors.*` ids): only its
   logo and website may ever be queried, never contacts, prices or notes. The dataset is
   public (Free plan): any document without a dot in its id is readable by anyone. Sanity data enters ONLY through src/cms/mapping.js and
@@ -84,8 +78,7 @@ Items marked "(Phase N)" below do not exist yet.
 
 ## Security rules
 - Secrets only from environment variables; never commit .env; never log secrets or personal data.
-- The Sanity write token (SANITY_WRITE_TOKEN) is used only by the news importer and by the funds.ae
-  server for Post a Job submissions; everything else, including both publishers, uses the read-only token.
+- The Sanity write token (SANITY_WRITE_TOKEN) is used only by the news importer; everything else, including both publishers, uses the read-only token.
 - Admin routes require login + role check + CSRF token; 2FA required for editor and above.
 - Validate every input (zod or src/validation). Escape all output (templates auto-escape; the
   website uses textContent only).

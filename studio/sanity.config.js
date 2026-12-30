@@ -9,17 +9,15 @@ import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes/index.js'
 import {bannerTemplates, defaultDocumentNode, hiringTemplates, pageTemplates, sponsorTemplates, structure} from './structure.js'
 import {FetchNewsNowAction, newsWorkflowActions, withNewsSave} from './actions/newsActions.jsx'
-import {jobWorkflowActions, withJobSave} from './actions/jobActions.jsx'
 import {fundWorkflowActions} from './actions/fundActions.jsx'
 import {EndNowAction, RenewAction, makeCopyAction} from './actions/campaignActions.jsx'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
-const SINGLETON_TYPES = new Set(['page', 'careersPage', 'homePage', 'homeHero', 'partnerPage'])
-// Created by the importer, the submissions server or the seed, never from the "create" menu.
-// Jobs and sponsors are created only with "Add a job" and "Add a sponsor", which give them a private id (jobs.<id>,
-// sponsors.<id>).
-const NO_CREATE_TYPES = new Set(['newsArticle', 'fundCandidate', 'newsAggregator', 'newsAggregatorState', 'newsPublishSignal', 'careersPage', 'jobPosting', 'homePage', 'homeHero', 'partnerPage', 'sponsor', 'banner'])
+const SINGLETON_TYPES = new Set(['page', 'homePage', 'homeHero', 'partnerPage'])
+// Created by the importer or the seed, never from the "create" menu. Sponsors are created only with "Add a sponsor", which
+// gives them a private id (sponsors.<id>).
+const NO_CREATE_TYPES = new Set(['newsArticle', 'fundCandidate', 'newsAggregator', 'newsAggregatorState', 'newsPublishSignal', 'homePage', 'homeHero', 'partnerPage', 'sponsor', 'banner'])
 // Fixed documents that open filled in with today's page: their template carries the starting values (structure.js asks for
 // it). They stay out of the "create" menu like the rest of NO_CREATE_TYPES (newDocumentOptions below).
 const START_FILLED = new Set(['homePage', 'homeHero'])
@@ -67,12 +65,6 @@ export default defineConfig({
         const discard = previous.find(({action}) => action === 'discardChanges')
         return [publish && withNewsSave(publish), ...newsWorkflowActions, discard].filter(Boolean)
       }
-      // Jobs: "Save changes" (guarded), the job workflow actions, "Discard changes" and Delete.
-      if (schemaType === 'jobPosting') {
-        const publish = previous.find(({action}) => action === 'publish')
-        const keep = previous.filter(({action}) => action === 'discardChanges' || action === 'delete')
-        return [publish && withJobSave(publish), ...jobWorkflowActions, ...keep].filter(Boolean)
-      }
       // Fund tracker proposals: "Save changes" (an editor's corrections), Add to tracker / Apply update, Dismiss.
       // No delete or duplicate: the importer prunes decided proposals after 90 days.
       if (schemaType === 'fundCandidate') {
@@ -80,7 +72,7 @@ export default defineConfig({
         const discard = previous.find(({action}) => action === 'discardChanges')
         return [...fundWorkflowActions, publish && {...publish, label: 'Save changes'}, discard].filter(Boolean)
       }
-      if (schemaType === 'careersPage' || schemaType === 'homePage' || schemaType === 'homeHero' || schemaType === 'partnerPage' || schemaType === 'banner') return previous.filter(({action}) => !['duplicate', 'delete'].includes(action))
+      if (schemaType === 'homePage' || schemaType === 'homeHero' || schemaType === 'partnerPage' || schemaType === 'banner') return previous.filter(({action}) => !['duplicate', 'delete'].includes(action))
       if (COPY[schemaType]) {
         const actions = previous.map((a) => (a.action === 'duplicate' ? COPY[schemaType] : a))
         // Campaigns: Publish, then Renew and End now. Ended campaigns stay as the record of what ran.

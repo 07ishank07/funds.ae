@@ -26,7 +26,7 @@ export const advertiseTier = defineType({
       title: 'Package id',
       type: 'string',
       description:
-        'A short id such as "silver-plus" (lowercase letters, numbers and dashes). The enquiry form records it, so keep it once the package is live, even if the card title changes. Today\'s packages: silver is the Gold Partner card; exclusive is the dark Elite Partner card that the founding banner links to.',
+        'A short id such as "silver-plus" (lowercase letters, numbers and dashes). The enquiry form records it, so keep it once the package is live, even if the card title changes. Today\'s packages: silver is the Gold Partner card; exclusive is the dark Elite Partner card.',
       validation: (rule) =>
         rule.required().custom((value) => (!value || ID_PATTERN.test(value) ? true : 'Use lowercase letters, numbers and dashes (2 to 61 characters).')),
     }),

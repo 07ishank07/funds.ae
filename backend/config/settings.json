@@ -71,21 +71,17 @@
     }
   },
   "jobs": {
-    "_help": "source: where hand-posted jobs come from. \"file\": config/jobs.manual.json. \"sanity\": approved jobs from the Careers section of the Sanity Studio (pulled by `npm run ingest:jobs`). review.store: where the funds.ae server puts Post a Job submissions. \"file\": backend/data/submissions. \"sanity\": Pending review in the Studio (needs SANITY_WRITE_TOKEN on the server). Job feeds (sources.jobs.json) are not affected. See docs/SANITY-CMS-GUIDE.md, \"Careers\".",
+    "_help": "The jobs feed (api/v1/jobs.json): roles from the job feeds in config/sources.jobs.json and the ones typed into config/jobs.manual.json. The Jobs & Internships lists on the website are separate: they are edited in Sanity (Jobs & internships).",
     "maxAgeDays": 45,
     "relevanceThreshold": 1,
-    "maxPublished": 150,
-    "source": "file",
-    "review": {
-      "store": "file"
-    }
+    "maxPublished": 150
   },
   "content": {
     "_help": "Where sponsors.json, events.json and content.json come from. \"file\": edit them by hand. \"sanity\": the Sanity Studio is the source and `npm run cms:pull` (run by the Publish content workflow) overwrites them. Switch only after importing the current content into Sanity: see docs/SANITY-CMS-GUIDE.md.",
     "source": "sanity"
   },
   "employers": {
-    "_help": "Top Employers on the Careers page (column 2) are derived from open roles. The list shows 20.",
+    "_help": "employers.json: employers derived from the open roles of the job feeds. No page shows them today.",
     "maxPublished": 20
   },
   "economy": {

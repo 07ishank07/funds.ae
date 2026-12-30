@@ -14,7 +14,7 @@ import { mapSanityContent, toSponsorsConfig } from '../src/cms/mapping.js';
 import { uaeToday } from '../src/cms/pull.js';
 import { validateSponsors } from '../src/pipeline/sponsors.js';
 import { validateContent } from '../src/pipeline/content.js';
-import { DTO_FIELDS, HOME_COUNTS, HOME_SECTIONS, PAGE_BANNER_PLACEMENTS } from '../src/contracts/models.js';
+import { BANNER_PLACEMENTS, DTO_FIELDS, HOME_COUNTS, HOME_SECTIONS } from '../src/contracts/models.js';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (...p) => readFileSync(path.join(repo, ...p), 'utf8');
@@ -33,7 +33,6 @@ test('a campaign is scheduled, live, ending soon or ended by its dates, both day
   assert.equal(at(undefined, undefined).label, 'Live, no end date');
   assert.equal(at('2027-01-01', '2027-03-31', { enabled: false }).id, 'off');
   assert.equal(at(undefined, undefined, { sponsor: undefined }).id, 'example', 'no sponsor linked');
-  assert.equal(at(undefined, undefined, { slot: 'platinum' }).id, 'retired');
 });
 
 test('the day changes at midnight in the UAE, in the Studio and when publishing', () => {
@@ -72,10 +71,9 @@ test('topics and news pillars have one sponsor each; shared places count the bus
   assert.match(rules.roomProblem(help('e', '2027-02-10', '2027-02-20'), [...three, help('d', '2027-01-01', '2027-02-28')]), /All 3 places are already booked/);
 });
 
-test('places and availability: retired places are never offered, a full one says when it frees up', () => {
-  assert.deepEqual([...rules.BOOKABLE_SLOTS, ...rules.RETIRED_SLOTS].sort(), Object.keys(SPONSOR_SLOTS).sort());
+test('places and availability: every place can be booked, a full one says when it frees up', () => {
+  assert.deepEqual(rules.BOOKABLE_SLOTS, Object.keys(SPONSOR_SLOTS));
   for (const slot of rules.BOOKABLE_SLOTS) assert.ok(!/not shown/i.test(SPONSOR_SLOTS[slot].label + SPONSOR_SLOTS[slot].where), slot);
-  for (const slot of rules.RETIRED_SLOTS) assert.match(SPONSOR_SLOTS[slot].where, /Not shown/, slot);
   const use = rules.placeUse('grantsSponsor', [booked('a', '2027-01-01', '2027-03-31'), booked('b', '2027-04-01'), booked('c', undefined, undefined, { sponsor: false })], TODAY);
   assert.deepEqual(use, { room: 1, taken: 1, free: 0, examples: 1, upcoming: 1, freeFrom: '2027-04-01' });
 });
@@ -104,7 +102,7 @@ test('only what a campaign shows leaves the private sponsor record', () => {
   for (const f of ['contact', 'email', 'phone', 'agreements', 'price', 'payment', 'notes']) assert.ok(!DTO_FIELDS.sponsorItem.includes(f), f);
   // A record can only be saved under a private id, and only "Add a sponsor" makes one.
   assert.ok(schema.includes("rule.custom((doc) =>\n      !doc || new RegExp(`^(drafts\\\\.)?${SPONSOR_ID_PATH}\\\\.`).test(doc._id) ? true"), 'refused under a public id');
-  assert.ok(read('studio', 'structure.js').includes("type: 'sponsor', path: SPONSOR_ID_PATH") && /NO_CREATE_TYPES = new Set\([^)]*'sponsor'/.test(read('studio', 'sanity.config.js')));
+  assert.ok(read('studio', 'structure.js').includes("`${SPONSOR_ID_PATH}.${crypto.randomUUID()}`") && /NO_CREATE_TYPES = new Set\([^)]*'sponsor'/.test(read('studio', 'sanity.config.js')));
   // Whatever Sanity answers, nothing beyond the known fields reaches the config or the API.
   const leaky = { id: 'x', slot: 'grantsSponsor', title: 'Firm', booked: true, contact: 'Someone', price: 5000, notes: 'secret', sponsorUrl: 'https://firm.example/', endDate: '2027-03-31' };
   const { config, errors } = toSponsorsConfig([leaky]);
@@ -157,7 +155,7 @@ test('the two photo adverts: booked campaigns are labelled Sponsored, and live m
 test('page banners: the Studio starts from the page as built, and the words are checked', async () => {
   const studio = await import('../../studio/schemaTypes/rules.js');
   const FILES = { news: 'News.dc.html', jobs: 'Jobs.dc.html', watch: 'Videos.dc.html' };
-  assert.deepEqual(Object.keys(studio.PAGE_BANNERS), PAGE_BANNER_PLACEMENTS);
+  assert.deepEqual(Object.keys(studio.PAGE_BANNERS), BANNER_PLACEMENTS);
   for (const [placement, b] of Object.entries(studio.PAGE_BANNERS)) {
     const page = read('frontend_demo', FILES[placement]);
     const box = page.slice(page.indexOf(`data-fundsae-slot="page-banner" data-fundsae-banner="${placement}"`), page.indexOf('<main'));
@@ -166,9 +164,9 @@ test('page banners: the Studio starts from the page as built, and the words are 
   const good = { placement: 'news', title: 'Our own headline', titleAr: 'عنوان من عندنا', buttonLabel: 'See the news' };
   const { errors, content } = validateContent(mapSanityContent({ banners: [{ ...good, image: null }] }).content);
   assert.deepEqual(errors, []);
-  assert.deepEqual([content.banners.news.title, content.banners.news.titleAr, content.banners.news.buttonLabel, content.banners.news.buttonHref, content.banners.jobs], ['Our own headline', 'عنوان من عندنا', 'See the news', null, null]);
+  assert.deepEqual([content.banners.news.title, content.banners.news.titleAr, content.banners.news.buttonLabel, content.banners.jobs], ['Our own headline', 'عنوان من عندنا', 'See the news', null]);
   assert.match(validateContent({ banners: [{ ...good, image: 'https://cdn.sanity.io/x.jpg', imageAlt: 'A tower' }] }).errors[0], /credit/);
-  assert.match(validateContent({ banners: [{ ...good, placement: 'careers' }] }).errors[0], /eyebrow/, 'the older banners keep their rules');
+  assert.match(validateContent({ banners: [{ ...good, placement: 'careers' }] }).errors[0], /placement/, 'only the three page banners');
   const connector = read('js', 'fundsae-connector.js');
   const code = connector.slice(connector.indexOf('  var pageBanner = null;'), connector.indexOf('  var homeReaderMoved = false;'));
   assert.ok(code.length > 500 && !/innerHTML|\.href/.test(code), 'text only; the button keeps what it does');
@@ -217,12 +215,12 @@ test('Start here: whether the last publish reached the site, and why not', () =>
   ]), ['events #1 (x): "endDate" is before the start.', 'News was not published.']);
 });
 
-test('the menu: Start here first, each list in one place, everything retired in the Archive', () => {
+test('the menu: Start here first, each list in one place, nothing that is not on the site', () => {
   const structure = read('studio', 'structure.js');
   const menu = structure.slice(structure.indexOf('export const structure'), structure.indexOf('export const pageTemplates'));
   const top = [...menu.matchAll(/^ {6}(?:group\(S, '[a-z]+', '([^']+)'|S\.listItem\(\)\.id\('[a-z]+'\)\.title\('([^']+)'\))/gm)].map((m) => m[1] || m[2]);
-  assert.deepEqual(top, ['Start here', 'Home page', 'News', 'Funding programmes', 'Funds', 'Jobs & internships', 'Videos & podcasts', 'Events', 'Sponsors & campaigns', 'Website settings', 'Archive (not on the site)']);
-  for (const list of ['programmes(S)', 'fundingTypes(S)', 'funds(S)', 'fundQueue(S)', 'jobRoles(S)', 'earlyRoles(S)', 'videos(S)', 'events(S)', 'newsQueue(S)', 'careers(S, context)']) {
+  assert.deepEqual(top, ['Start here', 'Home page', 'News', 'Funding programmes', 'Funds', 'Jobs & internships', 'Videos & podcasts', 'Events', 'Sponsors & campaigns', 'Website settings']);
+  for (const list of ['programmes(S)', 'fundingTypes(S)', 'funds(S)', 'fundQueue(S)', 'jobRoles(S)', 'earlyRoles(S)', 'videos(S)', 'events(S)', 'newsQueue(S)']) {
     assert.equal(menu.split(`${list}`).length - 1, 1, `${list} once`);
   }
   // Every button of Start here opens something.

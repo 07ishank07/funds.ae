@@ -32,8 +32,7 @@ test('Sponsored Posts and Videos take an optional pillar; other slots refuse it'
   assert.deepEqual(r.errors, []);
   assert.deepEqual(r.slots.sponsoredPosts.map((p) => p.pillar), ['funds', null]);
   assert.equal(r.slots.sponsoredMedia[0].pillar, 'markets');
-  assert.equal(r.slots.platinum.length, 0);
-  assert.ok(validateSponsors({ platinum: [{ id: 'x', title: 'Spot', pillar: 'funds' }] }).errors.some((e) => e.includes('"pillar" is not used in this slot')));
+  assert.ok(validateSponsors({ grantsSponsor: [{ id: 'x', title: 'Spot', pillar: 'funds' }] }).errors.some((e) => e.includes('"pillar" is not used in this slot')));
   assert.ok(validateSponsors({ sponsoredPosts: [{ id: 'p', title: 'Post', pillar: 'nope' }] }).errors.some((e) => e.includes('"pillar" must be one of')));
 });
 
@@ -49,14 +48,14 @@ test('Sanity mapping and query carry the pillar', () => {
   const { config, errors } = toSponsorsConfig([
     { id: 'rp', slot: 'pillarPartners', title: 'Partner', pillar: 'real-estate' },
     { id: 'sp', slot: 'sponsoredPosts', title: 'Post', pillar: 'funds' },
-    { id: 'pl', slot: 'platinum', title: 'Spot', pillar: 'funds' }
+    { id: 'pl', slot: 'grantsSponsor', title: 'Spot', pillar: 'funds' }
   ]);
   assert.deepEqual(errors, []);
   assert.equal(config.pillarPartners[0].pillar, 'real-estate');
   assert.equal(config.sponsoredPosts[0].pillar, 'funds');
-  assert.equal(config.platinum[0].pillar, undefined, 'slots without pillars drop it');
+  assert.equal(config.grantsSponsor[0].pillar, undefined, 'slots without pillars drop it');
   assert.equal(toEventsList([{ id: 'e', title: 'T', eventType: 'Forum', startDate: '2026-12-01', city: 'Dubai', pillar: 'markets' }])[0].pillar, 'markets');
-  assert.ok(/resourceType, pillar,/.test(CONTENT_QUERY) && /organiser, featured, pillar/.test(CONTENT_QUERY));
+  assert.ok(/colorTo, pillar,/.test(CONTENT_QUERY) && /organiser, featured, pillar/.test(CONTENT_QUERY));
 });
 
 test('the site shows the partner line of every pillar on All News and labels sponsored items and events', () => {
@@ -99,10 +98,3 @@ test('Sponsored Posts: the sponsor name (label) is kept, up to 40 characters, an
     fill.includes("blurb.hidden = !item.blurb;") && fill.includes('sponsorLink(a, item);') && !/innerHTML/.test(fill), 'filled with textContent, sponsored links, empty parts hidden');
 });
 
-test('the Spotlight slot keeps its rules, so stored sponsors stay valid (it is not on the site)', () => {
-  const r = validateSponsors({ platinum: [{ id: 's1', label: 'Malaysia Airlines', title: 'Book now, pay later' }, { id: 's2', title: 'No name' }] });
-  assert.deepEqual(r.errors, []);
-  assert.deepEqual(r.slots.platinum.map((p) => p.label), ['Malaysia Airlines', null]);
-  assert.ok(validateSponsors({ platinum: [{ id: 'p', label: 'x'.repeat(41), title: 'Spot' }] }).errors.length > 0, 'a name over 40 characters is refused');
-  assert.ok(validateSponsors({ platinum: [{ id: 'p', title: 'x'.repeat(61) }] }).errors.length > 0, 'a headline over 60 characters is refused');
-});

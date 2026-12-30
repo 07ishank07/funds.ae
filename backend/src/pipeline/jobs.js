@@ -27,12 +27,6 @@ export function withCurrentDemoDates(listings, now) {
 }
 const MANUAL_SOURCE = { id: 'manual', name: 'Funds.ae' };
 
-/** Extra public fields of a job posted through Sanity (src/jobs/publicFilter.js toPublicJob). */
-export const POSTING_FIELDS = [
-  'slug', 'companyUrl', 'workMode', 'seniority', 'regulator', 'salary', 'visa', 'description', 'requirements', 'logoUrl', 'employerKey'
-];
-const postingOf = (m) => Object.fromEntries(POSTING_FIELDS.filter((k) => m[k] !== undefined && m[k] !== null && m[k] !== '').map((k) => [k, m[k]]));
-
 export function buildJobRules(taxonomy) {
   const j = taxonomy.jobs || {};
   return {
@@ -114,7 +108,7 @@ export async function runJobs(ctx) {
     items: (demo ? withCurrentDemoDates(manualJobs, now) : manualJobs).map((m) => ({
       externalId: m.id, title: m.title, company: m.company, location: m.location, url: m.url,
       postedAt: toDate(m.postedAt), expiresAt: toDate(m.expiresAt), department: m.department || '',
-      employmentType: m.employmentType || '', featured: Boolean(m.featured), posting: postingOf(m)
+      employmentType: m.employmentType || '', featured: Boolean(m.featured)
     }))
   });
 
@@ -138,7 +132,7 @@ export async function runJobs(ctx) {
       if (!isHttpUrl(job.url)) { bump('invalid-link'); continue; }
       const postedAt = toDate(raw.postedAt) || now;
       if (raw.expiresAt && raw.expiresAt < now) { bump('expired'); continue; }
-      // A listing posted by hand (file or Sanity) with an expiry date stays until that date; others age out.
+      // A listing posted by hand with an expiry date stays until that date; others age out.
       if (!(manual && raw.expiresAt) && now - postedAt > maxAge) { bump('too-old'); continue; }
       if (!manual && source.requireUaeLocation !== false && !isUaeLocation(rules, job.location)) { bump('not-uae'); continue; }
       if (!manual && source.relevanceFilter && !isRelevantJob(rules, job)) { bump('not-finance'); continue; }
@@ -152,9 +146,7 @@ export async function runJobs(ctx) {
 
       const existing = byId.get(jobId);
       if (existing) {
-        // Posted jobs (Sanity) carry extra public fields; an edited job replaces them all.
-        if (manual) for (const key of POSTING_FIELDS) delete existing[key];
-        Object.assign(existing, job, manual ? raw.posting : {}, {
+        Object.assign(existing, job, {
           status: 'open', closedAt: null, lastSeenAt: now.toISOString(),
           // A listing you post yourself is dated by the file, so a corrected date takes effect.
           ...(manual ? { postedAt: postedAt.toISOString() } : {}),
@@ -169,7 +161,6 @@ export async function runJobs(ctx) {
           sourceName: source.name,
           externalId: String(raw.externalId || ''),
           ...job,
-          ...(manual ? raw.posting : {}),
           canonicalUrl: canonical,
           postedAt: postedAt.toISOString(),
           expiresAt: raw.expiresAt ? raw.expiresAt.toISOString() : undefined,
@@ -205,8 +196,6 @@ export async function runJobs(ctx) {
       j.closedAt = now.toISOString();
       stats.closed++;
     }
-    // A closed posted job keeps only what dedupe needs: its description and links leave the public jobs database.
-    if (j.status !== 'open') for (const key of ['description', 'requirements', 'companyUrl', 'logoUrl']) delete j[key];
     if (j.status !== 'open' && j.closedAt && now - new Date(j.closedAt) > 90 * DAY) byId.delete(id);
   }
 

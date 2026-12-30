@@ -1,6 +1,6 @@
 /*!
  * Funds.ae forms: sends every <form data-fundsae-form="<kind>"> to
- * POST /api/v1/submissions/<kind> (contact, newsletter, advertise, event, job).
+ * POST /api/v1/submissions/<kind> (contact, newsletter, advertise, event).
  * Needs js/fundsae-api.js loaded first.
  *
  * - The browser checks the fields first (required, lengths, email/URL types).
@@ -15,14 +15,13 @@
   'use strict';
 
   var api = window.FundsAeApi;
-  var KINDS = ['contact', 'newsletter', 'advertise', 'event', 'job'];
+  var KINDS = ['contact', 'newsletter', 'advertise', 'event'];
   // Plain English; i18n.js translates these exact strings in Arabic mode.
   var SUCCESS = {
     contact: 'Thank you. Your message has been sent.',
     newsletter: 'Thank you for subscribing.',
     advertise: 'Thank you. Our partnerships team will be in touch.',
-    event: 'Thank you. We will review your event before it is listed.',
-    job: 'Thank you. We will review the role before it is listed.'
+    event: 'Thank you. We will review your event before it is listed.'
   };
   var MESSAGES = {
     sending: 'Sending…',
@@ -31,8 +30,7 @@
     tooMany: 'Too many attempts. Please wait a few minutes and try again.',
     tooLarge: 'Your message is too long. Please shorten it.',
     failed: 'Something went wrong. Please try again later.',
-    endBeforeStart: 'The end date must be on or after the start date.',
-    salaryRange: 'The top of the range must be at least the starting salary.'
+    endBeforeStart: 'The end date must be on or after the start date.'
   };
 
   var CSS =
@@ -116,13 +114,6 @@
 
   /** Checks the browser cannot express as attributes. */
   function extraChecks(form, kind) {
-    if (kind === 'job') {
-      var from = form.elements.namedItem('salaryFrom');
-      var to = form.elements.namedItem('salaryTo');
-      var num = function (field) { return Number(String(field.value || '').replace(/[ ,]/g, '')); };
-      if (from && to && to.value && from.value && num(to) < num(from)) return { salaryTo: MESSAGES.salaryRange };
-      return null;
-    }
     if (kind !== 'event') return null;
     var start = form.elements.namedItem('startDate');
     var end = form.elements.namedItem('endDate');

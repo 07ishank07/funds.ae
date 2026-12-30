@@ -4,9 +4,7 @@
 
 import {SPONSOR_SLOTS} from './rules.js'
 
-/** Places the website no longer shows. Their documents are kept (Archive); no new campaign can be booked there. */
-export const RETIRED_SLOTS = ['founding', 'platinum', 'gold', 'professionalServices', 'eliteExclusive', 'careerResources']
-export const BOOKABLE_SLOTS = Object.keys(SPONSOR_SLOTS).filter((slot) => !RETIRED_SLOTS.includes(slot))
+export const BOOKABLE_SLOTS = Object.keys(SPONSOR_SLOTS)
 /** Where fewer show at once than may be booked: the rest wait their turn, by order. */
 export const SHOWN_AT_ONCE = {sponsoredPosts: 4, sponsoredMedia: 4}
 
@@ -43,7 +41,6 @@ export const runsOn = (doc, day) => (!doc.startDate || doc.startDate <= day) && 
 
 /** @returns {{id: string, label: string, tone: string}} what a published campaign is doing today */
 export function campaignStatus(doc, today = uaeToday()) {
-  if (RETIRED_SLOTS.includes(doc.slot)) return {id: 'retired', label: 'Place no longer on the site', tone: 'default'}
   if (doc.endDate && doc.endDate < today) return {id: 'ended', label: `Ended ${showDate(doc.endDate)}`, tone: 'default'}
   if (doc.enabled === false) return {id: 'off', label: 'Switched off', tone: 'default'}
   if (doc.startDate && doc.startDate > today) return {id: 'scheduled', label: `Starts ${showDate(doc.startDate)}`, tone: 'primary'}

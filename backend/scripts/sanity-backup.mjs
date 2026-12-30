@@ -3,7 +3,7 @@
 //   node scripts/sanity-backup.mjs <output.ndjson>
 //
 // Downloads every document with Sanity's export API (/data/export/<dataset>): published documents, drafts and the
-// private queue.* / jobs.* documents (with SANITY_READ_TOKEN). Image files are not included: the export holds their
+// private queue.* / sponsors.* documents (with SANITY_READ_TOKEN). Image files are not included: the export holds their
 // records and Sanity links. The file holds private data (job filers' details), so the workflow encrypts it before
 // it leaves the runner; this script only writes it and prints a count per document type (never any content).
 // The token goes in the Authorization header and is never logged. Restore: docs/SANITY-CMS-GUIDE.md, "Backups and alerts".

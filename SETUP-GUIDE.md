@@ -59,7 +59,6 @@ Open `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/` (it forwards to `fronten
 - **UAE News** and **Global News** switch between the two news lists. **View All** appears when a list has more stories than fit.
 - The search box above the logo filters the stories as you type.
 - The careers column, events, sponsor areas and the two tile grids (real estate and infrastructure; grants and funding) all come from the backend.
-- On the Careers page, the role list, **Featured Employers** (click one to see only its roles) and the events list come from the backend.
 - The **العربية** button switches the interface to Arabic.
 - On GitHub Pages the forms say "This demo site does not send forms yet. Nothing was sent." That is expected: GitHub Pages cannot receive forms. See section 7.
 
@@ -69,7 +68,7 @@ You can see the raw data too, for example `.../api/v1/news.json` or `.../api/v1/
 
 ## 5. Manage sponsors, events and page content
 
-Sponsors, events, the home page "Top Tweets", the Partner with us packages and the About, Privacy and Terms copy are edited in the Sanity Studio at `https://fundsae.sanity.studio`.
+Sponsors, events, the Partner with us packages and the About, Privacy and Terms copy are edited in the Sanity Studio at `https://fundsae.sanity.studio`.
 
 1. Open the Studio and sign in with the account you were invited with.
 2. Choose an area on the left, make your change and click **Publish**. Drafts are never shown on the site.
@@ -110,8 +109,8 @@ GitHub Pages only serves files, so it cannot receive forms. To accept them, run 
 4. Start it with `npm run serve`. Visit `https://your-domain.ae/`: the forms now show "Thank you…" messages instead of the demo notice.
 5. Read submissions either in `backend/data/submissions/*.jsonl` on the server, or with
    `curl -H "Authorization: Bearer YOUR_ADMIN_API_TOKEN" "https://your-domain.ae/api/v1/admin/submissions?kind=contact"`
-   (`kind` is `contact`, `newsletter`, `advertise`, `event` or `job`).
-6. "Post a job" (the Post a job page, linked from Careers) and "Submit your event" entries are never published automatically. Review them. Add the roles you approve to `backend/config/jobs.manual.json` and the events to the Sanity Studio. A job entry also carries the salary range, visa line, level, regulator and description, for your review. To review Post a Job entries in the Sanity Studio instead, and publish them from there, see [`docs/SANITY-CMS-GUIDE.md`](docs/SANITY-CMS-GUIDE.md), Part 10 (the server then needs `SANITY_WRITE_TOKEN` and `FUNDSAE_JOBS_STORE=sanity`).
+   (`kind` is `contact`, `newsletter`, `advertise` or `event`).
+6. "Submit your event" entries are never published automatically. Review them and add the events you approve to the Sanity Studio.
 7. Delete old submissions regularly with `npm run submissions:prune` (keeps 180 days by default; change `submissions.retentionDays` in `settings.json`). Update the Privacy Policy page to say what the forms collect and how long it is kept.
 
 Submissions contain personal data. They are stored outside `api/`, are never published, and `.gitignore` keeps them out of GitHub.

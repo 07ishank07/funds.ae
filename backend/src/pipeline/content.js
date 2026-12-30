@@ -1,15 +1,13 @@
 // Content pipeline: config/content.json -> validate -> api/v1/content.json.
 //
 // content.json holds the editorial content managed in Sanity (studio/):
-//   socialHighlights  the home page "Top Tweets" box
 //   advertiseTiers    the package cards on the Advertise page
 //   pages             About, Privacy and Terms body copy
 //   hero              the home page hero banner (one, or none: the page keeps its built-in banner)
 //   grants            Grants & Funding: the funding types (tiles) and programmes (cards); none keeps the built-in page
-//   banners           the photo banners of All News, Jobs and Watch & Learn (and two no page shows); none keeps the built-in ones
+//   banners           the photo banners of All News, Jobs and Watch & Learn; none keeps the built-in ones
 //   homePage          the home page layout: headings, order and show/hide of its sections; none keeps the built-in page
 //   settings          site settings: the pinned Top UAE Story and the footer tagline; none keeps today's behaviour
-//   thoughtLeaders    the home page "UAE Thought Leaders and Influencers" box (the first is the Top voice)
 //   media             the Watch & Learn library (Videos & Podcasts page and episode pages); items link out
 //   partnerPage       the Partner with us page copy (headline, readers, benefits, contact details, form subjects)
 //   fundTracker       the home page "GCC Fund Tracker": funds as publicly announced, each with its source link
@@ -24,24 +22,22 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG_DIR, readJson } from '../config.js';
 import { log } from '../lib/logger.js';
-import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_CATEGORIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_COUNTS, HOME_SECTIONS, HIRING_LEVELS, PAGE_BANNER_PLACEMENTS, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
+import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_CATEGORIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_COUNTS, HOME_SECTIONS, HIRING_LEVELS, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
 import { NEWS_PILLARS } from '../news/rules.js';
-import { toAdvertiseTierDto, toBannerDto, toHomePageDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto, toHiringRoleDto } from '../contracts/serializers.js';
+import { toAdvertiseTierDto, toBannerDto, toHomePageDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toTrackedFundDto, toHiringRoleDto } from '../contracts/serializers.js';
 import { EMAIL_RE, cleanInline, cleanText, rules, validate } from '../validation/validate.js';
 import { isSafePublicUrl } from '../lib/http.js';
 
 const { id, text, httpsUrl, enumOf, isoDate, bool, wholeNumber } = rules;
 
 export const CONTENT_LIMITS = {
-  highlights: { maxItems: 5, accountName: [2, 40], handle: [2, 16], text: [10, 140], initials: [1, 3] },
   tiers: { maxItems: 4, name: [2, 40], badge: [2, 30], price: [2, 30], priceNote: [2, 40], duration: [2, 40], features: 12, feature: [2, 120], ctaLabel: [2, 30], placementDetail: [2, 120] },
   pages: { title: [2, 80], intro: [0, 400], blocks: 120, blockText: 2000 },
   hero: { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 },
   grants: { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 150, provider: [2, 70], organisation: [2, 90], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] },
-  banners: { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
+  banners: { title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
   homePage: { title: [2, 60], intro: [2, 160], linkText: [2, 40], counts: HOME_COUNTS },
   settings: { footerTagline: [2, 60] },
-  leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
   hiring: { maxItems: 60, shown: 12, earlyShown: 6, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] },
   media: { maxItems: 200, series: [2, 60], title: [8, 140], duration: [1, 20], label: [2, 60], summary: [0, 600], topics: 8, topic: [2, 120], thumbs: 7 },
   fundTracker: { maxItems: 100, name: [2, 70], manager: [2, 70], sourceName: [2, 60], amount: [1, 1000000], historyItems: 30 },
@@ -49,7 +45,6 @@ export const CONTENT_LIMITS = {
 };
 
 const HEX = /^#[0-9a-f]{6}$/i;
-const POST_URL = /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d{1,25}(?:[/?#].*)?$/;
 const L = CONTENT_LIMITS;
 
 /* --------------------------------- rules ---------------------------------- */
@@ -155,19 +150,6 @@ const pageBlocks = () => (raw) => {
     blocks.push({ type: b.type, list, spans });
   }
   return { value: blocks };
-};
-
-const HIGHLIGHT_SCHEMA = {
-  fields: {
-    id: id(),
-    enabled: enabledFlag(),
-    accountName: text({ min: L.highlights.accountName[0], max: L.highlights.accountName[1] }),
-    handle: pattern(text({ min: L.highlights.handle[0], max: L.highlights.handle[1] }), /^[A-Za-z0-9_]+$/, 'Use letters, numbers and _ only, without the @.'),
-    text: text({ min: L.highlights.text[0], max: L.highlights.text[1] }),
-    url: pattern(httpsUrl(), POST_URL, 'Use the https link to one post on x.com.'),
-    initials: pattern(text({ min: L.highlights.initials[0], max: L.highlights.initials[1] }), /^[A-Z0-9]+$/, 'Use capital letters or numbers.'),
-    color: hexColor()
-  }
 };
 
 const TIER_SCHEMA = {
@@ -358,20 +340,17 @@ function validateGrants(grants, { now }) {
   };
 }
 
-// Reusable banners. A photo needs its description and its credit and licence. The page banners (All News, Jobs, Watch &
-// Learn) have no small label, and their button stays on its page; for the others, button text and page go together.
+// Page banners. A photo needs its description and its credit and licence.
 const BANNER_SCHEMA = {
   fields: {
     placement: enumOf(BANNER_PLACEMENTS),
     enabled: enabledFlag(),
-    eyebrow: text({ min: L.banners.eyebrow[0], max: L.banners.eyebrow[1], required: false }),
     title: text({ min: L.banners.title[0], max: L.banners.title[1] }),
     titleAr: text({ min: L.banners.title[0], max: L.banners.title[1], required: false }),
     text: text({ min: 1, max: L.banners.text[1], required: false }),
     textAr: text({ min: 1, max: L.banners.text[1], required: false }),
     buttonLabel: text({ min: L.banners.buttonLabel[0], max: L.banners.buttonLabel[1], required: false }),
     buttonLabelAr: text({ min: L.banners.buttonLabel[0], max: L.banners.buttonLabel[1], required: false }),
-    buttonTarget: enumOf(Object.keys(BANNER_TARGETS), { required: false }),
     image: httpsUrl({ required: false }),
     imageAlt: text({ min: 1, max: L.banners.imageAlt[1], required: false }),
     credit: text({ min: L.banners.credit[0], max: L.banners.credit[1], required: false }),
@@ -381,9 +360,6 @@ const BANNER_SCHEMA = {
   check: (v) => {
     if (v.image && !v.imageAlt) return { imageAlt: 'is required with a photo (describe it for people who cannot see it).' };
     if (v.image && !v.credit) return { credit: 'is required with a photo (who took it, and its licence).' };
-    const onPage = PAGE_BANNER_PLACEMENTS.includes(v.placement);
-    if (!onPage && !v.eyebrow) return { eyebrow: 'is required.' };
-    if (!onPage && Boolean(v.buttonLabel) !== Boolean(v.buttonTarget)) return { buttonLabel: 'and the page the button opens go together (set both, or neither).' };
     if (v.startDate && v.endDate && v.endDate < v.startDate) return { endDate: 'is before the start date.' };
     return null;
   }
@@ -434,23 +410,6 @@ function validateBanners(list, { now }) {
   for (const b of result.items) banners[b.placement] = toBannerDto(b);
   return { errors: result.errors, banners };
 }
-
-// Thought Leaders: people who agreed to be listed. A photo needs its description (the consent is checked by cms:pull).
-const LEADER_SCHEMA = {
-  fields: {
-    id: id(),
-    enabled: enabledFlag(),
-    name: text({ min: L.leaders.name[0], max: L.leaders.name[1] }),
-    role: text({ min: L.leaders.role[0], max: L.leaders.role[1] }),
-    initials: pattern(text({ min: L.leaders.initials[0], max: L.leaders.initials[1], required: false }), /^[A-Z0-9]+$/, 'Use capital letters or numbers.'),
-    color: hexColor(),
-    url: httpsUrl({ required: false }),
-    photo: httpsUrl({ required: false }),
-    photoAlt: text({ min: 1, max: L.leaders.photoAlt[1], required: false }),
-    sponsored: bool(),
-    position: wholeNumber({ min: 0, max: 999, required: false })
-  }
-};
 
 // Who's Hiring: firms' open roles, each linking (https) to the employer's own page. endDate: the website hides the
 // role after that day.
@@ -538,14 +497,13 @@ function validateList(list, schema, label, { now, maxItems, key = 'id' }) {
  * @returns {{ errors: string[], content: { slots: object, pages: object } }}
  */
 // The groups content.json may hold (each optional).
-const CONTENT_GROUPS = ['socialHighlights', 'advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'homePage', 'settings', 'thoughtLeaders', 'media', 'partnerPage', 'fundTracker', 'whosHiring'];
+const CONTENT_GROUPS = ['advertiseTiers', 'pages', 'hero', 'grants', 'banners', 'homePage', 'settings', 'media', 'partnerPage', 'fundTracker', 'whosHiring'];
 
 export function validateContent(config, { now = new Date() } = {}) {
   const errors = [];
   for (const key of Object.keys(config || {})) {
     if (!CONTENT_GROUPS.includes(key)) errors.push(`Unknown group "${key}". Use ${CONTENT_GROUPS.slice(0, -1).join(', ')} or ${CONTENT_GROUPS.at(-1)}.`);
   }
-  const highlights = validateList(config?.socialHighlights, HIGHLIGHT_SCHEMA, 'socialHighlights', { now, maxItems: L.highlights.maxItems });
   // A retired package still enabled in Sanity is skipped rather than rejected, so it never blocks publishing.
   const tierList = Array.isArray(config?.advertiseTiers)
     ? config.advertiseTiers.filter((t) => {
@@ -565,7 +523,7 @@ export function validateContent(config, { now = new Date() } = {}) {
     if (result.ok) settings = toSiteSettingsDto(result.value);
     else for (const [field, message] of Object.entries(result.fields)) errors.push(`settings: "${field}" ${message}`);
   }
-  errors.push(...highlights.errors, ...tiers.errors, ...pages.errors, ...grants.errors, ...banners.errors, ...homePage.errors);
+  errors.push(...tiers.errors, ...pages.errors, ...grants.errors, ...banners.errors, ...homePage.errors);
   let hero = null;
   if (config?.hero !== undefined && config?.hero !== null) {
     const result = validate(HERO_SCHEMA, config.hero, { now });
@@ -574,12 +532,6 @@ export function validateContent(config, { now = new Date() } = {}) {
   }
   // Absent (nothing published in Sanity) is null: the website keeps its built-in content.
   const order = (a, b) => (a.position ?? 999) - (b.position ?? 999);
-  let thoughtLeaders = null;
-  if (config?.thoughtLeaders !== undefined && config?.thoughtLeaders !== null) {
-    const result = validateList(config.thoughtLeaders, LEADER_SCHEMA, 'thoughtLeaders', { now, maxItems: L.leaders.maxItems });
-    errors.push(...result.errors);
-    thoughtLeaders = [...result.items].sort(order).map(toThoughtLeaderDto);
-  }
   let media = null;
   if (config?.media !== undefined && config?.media !== null) {
     const result = validateList(config.media, MEDIA_SCHEMA, 'media', { now, maxItems: L.media.maxItems });
@@ -608,7 +560,6 @@ export function validateContent(config, { now = new Date() } = {}) {
     errors,
     content: {
       slots: {
-        socialHighlights: highlights.items.map(toSocialHighlightDto),
         advertiseTiers: tiers.items.map(toAdvertiseTierDto)
       },
       pages: Object.fromEntries(pages.items.map((p) => [p.slug, toPageDto(p)])),
@@ -617,7 +568,6 @@ export function validateContent(config, { now = new Date() } = {}) {
       banners: banners.banners,
       homePage: homePage.homePage,
       settings,
-      thoughtLeaders,
       media,
       partnerPage,
       fundTracker,
@@ -641,11 +591,9 @@ export function runContent(ctx, config = loadContentConfig()) {
     return { ok: false, errors };
   }
   log.info('content.ready', {
-    socialHighlights: content.slots.socialHighlights.length,
     advertiseTiers: content.slots.advertiseTiers.length,
     pages: Object.keys(content.pages).length,
     fundingProgrammes: content.grants ? content.grants.programmes.length : 0,
-    thoughtLeaders: content.thoughtLeaders ? content.thoughtLeaders.length : 0,
     media: content.media ? content.media.length : 0,
     trackedFunds: content.fundTracker ? content.fundTracker.length : 0,
     hiringRoles: content.whosHiring ? content.whosHiring.length : 0

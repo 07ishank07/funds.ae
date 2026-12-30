@@ -16,7 +16,7 @@ This guide explains how the Sanity CMS is built into funds.ae, how to set it up 
 7. [Rules that keep it safe](#7-rules-that-keep-it-safe)
 8. [Troubleshooting](#8-troubleshooting)
 9. [Editor quick guide](#9-editor-quick-guide)
-10. [Careers: jobs, employers and Post a Job](#10-careers-jobs-employers-and-post-a-job)
+10. [What was removed](#10-what-was-removed)
 11. [Where this goes next](#11-where-this-goes-next)
 12. [Editing each page](#12-editing-each-page)
 
@@ -30,19 +30,17 @@ Sanity holds **content people write by hand**, and since October 2026 the **News
 - only approvers can publish a story, through the queue's own workflow actions, never through Sanity's draft/published switch alone;
 - the backend checks every licence, length and approval rule again before a story reaches the site.
 
-The Careers section (posted jobs, employers, the Top Employers and Top Jobs lists) is in Sanity too, under its own review: Part 10. Jobs from automatic job feeds never go into Sanity.
+Jobs from automatic job feeds never go into Sanity.
 
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
-| **Campaigns** (Sponsors & campaigns) | Every paid place: Sponsored Posts, sponsored videos, each news topic's partner, the five spots on Find Funding, and the large adverts on Watch & Learn and Events (12.1a). Places the site no longer has are in the Archive | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Campaigns** (Sponsors & campaigns) | Every paid place: Sponsored Posts, sponsored videos, each news topic's partner, the five spots on Find Funding, and the large adverts on Watch & Learn and Events (12.1a). | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Sponsors (private)** | Nothing. The firm's record: contacts, agreements, prices and notes, under private `sponsors.*` ids. Only its logo and website are used, by a campaign that has none | `sponsor` | never published |
 | **Sections: order, headings, hide** (Home page) | The home page itself: section headings, the line under each, link texts, the order, which sections show, how many items four of them show, and the Editor's selection (pinned story) | `homePage` (one document) | … `homePage`; the pin in `settings` |
-| **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, every story page and every job page: headline, subtitle, button and image on the home page; headline with a gold word on the others | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
+| **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms and every story page: headline, subtitle, button and image on the home page; headline with a gold word on the others | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Events" (the next major event, the five after it and a calendar), Events page | `event` | `config/events.json` → `api/v1/events.json` |
-| **Top Tweets** | Not shown on the site since the December 2026 home page; kept in the Studio | `socialHighlight` | `config/content.json` → `api/v1/content.json` `slots.socialHighlights` |
 | **Partner with us packages** | Partner with us page package cards (today Gold Partner, id `silver`, and Elite Partner, id `exclusive`, and any you add) and the enquiry form's package list | `advertiseTier` | … `slots.advertiseTiers` |
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
-| **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
 | **Who's Hiring** | Home Jobs & Internships: the first twelve jobs in the order under "Who's Hiring in Private Capital?", and the first six graduate roles and internships under "Graduate & Internship Opportunities". The Jobs page (`Jobs.dc.html`) shows all of them | `hiringRole` | … `whosHiring` |
 | **GCC Fund Tracker** | "Funds Update": the six newest funds on the home page; figures and the full table on Find Funding | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts. **Picture** shows on Watch & Learn and in Top Videos on the home page; without one the site uses a stock photo. The page's banner is under Website settings and its advert is a campaign | `mediaItem` | … `media` |
@@ -50,7 +48,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 
 | Not in Sanity | Why |
 |---|---|
-| Jobs from job feeds | Ingested from job boards (`config/sources.jobs.json`). Posted jobs and employers are in Sanity (Part 10) once `jobs.source` is `"sanity"`; until then `config/jobs.manual.json` |
+| Jobs from job feeds | Ingested from job boards (`config/sources.jobs.json`). No page shows them today |
 | Topic keywords, UAE terms, quality filters (`config/taxonomy.json`) | Classifier configuration with validation. Capital Types, Asset Classes and the news source registry are in Sanity ([NEWS-REVIEW-GUIDE.md](NEWS-REVIEW-GUIDE.md)) |
 | Navigation, and the layout inside a page | Part of the site's code. Add them with the checklist in Part 6 when needed. The order, headings and visibility of the home page sections are in Sanity (Part 12.4b) |
 
@@ -84,7 +82,7 @@ Why it pulls into config files instead of having the browser read Sanity:
 - **One set of rules.** Content from Sanity passes the same validators as content typed into the JSON files. Invalid content cannot go live, and the previous good version stays published.
 - **Git is the audit trail.** Every publish is a commit showing exactly what changed and when.
 - **It survives Sanity outages.** The site serves static JSON. If Sanity is down, publishing pauses and nothing breaks.
-- **It moves cleanly to Phase 3.** The same `pullFromSanity()` becomes a pg-boss job (Part 10).
+- **It moves cleanly to Phase 3.** The same `pullFromSanity()` becomes a pg-boss job (Part 11).
 
 The cost is that changes take about 1-2 minutes to appear, the time the Action takes.
 
@@ -96,13 +94,13 @@ studio/                              Sanity Studio (its own package; Node >= 22.
   sanity.cli.js                      CLI config: project/dataset from env, studioHost, Vite PostCSS pin
   structure.js                       Left-hand menu (section 12)
   components/                        Start here, Places and availability, Preview, publish status
-  actions/                           Workflow buttons: news, funds, jobs, and campaigns (Renew, End now)
+  actions/                           Workflow buttons: news, funds, and campaigns (Renew, End now)
   schemaTypes/
     rules.js                         ALL limits (slots, lengths, max items). Plain data, no imports
     campaignRules.js                 What a campaign's dates mean, clashes, Renew and End now. Pure; the backend tests load it
     simple.js                        Automatic ids and the closed "More options" part of a form
     validators.js                    Shared Studio validation (https, hex, images, max per group)
-    sponsorItem.js, event.js, socialHighlight.js, advertiseTier.js, page.js
+    sponsorItem.js, event.js, advertiseTier.js, page.js, ...
   .env.example                       SANITY_STUDIO_PROJECT_ID, SANITY_STUDIO_DATASET, SANITY_STUDIO_HOST
 
 backend/
@@ -110,18 +108,18 @@ backend/
   src/cms/queries.js                 The one GROQ query (published, enabled documents only)
   src/cms/mapping.js                 Sanity docs → config shapes; Portable Text → safe blocks
   src/cms/pull.js                    Fetch, map, validate everything, write all three files or none
-  src/pipeline/content.js            Validates config/content.json (Top Tweets, packages, pages)
+  src/pipeline/content.js            Validates config/content.json (packages, pages, banners, funding, funds, jobs, videos)
   src/pipeline/publish.js            publishContent() → api/v1/content.json
   src/contracts/models.js            CONTENT_SLOTS, PAGE_SLUGS, records, DB_MODELS, DTO_FIELDS
-  src/contracts/serializers.js       toSocialHighlightDto, toAdvertiseTierDto, toPageDto
-  schema/schema.sql                  social_highlights, advertise_tiers, pages tables (for Phase 2)
+  src/contracts/serializers.js       toAdvertiseTierDto, toPageDto, ...
+  schema/schema.sql                  advertise_tiers, pages, ... tables (for Phase 2)
   config/content.json                Content written by cms:pull (or by hand while source is "file")
   config/settings.json               content.source: "file" | "sanity"
   scripts/cms-seed.mjs               Today's content → studio/seed/fundsae-seed.ndjson for import
   test/cms.test.js                   Mapping, sanitising, pull against a mock Sanity, rule parity
 
-js/fundsae-api.js                    valid.socialHighlight / advertiseTier / page, setCopyLink
-js/fundsae-connector.js              renderHighlights, renderTiers, renderPage (createElement + textContent)
+js/fundsae-api.js                    valid.advertiseTier / page, setCopyLink
+js/fundsae-connector.js              renderTiers, renderPage (createElement + textContent)
 frontend_demo/                       Slots: this.html (home-hero, grants-directory, funding-types, fund-list, whos-hiring), Jobs (whos-hiring), GrantsFunding (fund-tracker), PartnerWithUs (advertise-tiers),
                                      About/Privacy/Terms (page-body on <main>)
 .github/workflows/publish-content.yml  repository_dispatch "cms-publish" → cms:pull → publish → commit
@@ -164,7 +162,6 @@ npm run dev               # http://localhost:3333
 
 - The seed contains the current sponsors (including images from `assets/sponsors/`), events, the three Partner with us packages (with their placements, from `config/content.json`) and the About/Privacy/Terms copy.
 - Relative page links such as `Contact.dc.html` become `https://funds.ae/frontend_demo/Contact.dc.html`. Pass `npm run cms:seed -- --site-url https://<your-site>/frontend_demo/` if the site lives elsewhere.
-- The dummy Top Tweets are **not** seeded. They have no real post links, so add real ones in the Studio.
 - Much of today's content is placeholder ("demo", "dummy"). Import into `production` only once you have replaced it with real content, or start production empty and enter the real content by hand.
 
 If the dev server says the origin is not allowed, run `npx sanity cors add http://localhost:3333 --credentials`.
@@ -214,7 +211,7 @@ The news importer needs one more secret, a write token called `SANITY_WRITE_TOKE
    | URL | `https://api.github.com/repos/<owner>/<repo>/dispatches` |
    | Dataset | `production` |
    | Trigger on | Create, Update, Delete |
-   | Filter | `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homePage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "thoughtLeader", "hiringRole", "trackedFund", "mediaItem", "partnerPage"]` |
+   | Filter | `_type in ["sponsorItem", "event", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "homePage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "hiringRole", "trackedFund", "mediaItem", "partnerPage"]` |
    | Projection | `{"event_type": select(_type == "newsAggregator" => "news-fetch", "cms-publish")}` |
    | HTTP method | POST |
    | HTTP headers | `Authorization: Bearer <the GitHub token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28` |
@@ -328,27 +325,16 @@ Content flows through six layers, and each one checks its neighbour. Follow this
 | 9 | Docs | `backend/README.md` (config, endpoints, UI contract table), this guide (Part 1 table) | |
 | 10 | Release | `npm test`, `cd studio && npm run build`, merge, then `npm run deploy` the Studio | Deploy the Studio **after** the backend is merged, or editors can publish fields the Action does not know yet. The Action would then fail safely with "Unknown field" |
 
-**Example: add an optional "logo image" to Top Tweets avatars**
-
-1. `rules.js`: nothing to change (no length limit).
-2. `socialHighlight.js`: add `defineField({name: 'avatar', type: 'image', options: {accept: 'image/png,image/jpeg,image/webp'}, validation: imageRule})`.
-3. `queries.js`: in `highlights`, add `"avatar": avatar.asset->{url, mimeType, size}`.
-4. `mapping.js` `toHighlights`: check the type and size as `toSponsorsConfig` does, then set `avatar: img.url`.
-5. `content.js` `HIGHLIGHT_SCHEMA`: add `avatar: httpsUrl({ required: false })`.
-6. `models.js` and `schema.sql`: add the field and the `avatar` column. `serializers.js`: add `avatar: nullable(item.avatar)`.
-7. `fundsae-api.js` `valid.socialHighlight`: add `optStr(h.avatar)`. In `renderHighlights`, use `api.imageUrl(item.avatar)` as a CSS background, the way `logoBox` does.
-8. Tests: add `avatar` to the fixture and the expected DTO keys.
-
 **Renaming or removing a field.** Sanity is schemaless, so old documents keep old fields. Either migrate them (`npx sanity migrations create`, then `npx sanity migrations run`), or keep mapping both names in `mapping.js` for one release. Never let an old field reach validation: `validate()` rejects unknown keys on purpose.
 
 ## 7. Rules that keep it safe
 
 These follow from CLAUDE.md. Code review should check them on every CMS change.
 
-- **Hand-written content, the news queue and posted jobs only.** Jobs from job feeds never go into Sanity; posted jobs live under private `jobs.*` ids (Part 10). News stories live under private `queue.*` ids and follow the queue's own rules ([NEWS-REVIEW-GUIDE.md](NEWS-REVIEW-GUIDE.md)).
+- **Hand-written content and the news queue only.** Jobs from job feeds never go into Sanity. News stories live under private `queue.*` ids and follow the queue's own rules ([NEWS-REVIEW-GUIDE.md](NEWS-REVIEW-GUIDE.md)).
 - **Published only.**
   - Queries run with `perspective=published` and exclude `drafts.**`.
-  - Sponsors, Top Tweets items and packages with `enabled == false` are filtered out in GROQ, so unannounced sponsors never reach the website or the git history.
+  - Sponsors and packages with `enabled == false` are filtered out in GROQ, so unannounced sponsors never reach the website or the git history.
   - On the Free plan's public dataset they can still be read through Sanity's API. Keep anything confidential out of Sanity until it can be announced.
 - **Validated twice.**
   - The Studio validates as editors type.
@@ -359,9 +345,6 @@ These follow from CLAUDE.md. Code review should check them on every CMS change.
 - **Images.**
   - Sponsor images must be PNG, JPG or WebP, up to 500 KB. SVG is refused because it can carry scripts. These are checked in the Studio and again in `mapping.js`.
   - They are hot-linked from `cdn.sanity.io`, which the page CSP (`img-src https:`) already allows. They are sponsor-supplied, not publisher images.
-- **Top Tweets.**
-  - Editors write their own one-line summary and link to the post. The post's text is not copied.
-  - Links must be `https://x.com/<handle>/status/<id>`.
 - **Secrets.**
   - The read token is a GitHub secret with the Viewer role. It is sent only as an `Authorization` header and never logged (a test checks this).
   - The GitHub token used by the webhook can only write contents of this one repository.
@@ -378,7 +361,7 @@ keeps its last good content while a run is failing. Add a new unattended workflo
 (`test/workflows.test.js` fails until you do).
 
 **Nightly backup** (`.github/workflows/sanity-backup.yml`, 02:00 UTC, or *Run workflow* by hand).
-- It exports every document in the dataset (published, drafts and the private `queue.*` / `jobs.*` documents) with
+- It exports every document in the dataset (published, drafts and the private `queue.*` / `sponsors.*` documents) with
   `SANITY_READ_TOKEN`, through `backend/scripts/sanity-backup.mjs`. The run log lists only a count per document type.
 - The repository and its artifacts are public, and the export holds private data, so the file is gzipped and encrypted
   (AES-256, `gpg`) with the secret **`SANITY_BACKUP_PASSPHRASE`** before upload. Nothing is committed. Each backup is
@@ -406,14 +389,13 @@ keeps its last good content while a run is failing. Add a new unattended workflo
 | Studio: you can't type in any field; the menu only offers Unpublish | The switch at the top left of the Studio | It is set to **Published**, which shows every document read-only. Switch it to **Drafts**, edit, then press Publish. Don't press Unpublish: it takes the content off the site |
 | Published in Sanity, site unchanged after 5 min | Sanity → Webhooks → Attempts log | No attempt: the webhook filter or dataset is wrong. `401`: the GitHub token expired or lacks Contents write. `404`: wrong owner/repo in the URL |
 | Action ran, step "Pull published content" skipped | `backend/config/settings.json` | `content.source` is still `"file"` (Part 4.6) |
-| Action red: `cms.invalid …` lines | The failed step's log (also shown as annotations on the run page) | An item breaks a rule, e.g. "founding: 2 items are enabled but the page has room for 1". Fix it in the Studio and publish again. The site kept its previous content |
+| Action red: `cms.invalid …` lines | The failed step's log (also shown as annotations on the run page) | An item breaks a rule, e.g. "grantsSponsor: 2 items are enabled but the page has room for 1". Fix it in the Studio and publish again. The site kept its previous content |
 | Action red: "Sanity refused the read token" | GitHub secrets | `SANITY_READ_TOKEN` is wrong or was deleted. Create a new Viewer token |
 | Action red: "project or dataset not found" | GitHub secrets | `SANITY_PROJECT_ID` / `SANITY_DATASET` |
 | Studio: "Set SANITY_STUDIO_PROJECT_ID" | `studio/.env` | Copy `.env.example` |
 | `sanity build` fails with a PostCSS / tailwind error | `studio/sanity.cli.js` | Vite found a `postcss.config.*` in a parent folder (e.g. `Downloads/`). The `vite` override in `sanity.cli.js` prevents this. Keep it |
 | A page still shows the built-in copy | `api/v1/content.json` → `pages` | That page has never been published in Sanity, or failed validation. Pages and packages keep the built-in text when nothing is published |
-| Top Tweets shows "Nothing to show yet" | `content.json` `slots.socialHighlights` | Live mode with no items published. Add up to 5 in the Studio |
-| Arabic switch leaves CMS text in English | | Expected: `i18n.js` translates fixed page text only. See Part 10 |
+| Arabic switch leaves CMS text in English | | Expected: `i18n.js` translates fixed page text only. See Part 11 |
 
 ## 9. Editor quick guide
 
@@ -425,12 +407,11 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   4. Drafts, meaning unpublished changes, are never shown.
 - **Take something down without deleting it:** switch off **Show on the site** and publish.
 - **Order:** lower **Order** numbers show first.
-- **Limits:** the Studio tells you when a field is too long or an area is full. Each area holds only as many items as the page has room for: 5 Top Tweets, 4 Partner with us packages.
-- **Top Tweets:** write one line in your own words about the post, then paste the link to the post. Don't paste the post's text.
+- **Limits:** the Studio tells you when a field is too long or an area is full. Each area holds only as many items as the page has room for, for example 4 Partner with us packages.
 - **Partner with us packages** (Partner with us packages in the Studio menu). Each document is one card on the Partner with us page and one choice in its enquiry form:
   - **Add** a package: create a document, give it a **Package id** (for example `silver-plus`; lowercase letters, numbers and dashes; keep it once the package is live, because enquiries record it), a title and a price. The page has room for 4 packages.
   - **Edit** the title, badge, price and price note, **Show the price on the card**, **Duration** (for example "Minimum term: 3 months"), **Other inclusions** (one line each: `Heading: detail` shows a bold heading with the detail under it; a line ending in `:` at the top becomes the gold lead-in, as on the Elite Partner card), **Highlight this card**, **Button text** and **Button link** (empty = the enquiry form opens with this package selected; otherwise an `https://` link).
-  - **Home page placements:** add Sponsored Posts, Videos and Podcasts, Events and Expos, Thought Leaders and Influencers or Top Tweets (X posts) once each, switch each on or off for this package, and describe what the partner gets ("One slot, rotating weekly"). Only placements that are switched on appear on the card. A package needs at least one placement switched on or one other inclusion.
+  - **Home page placements:** add Sponsored Posts, Videos and Podcasts or Events and Expos once each, switch each on or off for this package, and describe what the partner gets ("One slot, rotating weekly"). Only placements that are switched on appear on the card. A package needs at least one placement switched on or one other inclusion.
   - **Reorder:** change **Order** (lower first). **Hide:** switch off **Show on the site**. **Delete:** delete the document. Publish after each change.
   - The package with id `exclusive` is the dark Elite Partner card (id `elite-partner` on the page). The id `silver` is the Gold Partner card: ids stay fixed when titles change.
 - **Top banner** (Home page → Top banner). On the **home page** it is the large photo banner: the headline, the subtitle, one **button** (text and the page it opens; leave both empty for the built-in button, which goes to Funding programmes) and the photo on the right. The three short ticks under the button are part of the page: "Links to official pages" and "Every listing shows when it was checked" appear by themselves once **every** published programme has an official link and a *Last checked* date. The site cuts your picture to 1400 × 880 and, for phones, 1035 × 880 (WebP) through Sanity's image service. The **same document** also feeds the slim banner on About, Privacy, Terms and every story and job page: there it shows the headline as a plain line with the **Banner style** (Photo, Minimal or Classic) and the **Word to highlight**, and cuts the picture to 1440 × 320 and 750 × 500, so keep the subject away from the edges. Upload only a photo you have the rights to (PNG, JPG or WebP up to 1.5 MB; best as WebP under 250 KB, landscape, at least 1440 px wide), with a description. Unpublish the document to go back to the built-in banners (licensed photos of Downtown Dubai, credited in frontend_demo/img/CREDITS.md).
@@ -439,88 +420,16 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   **Logo text** initials on the tile colour) on the right, and **Name or headline** followed by " — **One-line message**".
   The first 4 by **Order** show; the rest wait their turn.
 - **Pillar partner** (Sponsors & campaigns → Places and availability → Pillar partner): one partner per news pillar, shown as the "In partnership with" line at the top of that pillar's page. Choose the pillar, fill in the name, an image and the link. Without one, no line shows (only Funds still invites firms to become its partner).
-- **Exclusive Elite Sponsor** and **Gold Sponsors** are not shown on the site at present; their documents are kept in case the boxes return.
 - **Links:** they must start with `https://`. On pages, `mailto:` also works.
 - **If the site doesn't update:** tell the developer. The GitHub Action log says exactly which item broke which rule, and the site keeps the last good version in the meantime.
 
-## 10. Careers: jobs, employers and Post a Job
+## 10. What was removed
 
-> **The Finance Careers and Post a Job pages were removed (December 2026).** Their addresses forward to the new **Jobs** page (`Jobs.dc.html`), whose roles are edited under **Jobs & internships** (section 12.4c). The jobs, employers and lists below stay in Sanity, and the review workflow still works, but nothing here shows on the site. This part is kept in case the page returns.
+In December 2026 the Studio lost the sections the website no longer uses: Top Tweets, Thought Leaders, Careers (posted jobs, employers, Top Employers and Top Jobs, with their review steps and the Post a Job form), the Finance Careers and Grants & Funding banners, the package lines for Top Tweets and Thought Leaders, and six sponsor places (Elite Founding Sponsor, Spotlight, Gold Sponsors, Featured Partners, Exclusive Elite Sponsor, Career Resources).
 
-The jobs, employers, Top Employers, Top Jobs and Career Resources of the Careers page are edited in the Studio. Jobs from automatic job feeds (`config/sources.jobs.json`, all switched off today) never go into Sanity.
-
-### 10.1 How it works
-
-```
- Post a Job form (page removed; the API remains)
-   │  POST to the funds.ae server (settings submissions.endpoint when the site is on GitHub Pages)
-   ▼
- funds.ae server: origin check → rate limit → validation → spam trap
-   │  one createIfNotExists, SANITY_WRITE_TOKEN, checked by src/jobs/submissionMutations.js
-   ▼
- Sanity jobPosting  _id = jobs.<id>   status = pending_review   (filer's name and email kept here only)
-   │  an editor checks it; a review approver presses "Approve and publish" (or anyone presses Reject)
-   ▼
- Sanity webhook → GitHub "Publish content" → npm run ingest:jobs (read-only token)
-   │  keeps only jobs that are published, approved by a listed approver, unchanged since approval and not expired
-   ▼
- api/v1/jobs.json, employers.json, careers.json + frontend_demo/jobs/<slug>.html → commit → GitHub Pages
-```
-
-Editors can also add jobs themselves with **Careers → Add a job**; they follow the same review.
-
-### 10.2 Editor guide
-
-- **Jobs: pending review** lists new jobs, newest first. Open one. Its tabs are:
-  - **The role:** title, company, employer link, location, work mode, type, level, function, regulator, apply link, take-down date.
-  - **Pay and visa:** the salary range, currency, period and visa line.
-  - **Description:** paragraphs and requirements. Both appear on the job's own page.
-  - **Submitted by:** who sent it from the Post a Job form. This is never shown on the site, and it is deleted when the job is archived.
-  - **Workflow:** status and approval (read-only).
-- **Actions:**
-  - **Approve and publish:** review approvers only. The job goes live within minutes, for 60 days unless you set **Take down on**.
-  - **Reject:** give a reason; the job never appears. The filer's email stays so you can tell them why.
-  - **Unpublish:** takes a live job off the site and back to pending.
-  - **Archive:** retires the job for good and deletes the filer's details.
-  - **Delete:** removes the document.
-- **Changing a live job:** only an approver can save changes to a live job, and saving re-approves it.
-- **Employers:** name, a fixed id, logo (square, up to 500 KB), description and website. Link a job to its employer (**The role → Employer**) to show the logo on its card and page.
-- **Top Employers and Top Jobs:** pick up to 20 of each and drag them into order. Only live jobs appear. Leave a list empty to use the automatic order: employers with the most open roles, and the newest jobs.
-- **Career Resources:** **Archive → Career Resources**, as before. **Kind of resource** (Article, Guide, Career tip, External link) shows as a small label.
-
-### 10.3 Switching it on
-
-1. **Host the funds.ae server** (Render, Fly.io or a small VPS; see SETUP-GUIDE.md, part 7). Give it these environment variables:
-
-   | Variable | Value |
-   |---|---|
-   | `SANITY_PROJECT_ID`, `SANITY_DATASET` | as in step 4.4 |
-   | `SANITY_WRITE_TOKEN` | an Editor token. Treat it as high-value: it lives only on the server and in the News ingest secret. Rotate it yearly (`npx sanity tokens rotate`). |
-   | `FUNDSAE_JOBS_STORE` | `sanity` (or set `jobs.review.store` in settings.json) |
-   | `ALLOWED_ORIGINS` | the site's address, e.g. `https://07ishank07.github.io` |
-   | `JOBS_SANITY_MAX_PER_DAY` | optional, default 50. Past this, submissions wait in the server's file queue. |
-
-2. **In `backend/config/settings.json`:**
-   - set `submissions.endpoint` to the server's API address, ending in `/` (e.g. `https://forms.funds.ae/api/v1/`);
-   - set `jobs.source` to `"sanity"`;
-   - set `mode` to `"live"` (Part 8 of NEWS-REVIEW-GUIDE.md).
-3. **Approvers:** the same list as for news (NEWS-REVIEW-GUIDE.md, Part 4). With no approvers, nothing is published.
-4. **Deploy the Studio** (step 4.3), and import the seed with `--missing` to add the empty Top lists document.
-5. **Update the webhook filter** (step 4.5) so employer and Top list changes republish too:
-   `_type in ["sponsorItem", "event", "socialHighlight", "advertiseTier", "page", "newsSource", "capitalType", "assetClass", "newsPublishSignal", "newsAggregator", "employer", "careersPage", "homePage", "homeHero", "banner", "fundingType", "fundingProgramme", "siteSettings", "thoughtLeader", "hiringRole", "trackedFund", "mediaItem", "partnerPage"]`.
-   Job decisions already republish through `newsPublishSignal`; `jobPosting` is deliberately left out of the filter.
-6. **Test it:**
-   1. Send a test job from the Post a Job page and check it appears in **Jobs: pending review**.
-   2. Approve it and check it reaches the Careers page.
-   3. Archive it.
-
-### 10.4 Limits to know
-
-- **Forged approvals:** anyone holding an Editor token, including someone who breaks into the server, could write a fake approval with a listed approver's id. The publisher cannot tell who wrote it without Sanity's History API (paid plans). Keep the token secret and rotate it after any doubt.
-- **Images:** employer logos are public Sanity images, readable by anyone with the URL.
-- **Employer profiles** (logo, description, website) are editorial content, like sponsors: changes go live at the next publish without re-approving the jobs.
-- **Rejected jobs** keep the filer's email until they are archived; archive rejected jobs once you have replied.
-- **Taken-down jobs** stay in the public git history.
+- Jobs on the site are edited under **Jobs & internships** (12.4c). The old Careers and Post a Job addresses forward to the Jobs page.
+- An entry still stored for a removed section does no harm: the publisher asks only for what the site has, and skips the two old package lines.
+- To bring one back, find the commit "remove the Sanity sections the website no longer uses" in the git history.
 
 ## 11. Where this goes next
 
@@ -557,7 +466,6 @@ Each list is in one place. The one-page guide for the owner is [OWNER-GUIDE.md](
 | **Events** | Events and Expos |
 | **Sponsors & campaigns** | Places and availability, campaigns by status, and the private sponsor records (12.1a) |
 | **Website settings** | The banners of All News, Jobs and Watch & Learn; Partner with us; About, Privacy and Terms; the footer line |
-| **Archive (not on the site)** | Kept, not shown: Top Tweets, Thought Leaders, the two old banners, Careers, and the sponsor places the site no longer has |
 
 ### 12.1a Sponsors and campaigns
 
@@ -613,19 +521,12 @@ Each card links to the provider's own https page ("Official site ↗") and has i
 
 - **All News, Jobs and Watch & Learn** (Website settings) each have one banner document: headline, one line, the button's words, and a photo with its description and its **credit and licence**, with optional Arabic and optional *Show from* / *Show until* dates. The button always opens the same place. Unpublished or outside its dates, the built-in banner shows. The Studio starts from the built-in words (`PAGE_BANNERS` in `rules.js`, checked against the pages by a test).
 - Photos: PNG, JPG or WebP up to 1.5 MB, only photos you are licensed to use. The site crops them to 1200 × 531, and 900 × 556 on phones.
-- Two older banners, for the Finance Careers page and the Grants & Funding card, are in the Archive: no page shows them.
 
 ### 12.3 Site settings
 
-- The pinned home page story has moved to **Home page → Sections: order, headings, hide**. A pin set here before still works until you choose one there; the old field shows only while it holds a story.
+- The pinned home page story is chosen in **Home page → Sections: order, headings, hide**.
 - **Footer tagline:** the short line beside the logo in every page's footer ("Discover. Connect. Grow." today).
 - The site does not show a contact email, so none is kept here: nothing personal is stored in site settings.
-
-### 12.4 Thought Leaders
-
-- One document per person (Archive → Thought Leaders): name, role or topic, an optional https link to their public profile, initials and avatar colour, the order (lowest first: the first is the **Top voice** and leads with a picture), and *Sponsored* for paid listings (the site labels them).
-- List only people who agreed to be listed. A **photo** (PNG, JPG or WebP up to 500 KB, with a description) is published only when *This person agreed to be listed and we may use this photo* is ticked: the Studio and the publisher both refuse it otherwise. Keep their written agreement on file. Only the Top voice shows the photo; the others show initials.
-- Up to 15 people. Since December 2026 the home page no longer shows Industry Voices, so nothing here appears on the site; the list is kept for later use.
 
 ### 12.4a GCC Fund Tracker
 

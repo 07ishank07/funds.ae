@@ -2,8 +2,8 @@
 
 The editors' CMS: the **News Review Queue** (ingested stories wait here until an approver
 publishes them), news sources, Capital Types and Asset Classes, plus sponsors, events, the
-home page "Top Tweets" box, the Advertise packages and the About/Privacy/Terms copy.
-Jobs are not managed here.
+funding programmes, funds, jobs, videos, the Partner with us packages and the page copy.
+Jobs from automatic job feeds are not managed here.
 
 ```bash
 cp .env.example .env      # fill in SANITY_STUDIO_PROJECT_ID

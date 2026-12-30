@@ -66,7 +66,7 @@ test('list items have exactly the contract fields, with null (never "") for miss
   check('news/real-estate.json', 'story', (s) => assert.ok(s.assetClasses.length > 0, `${s.id} has an Asset Class`));
   check('jobs.json', 'job', (j) => assert.match(j.employerId, /^emp_[a-f0-9]{16}$/));
   check('employers.json', 'employer');
-  assert.equal(api('employers.json').items.length, 20, 'the demo publishes 20 employers for the Careers Top Employers list');
+  assert.equal(api('employers.json').items.length, 20, 'the demo publishes 20 employers');
   check('events.json', 'event', (e) => assert.match(e.startDate, /^\d{4}-\d{2}-\d{2}$/));
   check('sources.json', 'source');
 });
@@ -84,8 +84,7 @@ test('sponsors.json has one list per page slot with the unified item fields', ()
 
 test('content.json has the Sanity-managed slots and pages, with the contract fields (fuller checks in cms.test.js)', () => {
   const doc = api('content.json');
-  assert.deepEqual(Object.keys(doc.slots).sort(), ['advertiseTiers', 'socialHighlights']);
-  for (const item of doc.slots.socialHighlights) sameKeys(item, DTO_FIELDS.socialHighlight, item.id);
+  assert.deepEqual(Object.keys(doc.slots).sort(), ['advertiseTiers']);
   for (const tier of doc.slots.advertiseTiers) sameKeys(tier, DTO_FIELDS.advertiseTier, tier.id);
   for (const [slug, page] of Object.entries(doc.pages)) sameKeys(page, DTO_FIELDS.page, slug);
   // The home page hero banner: null until one is published in Sanity, then the contract fields.
@@ -108,7 +107,7 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
   // Reusable banners (edited in Sanity): one entry per placement, each null or the contract fields; null keeps the built-in ones.
   assert.ok('banners' in doc, 'content.json carries banners');
   if (doc.banners !== null) {
-    assert.deepEqual(Object.keys(doc.banners).sort(), ['careers', 'grants', 'jobs', 'news', 'watch']);
+    assert.deepEqual(Object.keys(doc.banners).sort(), ['jobs', 'news', 'watch']);
     for (const [placement, b] of Object.entries(doc.banners)) if (b !== null) sameKeys(b, DTO_FIELDS.banner, `banner ${placement}`);
   }
   // Site settings (edited in Sanity): the pinned Top UAE Story and the footer tagline; null keeps today's behaviour.
@@ -123,8 +122,8 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
   const settingsFn = settingsJs.slice(settingsJs.indexOf('function renderSettings('), settingsJs.indexOf('/* ------------------------------- Gulf Economy'));
   assert.ok(settingsFn.includes('el.textContent = tagline') && !/innerHTML/.test(settingsFn), 'footer tagline set with textContent');
   assert.ok(settingsJs.includes("return s.id === siteSettings.topUaeStoryId && regionOf(s) === 'News';"), 'the pin only takes a live UAE story');
-  // Thought Leaders, Videos & Podcasts and the Partner with us copy (edited in Sanity): null keeps the built-in content.
-  for (const [group, dto] of [['thoughtLeaders', 'thoughtLeader'], ['media', 'mediaItem']]) {
+  // Videos & Podcasts and the Partner with us copy (edited in Sanity): null keeps the built-in content.
+  for (const [group, dto] of [['media', 'mediaItem']]) {
     assert.ok(group in doc, `content.json carries ${group}`);
     if (doc[group] !== null) for (const item of doc[group]) sameKeys(item, DTO_FIELDS[dto], `${group} ${item.id}`);
   }
@@ -149,7 +148,7 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
 
 test('meta.json advertises versions, capabilities and every endpoint that exists', () => {
   const meta = api('meta.json');
-  assert.deepEqual(Object.keys(meta.versions).sort(), ['careers', 'content', 'economy', 'employers', 'events', 'jobs', 'news', 'sponsors']);
+  assert.deepEqual(Object.keys(meta.versions).sort(), ['content', 'economy', 'employers', 'events', 'jobs', 'news', 'sponsors']);
   assert.deepEqual(meta.capabilities, { submissions: false }, 'static hosting cannot take forms');
   const taxonomy = api('taxonomy.json');
   for (const t of taxonomy.topics) assert.ok(existsSync(path.join(apiDir, 'news', 'topics', `${t.id}.json`)), t.id);
@@ -352,7 +351,7 @@ test('Find Funding shows Find Funding and Funds Update, with the full fund table
 test('wording names the pillars; pages load Inter only', () => {
   const pages = [
     ...readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !MOVED_PAGES[f]).map((f) => ['frontend_demo', f]),
-    ['backend', 'templates', 'story.html'], ['backend', 'templates', 'job.html']
+    ['backend', 'templates', 'story.html']
   ];
   for (const parts of pages) {
     const html = readFileSync(path.join(repo, ...parts), 'utf8');
@@ -404,7 +403,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     else if (/^(News|Jobs|Videos)\.dc\.html$/.test(file)) assert.ok(html.includes('class="hm-hero hm-hero--page"') && !html.includes('hero-banner.css'), `${file} has the page banner`);
     else if (file !== 'this.html') assert.ok(!html.includes('fx-hero') && !html.includes('hero-banner.css'), `${file} has no hero banner`);
   }
-  for (const tpl of ['story.html', 'job.html']) {
+  for (const tpl of ['story.html']) {
     const html = readFileSync(path.join(backend, 'templates', tpl), 'utf8');
     for (const t of heroAt('../')) assert.ok(html.includes(t), `${tpl}: hero lacks ${t}`);
     assert.ok(!html.includes('fx-founding'), `${tpl} has no founding banner`);
@@ -473,7 +472,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   // One bar in the header: Find Funding, All News, Jobs, Watch & Learn, Events.
   {
     const tpl = (name) => readFileSync(path.join(backend, 'templates', name), 'utf8');
-    for (const name of ['story.html', 'job.html']) {
+    for (const name of ['story.html']) {
       const bar = tpl(name).slice(tpl(name).indexOf('<nav class="fx-catbar'), tpl(name).indexOf('</nav>'));
       assert.deepEqual([...bar.matchAll(/<a href="\.\.\/([^"]+)"/g)].map((m) => m[1]), ['GrantsFunding.dc.html', 'News.dc.html', 'Jobs.dc.html', 'Videos.dc.html', 'Events.dc.html'], `${name}: the same header order`);
     }
@@ -489,7 +488,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   assert.equal(pageTypes.length, 12, 'twelve types on the Grants & Funding page');
   assert.ok(!home.includes('data-fund-type'), 'no grant type chips on the home page');
   assert.ok(readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8').includes("['Find Funding', 'GrantsFunding.dc.html']"), 'mobile menu links to Find Funding');
-  for (const tpl of ['story.html', 'job.html']) {
+  for (const tpl of ['story.html']) {
     assert.ok(readFileSync(path.join(backend, 'templates', tpl), 'utf8').includes('<a href="../GrantsFunding.dc.html">Find Funding</a>'), `${tpl} header links to Find Funding`);
   }
   assert.ok(!home.includes('fx-investorbar'), 'no separate investor row');
@@ -537,12 +536,13 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   assert.ok(!advertise.includes('#071626') && advertise.includes('--gold: #C9A961;') && advertise.includes('.tier.featured .badge { background: var(--gold); color: var(--ink); }') &&
     advertise.includes('.section-head h2::after { content: ""; display: block; width: 34px; height: 2px;'), 'light brand look with gold touches');
   assert.ok(!advertise.includes('news tips, corrections, press') && advertise.includes('<h3 id="contact-title">Get in touch with Funds.ae</h3>'), 'Contact us has no intro line');
+  assert.ok(!/Top Tweets|Thought Leaders/.test(advertise), 'no package sells a box the home page no longer has');
   // Every benefit is a dark heading over a short description; the lead-in line sits above the benefits.
   const cardOf = (name, tier) => advertise.slice(advertise.indexOf(`<h2>${name}</h2>`), advertise.indexOf(`data-fundsae-tier="${tier}"`));
   const benefit = (heading, detail) => `><span><strong>${heading}</strong><span class="detail">${detail}</span></span></li>`;
   const goldCard = cardOf('Gold Partner', 'silver');
   for (const [h, d] of [['Sponsored Posts', 'Two sponsored posts a month on the home page, rotating'], ['Videos and Podcasts', 'Two featured listings in Videos and Podcasts'],
-    ['Events and Expos', 'Two featured listings a month in Industry Events'], ['Top Tweets (X posts)', 'One of your tweets in Top Tweets on the home page, rotating'],
+    ['Events and Expos', 'Two featured listings a month in Industry Events'],
     ['Featured Partner link', 'A link to your firm on the home page'], ['Partners logo scroll', 'Your logo in the scrolling Partners strip above the footer on four pages'], ['Top hiring companies', 'A listing on the Careers page'],
     ['Career Resources', 'A link to your firm on the Careers page'], ['Job posts', '10 job posts a month, 1 pinned in Top Jobs'], ['Logo on job postings', 'Your logo on every job you post on the Careers page']]) {
     assert.ok(goldCard.includes(benefit(h, d)), `Gold Partner: ${h}`);
@@ -551,7 +551,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   const eliteCard = cardOf('Elite Partner', 'exclusive');
   assert.ok(eliteCard.includes('<p class="tier-lead">Gold Partners invited to unlock additional opportunities:</p>') && eliteCard.includes('<div class="price" hidden>On request</div>'), 'Elite Partner lead-in, no price');
   assert.ok(advertise.includes('<span class="badge">Elite Partnership</span>'), 'Elite Partner badge');
-  for (const [h, d] of [['Videos and Podcasts', '1 video pinned on the home page per month'], ['Thought Leaders and Influencers', 'A feature in Thought Leaders on the home page'],
+  for (const [h, d] of [['Videos and Podcasts', '1 video pinned on the home page per month'],
     ['Spotlight logo on Home Page', 'Your logo in the high-visibility Spotlight box on the home page'], ['Executive interview', 'A video interview with one of your senior leaders in Watch &amp; Learn'],
     ['Job posts', '20 job posts a month, 2 pinned in Top Jobs'], ['Category exclusivity', 'The only partner in your category'], ['Home page banner', 'Your brand in the banner on the home page'],
     ['Industry event', 'Headline partner of a Funds.ae industry event, featured in Industry Events'], ['Business growth', 'A strategic business growth partnership'],
@@ -590,7 +590,7 @@ test('the Advertise page is now Partner with us: no link or label uses the old n
   const files = [
     ...readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !MOVED_PAGES[f]).map((f) => ['frontend_demo', f]),
     ...readdirSync(path.join(repo, 'frontend_demo', 'news')).filter((f) => f.endsWith('.html')).map((f) => ['frontend_demo', 'news', f]),
-    ['backend', 'templates', 'story.html'], ['backend', 'templates', 'job.html'], ['js', 'fundsae-header.js'], ['js', 'fundsae-connector.js']
+    ['backend', 'templates', 'story.html'], ['js', 'fundsae-header.js'], ['js', 'fundsae-connector.js']
   ];
   for (const f of files) {
     const text = read(...f);
@@ -611,7 +611,7 @@ test('Videos & Podcasts: a header link on every page and a video hub page of dum
   const read = (...f) => readFileSync(path.join(repo, ...f), 'utf8');
   const page = read('frontend_demo', 'Videos.dc.html');
   for (const f of [...readdirSync(path.join(repo, 'frontend_demo', 'news')).filter((n) => n.endsWith('.html')).map((n) => ['frontend_demo', 'news', n]),
-    ['backend', 'templates', 'story.html'], ['backend', 'templates', 'job.html']]) {
+    ['backend', 'templates', 'story.html']]) {
     assert.ok(read(...f).includes('<a href="../Videos.dc.html">Watch &amp; Learn</a>'), `${f.join('/')} header links to Watch & Learn`);
   }
   assert.ok(read('js', 'fundsae-header.js').includes("['Watch & Learn', 'Videos.dc.html']"), 'mobile menu links to Watch & Learn');
@@ -701,9 +701,7 @@ test('every website form posts only field names the API accepts', () => {
       const names = [...body.matchAll(/\bname="([A-Za-z]+)"/g)].map((n) => n[1]);
       const schemaFields = Object.keys(SUBMISSION_SCHEMAS[kind].fields);
       for (const n of names) assert.ok(schemaFields.includes(n), `${file} ${kind} form sends "${n}" which the API rejects`);
-      const optional = kind === 'job'
-        ? ['companyUrl', 'workMode', 'employmentType', 'seniority', 'department', 'regulator', 'salaryTo', 'contactRole']
-        : ['message', 'endDate', 'url', 'employmentType'];
+      const optional = ['message', 'endDate', 'url'];
       const required = schemaFields.filter((f) => f !== 'website' && !optional.includes(f));
       for (const r of required) assert.ok(names.includes(r), `${file} ${kind} form lacks required field "${r}"`);
     }
@@ -728,7 +726,7 @@ test('the separate news pages are removed: each forwards to its topic on All New
   const files = [
     ...readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !MOVED_PAGES[f]).map((f) => ['frontend_demo', f]),
     ...readdirSync(path.join(repo, 'frontend_demo', 'news')).filter((f) => f.endsWith('.html')).map((f) => ['frontend_demo', 'news', f]),
-    ['backend', 'templates', 'story.html'], ['backend', 'templates', 'job.html'], ['backend', 'src', 'pipeline', 'storyPages.js'],
+    ['backend', 'templates', 'story.html'], ['backend', 'src', 'pipeline', 'storyPages.js'],
     ['js', 'fundsae-connector.js'], ['js', 'fundsae-header.js'], ['i18n.js'], ['sitemap.xml'], ['backend', 'src', 'contracts', 'models.js'], ['backend', 'src', 'pipeline', 'seo.js'], ['studio', 'schemaTypes', 'rules.js']
   ];
   for (const f of files) assert.ok(!/(RealEstate|Funds|PrivateCapital|Wealth|Markets)News\.dc\.html/.test(read(...f)), `${f.join('/')} links to a removed news page`);
@@ -747,12 +745,11 @@ test('the Finance Careers and Post a Job pages are removed: both forward to the 
   const files = [
     ...readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !MOVED_PAGES[f]).map((f) => ['frontend_demo', f]),
     ...readdirSync(path.join(repo, 'frontend_demo', 'news')).filter((f) => f.endsWith('.html')).map((f) => ['frontend_demo', 'news', f]),
-    ['backend', 'templates', 'story.html'], ['backend', 'templates', 'job.html'], ['js', 'fundsae-header.js'], ['js', 'fundsae-connector.js'], ['sitemap.xml'],
+    ['backend', 'templates', 'story.html'], ['js', 'fundsae-header.js'], ['js', 'fundsae-connector.js'], ['sitemap.xml'],
     ['backend', 'src', 'contracts', 'models.js'], ['backend', 'src', 'pipeline', 'seo.js']
   ];
   for (const f of files) assert.ok(!/Careers\.dc\.html|PostJob\.dc\.html|>Finance Careers</.test(read(...f)), `${f.join('/')} still links to a removed page`);
   for (const css of ['careers-banner.css', 'grants-promo.css']) assert.ok(!existsSync(path.join(repo, 'frontend_demo', css)), `${css} is removed`);
-  // A banner button set to "careers" in the Studio opens the Jobs page.
   const connector = read('js', 'fundsae-connector.js');
   assert.ok(connector.includes("'Events.dc.html', 'Jobs.dc.html', 'PartnerWithUs.dc.html', 'GrantsFunding.dc.html'];"), 'button target');
   assert.ok(!/jobs\.json|employers\.json|careers\.json|career-resources|banner-careers/.test(connector), 'the connector no longer fills the Careers page');
@@ -779,7 +776,7 @@ test('Contact us is part of Partner with us: the footer opens it, and the old pa
   const files = [
     ...readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html') && !MOVED_PAGES[f]).map((f) => ['frontend_demo', f]),
     ...readdirSync(path.join(repo, 'frontend_demo', 'news')).filter((f) => f.endsWith('.html')).map((f) => ['frontend_demo', 'news', f]),
-    ['backend', 'templates', 'story.html'], ['backend', 'templates', 'job.html'], ['js', 'fundsae-header.js'], ['backend', 'config', 'content.json']
+    ['backend', 'templates', 'story.html'], ['js', 'fundsae-header.js'], ['backend', 'config', 'content.json']
   ];
   for (const f of files) assert.ok(!read(...f).includes('Contact.dc.html'), `${f.join('/')} links to the old Contact page`);
   assert.ok(read('frontend_demo', 'About.dc.html').includes('<a href="PartnerWithUs.dc.html#contact">Contact us</a>'), 'footer Contact us opens the section');

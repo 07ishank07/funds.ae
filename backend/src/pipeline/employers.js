@@ -1,4 +1,4 @@
-// "Featured Employers" on the Careers page, derived from open roles so the
+// The employers in employers.json, derived from open roles so the
 // job counts can never disagree with the roles actually listed.
 
 import { employerIdFor } from '../lib/url.js';

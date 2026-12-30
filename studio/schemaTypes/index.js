@@ -1,5 +1,4 @@
 import {advertiseTier} from './advertiseTier.js'
-import {careersPage, employer, jobPosting} from './careers.js'
 import {banner} from './banner.js'
 import {event} from './event.js'
 import {fundingProgramme, fundingType} from './grants.js'
@@ -13,10 +12,8 @@ import {assetClass, capitalType} from './newsTaxonomy.js'
 import {page} from './page.js'
 import {partnerPage} from './partnerPage.js'
 import {siteSettings} from './siteSettings.js'
-import {socialHighlight} from './socialHighlight.js'
 import {sponsor} from './sponsor.js'
 import {sponsorItem} from './sponsorItem.js'
-import {thoughtLeader} from './thoughtLeader.js'
 import {hiringRole} from './hiringRole.js'
 import {trackedFund} from './trackedFund.js'
 import {fundCandidate} from './fundCandidate.js'
@@ -29,9 +26,6 @@ export const schemaTypes = [
   newsAggregator,
   newsAggregatorState,
   newsPublishSignal,
-  jobPosting,
-  employer,
-  careersPage,
   homePage,
   homeHero,
   fundingType,
@@ -41,8 +35,6 @@ export const schemaTypes = [
   sponsor,
   sponsorItem,
   event,
-  socialHighlight,
-  thoughtLeader,
   hiringRole,
   mediaItem,
   trackedFund,

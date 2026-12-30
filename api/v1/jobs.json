@@ -1,7 +1,7 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-30T10:24:56.706Z",
+  "generatedAt": "2026-12-30T11:25:42.910Z",
   "notice": "Job listings link to the employer or original job board to apply.",
   "count": 22,
   "items": [
@@ -17,14 +17,7 @@
       "employmentType": "Full-time",
       "featured": true,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_68fa8bbb5ade82d2",
@@ -38,14 +31,7 @@
       "employmentType": "Full-time",
       "featured": true,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_4d03cec49bcc6367",
@@ -59,14 +45,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_6bc4e154acca0ecd",
@@ -80,14 +59,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_4a9ed67518a03fb4",
@@ -101,14 +73,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_655cc653731a64d3",
@@ -122,14 +87,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_52d20cab0c7b3b2f",
@@ -143,14 +101,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_dd6281a0b2a1324a",
@@ -164,14 +115,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_1e3c495acede7793",
@@ -185,14 +129,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Qirsh careers (demo)",
-      "sourceId": "demo-qirsh",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "demo-qirsh"
     },
     {
       "id": "j_34f72c28629e8784",
@@ -206,14 +143,7 @@
       "employmentType": null,
       "featured": false,
       "source": "Demo Gulf Finance Jobs",
-      "sourceId": "demo-gulf-finance-jobs",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "demo-gulf-finance-jobs"
     },
     {
       "id": "j_93fac4a60d1df133",
@@ -227,14 +157,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_d43e9292f227c1cc",
@@ -248,14 +171,7 @@
       "employmentType": null,
       "featured": false,
       "source": "Demo Gulf Finance Jobs",
-      "sourceId": "demo-gulf-finance-jobs",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "demo-gulf-finance-jobs"
     },
     {
       "id": "j_6e03f121144ac761",
@@ -269,14 +185,7 @@
       "employmentType": null,
       "featured": false,
       "source": "Sandline Ventures careers (demo)",
-      "sourceId": "demo-sandline-ventures",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "demo-sandline-ventures"
     },
     {
       "id": "j_0541d1957a45a7d9",
@@ -290,14 +199,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_f5f92aa632f5f323",
@@ -311,14 +213,7 @@
       "employmentType": null,
       "featured": false,
       "source": "Demo Gulf Finance Jobs",
-      "sourceId": "demo-gulf-finance-jobs",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "demo-gulf-finance-jobs"
     },
     {
       "id": "j_b3d269dc23f0c5f0",
@@ -332,14 +227,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_84f18ddc6e73113e",
@@ -353,14 +241,7 @@
       "employmentType": null,
       "featured": false,
       "source": "Sandline Ventures careers (demo)",
-      "sourceId": "demo-sandline-ventures",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "demo-sandline-ventures"
     },
     {
       "id": "j_0d58bd1e46cd76e7",
@@ -374,14 +255,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Harbourline careers (demo)",
-      "sourceId": "demo-harbourline",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "demo-harbourline"
     },
     {
       "id": "j_ab20d7ccdcefa6cf",
@@ -395,14 +269,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_1dd27f51e35f8370",
@@ -416,14 +283,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     },
     {
       "id": "j_9710f41b8373255f",
@@ -437,14 +297,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Harbourline careers (demo)",
-      "sourceId": "demo-harbourline",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "demo-harbourline"
     },
     {
       "id": "j_0f7c1d5eda3c7da9",
@@ -458,14 +311,7 @@
       "employmentType": "Full-time",
       "featured": false,
       "source": "Funds.ae",
-      "sourceId": "manual",
-      "slug": null,
-      "salary": null,
-      "visa": null,
-      "seniority": null,
-      "workMode": null,
-      "regulator": null,
-      "logoUrl": null
+      "sourceId": "manual"
     }
   ]
 }

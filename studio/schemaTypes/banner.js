@@ -1,13 +1,13 @@
 // The photo banners of All News, Jobs and Watch & Learn: one fixed document each, starting with today's banner
-// (PAGE_BANNERS in rules.js). Two older placements, the Finance Careers banner and the Grants & Funding card, are on no page
-// and stay in the Archive. One document per placement. Published as backend/config/content.json -> api/v1/content.json (banners), which js/fundsae-connector.js
-// puts into each banner. Unpublished, hidden or outside its dates, the built-in banner shows.
-// Limits: BANNER_LIMITS, BANNER_PLACEMENTS and BANNER_TARGETS in rules.js (equal to the backend's).
+// (PAGE_BANNERS in rules.js). Published as backend/config/content.json -> api/v1/content.json (banners), which
+// js/fundsae-connector.js puts into each banner. The button keeps what it does; only its words change. Unpublished, hidden
+// or outside its dates, the built-in banner shows.
+// Limits: BANNER_LIMITS and BANNER_PLACEMENTS in rules.js (equal to the backend's).
 //
 // Privacy: public content (readable by anyone). No personal details; a photo needs its credit and licence.
 
 import {defineField, defineType} from 'sanity'
-import {BANNER_LIMITS, BANNER_PLACEMENTS, BANNER_TARGETS, IMAGE_TYPES, PAGE_BANNERS} from './rules.js'
+import {BANNER_LIMITS, BANNER_PLACEMENTS, IMAGE_TYPES} from './rules.js'
 import {API_VERSION, maxPerGroup, textRule} from './validators.js'
 
 /** PNG, JPG or WebP up to BANNER_LIMITS.imageMaxBytes. */
@@ -22,14 +22,12 @@ const bannerImageRule = (rule) =>
     return true
   })
 
-/** One of the three page banners, whose button moves down its own page. */
-const onPage = (doc) => Object.hasOwn(PAGE_BANNERS, doc?.placement || '')
 const ARABIC_HINT = 'Optional. Shown to Arabic readers. Leave empty to use the built-in Arabic, which exists only for the original wording.'
 
 const placementLabel = (value) => (BANNER_PLACEMENTS.find((p) => p.value === value) || {}).title || value
 
 const arabic = (name, title, limit) =>
-  defineField({name, title, type: 'string', description: ARABIC_HINT, hidden: ({document}) => !onPage(document), validation: (rule) => textRule(rule, limit, {required: false})})
+  defineField({name, title, type: 'string', description: ARABIC_HINT, validation: (rule) => textRule(rule, limit, {required: false})})
 
 export const banner = defineType({
   name: 'banner',
@@ -42,8 +40,6 @@ export const banner = defineType({
       if (!doc) return true
       if (doc.image?.asset && !doc.credit) return 'Add the photo credit and licence before publishing.'
       if (doc.image?.asset && !doc.imageAlt) return 'Describe the photo for people who cannot see it.'
-      if (!onPage(doc) && !doc.eyebrow) return 'Add the small label.'
-      if (!onPage(doc) && Boolean(doc.buttonLabel) !== Boolean(doc.buttonTarget)) return 'Set the button text and the page it opens together, or neither.'
       if (doc.startDate && doc.endDate && doc.endDate < doc.startDate) return 'The end date is before the start date.'
       return true
     }),
@@ -54,10 +50,9 @@ export const banner = defineType({
       title: 'Which banner',
       type: 'string',
       options: {list: BANNER_PLACEMENTS, layout: 'radio'},
-      hidden: ({document}) => onPage(document),
+      hidden: true, // each banner is a fixed document, filled in by its template (structure.js)
       validation: (rule) => rule.required(),
     }),
-    defineField({name: 'eyebrow', title: 'Small label', type: 'string', description: 'For example "Finance Careers".', hidden: ({document}) => onPage(document), validation: (rule) => textRule(rule, BANNER_LIMITS.eyebrow, {required: false})}),
     defineField({name: 'title', title: 'Heading', type: 'string', validation: (rule) => textRule(rule, BANNER_LIMITS.title)}),
     arabic('titleAr', 'Heading in Arabic', BANNER_LIMITS.title),
     defineField({
@@ -71,13 +66,6 @@ export const banner = defineType({
     arabic('textAr', 'One line of text in Arabic', BANNER_LIMITS.text),
     defineField({name: 'buttonLabel', title: 'Button text', type: 'string', description: 'Leave empty to keep the built-in words.', validation: (rule) => textRule(rule, BANNER_LIMITS.buttonLabel, {required: false})}),
     arabic('buttonLabelAr', 'Button text in Arabic', BANNER_LIMITS.buttonLabel),
-    defineField({
-      name: 'buttonTarget',
-      title: 'Button opens',
-      type: 'string',
-      hidden: ({document}) => onPage(document),
-      options: {list: Object.entries(BANNER_TARGETS).map(([value, t]) => ({value, title: t.title}))},
-    }),
     defineField({
       name: 'image',
       title: 'Photo',

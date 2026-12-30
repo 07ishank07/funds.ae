@@ -1,12 +1,11 @@
 {
   "_generated": "Written by `npm run cms:pull` from Sanity. Edit the content in the Studio (studio/), not here: the next publish overwrites this file. See docs/SANITY-CMS-GUIDE.md.",
-  "_fingerprint": "29e52bd32ea66eb3d2b51d824eb1eee91d2c85a191edae21e51ace1d0ec870c8",
+  "_fingerprint": "5845084ba1b576051aeda051eee8f10f14f3b741d52789043ec9f29aff22364c",
   "_help": [
-    "Editorial content shown on the website: socialHighlights (home \"Top Tweets\"), advertiseTiers (Partner with us page packages), pages (About, Privacy, Terms body copy), hero (home banner), grants (Grants & Funding types and programmes) banners (Finance Careers banner, Grants & Funding card) and settings (pinned Top UAE Story, footer tagline).",
+    "Editorial content shown on the website: advertiseTiers (Partner with us page packages), pages (About, Privacy, Terms body copy), hero (home banner), grants (Grants & Funding types and programmes) banners (All News, Jobs and Watch & Learn) and settings (pinned Top UAE Story, footer tagline).",
     "Normally written from Sanity by `npm run cms:pull`. While settings.json content.source is \"file\" you can edit it by hand; `npm run publish:content` validates and publishes it.",
-    "An empty list keeps the page's built-in content (Partner with us packages, page copy) or, in live mode, shows a short \"nothing yet\" note (Top Tweets)."
+    "An empty list keeps the page's built-in content (Partner with us packages, page copy)."
   ],
-  "socialHighlights": [],
   "advertiseTiers": [
     {
       "id": "silver",
@@ -30,16 +29,6 @@
           "placement": "events",
           "enabled": true,
           "detail": "Two featured listings a month in Industry Events"
-        },
-        {
-          "placement": "influencers",
-          "enabled": false,
-          "detail": "Not included"
-        },
-        {
-          "placement": "tweets",
-          "enabled": true,
-          "detail": "One of your tweets in Top Tweets on the home page, rotating"
         }
       ],
       "features": [
@@ -71,16 +60,6 @@
         },
         {
           "placement": "events",
-          "enabled": false,
-          "detail": "As in Gold Partner"
-        },
-        {
-          "placement": "influencers",
-          "enabled": true,
-          "detail": "A feature in Thought Leaders on the home page"
-        },
-        {
-          "placement": "tweets",
           "enabled": false,
           "detail": "As in Gold Partner"
         }
@@ -972,36 +951,9 @@
       }
     ]
   },
-  "banners": [
-    {
-      "placement": "careers",
-      "eyebrow": "Finance Careers",
-      "title": "Your next move in finance",
-      "text": "Roles across private equity, venture capital, private credit, banking and fund services.",
-      "buttonLabel": "View finance jobs",
-      "buttonTarget": "careers"
-    },
-    {
-      "placement": "grants",
-      "eyebrow": "Grants & Funding",
-      "title": "Capital for every stage of your business.",
-      "buttonLabel": "Explore grants and funding",
-      "buttonTarget": "grants"
-    }
-  ],
   "settings": {
     "footerTagline": "Discover. Connect. Grow."
   },
-  "thoughtLeaders": [
-    {
-      "id": "dr-kumar",
-      "name": "Dr Kumar",
-      "role": "Analyst",
-      "initials": "IK",
-      "sponsored": false,
-      "position": 1
-    }
-  ],
   "partnerPage": {
     "headline": "Put your firm in front of the region's capital, every day.",
     "highlight": "region's capital",

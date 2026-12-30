@@ -47,40 +47,12 @@ test('emails, links and choices are strictly checked', () => {
     assert.ok(validate(SUBMISSION_SCHEMAS.newsletter, { email: bad, placement: 'home' }, { now }).fields.email, bad);
   }
   assert.ok(validate(SUBMISSION_SCHEMAS.newsletter, { email: 'a@b.ae', placement: 'sidebar' }, { now }).fields.placement);
-  const job = {
-    title: 'Associate', company: 'Example Capital', location: 'DIFC, Dubai', url: 'https://jobs.example.com/1', email: 'hr@example.com',
-    salaryFrom: '25,000', salaryCurrency: 'AED', salaryPeriod: 'month', visa: 'Visa sponsorship offered', name: 'Sara Ali',
-    description: 'Join the private credit team to originate and monitor direct lending deals across the GCC.'
-  };
-  assert.equal(validate(SUBMISSION_SCHEMAS.job, job, { now }).ok, true);
-  assert.equal(validate(SUBMISSION_SCHEMAS.job, job, { now }).value.salaryFrom, 25000, 'salaries are stored as numbers');
-  for (const url of ['http://jobs.example.com/1', 'javascript:alert(1)', 'https://user:pass@example.com/', 'https://127.0.0.1/admin', 'https://localhost/x']) {
-    assert.ok(validate(SUBMISSION_SCHEMAS.job, { ...job, url }, { now }).fields.url, url);
+  const event = { title: 'Investor Breakfast', eventType: 'Networking', startDate: '2026-10-12', city: 'Dubai', organiser: 'Example Events', email: 'events@example.com' };
+  assert.equal(validate(SUBMISSION_SCHEMAS.event, { ...event, url: 'https://events.example.com/1' }, { now }).ok, true);
+  for (const url of ['http://events.example.com/1', 'javascript:alert(1)', 'https://user:pass@example.com/', 'https://127.0.0.1/admin', 'https://localhost/x']) {
+    assert.ok(validate(SUBMISSION_SCHEMAS.event, { ...event, url }, { now }).fields.url, url);
   }
-  assert.ok(validate(SUBMISSION_SCHEMAS.job, { ...job, employmentType: 'Gig' }, { now }).fields.employmentType);
-  assert.equal(validate(SUBMISSION_SCHEMAS.job, { ...job, employmentType: 'Contract' }, { now }).value.employmentType, 'Contract');
-});
-
-test('Post a job: salary, visa, description and the filer are required; choices and ranges are checked', () => {
-  const job = {
-    title: 'Associate', company: 'Example Capital', location: 'DIFC, Dubai', url: 'https://jobs.example.com/1', email: 'hr@example.com',
-    salaryFrom: '25000', salaryCurrency: 'AED', salaryPeriod: 'month', visa: 'Must hold own UAE visa', name: 'Sara Ali',
-    description: 'Join the private credit team to originate and monitor direct lending deals across the GCC.'
-  };
-  const fields = (extra) => validate(SUBMISSION_SCHEMAS.job, { ...job, ...extra }, { now }).fields;
-  for (const key of ['salaryFrom', 'salaryCurrency', 'salaryPeriod', 'visa', 'description', 'name']) {
-    const { [key]: _, ...without } = job;
-    assert.ok(validate(SUBMISSION_SCHEMAS.job, without, { now }).fields[key], `${key} is required`);
-  }
-  assert.ok(fields({ salaryFrom: '25k' }).salaryFrom, 'digits only');
-  assert.ok(fields({ salaryTo: '20000' }).salaryTo, 'the range cannot go backwards');
-  assert.deepEqual(fields({ salaryTo: '35000' }), {});
-  assert.ok(fields({ description: 'Too short.' }).description);
-  assert.ok(fields({ visa: 'Maybe' }).visa);
-  assert.ok(fields({ seniority: 'Intern' }).seniority);
-  assert.ok(fields({ regulator: 'FCA' }).regulator);
-  assert.ok(fields({ companyUrl: 'http://example.com' }).companyUrl);
-  assert.deepEqual(fields({ seniority: 'Vice President', regulator: 'DFSA (DIFC)', department: 'Private Credit and Lending', workMode: 'Hybrid', companyUrl: 'https://example.com', contactRole: 'Head of Talent' }), {});
+  assert.deepEqual(Object.keys(SUBMISSION_SCHEMAS).sort(), ['advertise', 'contact', 'event', 'newsletter'], 'no Post a Job form');
 });
 
 test('advertise enquiries take a package id (the server then checks it is a published package)', () => {
@@ -125,38 +97,18 @@ test('events config: demo-only entries never go live, and bad entries are explai
 
 test('sponsor slots: renamed fields get a helpful message, limits match the page', () => {
   const legacy = validateSponsors({ banners: [], sponsoredPosts: [{ id: 'a', title: 'T', logo: 'assets/sponsors/a.png' }] });
-  assert.ok(legacy.errors.some((e) => /"banners" is now called "gold"/.test(e)));
+  assert.ok(legacy.errors.some((e) => /"banners"/.test(e)), 'an unknown place is named');
   assert.ok(legacy.errors.some((e) => /"logo" is now called "image"/.test(e)));
-  const tooMany = validateSponsors({ platinum: Array.from({ length: 6 }, (_, i) => ({ id: `p${i}`, title: `P${i}` })) });
-  assert.ok(tooMany.errors.some((e) => /room for 5/.test(e)));
-  const ok = validateSponsors({ careerResources: [{ id: 'guide', title: 'Guide', url: 'https://example.com/guide', logoText: 'GD' }] });
+  const tooMany = validateSponsors({ fundingAdvisers: Array.from({ length: 4 }, (_, i) => ({ id: `p${i}`, title: `P${i}`, blurb: 'What we do' })) });
+  assert.ok(tooMany.errors.some((e) => /room for 3/.test(e)));
+  const ok = validateSponsors({ grantsSponsor: [{ id: 'bank', title: 'Bank', url: 'https://example.com/', logoText: 'BK' }] });
   assert.deepEqual(ok.errors, []);
-  assert.equal(ok.slots.careerResources[0].sponsored, false);
-  assert.equal(ok.slots.careerResources[0].blurb, null, 'optional fields are null, never ""');
-  const site = validateSponsors({ professionalServices: [{ id: 'x', title: 'X', website: '<script>' }] });
-  assert.ok(site.errors.some((e) => /website/.test(e)));
-});
-
-test('founding sponsor slot: one sponsored banner with a name, message, https link and logo', () => {
-  const two = validateSponsors({ founding: [{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }] });
-  assert.ok(two.errors.some((e) => /founding: 2 items .* room for 1/.test(e)));
-  const extra = validateSponsors({ founding: [{ id: 'a', title: 'A', label: 'Gold', colorFrom: '#137A72' }] });
-  assert.ok(extra.errors.some((e) => /"label" is not used in this slot/.test(e)));
-  assert.ok(extra.errors.some((e) => /"colorFrom" is not used in this slot/.test(e)));
-  const insecure = validateSponsors({ founding: [{ id: 'a', title: 'A', url: 'http://example.com' }] });
-  assert.ok(insecure.errors.some((e) => /https:\/\//.test(e)));
-  assert.ok(validateSponsors({ founding: [{ id: 'a', blurb: 'No name' }] }).errors.some((e) => /"title" is required/.test(e)));
-  const empty = validateSponsors({ founding: [] });
-  assert.deepEqual(empty.errors, []);
-  assert.deepEqual(empty.slots.founding, [], 'an empty slot is published empty, so the page keeps its own advert');
-  const ok = validateSponsors({ founding: [{ id: 'sandhaven', title: 'Sandhaven Capital', blurb: 'Private credit for the Gulf.', url: 'https://example.com/', image: 'https://example.com/logo.png' }] });
-  assert.deepEqual(ok.errors, []);
-  const [item] = ok.slots.founding;
-  assert.equal(item.sponsored, true);
-  assert.equal(item.blurb, 'Private credit for the Gulf.');
-  assert.equal(item.url, 'https://example.com/');
-  assert.equal(item.colorFrom, null);
-  assert.equal(item.label, null);
+  const [item] = ok.slots.grantsSponsor;
+  assert.deepEqual([item.sponsored, item.url, item.blurb, item.colorFrom], [true, 'https://example.com/', null, null], 'always labelled; optional fields are null, never ""');
+  assert.ok(validateSponsors({ grantsSponsor: [{ id: 'a', title: 'A', label: 'Gold' }] }).errors.some((e) => /"label" is not used in this slot/.test(e)));
+  assert.ok(validateSponsors({ grantsSponsor: [{ id: 'a', title: 'A', url: 'http://example.com' }] }).errors.some((e) => /https:\/\//.test(e)));
+  assert.ok(validateSponsors({ grantsSponsor: [{ id: 'a' }] }).errors.some((e) => /"title" is required/.test(e)));
+  assert.deepEqual(validateSponsors({ grantsSponsor: [] }).slots.grantsSponsor, [], 'an empty place is published empty');
 });
 
 test('employers are derived from open roles, and employment types are normalised', () => {

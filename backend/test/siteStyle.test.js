@@ -13,7 +13,7 @@ const site = read('frontend_demo', 'site.css');
 
 const PAGES = ['News', 'GrantsFunding', 'Events',
   'Videos', 'PodcastEpisode', 'PartnerWithUs', 'About', 'Privacy', 'Terms'].map((p) => [`${p}.dc.html`, read('frontend_demo', `${p}.dc.html`)]);
-const TEMPLATES = ['story.html', 'job.html'].map((t) => [`templates/${t}`, read('backend', 'templates', t)]);
+const TEMPLATES = ['story.html'].map((t) => [`templates/${t}`, read('backend', 'templates', t)]);
 const inlineStyle = (html) => html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
 
 test('site.css holds the shared look: colours, a white page, the heading, labels, chips and the footer', () => {

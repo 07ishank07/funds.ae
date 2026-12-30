@@ -26,8 +26,6 @@ export const API_DIR = process.env.FUNDSAE_API_DIR || path.join(REPO_ROOT, 'api'
 // so a test can never write into the real site.
 export const STORY_PAGES_DIR = process.env.FUNDSAE_PAGES_DIR ||
   (process.env.FUNDSAE_API_DIR ? path.join(path.dirname(process.env.FUNDSAE_API_DIR), 'story-pages') : path.join(REPO_ROOT, 'frontend_demo', 'news'));
-export const JOB_PAGES_DIR = process.env.FUNDSAE_JOB_PAGES_DIR ||
-  (process.env.FUNDSAE_API_DIR ? path.join(path.dirname(process.env.FUNDSAE_API_DIR), 'job-pages') : path.join(REPO_ROOT, 'frontend_demo', 'jobs'));
 export const ASSETS_DIR = path.join(REPO_ROOT, 'assets');
 
 export class ConfigError extends Error {}
@@ -322,10 +320,7 @@ const SETTINGS_DEFAULTS = {
   // "sanity": they are written by `npm run cms:pull` from the Sanity Studio (studio/).
   content: { source: 'file' },
   events: { maxPublished: 50, keepPastDays: 30 },
-  // source: where hand-posted jobs come from: "file" (config/jobs.manual.json) or "sanity" (approved jobPosting
-  // documents, docs/SANITY-CMS-GUIDE.md "Careers"). review.store: where the server puts Post a Job submissions:
-  // "file" (backend/data/submissions) or "sanity" (Pending review in the Studio). Job feeds are unaffected.
-  jobs: { maxAgeDays: 45, relevanceThreshold: 1, maxPublished: 150, source: 'file', review: { store: 'file' } },
+  jobs: { maxAgeDays: 45, relevanceThreshold: 1, maxPublished: 150 },
   employers: { maxPublished: 20 },
   // Gulf Economy box (src/pipeline/economy.js): IMF figures for these countries, fetched unless live is false.
   economy: { live: true, countries: ['ARE', 'SAU', 'QAT', 'KWT', 'OMN', 'BHR'] },
@@ -429,11 +424,6 @@ export function loadSettings() {
   if (!['demo', 'live'].includes(settings.mode)) {
     throw new ConfigError('settings.json: "mode" must be "demo" or "live".');
   }
-  settings.jobs.review = { store: 'file', ...(settings.jobs.review || {}) };
-  if (process.env.FUNDSAE_JOBS_SOURCE) settings.jobs.source = process.env.FUNDSAE_JOBS_SOURCE;
-  if (process.env.FUNDSAE_JOBS_STORE) settings.jobs.review.store = process.env.FUNDSAE_JOBS_STORE;
-  if (!['file', 'sanity'].includes(settings.jobs.source)) throw new ConfigError('settings.json: "jobs.source" must be "file" or "sanity".');
-  if (!['file', 'sanity'].includes(settings.jobs.review.store)) throw new ConfigError('settings.json: "jobs.review.store" must be "file" or "sanity".');
   const endpoint = String(process.env.FUNDSAE_SUBMISSIONS_ENDPOINT ?? settings.submissions.endpoint ?? '').trim();
   if (endpoint && !/^https:\/\/[^\s"'<>]+\/$/.test(endpoint)) {
     throw new ConfigError('settings.json: "submissions.endpoint" must be an https address ending with "/", or empty.');

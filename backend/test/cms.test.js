@@ -57,21 +57,18 @@ const privacyBody = () => [
 const fixture = () => ({
   sponsors: [
     {
-      id: 'gulf-horizon', slot: 'founding', title: 'Gulf Horizon Capital', blurb: 'Private credit across the GCC.',
-      label: 'left over from another slot', logoText: null, website: null, url: 'https://gulfhorizon.example/', colorFrom: '#137A72', colorTo: null,
+      id: 'gulf-horizon', slot: 'grantsSponsor', title: 'Gulf Horizon Capital', blurb: 'left over from another slot',
+      label: 'left over too', logoText: null, url: 'https://gulfhorizon.example/', colorFrom: '#137A72', colorTo: null,
       image: { url: 'https://cdn.sanity.io/images/ab12cd34/production/abc123-200x200.png', mimeType: 'image/png', size: 20480 }
     },
-    { id: 'sandhaven-capital', slot: 'platinum', title: 'Sandhaven Capital', blurb: 'not used by platinum', url: null, colorFrom: '#0B2540', colorTo: '#1FA37C', image: null },
+    { id: 'sandhaven-capital', slot: 'pillarPartners', pillar: 'real-estate', title: 'Sandhaven Capital', blurb: 'not used by pillar partners', url: null, colorFrom: '#0B2540', colorTo: '#1FA37C', image: null },
     {
-      id: 'cv-guide', slot: 'careerResources', title: 'Write a finance CV', logoText: 'CV', url: 'https://careers.example/cv', colorFrom: '#356A78', colorTo: '#0B7A5E',
+      id: 'halal-finance', slot: 'fundingTopicSponsors', topic: 'islamic', title: 'Halal Finance Co', logoText: 'HF', url: 'https://halal.example/', colorFrom: '#356A78', colorTo: '#0B7A5E',
       image: { url: 'https://cdn.sanity.io/images/ab12cd34/production/def456-100x100.png', mimeType: 'image/png', size: 900 }
     }
   ],
   events: [
     { id: 'fund-forum', title: 'Fund Managers Forum', eventType: 'Finance week', startDate: '2026-10-20', endDate: '2026-10-22', city: 'Dubai', venue: null, url: 'https://forum.example/', organiser: 'Forum Co', featured: true }
-  ],
-  highlights: [
-    { id: 'abu-dhabi-finance', accountName: 'Abu Dhabi Finance', handle: 'adfinance', text: 'Fund managers keep moving into ADGM this quarter.', url: 'https://x.com/adfinance/status/1234567890', initials: 'AF', color: '#607A5A' }
   ],
   tiers: [
     { tier: 'gold', name: 'Gold Partner', badge: 'Most popular', price: 'AED 9,500', priceNote: '/ month', features: ['A Gold Sponsors tile', 'One Videos and Podcasts placement'], featured: true },
@@ -156,16 +153,16 @@ test('sponsors map onto the sponsors.json slots, keeping only the fields each sl
   const { config, errors } = toSponsorsConfig(fixture().sponsors);
   assert.deepEqual(errors, []);
   assert.deepEqual(Object.keys(config), SPONSOR_SLOTS);
-  assert.deepEqual(config.founding, [{
+  assert.deepEqual(config.grantsSponsor, [{
     id: 'gulf-horizon', enabled: true, url: 'https://gulfhorizon.example/', title: 'Gulf Horizon Capital',
-    blurb: 'Private credit across the GCC.', image: 'https://cdn.sanity.io/images/ab12cd34/production/abc123-200x200.png'
-  }], 'label and colours are not founding fields, so they are dropped');
-  assert.ok(!('blurb' in config.platinum[0]), 'a value left in a hidden field never reaches the site');
-  assert.ok(!('image' in config.careerResources[0]), 'career resources take no image');
+    image: 'https://cdn.sanity.io/images/ab12cd34/production/abc123-200x200.png', colorFrom: '#137A72'
+  }], 'label and message are not fields of this place, so they are dropped');
+  assert.ok(!('blurb' in config.pillarPartners[0]) && !('colorFrom' in config.pillarPartners[0]), 'a value left in a hidden field never reaches the site');
+  assert.ok(!('image' in config.fundingTopicSponsors[0]), 'topic sponsors take no image');
 });
 
 test('sponsor images must be PNG, JPG or WebP up to 500 KB', () => {
-  const doc = (image) => [{ id: 'x-co', slot: 'gold', title: 'X Co', image }];
+  const doc = (image) => [{ id: 'x-co', slot: 'sponsoredPosts', title: 'X Co', image }];
   assert.match(toSponsorsConfig(doc({ url: 'https://cdn.sanity.io/a.svg', mimeType: 'image/svg+xml', size: 10 })).errors[0], /PNG, JPG or WebP/);
   assert.match(toSponsorsConfig(doc({ url: 'https://cdn.sanity.io/a.png', mimeType: 'image/png', size: 600 * 1024 })).errors[0], /600 KB; the limit is 500 KB/);
   assert.match(toSponsorsConfig([{ id: 'y-co', title: 'Y Co' }]).errors[0], /choose where it appears/);
@@ -203,8 +200,7 @@ test('published content has exactly the contract fields, with null (never "") fo
   const mapped = mapSanityContent(fixture());
   const { errors, content } = validateContent(mapped.content, { now: NOW });
   assert.deepEqual(errors, []);
-  assert.deepEqual(Object.keys(content.slots).sort(), ['advertiseTiers', 'socialHighlights']);
-  for (const item of content.slots.socialHighlights) sameKeys(item, DTO_FIELDS.socialHighlight, item.id);
+  assert.deepEqual(Object.keys(content.slots), ['advertiseTiers']);
   for (const tier of content.slots.advertiseTiers) sameKeys(tier, DTO_FIELDS.advertiseTier, tier.id);
   assert.equal(content.slots.advertiseTiers[1].badge, null);
   const page = content.pages.privacy;
@@ -220,24 +216,20 @@ test('published content has exactly the contract fields, with null (never "") fo
   for (const key of ENVELOPE_FIELDS) assert.ok(key in doc, `content.json lacks ${key}`);
   assert.deepEqual(doc.pages.privacy, page);
   assert.match(written.version, /^[a-f0-9]{12}$/);
-  assert.deepEqual(written.counts, { socialHighlights: 1, advertiseTiers: 2, pages: 1 });
+  assert.deepEqual(written.counts, { advertiseTiers: 2, pages: 1 });
 });
 
 test('invalid content is explained in plain language', () => {
-  const highlight = fixture().highlights[0];
   const tier = { id: 'gold', name: 'Gold', price: 'AED 1', features: ['One line'] };
   const page = { slug: 'terms', title: 'Terms', blocks: [{ type: 'p', list: null, spans: [{ text: 'Hi' }] }] };
   const errorsFor = (config) => validateContent(config, { now: NOW }).errors.join('\n');
 
-  assert.match(errorsFor({ socialHighlights: [{ ...highlight, url: 'https://evil.example/status/1' }] }), /one post on x\.com/);
-  assert.match(errorsFor({ socialHighlights: [{ ...highlight, handle: '@adfinance' }] }), /without the @/);
-  assert.match(errorsFor({ socialHighlights: Array.from({ length: 6 }, (_, i) => ({ ...highlight, id: `account-${i}` })) }), /room for 5/);
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, id: 'Diamond Tier' }] }), /"id" Use lowercase letters, numbers and dashes only/);
   assert.match(errorsFor({ advertiseTiers: [tier, { ...tier }] }), /duplicate id/);
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, features: Array(13).fill('A line') }] }), /Give 0 to 12 lines/);
   // Packages: placements, show-price, CTA and the "something to offer" rule.
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, features: [] }] }), /at least one line, or switch on at least one placement/);
-  assert.match(errorsFor({ advertiseTiers: [{ ...tier, placements: [{ placement: 'banners', detail: 'A banner' }] }] }), /choose one of sponsoredPosts, videos, events, influencers, tweets/);
+  assert.match(errorsFor({ advertiseTiers: [{ ...tier, placements: [{ placement: 'banners', detail: 'A banner' }] }] }), /choose one of sponsoredPosts, videos, events\./);
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, placements: [{ placement: 'videos', detail: 'One' }, { placement: 'videos', detail: 'Two' }] }] }), /videos is listed twice/);
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, placements: [{ placement: 'videos', detail: 'x' }] }] }), /description must be 2 to 120/);
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, ctaUrl: 'http://example.com' }] }), /"ctaUrl" Enter a link that starts with https/);
@@ -245,7 +237,7 @@ test('invalid content is explained in plain language', () => {
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, showPrice: 'no' }] }), /"showPrice" Use true or false/);
   const added = validateContent({ advertiseTiers: [tier, {
     id: 'silver-plus', name: 'Silver Plus', price: 'AED 6,000', showPrice: false, duration: 'Minimum term: 3 months', features: [],
-    placements: [{ placement: 'tweets', enabled: true, detail: 'Your posts in Top Tweets' }, { placement: 'videos', enabled: false, detail: 'Not included' }],
+    placements: [{ placement: 'events', enabled: true, detail: 'Two featured events a month' }, { placement: 'videos', enabled: false, detail: 'Not included' }],
     ctaLabel: 'Book a call', ctaUrl: 'https://example.com/book'
   }] }, { now: NOW });
   assert.deepEqual(added.errors, [], 'an editor-defined package with placements only is valid');
@@ -253,7 +245,7 @@ test('invalid content is explained in plain language', () => {
   sameKeys(plus, DTO_FIELDS.advertiseTier, 'new package');
   assert.equal(plus.id, 'silver-plus');
   assert.equal(plus.showPrice, false);
-  assert.deepEqual(plus.placements, [{ type: 'tweets', label: 'Top Tweets (X posts)', detail: 'Your posts in Top Tweets' }], 'only placements switched on are published, with their label');
+  assert.deepEqual(plus.placements, [{ type: 'events', label: ADVERTISE_PLACEMENT_LABELS.events, detail: 'Two featured events a month' }], 'only placements switched on are published, with their label');
   assert.equal(plus.ctaUrl, 'https://example.com/book');
   assert.equal(added.content.slots.advertiseTiers[0].showPrice, true, 'show price defaults to on');
   assert.match(errorsFor({ advertiseTiers: [{ ...tier, colour: 'red' }] }), /"colour" Unknown field/);
@@ -279,7 +271,7 @@ test('cms:pull writes all three config files from published Sanity content', asy
   const url = new URL(requests[0].url, baseUrl);
   assert.equal(url.pathname, `/v${DEFAULT_API_VERSION}/data/query/production`);
   assert.equal(url.searchParams.get('perspective'), 'published');
-  assert.match(url.searchParams.get('query'), /_type == "sponsorItem" && enabled != false/);
+  assert.match(url.searchParams.get('query'), /_type == "sponsorItem" && slot in \[[^\]]+\] && enabled != false/);
   assert.match(url.searchParams.get('$today'), /^"\d{4}-\d{2}-\d{2}"$/, 'only campaigns running today are asked for');
   assert.equal(requests[0].headers.authorization, `Bearer ${TOKEN}`);
   assert.ok(!output.includes(TOKEN), 'the read token never appears in the logs');
@@ -287,13 +279,12 @@ test('cms:pull writes all three config files from published Sanity content', asy
   const read = (f) => JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
   const sponsors = read('sponsors.json');
   assert.equal(sponsors._generated, GENERATED_NOTE);
-  assert.equal(sponsors.founding[0].title, 'Gulf Horizon Capital');
+  assert.equal(sponsors.grantsSponsor[0].title, 'Gulf Horizon Capital');
   const events = read('events.json');
   assert.deepEqual(events._help, ['keep me']);
   assert.equal(events.demoFixture, 'events/demo-events.json', 'demo mode keeps its fictional events');
   assert.deepEqual(events.events, [{ id: 'fund-forum', title: 'Fund Managers Forum', eventType: 'Finance week', startDate: '2026-10-20', endDate: '2026-10-22', city: 'Dubai', url: 'https://forum.example/', organiser: 'Forum Co', featured: true }]);
   const content = read('content.json');
-  assert.equal(content.socialHighlights[0].handle, 'adfinance');
   assert.equal(content.advertiseTiers[0].id, 'gold');
   assert.equal(content.pages[0].slug, 'privacy');
   assert.equal(content.pages[0].blocks.length, 4);
@@ -306,18 +297,18 @@ test('cms:pull writes nothing when any item is invalid, so the site keeps its la
   const before = ['events.json', 'sponsors.json'].map((f) => readFileSync(path.join(dir, f), 'utf8'));
   respond = () => {
     const bad = fixture();
-    bad.highlights[0].url = 'https://evil.example/post';
+    bad.tiers[0].price = '';
     bad.events[0].endDate = '2026-10-01';
-    bad.sponsors.push(...Array.from({ length: 2 }, (_, i) => ({ id: `extra-${i}`, slot: 'founding', title: `Extra ${i}` })));
+    bad.sponsors.push(...Array.from({ length: 2 }, (_, i) => ({ id: `extra-${i}`, slot: 'grantsSponsor', title: `Extra ${i}` })));
     return { status: 200, body: { result: bad } };
   };
   try {
     const result = await pullFromSanity({ settings, now: NOW, env, configDir: dir, http: { ...fast, baseUrl } });
     assert.equal(result.ok, false);
     const all = result.errors.join('\n');
-    assert.match(all, /socialHighlights #1/);
+    assert.match(all, /advertiseTiers #1/);
     assert.match(all, /endDate/);
-    assert.match(all, /founding: 3 items are enabled but the page has room for 1/);
+    assert.match(all, /grantsSponsor: 3 items are enabled but the page has room for 1/);
     assert.deepEqual(['events.json', 'sponsors.json'].map((f) => readFileSync(path.join(dir, f), 'utf8')), before);
     assert.throws(() => readFileSync(path.join(dir, 'content.json')), /ENOENT/);
   } finally {
@@ -347,7 +338,6 @@ test('the seed import (npm run cms:seed) holds today\'s content and passes the b
   const result = {
     sponsors: of('sponsorItem').map(({ _id, _type, id, position, enabled, image, ...rest }) => ({ id: id.current, ...rest, image: null })),
     events: of('event').map(({ _id, _type, id, ...rest }) => ({ id: id.current, ...rest })),
-    highlights: [],
     tiers: of('advertiseTier').map(({ _id, _type, position, enabled, ...rest }) => rest),
     pages: of('page').map(({ _id, _type, ...rest }) => ({ updatedAt: null, intro: null, ...rest }))
   };
@@ -380,7 +370,6 @@ test('the Studio enforces the same sponsor rules as the backend', () => {
 });
 
 test('the Studio enforces the same content limits as the backend', () => {
-  assert.deepEqual(studio.HIGHLIGHT_LIMITS, CONTENT_LIMITS.highlights);
   assert.deepEqual(studio.TIER_LIMITS, CONTENT_LIMITS.tiers);
   assert.deepEqual(studio.PAGE_LIMITS, CONTENT_LIMITS.pages);
   assert.deepEqual(studio.HERO_LIMITS, CONTENT_LIMITS.hero);
@@ -501,24 +490,6 @@ test('publish checks: licence gate, lengths, links, images and duplicates', () =
   assert.match(check(duplicate).join(' '), /duplicate/);
 });
 
-test('the Exclusive Elite Sponsor (Careers) comes from Sanity with its button text and link', async () => {
-  const { validateSponsors } = await import('../src/pipeline/sponsors.js');
-  const doc = {
-    _id: 'elite-1', slot: 'eliteExclusive', id: 'harbourline-capital', title: 'Harbourline Capital', blurb: 'Hiring across credit and risk in DIFC.',
-    label: 'See open roles', url: 'https://harbourline.example.com/careers', image: { url: 'https://cdn.sanity.io/images/p/d/abc-1600x900.png', mimeType: 'image/png', size: 120000 }
-  };
-  const { config, errors } = toSponsorsConfig([doc]);
-  assert.deepEqual(errors, []);
-  assert.deepEqual(config.eliteExclusive, [{ id: 'harbourline-capital', enabled: true, url: 'https://harbourline.example.com/careers', title: 'Harbourline Capital', blurb: 'Hiring across credit and risk in DIFC.', label: 'See open roles', image: 'https://cdn.sanity.io/images/p/d/abc-1600x900.png' }]);
-  const checked = validateSponsors(config);
-  assert.deepEqual(checked.errors, []);
-  assert.equal(checked.slots.eliteExclusive[0].label, 'See open roles');
-  assert.equal(checked.slots.eliteExclusive[0].sponsored, true, 'shown as sponsored');
-  const tooMany = validateSponsors({ ...config, eliteExclusive: [config.eliteExclusive[0], { ...config.eliteExclusive[0], id: 'second' }] });
-  assert.ok(tooMany.errors.some((e) => /eliteExclusive/.test(e)), 'one sponsor only');
-  assert.ok(validateSponsors({ ...config, eliteExclusive: [{ ...config.eliteExclusive[0], label: 'x'.repeat(25) }] }).errors.length, 'button text up to 24 characters');
-});
-
 test('the home page hero banner comes from Sanity and is checked before it is published', async () => {
   const { toHero } = await import('../src/cms/mapping.js');
   const doc = {
@@ -588,7 +559,7 @@ test('the Studio enforces the same Grants & Funding rules as the backend', async
 
 test('Grants & Funding from Sanity: published types and programmes become content.json grants', () => {
   const result = {
-    sponsors: [], events: [], highlights: [], tiers: [], pages: [], hero: null,
+    sponsors: [], events: [], tiers: [], pages: [], hero: null,
     fundingTypes: [
       { id: 'sme-grants', title: 'SME Grants', description: 'Grants for established businesses', position: 10 },
       { id: 'export', title: 'Export & Trade Finance', description: 'Export credit and trade finance', position: 20 }
@@ -750,37 +721,35 @@ test('the Studio enforces the same banner rules as the backend', async () => {
   const models = await import('../src/contracts/models.js');
   assert.deepEqual(studio.BANNER_LIMITS, CONTENT_LIMITS.banners);
   assert.deepEqual(studio.BANNER_PLACEMENTS.map((p) => p.value), models.BANNER_PLACEMENTS);
-  assert.deepEqual(Object.fromEntries(Object.entries(studio.BANNER_TARGETS).map(([k, v]) => [k, v.page])), models.BANNER_TARGETS);
 });
 
-test('banners from Sanity: checked, then published by placement with a site page for the button', () => {
+test('page banners from Sanity: checked, then published by page', () => {
   const doc = {
-    placement: 'careers', eyebrow: 'Finance Careers', title: 'Your next move in finance', text: 'Roles across private markets.',
-    buttonLabel: 'View finance jobs', buttonTarget: 'careers', imageAlt: 'An office', credit: 'Photo: A. Photographer, Unsplash Licence',
+    placement: 'jobs', title: 'Your next move in finance', text: 'Roles across private markets.',
+    buttonLabel: 'View finance jobs', imageAlt: 'An office', credit: 'Photo: A. Photographer, Unsplash Licence',
     startDate: '2026-12-01', endDate: '2026-12-31', image: { url: 'https://cdn.sanity.io/images/p/d/banner.jpg', mimeType: 'image/jpeg', size: 200000 }
   };
-  const base = { sponsors: [], events: [], highlights: [], tiers: [], pages: [], hero: null };
+  const base = { sponsors: [], events: [], tiers: [], pages: [], hero: null };
   const mapped = mapSanityContent({ ...base, banners: [doc] });
   assert.deepEqual(mapped.errors, []);
   const { errors, content } = validateContent(mapped.content, { now: NOW });
   assert.deepEqual(errors, []);
-  sameKeys(content.banners.careers, DTO_FIELDS.banner, 'careers banner');
-  assert.equal(content.banners.careers.buttonHref, 'Jobs.dc.html', 'the Jobs page');
-  assert.equal(content.banners.grants, null, 'no grants banner: the built-in card shows');
+  sameKeys(content.banners.jobs, DTO_FIELDS.banner, 'jobs banner');
+  assert.equal(content.banners.news, null, 'no All News banner: the page as built shows');
   assert.ok(mapSanityContent({ ...base, banners: [{ ...doc, image: { ...doc.image, mimeType: 'image/svg+xml' } }] }).errors.some((e) => /PNG, JPG or WebP/.test(e)), 'no SVG photos');
   assert.ok(mapSanityContent({ ...base, banners: [{ ...doc, image: { ...doc.image, size: 3000000 } }] }).errors.some((e) => /limit/.test(e)), 'photo size limit');
   assert.equal(mapSanityContent(base).content.banners, undefined, 'none published: no banners group');
 });
 
 test('invalid banners are refused in plain language', () => {
-  const good = { placement: 'grants', eyebrow: 'Grants & Funding', title: 'Capital for every stage of your business.' };
+  const good = { placement: 'news', title: 'Capital news from across the Gulf.' };
   const refused = (b) => validateContent({ banners: [{ ...good, ...b }] }, { now: NOW }).errors;
   assert.deepEqual(refused({}), []);
   assert.ok(refused({ image: 'https://cdn.sanity.io/x.jpg', imageAlt: 'City' }).some((e) => /credit/.test(e)), 'a photo needs its credit and licence');
   assert.ok(refused({ image: 'https://cdn.sanity.io/x.jpg', credit: 'Photo: A, Unsplash' }).some((e) => /imageAlt/.test(e)), 'a photo needs a description');
   assert.ok(refused({ image: 'http://insecure.example/x.jpg', imageAlt: 'x', credit: 'Photo: A' }).some((e) => /image/.test(e)), 'https photos only');
-  assert.ok(refused({ buttonLabel: 'Go' }).some((e) => /buttonLabel/.test(e)), 'button text needs a page');
-  assert.ok(refused({ buttonLabel: 'Go there', buttonTarget: 'https://evil.example' }).some((e) => /buttonTarget/.test(e)), 'site pages only');
+  assert.ok(refused({ buttonLabel: 'x'.repeat(31) }).some((e) => /buttonLabel/.test(e)), 'button text length');
+  assert.ok(refused({ buttonTarget: 'https://evil.example' }).some((e) => /buttonTarget/.test(e)), 'the button keeps what it does: no link can be set');
   assert.ok(refused({ startDate: '2026-12-10', endDate: '2026-12-01' }).some((e) => /endDate/.test(e)), 'end after start');
   assert.ok(refused({ placement: 'popup' }).some((e) => /placement/.test(e)), 'known placements only');
   assert.ok(refused({ contactEmail: 'someone@gmail.com' }).some((e) => /contactEmail/.test(e)), 'no extra fields (such as personal details)');
@@ -796,21 +765,22 @@ test('banner documents hold public content only (privacy)', () => {
   }
   assert.ok(schema.includes('readable by anyone') && schema.includes('no personal details'), 'editors are told the content is public');
   const query = readFileSync(path.join(dir, '..', 'src', 'cms', 'queries.js'), 'utf8');
-  assert.ok(/"banner" && enabled != false && \$\{published\}/.test(query), 'only published, shown banners are pulled');
+  assert.ok(/"banner" && placement in \$\{oneOf\(BANNER_PLACEMENTS\)\} && enabled != false && \$\{published\}/.test(query), 'only published, shown banners are pulled');
 });
 
 /* -------------------------------- Site settings -------------------------------- */
 
 test('site settings: Studio limits match, mapping and checks', () => {
   assert.deepEqual(studio.SETTINGS_LIMITS, CONTENT_LIMITS.settings);
-  const base = { sponsors: [], events: [], highlights: [], tiers: [], pages: [], hero: null };
-  const mapped = mapSanityContent({ ...base, settings: { topUaeStoryId: 'st_9ee4ab12', footerTagline: 'Discover. Connect. Grow.' } });
+  const base = { sponsors: [], events: [], tiers: [], pages: [], hero: null };
+  const mapped = mapSanityContent({ ...base, homePage: { topUaeStoryId: 'st_9ee4ab12' }, settings: { footerTagline: 'Discover. Connect. Grow.' } });
   assert.deepEqual(mapped.errors, []);
+  delete mapped.content.homePage; // only the pin is of interest here
   const { errors, content } = validateContent(mapped.content, { now: NOW });
   assert.deepEqual(errors, []);
   sameKeys(content.settings, DTO_FIELDS.siteSettings, 'settings');
   assert.equal(content.settings.topUaeStoryId, 'st_9ee4ab12');
-  assert.equal(mapSanityContent({ ...base, settings: { topUaeStoryId: null, footerTagline: null } }).content.settings, undefined, 'nothing set: no settings group');
+  assert.equal(mapSanityContent({ ...base, settings: { footerTagline: null } }).content.settings, undefined, 'nothing set: no settings group');
   const refused = (s) => validateContent({ settings: s }, { now: NOW }).errors;
   assert.ok(refused({ topUaeStoryId: '<script>' }).some((e) => /topUaeStoryId/.test(e)), 'story ids only');
   assert.ok(refused({ footerTagline: 'x'.repeat(61) }).some((e) => /footerTagline/.test(e)), 'tagline length');
@@ -853,24 +823,22 @@ test('home page layout from Sanity: headings, order and hidden sections, every s
   assert.equal(mapSanityContent({ homePage: null }).content.homePage, undefined);
 });
 
-test('the pinned story: chosen in the home page layout, or still in its old place', () => {
+test('the pinned story is chosen in the home page layout, and nowhere else', () => {
   const pin = (homePage, settings) => mapSanityContent({ homePage, settings }).content.settings?.topUaeStoryId;
-  assert.equal(pin({ topUaeStoryId: 'st_new', sections: [] }, { topUaeStoryId: 'st_old' }), 'st_new');
-  assert.equal(pin({ topUaeStoryId: null, sections: [] }, { topUaeStoryId: 'st_old' }), 'st_old');
-  assert.equal(pin(null, { topUaeStoryId: 'st_old' }), 'st_old');
+  assert.equal(pin({ topUaeStoryId: 'st_new', sections: [] }, { footerTagline: 'Discover.' }), 'st_new');
+  assert.equal(pin(null, { topUaeStoryId: 'st_old' }), undefined, 'the old place is no longer read');
   assert.equal(pin({ topUaeStoryId: 'st_new', sections: [] }, null), 'st_new', 'no site settings needed');
   const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
   const schema = readFileSync(path.join(here, '..', '..', 'studio', 'schemaTypes', 'homePage.js'), 'utf8');
   assert.ok(schema.includes('weak: true') && schema.includes('no personal details'), 'the pin never blocks a story; public content');
-  assert.ok(readFileSync(path.join(here, '..', '..', 'studio', 'schemaTypes', 'siteSettings.js'), 'utf8').includes('hidden: ({value}) => !value'), 'the old field shows only while it holds a story');
 });
 
 test('the publish webhook covers everything the site takes from Sanity', async () => {
   const { CONTENT_QUERY, REGISTRY_QUERY } = await import('../src/cms/queries.js');
   const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
-  const guide = readFileSync(path.join(here, '..', '..', 'docs', 'SANITY-CMS-GUIDE.md'), 'utf8');
+  const guide = ['SANITY-CMS-GUIDE.md', 'NEWS-REVIEW-GUIDE.md'].map((f) => readFileSync(path.join(here, '..', '..', 'docs', f), 'utf8')).join('\n');
   const filters = [...guide.matchAll(/_type in \[([^\]]+)\]/g)].map((m) => [...m[1].matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1]));
-  assert.equal(filters.length, 2, 'the filter is given in two places');
+  assert.equal(filters.length, 2, 'the filter is given in both guides');
   assert.deepEqual(filters[0], filters[1], 'and is the same in both');
   // Fixed documents are asked for by id, which equals their type.
   const read = [...(CONTENT_QUERY + REGISTRY_QUERY).matchAll(/\*\[_(?:type|id) == "([A-Za-z]+)"/g)].map((m) => m[1]);
@@ -882,55 +850,24 @@ test('site settings hold public content only (privacy)', () => {
   const dir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
   const schema = readFileSync(path.join(dir, '..', '..', 'studio', 'schemaTypes', 'siteSettings.js'), 'utf8');
   const fieldNames = [...schema.matchAll(/name: '([a-zA-Z]+)'/g)].map((m) => m[1]);
-  assert.deepEqual(fieldNames.filter((n) => n !== 'siteSettings'), ['topUaeStory', 'footerTagline'], 'only the pin and the tagline');
-  assert.ok(schema.includes('weak: true'), 'the pin never blocks archiving or deleting a story');
+  assert.deepEqual(fieldNames.filter((n) => n !== 'siteSettings'), ['footerTagline'], 'only the tagline');
   const query = readFileSync(path.join(dir, '..', 'src', 'cms', 'queries.js'), 'utf8');
-  assert.ok(query.includes('"topUaeStoryId": topUaeStory->storyId, footerTagline'), 'only the story id and the tagline are pulled (no story content)');
+  assert.ok(/"topUaeStoryId": topUaeStory->storyId,\r?\n/.test(query), 'only the id of the pinned story is pulled (no story content)');
 });
 
 
-/* ------------------- Thought Leaders, Videos & Podcasts, Partner page ------------------- */
+/* ------------------- Videos & Podcasts, Partner page ------------------- */
 
-const contentBase = { sponsors: [], events: [], highlights: [], tiers: [], pages: [], hero: null };
+const contentBase = { sponsors: [], events: [], tiers: [], pages: [], hero: null };
 const testDir = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
 
-test('the Studio enforces the same Thought Leaders, media and Partner page limits as the backend', async () => {
+test('the Studio enforces the same media and Partner page limits as the backend', async () => {
   const models = await import('../src/contracts/models.js');
-  assert.deepEqual(studio.LEADER_LIMITS, CONTENT_LIMITS.leaders);
   assert.deepEqual(studio.HIRING_LIMITS, CONTENT_LIMITS.hiring);
   assert.deepEqual(studio.HIRING_LEVELS.map((l) => l.value), models.HIRING_LEVELS);
   assert.deepEqual(studio.MEDIA_LIMITS, CONTENT_LIMITS.media);
   assert.deepEqual(studio.MEDIA_KINDS.map((k) => k.value), models.MEDIA_KINDS);
   assert.deepEqual(studio.PARTNER_PAGE_LIMITS, CONTENT_LIMITS.partnerPage);
-});
-
-test('Thought Leaders from Sanity: ordered, the first is the Top voice, a photo only with consent', () => {
-  const photo = { url: 'https://cdn.sanity.io/images/p/d/dina.jpg', mimeType: 'image/jpeg', size: 90000 };
-  const docs = [
-    { id: 'rashid-k', name: 'Rashid Khoury', role: 'Private markets analyst', sponsored: true, position: 20 },
-    { id: 'dina-k', name: 'Dina Karam', role: 'Real estate funds analyst', url: 'https://www.linkedin.com/in/example', photo, photoAlt: 'Dina Karam on stage', photoConsent: true, position: 10 }
-  ];
-  const mapped = mapSanityContent({ ...contentBase, thoughtLeaders: docs });
-  assert.deepEqual(mapped.errors, []);
-  const { errors, content } = validateContent(mapped.content, { now: NOW });
-  assert.deepEqual(errors, []);
-  for (const p of content.thoughtLeaders) sameKeys(p, DTO_FIELDS.thoughtLeader, p.id);
-  assert.deepEqual(content.thoughtLeaders.map((p) => p.id), ['dina-k', 'rashid-k'], 'by order: the first is the Top voice');
-  assert.equal(content.thoughtLeaders[0].photo, photo.url);
-  assert.equal(content.thoughtLeaders[1].initials, 'RK', 'initials from the name when none are set');
-  assert.equal(content.thoughtLeaders[1].sponsored, true);
-  // No consent: the pull refuses the photo, so it never reaches the site.
-  const noConsent = mapSanityContent({ ...contentBase, thoughtLeaders: [{ ...docs[1], photoConsent: false }] });
-  assert.ok(noConsent.errors.some((e) => /agreed to be listed/.test(e)), 'consent is required for a photo');
-  assert.ok(mapSanityContent({ ...contentBase, thoughtLeaders: [{ ...docs[1], photo: { ...photo, mimeType: 'image/svg+xml' } }] }).errors.some((e) => /PNG, JPG or WebP/.test(e)), 'no SVG photos');
-  assert.ok(mapSanityContent({ ...contentBase, thoughtLeaders: [{ ...docs[1], photo: { ...photo, size: 900000 } }] }).errors.some((e) => /500 KB/.test(e)), 'photo size limit');
-  assert.equal(mapSanityContent(contentBase).content.thoughtLeaders, undefined, 'none published: no group, the site keeps its built-in box');
-  const refused = (p) => validateContent({ thoughtLeaders: [{ id: 'a-person', name: 'A Person', role: 'Analyst', ...p }] }, { now: NOW }).errors;
-  assert.deepEqual(refused({}), []);
-  assert.ok(refused({ url: 'http://insecure.example' }).some((e) => /url/.test(e)), 'https links only');
-  assert.ok(refused({ email: 'someone@gmail.com' }).some((e) => /email/.test(e)), 'no extra fields (such as personal details)');
-  const many = Array.from({ length: 16 }, (_, i) => ({ id: `p-${i}`, name: `Person ${i}`, role: 'Analyst' }));
-  assert.ok(validateContent({ thoughtLeaders: many }, { now: NOW }).errors.some((e) => /room for 15/.test(e)), 'at most 15');
 });
 
 test('Videos & Podcasts from Sanity: newest first, https links out, "coming soon" without a link', () => {
@@ -999,16 +936,53 @@ test('the seed holds today\'s Partner with us copy, and it passes the backend ch
   assert.equal(content.partnerPage.readers.length, 8);
 });
 
-test('Thought Leaders, media and Partner page documents: public content, published only, consent before photos', () => {
+test('media and Partner page documents: public content, published only', () => {
   const read = (...p) => readFileSync(path.join(testDir, '..', ...p), 'utf8');
-  for (const file of ['thoughtLeader.js', 'mediaItem.js', 'partnerPage.js']) {
+  for (const file of ['mediaItem.js', 'partnerPage.js']) {
     const schema = read('..', 'studio', 'schemaTypes', file);
     const fieldNames = [...schema.matchAll(/name: '([a-zA-Z]+)'/g)].map((m) => m[1]);
     for (const personal of ['email', 'phone', 'mobile', 'contactName', 'firstName', 'lastName', 'whatsapp']) assert.ok(!fieldNames.includes(personal), `${file}: no ${personal} field`);
     assert.ok(/readable by anyone/.test(schema), `${file}: editors are told the content is public`);
   }
-  assert.ok(read('..', 'studio', 'schemaTypes', 'thoughtLeader.js').includes("context.document?.photoConsent !== true"), 'the Studio refuses a photo without consent');
   assert.ok(read('..', 'studio', 'schemaTypes', 'partnerPage.js').includes('never a personal address'), 'a role mailbox');
   const query = read('src', 'cms', 'queries.js');
-  assert.ok(/"thoughtLeader" && enabled != false && \$\{published\}/.test(query) && /"mediaItem" && enabled != false && \$\{published\}/.test(query) && query.includes('*[_id == "partnerPage"][0]'), 'only published, shown documents are pulled');
+  assert.ok(/"mediaItem" && enabled != false && \$\{published\}/.test(query) && query.includes('*[_id == "partnerPage"][0]'), 'only published, shown documents are pulled');
+});
+
+/* ------------------- What the site no longer uses ------------------- */
+
+test('removed sections are gone from the Studio, the query and the public files', async () => {
+  const { CONTENT_QUERY } = await import('../src/cms/queries.js');
+  const read = (...f) => readFileSync(path.join(testDir, '..', '..', ...f), 'utf8');
+  const types = ['socialHighlight', 'thoughtLeader', 'jobPosting', 'employer', 'careersPage'];
+  const places = ['founding', 'platinum', 'gold', 'professionalServices', 'eliteExclusive', 'careerResources'];
+  const studioFiles = [read('studio', 'schemaTypes', 'index.js'), read('studio', 'structure.js'), read('studio', 'sanity.config.js')].join('\n');
+  for (const type of types) {
+    assert.ok(!new RegExp(`['"]${type}['"]|\\b${type},`).test(studioFiles), `the Studio has no ${type}`);
+    assert.ok(!CONTENT_QUERY.includes(`"${type}"`), `the site never asks for ${type}`);
+  }
+  for (const place of places) {
+    assert.ok(!(place in studio.SPONSOR_SLOTS) && !SPONSOR_SLOTS.includes(place) && !CONTENT_QUERY.includes(`"${place}"`), place);
+    assert.ok(!(place in JSON.parse(read('api', 'v1', 'sponsors.json')).slots) && !(place in JSON.parse(read('backend', 'config', 'sponsors.json'))), `${place} is not published`);
+  }
+  assert.deepEqual(studio.BANNER_PLACEMENTS.map((b) => b.value), ['news', 'jobs', 'watch']);
+  const content = JSON.parse(read('api', 'v1', 'content.json'));
+  assert.ok(!('thoughtLeaders' in content) && !('socialHighlights' in content.slots));
+  assert.deepEqual(Object.keys(content.banners || { jobs: 1, news: 1, watch: 1 }).sort(), ['jobs', 'news', 'watch']);
+  assert.throws(() => read('api', 'v1', 'careers.json'), /ENOENT/);
+});
+
+test('entries left over in Sanity for removed places are skipped, never an error that stops publishing', async () => {
+  const { CONTENT_QUERY } = await import('../src/cms/queries.js');
+  // Sponsors and banners: the query names the places that exist, so the others are never downloaded.
+  assert.ok(CONTENT_QUERY.includes(`slot in ${JSON.stringify(SPONSOR_SLOTS)}`));
+  assert.ok(CONTENT_QUERY.includes('placement in ["news","jobs","watch"]'));
+  // Packages still listing the two lines that were taken out keep their other lines.
+  const mapped = mapSanityContent({ tiers: [{
+    tier: 'silver', name: 'Gold Partner', price: 'AED 1', features: ['One line'],
+    placements: [{ placement: 'tweets', enabled: true, detail: 'Old line' }, { placement: 'videos', enabled: true, detail: 'One video' }, { placement: 'influencers', enabled: false, detail: 'Old line' }]
+  }] });
+  const { errors, content } = validateContent(mapped.content, { now: NOW });
+  assert.deepEqual([...mapped.errors, ...errors], []);
+  assert.deepEqual(content.slots.advertiseTiers[0].placements.map((x) => x.type), ['videos']);
 });

@@ -34,7 +34,7 @@ test('a stamped file passes; a hand edit or a missing stamp fails while Sanity i
   withDir((dir, write) => {
     const content = stamp({ _generated: 'note', advertiseTiers: [{ id: 'silver', name: 'Gold Partner', price: 'AED 9,000' }] });
     write('content.json', content);
-    write('sponsors.json', stamp({ founding: [] }));
+    write('sponsors.json', stamp({ sponsoredPosts: [] }));
     assert.deepEqual(checkPulledFiles({ settings: SANITY, configDir: dir }), []);
 
     write('content.json', { ...content, advertiseTiers: [{ id: 'silver', name: 'Gold Partner', price: 'AED 9,500' }] });
@@ -44,7 +44,7 @@ test('a stamped file passes; a hand edit or a missing stamp fails while Sanity i
     assert.match(problem, /content\.source is "sanity"/);
     assert.match(problem, /Sanity Studio/);
 
-    write('sponsors.json', { founding: [] });
+    write('sponsors.json', { sponsoredPosts: [] });
     assert.match(checkPulledFiles({ settings: SANITY, configDir: dir }).join('\n'), /config\/sponsors\.json has no _fingerprint/);
 
     assert.deepEqual(checkPulledFiles({ settings: FILE, configDir: dir }), [], 'files edited by hand are fine while the source is "file"');
