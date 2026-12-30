@@ -61,7 +61,9 @@ Items marked "(Phase N)" below do not exist yet.
 - Sanity (studio/) holds hand-written content (the home page layout: section headings, order and show/hide; sponsors, events, Top Tweets, Advertise packages,
   About/Privacy/Terms copy, Thought Leaders, the home page's Who's Hiring roles, the Videos & Podcasts library, the Partner with us page copy), the news review queue (stories under private `queue.*` ids, news
   sources, Capital Types, Asset Classes) and the Careers section (posted jobs, submissions under private
-  `jobs.*` ids, employers, the Top Employers/Top Jobs lists). Never jobs from job feeds. The dataset is
+  `jobs.*` ids, employers, the Top Employers/Top Jobs lists). Never jobs from job feeds. A campaign is a `sponsorItem`
+  with a sponsor and dates (rules: studio/schemaTypes/campaignRules.js); the `sponsor` record is private (`sponsors.*` ids): only its
+  logo and website may ever be queried, never contacts, prices or notes. The dataset is
   public (Free plan): any document without a dot in its id is readable by anyone. Sanity data enters ONLY through src/cms/mapping.js and
   is validated by the existing pipeline validators before any file is written. Never hand-edit the config
   files Sanity owns (content.source / news.registry.source "sanity"): cms:pull stamps them with _fingerprint
