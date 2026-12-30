@@ -1,6 +1,6 @@
 // The home page (frontend_demo/this.html), led by funding: plain HTML like every other page, the shared header and a photo
 // banner, then eight sections filled by js/fundsae-connector.js (Top Videos by js/fundsae-media.js) with textContent only.
-// Styles in frontend_demo/site.css (shared) and home.css (home page and Jobs page).
+// Styles in frontend_demo/site.css (shared), page-banner.css (photo banner) and home.css (home, Jobs, Watch & Learn).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -10,8 +10,11 @@ import { fileURLToPath } from 'node:url';
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (...f) => readFileSync(path.join(repo, ...f), 'utf8').replace(/\r\n/g, '\n'); // Windows checkouts use CRLF
 const home = read('frontend_demo', 'this.html');
-// The shared look (site.css) and the home layout (home.css), in the order the page loads them.
-const css = read('frontend_demo', 'site.css') + read('frontend_demo', 'home.css');
+// The shared look, the banner and the home layout, in the order the page loads them.
+// Pages with the shorter banner: file, photo, where the button goes.
+const PAGE_BANNERS = [['News.dc.html', 'news', '#topics'], ['Jobs.dc.html', 'jobs', '#jobs'], ['Videos.dc.html', 'watch', '#library']];
+const bannerOf = (html) => html.slice(html.indexOf('<section class="hm-hero hm-hero--page"'), html.indexOf('</section>', html.indexOf('<section class="hm-hero hm-hero--page"')));
+const css = read('frontend_demo', 'site.css') + read('frontend_demo', 'page-banner.css') + read('frontend_demo', 'home.css');
 const connector = read('js', 'fundsae-connector.js');
 const homeJs = connector.slice(connector.indexOf('/* --------------------------- Home page: its sections'), connector.indexOf('/* ------------------------------------ main'));
 
@@ -38,7 +41,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('<link rel="stylesheet" href="site-header.css?v=8">\n<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=19">') && !home.includes('href="hero-banner.css') && !home.includes('href="funds-update.css'), 'shared header, site and home styles only');
+  assert.ok(home.includes('<link rel="stylesheet" href="site-header.css?v=8">\n<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="page-banner.css?v=1">\n<link rel="stylesheet" href="home.css?v=20">') && !home.includes('href="hero-banner.css') && !home.includes('href="funds-update.css'), 'shared header, site and home styles only');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -255,7 +258,7 @@ test("Jobs: twelve roles and six graduate roles on the home page, every role on 
   assert.deepEqual(count(page), [20, 10], 'the Jobs page lists every sample role');
   assert.ok(jobs.includes('data-fundsae-slot="whos-hiring" data-fundsae-limit="12"') && jobs.includes('data-fundsae-slot="graduate-roles" data-fundsae-limit="6"') && !page.includes('data-fundsae-limit'), 'only the home page is limited');
   assert.ok(jobs.includes('<a class="hm-more" href="Jobs.dc.html">All jobs →</a>') && page.includes('<a href="Jobs.dc.html" aria-current="page">Jobs</a>'), 'All jobs opens the page; the header marks it');
-  assert.ok(page.includes('<h1 id="jobs-title">Jobs &amp; Internships</h1>') && page.includes('data-hm-no-roles hidden>No open roles right now.'), 'heading, and a line for when no role is open');
+  assert.ok(page.includes('<h1 id="page-title">Jobs and internships in Gulf finance</h1>') && page.includes('data-hm-no-roles hidden>No open roles right now.'), 'heading, and a line for when no role is open');
   assert.ok(!/Post a job|<form/i.test(jobs + page.slice(page.indexOf('<main'))), 'no Post a Job form');
   const phone = css.slice(css.indexOf('@media (max-width: 560px)'));
   assert.ok(phone.includes('.hm-wh:not(.is-all) .hm-showall { display: block; }') && homeJs.includes("box.classList.add('is-all')"), 'phones start with fewer and a Show more button');
@@ -350,7 +353,7 @@ test('every line on the home page and the Jobs page has Arabic', () => {
     .replace(/<ol>[^]*?<\/ol>|<div class="hm-fp-grid"[^]*?(?=<\/section>)|<h3 class="hm-pick-title">[^]*?<\/h3>|<p class="hm-pick-sum">[^]*?<\/p>|<span class="hm-pick-src">[^]*?<\/span>|<strong class="hm-spot-title">[^]*?<\/strong>|<[a-z0-9]+ [^>]*data-hm-ev-(?:title|date|place|about)>[^<]*(?=<)|<a data-econ-source[^]*?<\/a>/g, '')
     .replace(/<[^>]+>/g, '\n').replace(/&amp;/g, '&').split('\n').map((x) => x.trim()).filter((x) => /[A-Za-z]{3}/.test(x) && !/ \(demo\)$/.test(x) && x !== 'Leave this empty');
   const jobs = read('frontend_demo', 'Jobs.dc.html');
-  const lines = [...own(home.slice(home.indexOf('<section class="hm-hero"'), home.indexOf('</main>'))), ...own(jobs.slice(jobs.indexOf('<main'), jobs.indexOf('</main>'))), 'Business funding and fund news for the UAE and Gulf', 'Jobs', 'Find Funding'];
+  const lines = [...own(home.slice(home.indexOf('<section class="hm-hero"'), home.indexOf('</main>'))), ...own(jobs.slice(jobs.indexOf('<main'), jobs.indexOf('</main>'))), ...PAGE_BANNERS.flatMap(([f]) => own(bannerOf(read('frontend_demo', f)))), 'Business funding and fund news for the UAE and Gulf', 'Jobs', 'Find Funding'];
   assert.ok(lines.length > 60, 'lines found');
   for (const line of [...lines, 'Sample', 'Sponsored', 'Official page', 'View details', 'Advertisement', 'Visit website ↗', 'Visit event page', 'Add to calendar', 'See all events', 'Growth', 'Inflation', 'Graduate', 'Internship', 'Video', 'Podcast', 'Interview', 'Event']) assert.ok(keys.has(line), `Arabic for "${line}"`);
 });
@@ -433,4 +436,25 @@ test('home page photos are light, and lazy below the banner', () => {
 
 test('phones and tablets: the layout narrows in steps', () => {
   for (const w of [1000, 900, 700, 560]) assert.ok(css.includes(`@media (max-width: ${w}px)`), `${w}px`);
+});
+
+test('All News, Jobs and Watch & Learn open with the home banner in a shorter size', () => {
+  for (const [file, photo, target] of PAGE_BANNERS) {
+    const page = read('frontend_demo', file);
+    const banner = bannerOf(page);
+    assert.ok(page.includes('href="page-banner.css?v=1"'), `${file} loads the banner styles`);
+    assert.equal((page.match(/<h1/g) || []).length, 1, `${file} has one h1`);
+    assert.ok(/<h1 id="page-title">[^<]{10,60}<\/h1>/.test(banner) && /<p class="fx-hero-sub">[^<]{20,120}<\/p>/.test(banner), `${file}: headline and one line`);
+    assert.ok(banner.includes(`<a class="fx-hero-btn" href="${target}"`) && page.includes(`id="${target.slice(1)}"`), `${file}: the button opens the content`);
+    assert.ok(page.indexOf('<main') > page.indexOf(banner), `${file}: banner above the content`);
+    for (const size of ['1200x531', '900x556']) {
+      const [w, h] = size.split('x');
+      assert.ok(banner.includes(`img/${photo}-hero-${size}.webp" ${size === '1200x531' ? 'alt="" ' : ''}width="${w}" height="${h}"`), `${file}: ${size} photo`);
+      assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', `${photo}-hero-${size}.webp`)).size < 250 * 1024, `${photo} ${size} is light`);
+    }
+    assert.ok(read('frontend_demo', 'img', 'CREDITS.md').includes(`\`${photo}-hero-*.webp\``), `${photo} photo credited`);
+  }
+  // The banner styles have one home, and a page with nothing to open hides its button.
+  assert.ok(!read('frontend_demo', 'home.css').includes('.hm-hero') && css.includes('.hm-hero--page .hm-hero-in {'), 'styles only in page-banner.css');
+  assert.ok(read('js', 'fundsae-connector.js').includes('if (see) see.hidden = none;') && read('js', 'fundsae-media.js').includes('if (watch) watch.hidden = !library.length;'), 'no roles or no videos: no button');
 });

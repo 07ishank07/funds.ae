@@ -2192,6 +2192,8 @@
     var none = slots('whos-hiring').concat(slots('graduate-roles')).every(function (box) { return box.hidden; });
     var empty = section.querySelector('[data-hm-no-roles]');
     if (empty) empty.hidden = !none; else section.hidden = none;
+    var see = document.querySelector('[data-hm-see-roles]'); // the Jobs page banner's button
+    if (see) see.hidden = none;
   }
 
   /* ------------------------------------ main ----------------------------------- */

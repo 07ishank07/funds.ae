@@ -253,7 +253,8 @@ test('All News: one page with every news topic, in four groups of parallel colum
   const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
   assert.deepEqual([...ids].sort(), taxonomy.pillars.flatMap((p) => p.sections).sort(), 'every pillar section, once');
   for (const id of ids) assert.ok(existsSync(path.join(apiDir, 'news', 'sections', `${id}.json`)), `${id} has a file`);
-  assert.ok(page.includes('<h1>All News</h1>') && page.includes('<a href="News.dc.html" aria-current="page">All News</a>') && (page.match(/aria-current="page"/g) || []).length === 1, 'title and the current header link');
+  assert.ok(page.includes('<a href="News.dc.html" aria-current="page">All News</a>') && (page.match(/aria-current="page"/g) || []).length === 1, 'the current header link');
+  assert.ok(page.includes('<nav class="an-jump" id="topics"') && page.indexOf('id="topics"') > page.indexOf('class="hm-hero hm-hero--page"'), 'the topics follow the banner, whose button opens them');
   // The heading tabs at the top: each heading opens its group (same words as the group's title), each tab its column.
   const tabs = [...page.matchAll(/<div class="an-row"><a class="an-group-link" href="#([a-z-]+)">([^<]+)<\/a>(.*?)<\/div>/g)].map((m) => [m[1], m[2], [...m[3].matchAll(/<a href="#([a-z-]+)">([^<]+)<\/a>/g)].map((a) => [a[1], a[2]])]);
   assert.deepEqual(tabs.map(([, title, list]) => [title, list.map((a) => a[1]).join(' · ')]), [
@@ -317,7 +318,8 @@ test('the website scripts and pages agree on data slots', () => {
   for (const slot of declared) assert.ok(used.has(slot), `page declares slot "${slot}" that the connector never fills`);
 });
 
-// Pages with neither the hero banner nor the Elite Founding Sponsor banner.
+// Pages with neither the old hero banner (hero-banner.css) nor the Elite Founding Sponsor banner. News, Jobs and
+// Watch & Learn have the page banner instead (page-banner.css; homePage.test.js).
 const NO_BANNER_PAGES = ['Events.dc.html', 'GrantsFunding.dc.html', 'PartnerWithUs.dc.html', 'PodcastEpisode.dc.html', 'News.dc.html', 'Videos.dc.html'];
 
 test('Business Funding news is on All News only; the old page forwards there', () => {
@@ -399,6 +401,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     if (file !== 'this.html') assert.match(html, /<a href="Events\.dc\.html"( aria-current="page")?>Events<\/a>/, `${file}: nav Events link`);
     assert.ok(!html.includes('fx-founding') && !html.includes('founding-banner.css') && !html.includes('Your firm here'), `${file} has no Elite Founding Sponsor banner`);
     if (inner.includes(file)) for (const t of heroAt('')) assert.ok(html.includes(t), `${file}: hero lacks ${t}`);
+    else if (/^(News|Jobs|Videos)\.dc\.html$/.test(file)) assert.ok(html.includes('class="hm-hero hm-hero--page"') && !html.includes('hero-banner.css'), `${file} has the page banner`);
     else if (file !== 'this.html') assert.ok(!html.includes('fx-hero') && !html.includes('hero-banner.css'), `${file} has no hero banner`);
   }
   for (const tpl of ['story.html', 'job.html']) {
@@ -462,12 +465,10 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   }
   const headerJs = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
   assert.ok(!/runSearch|Search news, funds and firms|fxh-search-panel/.test(headerJs) && headerJs.includes("header.fxb button[aria-label=\"Open menu\"]"), 'header script: menu only, no search');
-  // The home page look on Watch & Learn (section headings) and Find Funding (results line):
-  // the 2px ink rule of the home section heading, no gold touch (siteStyle.test.js checks the rest).
+  // The home page look on Find Funding (results line): the 2px ink rule, no gold touch (siteStyle.test.js checks the rest).
   {
-    const pageOf = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
-    assert.ok(!pageOf('Videos.dc.html').includes('.vp-head h2::after') && pageOf('Videos.dc.html').includes('border-top: 2px solid var(--ink); }'), 'Watch & Learn headings: the ink rule only');
-    assert.ok(pageOf('GrantsFunding.dc.html').includes('.gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--ink); }') && !pageOf('GrantsFunding.dc.html').includes('.gf-results::before'), 'Find Funding results under the ink rule');
+    const grants = readFileSync(path.join(repo, 'frontend_demo', 'GrantsFunding.dc.html'), 'utf8');
+    assert.ok(grants.includes('.gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--ink); }') && !grants.includes('.gf-results::before'), 'Find Funding results under the ink rule');
   }
   // One bar in the header: Find Funding, All News, Jobs, Watch & Learn, Events.
   {
@@ -616,22 +617,32 @@ test('Videos & Podcasts: a header link on every page and a video hub page of dum
   assert.ok(read('js', 'fundsae-header.js').includes("['Watch & Learn', 'Videos.dc.html']"), 'mobile menu links to Watch & Learn');
   assert.ok(read('frontend_demo', 'this.html').includes('<a class="hm-more" href="Videos.dc.html">All videos →</a>'), 'home strip See all opens the page');
   assert.ok(page.includes('<title>Videos &amp; Podcasts · Funds.ae</title>') && page.includes('<a href="Videos.dc.html" aria-current="page">'), 'title and current link');
-  // Tabs: All, Videos, Podcasts, Interviews, Events; js/fundsae-media.js draws the compact sections (no big banner).
-  const tabs = [...page.matchAll(/<button type="button" data-vp-tab="([a-z]+)" aria-pressed="(?:true|false)">([^<]+)<\/button>/g)].map((m) => [m[1], m[2]]);
+  // Tabs: All, Videos, Podcasts, Interviews, Events; js/fundsae-media.js draws the sections in the home page's look.
+  const tabs = [...page.matchAll(/<button type="button" class="hm-tab" data-vp-tab="([a-z]+)" aria-pressed="(?:true|false)">([^<]+)<\/button>/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(tabs, [['all', 'All'], ['videos', 'Videos'], ['podcasts', 'Podcasts'], ['interviews', 'Interviews'], ['events', 'Events']], 'section tabs');
-  assert.ok(page.includes('<div data-vp-library></div>') && page.includes('src="../js/fundsae-media.js"'), 'the library is drawn by the media script');
-  assert.ok(!/vp-featured|vp-row|vp-card-big/.test(page), 'no oversized featured banner or scrolling rows');
-  // The top of the page is a banner advert (example: a learning institute), labelled sponsored, with a hidden page title.
-  assert.ok(page.includes('<h1 class="fxh-sr">Videos &amp; Podcasts</h1>') && !page.includes('class="vp-intro"') && !page.includes('Demo videos:'), 'no intro text, hidden page title');
-  assert.ok(/<a class="ad-learning" href="PartnerWithUs\.dc\.html#packages"[\s\S]*?<span class="ad-label">Sponsored · demo<\/span>[\s\S]*?<\/a>\s*<nav class="vp-tabs"/.test(page), 'banner advert above the tabs');
+  assert.ok(page.includes('<div data-vp-library id="library"></div>') && page.includes('src="../js/fundsae-media.js"') && page.includes('href="home.css?v=20"'), 'the library is drawn by the media script, styled by home.css');
+  assert.ok(!/vp-card|vp-head|vp-thumb|vp-intro|Demo videos:/.test(page), 'none of the old layout');
+  // The sponsor advert (example: a learning institute), labelled sponsored; the script puts it below the first section.
+  assert.ok(/data-vp-ad>\s*<div class="hm-in">[\s\S]*?<a class="ad-learning" dir="ltr" href="PartnerWithUs\.dc\.html#packages"[\s\S]*?<span class="ad-label">Sponsored · demo<\/span>[\s\S]*?<\/a>/.test(page), 'the advert');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'ad-learning.jpg')).size < 300 * 1024 && read('frontend_demo', 'img', 'CREDITS.md').includes('| `ad-learning.jpg` |'), 'advert photo is light and credited');
-  const vpMain = page.slice(page.indexOf('<main'), page.indexOf('</main>')).replace('<img src="img/ad-learning.jpg" alt="" width="1600" height="560">', '');
-  assert.ok(!/<img|<video|<iframe|url\(/.test(vpMain), 'no other images, players or embeds (dummy thumbnails are CSS)');
+  const vpMain = page.slice(page.indexOf('<main'), page.indexOf('</main>')).replace('<img src="img/ad-learning.jpg" alt="" width="1600" height="560" loading="lazy">', '');
+  assert.ok(!/<img|<video|<iframe|url\(/.test(vpMain), 'no other images, players or embeds in the page itself');
   const media = read('js', 'fundsae-media.js');
+  assert.ok(media.includes('if (advert) root.insertBefore(advert, root.children[1] || null);'), 'advert below the first section, on every tab');
+  assert.ok(media.includes("if (demoLibrary) head.appendChild(el('span', 'hm-sample', 'Sample'));"), 'sample items say Sample');
   for (const [id, title, description] of [['videos', 'Videos', 'News clips, interviews and documentaries.'], ['podcasts', 'Podcasts', 'Audio episodes, each with its own episode page.'],
     ['interviews', 'Interviews', 'CEOs, investors, developers and fund managers.'], ['events', 'Events', 'Conferences, panel discussions and webinars.']]) {
-    assert.ok(media.includes(`id: '${id}', kind: `) && media.includes(`title: '${title}', description: '${description}'`), `${title} section and description`);
+    assert.ok(media.includes(`id: '${id}', kind: `) && media.includes(`title: '${title}', description: '${description}', all: 'All ${id} →'`), `${title} section and description`);
   }
+  // An item's own picture first, else a stock photo from the repo; none shows twice under "All" (or in the adverts).
+  assert.ok(media.includes('img.src = (api && api.imageUrl(v.image)) || photo;'), 'own picture first');
+  const block = media.slice(media.indexOf('var LIBRARY_PHOTOS = {'), media.indexOf('};', media.indexOf('var LIBRARY_PHOTOS = {')));
+  const photos = [...block.matchAll(/(video|podcast|interview|event): \[([^\]]+)\]/g)].map((m) => [m[1], [...m[2].matchAll(/'([^']+)'/g)].map((x) => x[1])]);
+  assert.deepEqual(photos.map((p) => p[0]), ['video', 'podcast', 'interview', 'event']);
+  const all = photos.flatMap((p) => p[1]);
+  assert.equal(new Set(all).size, all.length, 'no picture twice');
+  for (const [kind, list] of photos) assert.ok(list.length >= 5, `${kind}: enough pictures for "All"`);
+  for (const f of all) assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', `${f}.webp`)).size < 250 * 1024, `${f}.webp exists and is light`);
   assert.ok(!/innerHTML/.test(media) && media.includes("return 'PodcastEpisode.dc.html?ep=' + encodeURIComponent(item.id);"), 'textContent only; podcasts link to their episode page');
   // Each podcast episode has its own page (PodcastEpisode.dc.html?ep=<id>) with the site header and footer.
   const episode = read('frontend_demo', 'PodcastEpisode.dc.html');

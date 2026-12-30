@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-header.css?v=8">
 <link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="page-banner.css?v=1">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -30,9 +31,8 @@
   a { color: inherit; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   main.ren-page { max-width: 1288px; margin: 0 auto; padding: 36px 24px 72px; }
-  .ren-intro .lead { margin-top: 8px; max-width: 700px; font-size: 15px; color: var(--muted); }
   /* Topics on this page: one row per group on wide screens; phones show the four groups only. */
-  .an-jump { display: grid; gap: 10px; margin-top: 22px; }
+  .an-jump { display: grid; gap: 10px; }
   .an-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .an-row a { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none; }
   .an-row a:hover { border-color: var(--ink); }
@@ -151,14 +151,19 @@
      (backend/config/taxonomy.json "pillars"); the built-in headlines (data-ren-demo) are demo content, shown in demo mode
      only. Five stories per column show (three on phones); each column's own button (data-fundsae-column-more) adds five.
      The old business funding news address forwards to #grants-funding here. -->
-<main class="ren-page">
-  <div class="ren-intro hm-title">
-    <div>
-      <div class="hm-title-row"><h1>All News</h1><span class="hm-type hm-type--news">News</span></div>
-      <p class="lead">Real estate, funds, wealth, private capital, markets and business funding, all on one page. Every story is checked by an editor and links to the original publisher.</p>
-    </div>
+<!-- Page banner (page-banner.css): 1200 × 531, and 900 × 556 on phones. -->
+<section class="hm-hero hm-hero--page" aria-labelledby="page-title">
+  <picture class="fx-hero-art"><source media="(max-width: 700px)" srcset="img/news-hero-900x556.webp" width="900" height="556"><img src="img/news-hero-1200x531.webp" alt="" width="1200" height="531" decoding="async" fetchpriority="high"></picture>
+  <div class="hm-hero-in">
+    <h1 id="page-title">Fund and business news for the Gulf</h1>
+    <p class="fx-hero-sub">Real estate, funds, wealth, private capital, markets and business funding, all on one page.</p>
+    <a class="fx-hero-btn" href="#topics">Browse by topic</a>
+    <ul class="hm-hero-ticks"><li>Every story links to its publisher</li></ul>
   </div>
-  <nav class="an-jump" aria-label="Topics on this page">
+</section>
+
+<main class="ren-page">
+  <nav class="an-jump" id="topics" aria-label="Topics on this page">
     <div class="an-row"><a class="an-group-link" href="#funds-wealth">Funds &amp; Investors</a><a href="#asset-managers">Asset Managers</a><a href="#institutional-investors">Institutional Investors</a><a href="#family-offices">Family Offices</a><a href="#wealth-management">Private Banking</a></div>
     <div class="an-row"><a class="an-group-link" href="#private-capital">Investment Strategies</a><a href="#private-equity-ma">Private Equity</a><a href="#venture-capital">Venture Capital</a><a href="#private-credit">Private Credit</a><a href="#hedge-funds">Hedge Funds</a><a href="#alternatives">Alternatives</a></div>
     <div class="an-row"><a class="an-group-link" href="#real-estate">Real Estate</a><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a href="#infrastructure">Infrastructure</a></div>

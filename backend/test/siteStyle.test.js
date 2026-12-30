@@ -42,16 +42,13 @@ test('every page and story/job template links site.css once, after the header st
     assert.ok(!css.includes('-10000px'), `${name}: no off-screen elements`);
   }
   const home = read('frontend_demo', 'this.html');
-  assert.ok(home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="home.css?v=19">'), 'the home page loads site.css then home.css');
+  assert.ok(home.includes('<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="page-banner.css?v=1">\n<link rel="stylesheet" href="home.css?v=20">'), 'the home page loads site.css, the banner, then home.css');
   assert.ok(!read('frontend_demo', 'home.css').includes(':root {'), 'home.css has no copy of the tokens');
 });
 
 test('page titles sit under the home heading rule, with the home topic labels', () => {
   const page = (n) => PAGES.find(([name]) => name === n)[1];
-  for (const n of ['News']) {
-    assert.match(page(`${n}.dc.html`), /<div class="ren-intro hm-title">\n {4}<div>\n {6}<div class="hm-title-row"><h1>[^<]+<\/h1><span class="hm-type hm-type--news">News<\/span><\/div>/, `${n}: title and News label`);
-    assert.ok(page(`${n}.dc.html`).includes('main.ren-page { max-width: 1288px;'), `${n}: the home page width`);
-  }
+  assert.ok(page('News.dc.html').includes('main.ren-page { max-width: 1288px;'), 'News: the home page width');
   assert.ok(page('Events.dc.html').includes('<div class="intro hm-title">') && page('Events.dc.html').includes('<span class="hm-type hm-type--opp">Opportunities</span>'), 'Events: title and Opportunities label');
   assert.ok(page('GrantsFunding.dc.html').includes('<span class="hm-type hm-type--opp">Opportunities</span>'), 'Grants: Opportunities label');
   for (const n of ['About', 'Privacy', 'Terms']) assert.ok(page(`${n}.dc.html`).includes('.intro { padding-top: 14px; border-top: 2px solid var(--ink); }'), `${n}: title under the ink rule`);
@@ -59,7 +56,7 @@ test('page titles sit under the home heading rule, with the home topic labels', 
 
 test('filters are home chips, and paid places carry the home paid label', () => {
   const page = (n) => PAGES.find(([name]) => name === n)[1];
-  for (const n of ['Videos.dc.html', 'PodcastEpisode.dc.html']) {
+  for (const n of ['PodcastEpisode.dc.html']) {
     assert.ok(page(n).includes('.vp-tabs button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }') && page(n).includes('border-radius: 999px;'), `${n}: tabs are chips`);
   }
   assert.ok(page('GrantsFunding.dc.html').includes('.gf-type[aria-pressed="true"] { border-color: var(--ink);'), 'Grants: the chosen type in ink');

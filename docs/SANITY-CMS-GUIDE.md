@@ -44,7 +44,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 | **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
 | **Who's Hiring** | Home Jobs & Internships: the first twelve jobs in the order under "Who's Hiring in Private Capital?", and the first six graduate roles and internships under "Graduate & Internship Opportunities". The Jobs page (`Jobs.dc.html`) shows all of them | `hiringRole` | … `whosHiring` |
 | **GCC Fund Tracker** | "Funds Update": the six newest funds on the home page; figures and the full table on Find Funding | `trackedFund` | … `fundTracker` |
-| **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
+| **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts. **Picture** shows on Watch & Learn and in Top Videos on the home page; without one the site uses a stock photo. The page's banner and sponsor advert are fixed in `Videos.dc.html` | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
 
 | Not in Sanity | Why |

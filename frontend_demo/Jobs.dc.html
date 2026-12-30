@@ -20,7 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site-header.css?v=8">
 <link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="home.css?v=19">
+<link rel="stylesheet" href="page-banner.css?v=1">
+<link rel="stylesheet" href="home.css?v=20">
 </head>
 <body>
 <!-- The Jobs page: every role published in the Studio (Home page > Jobs), in the home page's two lists. Each opens the
@@ -48,10 +49,20 @@
   </div>
 </header>
 
+<!-- Page banner (page-banner.css): 1200 × 531, and 900 × 556 on phones. -->
+<section class="hm-hero hm-hero--page" aria-labelledby="page-title">
+  <picture class="fx-hero-art"><source media="(max-width: 700px)" srcset="img/jobs-hero-900x556.webp" width="900" height="556"><img src="img/jobs-hero-1200x531.webp" alt="" width="1200" height="531" decoding="async" fetchpriority="high"></picture>
+  <div class="hm-hero-in">
+    <h1 id="page-title">Jobs and internships in Gulf finance</h1>
+    <p class="fx-hero-sub">Open roles at the Gulf’s funds, managers and advisers.</p>
+    <a class="fx-hero-btn" href="#jobs" data-hm-see-roles>See open roles</a>
+    <ul class="hm-hero-ticks"><li>Each role opens on the employer’s own site</li></ul>
+  </div>
+</section>
+
 <main class="hm">
-<section class="hm-sec" id="jobs" aria-labelledby="jobs-title">
+<section class="hm-sec" id="jobs" aria-label="Open roles">
   <div class="hm-in">
-    <div class="hm-chead"><span class="hm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></span><div><h1 id="jobs-title">Jobs &amp; Internships</h1><p>Open roles at the Gulf’s funds, managers and advisers. Each one opens on the employer’s own site, where you apply.</p></div></div>
     <p class="hm-empty" data-hm-no-roles hidden>No open roles right now. Check back soon.</p>
     <div class="hm-roles">
       <div class="hm-dc-col hm-wh is-all" data-fundsae-slot="whos-hiring">

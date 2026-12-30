@@ -1,8 +1,9 @@
 /**
  * Funds.ae Videos & Podcasts: the media library (demo content) and how it is drawn.
  *
- *  - Videos.dc.html: tabs All / Videos / Podcasts / Interviews / Events (also ?section=<id> in the address). "All"
- *    shows each section's newest four with "See all"; a tab shows every item of its section.
+ *  - Videos.dc.html (Watch & Learn): tabs All / Videos / Podcasts / Interviews / Events (also ?section=<id> in the
+ *    address), one white card per section in the home page's look. "All" shows the newest of each section (one large
+ *    video with four beside it, then four of each other kind); a tab shows every item of its section.
  *  - PodcastEpisode.dc.html?ep=<id>: one podcast episode's own page.
  *  - this.html: Top Videos, five cards.
  *
@@ -17,13 +18,23 @@
   'use strict';
 
   var SECTIONS = [
-    { id: 'videos', kind: 'video', title: 'Videos', description: 'News clips, interviews and documentaries.' },
-    { id: 'podcasts', kind: 'podcast', title: 'Podcasts', description: 'Audio episodes, each with its own episode page.' },
-    { id: 'interviews', kind: 'interview', title: 'Interviews', description: 'CEOs, investors, developers and fund managers.' },
-    { id: 'events', kind: 'event', title: 'Events', description: 'Conferences, panel discussions and webinars.' }
+    { id: 'videos', kind: 'video', title: 'Videos', description: 'News clips, interviews and documentaries.', all: 'All videos →' },
+    { id: 'podcasts', kind: 'podcast', title: 'Podcasts', description: 'Audio episodes, each with its own episode page.', all: 'All podcasts →' },
+    { id: 'interviews', kind: 'interview', title: 'Interviews', description: 'CEOs, investors, developers and fund managers.', all: 'All interviews →' },
+    { id: 'events', kind: 'event', title: 'Events', description: 'Conferences, panel discussions and webinars.', all: 'All events →' }
   ];
   var KIND_LABEL = { video: 'Video', podcast: 'Podcast', interview: 'Interview', event: 'Event' };
-  var ALL_SHOWN = 4;
+  var ALL_SHOWN = 4; // per section under "All"
+  var FEATURE_SHOWN = 5; // the Videos section: one large, four beside it
+  // Watch & Learn: the picture of an item that has none of its own, by its place in its section (newest first). Licensed
+  // stock photos (frontend_demo/img/CREDITS.md); no picture shows twice under "All".
+  var LIBRARY_PHOTOS = {
+    video: ['videos/screens', 're/res-01-dubai-skyline', 'videos/port', 're/res-05-waterfront', 're/res-03-uae-property', 're/com-08-warehousing',
+      're/res-08-build-to-rent', 're/com-01-offices', 're/alt-01-data-centres', 're/alt-07-renewables', 're/alt-11-rail', 'pillars/wealth-management'],
+    podcast: ['pillars/pc-private-credit', 'pillars/markets-banking', 're/com-04-reits', 'pillars/pc-private-equity', 're/alt-05-infra-funds', 'pillars/grants-programmes'],
+    interview: ['re/com-10-mixed-use', 'videos/desk', 're/com-11-free-zones', 'videos/office', 're/com-12-cre-debt', 'pillars/pc-venture'],
+    event: ['re/com-09-flexible-offices', 're/com-05-hotels', 're/com-07-business-parks', 're-commercial-card', 're/res-06-villas', 're/com-03-retail']
+  };
 
   // [id, kind, series, title, date, duration, thumb colour 1-7, format (events) or guest role (interviews)]
   var MEDIA = [
@@ -121,7 +132,7 @@
     a.rel = (sponsored ? 'sponsored ' : '') + 'noopener noreferrer';
   }
 
-  /** A CSS-only thumbnail: the series name, a play mark and the duration (no images). */
+  /** Episode pages: a CSS-only thumbnail: the series name, a play mark and the duration (no images). */
   function thumb(item, big) {
     var box = el('div', 'vp-thumb vp-t' + item.thumb + (big ? ' vp-thumb-big' : ''));
     box.setAttribute('aria-hidden', 'true');
@@ -132,7 +143,7 @@
   }
 
   /**
-   * One card. An item with its own page links there (the page has the watch or listen button); otherwise a card with
+   * Episode pages: one card of "More episodes". An item with its own page links there (the page has the watch or listen button); otherwise a card with
    * a link opens where the item is hosted, and one without says "coming soon". Demo videos stay plain cards.
    */
   function card(item) {
@@ -154,38 +165,82 @@
 
   /* --------------------------------- Videos page --------------------------------- */
 
+  /**
+   * One item of the library. An item with its own page links there (the page has the watch or listen button); otherwise a
+   * card with a link opens where the item is hosted, and one without says "Coming soon". Demo videos stay plain cards.
+   */
+  function libraryCard(item, place) {
+    var url = safeUrl(item.url);
+    var page = hasPage(item);
+    var node = el(page || url ? 'a' : 'article', 'hm-vd-card');
+    if (page) node.href = episodeHref(item);
+    else if (url) openOutside(node, url, item.sponsored);
+    var by = el('p', 'hm-vd-by hm-vd-by--list');
+    if (item.sponsored) by.appendChild(el('span', 'hm-vd-badge hm-vd-badge--paid', 'Sponsored'));
+    // The kind is the section's own name, so only the format or the guest's role is added.
+    [item.label, item.series, dateText(item.date)].forEach(function (text) { if (text) by.appendChild(el('span', null, text)); });
+    if (!page && url) by.appendChild(el('span', null, ctaText(item) + ' ↗'));
+    else if (!page && !item.demo) by.appendChild(el('span', null, 'Coming soon'));
+    var photos = LIBRARY_PHOTOS[item.kind];
+    return photoCard(node, topFromLibrary(item), 'img/' + photos[place % photos.length] + '.webp', by);
+  }
+
   function renderLibrary(root) {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-vp-tab]'));
+    var advert = document.querySelector('[data-vp-ad]'); // sits below the first section, whatever the tab
     var current = 'all';
+
+    function sectionCard(s, items) {
+      var section = el('section', 'hm-sec');
+      section.setAttribute('aria-labelledby', 'vp-' + s.id + '-title');
+      var box = el('div', 'hm-in');
+      var head = el('div', 'hm-head');
+      var h2 = el('h2', null, s.title);
+      h2.id = 'vp-' + s.id + '-title';
+      head.appendChild(h2);
+      if (demoLibrary) head.appendChild(el('span', 'hm-sample', 'Sample'));
+      var feature = s.kind === 'video' ? FEATURE_SHOWN : 0;
+      var shown = current === 'all' ? items.slice(0, feature || ALL_SHOWN) : items;
+      if (shown.length < items.length) {
+        var more = el('a', 'hm-more', s.all);
+        more.href = 'Videos.dc.html?section=' + s.id;
+        more.addEventListener('click', function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return; // a new tab or window
+          event.preventDefault();
+          choose(s.id, true);
+        });
+        head.appendChild(more);
+      }
+      box.appendChild(head);
+      box.appendChild(el('p', 'hm-lead', s.description));
+      [['hm-vd', 0, feature], ['hm-vd-grid', feature, shown.length]].forEach(function (part) {
+        var some = shown.slice(part[1], part[2]);
+        if (!some.length) return;
+        var list = el('ul', part[0]);
+        some.forEach(function (item, i) { list.appendChild(libraryCard(item, part[1] + i)); });
+        box.appendChild(list);
+      });
+      section.appendChild(box);
+      return section;
+    }
+
     function draw() {
       root.textContent = '';
-      if (!library.length) {
-        root.appendChild(el('p', 'vp-empty', 'New videos and podcasts are coming soon.'));
-        return;
-      }
+      var watch = document.querySelector('[data-vp-watch]'); // the banner's button
+      if (watch) watch.hidden = !library.length;
       SECTIONS.forEach(function (s) {
         if (current !== 'all' && current !== s.id) return;
         var items = ofKind(s.kind);
-        if (!items.length && current === 'all') return;
-        var section = el('section', 'vp-section');
-        section.setAttribute('aria-labelledby', 'vp-' + s.id + '-title');
-        var head = el('div', 'vp-head');
-        var h2 = el('h2', null, s.title);
-        h2.id = 'vp-' + s.id + '-title';
-        head.appendChild(h2);
-        head.appendChild(el('p', null, s.description));
-        if (current === 'all' && items.length > ALL_SHOWN) {
-          var more = el('button', 'vp-more', 'See all ' + items.length);
-          more.type = 'button';
-          more.addEventListener('click', function () { choose(s.id, true); });
-          head.appendChild(more);
-        }
-        section.appendChild(head);
-        var grid = el('div', 'vp-grid');
-        (current === 'all' ? items.slice(0, ALL_SHOWN) : items).forEach(function (item) { grid.appendChild(card(item)); });
-        section.appendChild(grid);
-        root.appendChild(section);
+        if (items.length) root.appendChild(sectionCard(s, items));
       });
+      if (!root.children.length) {
+        var none = el('section', 'hm-sec');
+        var box = el('div', 'hm-in');
+        box.appendChild(el('p', 'hm-empty', 'New videos and podcasts are coming soon.'));
+        none.appendChild(box);
+        root.appendChild(none);
+      }
+      if (advert) root.insertBefore(advert, root.children[1] || null);
     }
     function choose(id, scroll) {
       current = SECTIONS.some(function (s) { return s.id === id; }) ? id : 'all';
@@ -285,18 +340,14 @@
     return { placement: item, title: item.title, series: null, length: null, image: item.image, audio: /^podcast$/i.test(label), kind: label, paid: true };
   }
 
-  function topCard(v, place) {
+  /** A card in the home page's look (home.css, hm-vd-card): picture, play mark, length, title, then the line `by`. */
+  function photoCard(node, v, photo, by) {
     var api = window.FundsAeApi;
-    var linked = el('a', 'hm-vd-card');
-    var node = linked;
-    if (v.item) topLink(linked, v.item);
-    // A paid placement links to the sponsor's https address, if it has one.
-    else if (!(api && api.setLink(linked, v.placement.url, { sponsored: true, httpsOnly: true }))) node = el('article', 'hm-vd-card');
     var pic = el('span', 'hm-vd-pic');
     var img = el('img');
     img.loading = 'lazy';
     img.alt = '';
-    img.src = (api && api.imageUrl(v.image)) || TOP_PHOTOS[place];
+    img.src = (api && api.imageUrl(v.image)) || photo;
     pic.appendChild(img);
     var play = el('span', 'hm-vd-play' + (v.audio ? ' is-audio' : ''));
     play.setAttribute('aria-hidden', 'true');
@@ -304,13 +355,23 @@
     if (v.length) pic.appendChild(el('span', 'hm-vd-len', v.length));
     node.appendChild(pic);
     node.appendChild(el('h3', 'hm-vd-title', v.title));
-    var by = el('p', 'hm-vd-by');
-    by.appendChild(el('span', 'hm-vd-badge' + (v.paid ? ' hm-vd-badge--paid' : ''), v.paid ? 'Sponsored' : 'Funds.ae original'));
-    by.appendChild(el('span', null, v.kind));
     node.appendChild(by);
     var li = el('li');
     li.appendChild(node);
     return li;
+  }
+
+  function topCard(v, place) {
+    var api = window.FundsAeApi;
+    var linked = el('a', 'hm-vd-card');
+    var node = linked;
+    if (v.item) topLink(linked, v.item);
+    // A paid placement links to the sponsor's https address, if it has one.
+    else if (!(api && api.setLink(linked, v.placement.url, { sponsored: true, httpsOnly: true }))) node = el('article', 'hm-vd-card');
+    var by = el('p', 'hm-vd-by');
+    by.appendChild(el('span', 'hm-vd-badge' + (v.paid ? ' hm-vd-badge--paid' : ''), v.paid ? 'Sponsored' : 'Funds.ae original'));
+    by.appendChild(el('span', null, v.kind));
+    return photoCard(node, v, TOP_PHOTOS[place], by);
   }
 
   /**
