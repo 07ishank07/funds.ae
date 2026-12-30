@@ -21,7 +21,9 @@ export const EMPLOYMENT_TYPES = ['Full-time', 'Part-time', 'Contract', 'Internsh
 export const JOB_STATUSES = ['open', 'closed', 'expired'];
 export const SPONSOR_SLOTS = ['founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'eliteExclusive', 'careerResources', 'pillarPartners',
   // Find Funding page (GrantsFunding.dc.html)
-  'grantsSponsor', 'fundingTopicSponsors', 'fundingListings', 'fundingAdvisers', 'fundsUpdateSponsor'];
+  'grantsSponsor', 'fundingTopicSponsors', 'fundingListings', 'fundingAdvisers', 'fundsUpdateSponsor',
+  // The photo adverts of Watch & Learn (Videos.dc.html) and Events (Events.dc.html)
+  'watchBanner', 'eventsBanner'];
 export const SUBMISSION_KINDS = ['contact', 'newsletter', 'advertise', 'event', 'job'];
 export const SUBMISSION_STATUSES = ['new', 'pending-review', 'approved', 'rejected', 'spam'];
 // Partner with us packages are editor-defined in Sanity (any id like 'gold' or 'silver-plus'). These are the default
@@ -57,20 +59,25 @@ export const HERO_BUTTON_TARGETS = {
   grants: 'GrantsFunding.dc.html' // Find Funding
 };
 // The home page sections in their built-in order (ids of frontend_demo/this.html): whether each has a line under its
-// heading and a link beside it. Sanity's "Home page layout" (homePage) renames, orders and hides them. Mirrored in
+// heading, a link beside it and a choice of how many items show (HOME_COUNTS). Sanity's "Home page layout" (homePage)
+// renames, orders and hides them. Mirrored in
 // studio/schemaTypes/rules.js.
 export const HOME_SECTIONS = {
-  grants: { intro: true, link: true },
-  browse: { intro: false, link: false },
-  'top-news': { intro: false, link: true }, // Fund News
-  funds: { intro: false, link: true },
-  economy: { intro: false, link: false },
-  jobs: { intro: false, link: true },
-  watch: { intro: false, link: true },
-  events: { intro: false, link: true }
+  grants: { intro: true, link: true, count: true },
+  browse: { intro: false, link: false, count: false },
+  'top-news': { intro: false, link: true, count: false }, // Fund News
+  funds: { intro: false, link: true, count: true },
+  economy: { intro: false, link: false, count: false },
+  jobs: { intro: false, link: true, count: true }, // the jobs list; graduate roles always show six
+  watch: { intro: false, link: true, count: false },
+  events: { intro: false, link: true, count: true }
 };
-// Reusable banners (Sanity "banner", content.json banners): one per placement; the button opens a site page.
-export const BANNER_PLACEMENTS = ['careers', 'grants'];
+export const HOME_COUNTS = [3, 6, 9, 12];
+// Reusable banners (Sanity "banner", content.json banners): one per placement. The photo banners of All News, Jobs and
+// Watch & Learn (PAGE_BANNER_PLACEMENTS) keep their own button, which moves down the page; only its words change. The
+// button of the other two, which no page shows, opens a site page.
+export const PAGE_BANNER_PLACEMENTS = ['news', 'jobs', 'watch'];
+export const BANNER_PLACEMENTS = ['careers', 'grants', ...PAGE_BANNER_PLACEMENTS];
 export const BANNER_TARGETS = { ...HERO_BUTTON_TARGETS };
 // Editorial content managed in Sanity (studio/) and published as api/v1/content.json.
 export const CONTENT_SLOTS = ['socialHighlights', 'advertiseTiers'];
@@ -255,6 +262,7 @@ export { NEWS_STATUSES, NEWS_GEOGRAPHIES, NEWS_TRANSACTION_TYPES, NEWS_HOME_SECT
  * @property {string|null} image     assets/sponsors/*.png|jpg|webp or https URL
  * @property {string|null} colorFrom #RRGGBB
  * @property {string|null} colorTo   #RRGGBB
+ * @property {string|null} endDate   last day (UAE), YYYY-MM-DD; the website hides the item after it
  */
 
 /**
@@ -425,7 +433,7 @@ export const DB_MODELS = {
   },
   sponsorItems: {
     table: 'sponsor_items',
-    fields: ['id', 'slot', 'position', 'enabled', 'title', 'blurb', 'label', 'logoText', 'website', 'url', 'image', 'colorFrom', 'colorTo', 'resourceType', 'pillar', 'topic']
+    fields: ['id', 'slot', 'position', 'enabled', 'title', 'blurb', 'label', 'logoText', 'website', 'url', 'image', 'colorFrom', 'colorTo', 'resourceType', 'pillar', 'topic', 'endDate']
   },
   socialHighlights: {
     table: 'social_highlights',
@@ -462,7 +470,7 @@ export const DB_MODELS = {
   // Reusable banners (Sanity "banner"): public content, a photo carries its credit and licence.
   siteBanners: {
     table: 'site_banners',
-    fields: ['placement', 'eyebrow', 'title', 'text', 'buttonLabel', 'buttonTarget', 'image', 'imageAlt', 'credit', 'startDate', 'endDate', 'enabled']
+    fields: ['placement', 'eyebrow', 'title', 'titleAr', 'text', 'textAr', 'buttonLabel', 'buttonLabelAr', 'buttonTarget', 'image', 'imageAlt', 'credit', 'startDate', 'endDate', 'enabled']
   },
   // Home page layout (Sanity singleton "homePage"): public, headings and order only.
   homePage: {
@@ -528,7 +536,7 @@ export const DTO_FIELDS = {
   ],
   employer: ['id', 'name', 'initials', 'openJobs', 'featured', 'logoUrl', 'description', 'website'],
   event: ['id', 'title', 'eventType', 'startDate', 'endDate', 'city', 'venue', 'url', 'organiser', 'featured', 'pillar'],
-  sponsorItem: ['id', 'title', 'blurb', 'label', 'logoText', 'website', 'url', 'image', 'colorFrom', 'colorTo', 'resourceType', 'pillar', 'topic', 'sponsored'],
+  sponsorItem: ['id', 'title', 'blurb', 'label', 'logoText', 'website', 'url', 'image', 'colorFrom', 'colorTo', 'resourceType', 'pillar', 'topic', 'endDate', 'sponsored'],
   socialHighlight: ['id', 'accountName', 'handle', 'text', 'url', 'initials', 'color'],
   advertiseTier: ['id', 'name', 'badge', 'price', 'priceNote', 'showPrice', 'duration', 'placements', 'features', 'ctaLabel', 'ctaUrl', 'featured'],
   // content.json grants.types (count = shown programmes of that type) and grants.programmes (url null = "coming soon").
@@ -548,7 +556,8 @@ export const DTO_FIELDS = {
   // content.json homePage (null: the page keeps its built-in headings and order). sections: every section,
   // in the order to show them; null texts: no line or no link. The *Ar texts are the editor's own Arabic (null: none).
   homePage: ['sections'],
-  homeSection: ['id', 'show', 'title', 'titleAr', 'intro', 'introAr', 'linkText', 'linkTextAr'],
+  // count: one of HOME_COUNTS, or null for the usual number.
+  homeSection: ['id', 'show', 'title', 'titleAr', 'intro', 'introAr', 'linkText', 'linkTextAr', 'count'],
   // content.json thoughtLeaders (null: built-in demo list, or the box hidden in live mode); the first is the Top voice.
   thoughtLeader: ['id', 'name', 'role', 'initials', 'color', 'url', 'photo', 'photoAlt', 'sponsored'],
   // content.json whosHiring (null: built-in demo roles, or the box hidden in live mode), lowest order first. endDate
@@ -558,7 +567,7 @@ export const DTO_FIELDS = {
   mediaItem: ['id', 'kind', 'series', 'title', 'date', 'duration', 'label', 'summary', 'topics', 'url', 'sponsored', 'pillar', 'image', 'thumb'],
   // content.json partnerPage (null: the page keeps its built-in copy).
   partnerPage: ['headline', 'highlight', 'readers', 'benefits', 'enquiriesEmail', 'officeName', 'officeAddress', 'subjects'],
-  banner: ['placement', 'eyebrow', 'title', 'text', 'buttonLabel', 'buttonHref', 'image', 'imageAlt', 'credit', 'startDate', 'endDate'],
+  banner: ['placement', 'eyebrow', 'title', 'titleAr', 'text', 'textAr', 'buttonLabel', 'buttonLabelAr', 'buttonHref', 'image', 'imageAlt', 'credit', 'startDate', 'endDate'],
   advertisePlacement: ['type', 'label', 'detail'],
   page: ['slug', 'title', 'intro', 'updatedAt', 'blocks'],
   hero: ['eyebrow', 'title', 'highlight', 'subtitle', 'image', 'imageAlt', 'style', 'buttonLabel', 'buttonHref', 'button2Label', 'button2Href'],

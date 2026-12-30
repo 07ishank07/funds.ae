@@ -18,6 +18,9 @@ import { mapSanityContent, toNewsTaxonomy, toSourcesConfig } from './mapping.js'
 import { querySanity, sanityConfigFromEnv } from './sanity.js';
 import { stamp } from './fingerprint.js';
 
+/** The calendar day in the UAE: campaigns start and end by it. */
+export const uaeToday = (now) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(now);
+
 export const GENERATED_NOTE = 'Written by `npm run cms:pull` from Sanity. Edit the content in the Studio (studio/), not here: the next publish overwrites this file. See docs/SANITY-CMS-GUIDE.md.';
 
 const CONTENT_HELP = [
@@ -41,7 +44,7 @@ function readIfExists(file) {
  */
 export async function pullFromSanity({ settings, now = new Date(), env = process.env, configDir = CONFIG_DIR, http = {} }) {
   const sanity = sanityConfigFromEnv(env);
-  const result = await querySanity(sanity, CONTENT_QUERY, { userAgent: settings.userAgent, ...http });
+  const result = await querySanity(sanity, CONTENT_QUERY, { params: { today: uaeToday(now) }, userAgent: settings.userAgent, ...http });
   const mapped = mapSanityContent(result);
 
   const sponsors = validateSponsors(mapped.sponsors);

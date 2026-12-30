@@ -280,6 +280,7 @@ test('cms:pull writes all three config files from published Sanity content', asy
   assert.equal(url.pathname, `/v${DEFAULT_API_VERSION}/data/query/production`);
   assert.equal(url.searchParams.get('perspective'), 'published');
   assert.match(url.searchParams.get('query'), /_type == "sponsorItem" && enabled != false/);
+  assert.match(url.searchParams.get('$today'), /^"\d{4}-\d{2}-\d{2}"$/, 'only campaigns running today are asked for');
   assert.equal(requests[0].headers.authorization, `Bearer ${TOKEN}`);
   assert.ok(!output.includes(TOKEN), 'the read token never appears in the logs');
 

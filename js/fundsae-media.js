@@ -410,7 +410,7 @@
     if (!api || !document.querySelector('[data-vp-library], [data-vp-episode], [data-vp-top]')) { draw(); return; }
     var sponsors = document.querySelector('[data-vp-top]')
       ? api.get('sponsors.json', 'sponsors').then(function (doc) {
-        sponsoredMedia = api.items(doc && doc.slots && doc.slots.sponsoredMedia, api.valid.sponsorItem, 'sponsoredMedia items');
+        sponsoredMedia = api.sponsors(doc, 'sponsoredMedia');
       }).catch(function (err) { if (api.warn) api.warn('Sponsored videos could not be loaded', err); })
       : null;
     Promise.all([api.meta(), api.get('content.json', 'content'), sponsors]).then(function (res) {

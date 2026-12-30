@@ -27,22 +27,48 @@ function compact(obj) {
 
 const name = (doc, fallback) => doc?.id || doc?.title || doc?.accountName || fallback;
 
+/**
+ * Campaigns with a sponsor come first in their place, and an example (no sponsor) keeps only the room they leave. A place is
+ * a slot, or one topic or news pillar of a slot that has one sponsor for each. Without a booked campaign nothing changes.
+ */
+function bookedFirst(docs) {
+  const placeOf = (doc) => {
+    const rule = SLOT_RULES[doc?.slot];
+    if (!rule) return null;
+    const part = rule.topic === 'required' ? doc.topic : rule.pillar === 'required' ? doc.pillar : null;
+    return { key: `${doc.slot}:${part || ''}`, room: part ? 1 : rule.maxItems };
+  };
+  const booked = docs.filter((doc) => doc?.booked);
+  const taken = {};
+  for (const doc of booked) { const p = placeOf(doc); if (p) taken[p.key] = (taken[p.key] || 0) + 1; }
+  const used = { ...taken };
+  const rest = docs.filter((doc) => {
+    if (doc?.booked) return false;
+    const p = placeOf(doc);
+    if (!p || !taken[p.key]) return true;
+    used[p.key] += 1;
+    return used[p.key] <= p.room;
+  });
+  return [...booked, ...rest];
+}
+
 /** @returns {{ config: Record<string, object[]>, errors: string[] }} */
 export function toSponsorsConfig(docs) {
   const config = Object.fromEntries(SPONSOR_SLOTS.map((s) => [s, []]));
   const errors = [];
-  for (const [i, doc] of (docs || []).entries()) {
+  for (const [i, doc] of bookedFirst(docs || []).entries()) {
     const where = `Sanity sponsor "${name(doc, `#${i + 1}`)}"`;
     const rule = SLOT_RULES[doc?.slot];
     if (!rule) { errors.push(`${where}: choose where it appears (slot).`); continue; }
-    const item = { id: doc.id, enabled: true, url: doc.url };
+    // A campaign without a link or picture of its own uses its sponsor's website and logo.
+    const item = { id: doc.id, enabled: true, url: doc.url || doc.sponsorUrl, endDate: doc.endDate };
     for (const field of Object.keys(rule.text)) item[field] = doc[field];
     for (const field of rule.colors) item[field] = doc[field];
     if (rule.kinds && doc.resourceType) item.resourceType = doc.resourceType;
     if (rule.pillar && doc.pillar) item.pillar = doc.pillar;
     if (rule.topic && doc.topic) item.topic = doc.topic;
     for (const field of rule.images) {
-      const img = doc[field];
+      const img = doc[field]?.url ? doc[field] : rule.photo ? null : doc.sponsorLogo;
       if (!img?.url) continue;
       if (!IMAGE_TYPES.includes(img.mimeType)) errors.push(`${where}: the image must be PNG, JPG or WebP (it is ${img.mimeType || 'unknown'}).`);
       else if (img.size > IMAGE_MAX_BYTES) errors.push(`${where}: the image is ${Math.round(img.size / 1024)} KB; the limit is 500 KB.`);
@@ -184,7 +210,7 @@ export function toHomePage(doc) {
   if (!doc) return undefined;
   return compact({
     sections: (Array.isArray(doc.sections) ? doc.sections : []).map((s) => compact({
-      id: s?.id, show: s?.show !== false, title: s?.title, titleAr: s?.titleAr, intro: s?.intro, introAr: s?.introAr, linkText: s?.linkText, linkTextAr: s?.linkTextAr
+      id: s?.id, show: s?.show !== false, title: s?.title, titleAr: s?.titleAr, intro: s?.intro, introAr: s?.introAr, linkText: s?.linkText, linkTextAr: s?.linkTextAr, count: s?.count
     }))
   });
 }
@@ -204,7 +230,8 @@ export function toBanners(docs = [], errors = []) {
   if (!docs.length) return undefined;
   return docs.map((doc) => {
     const b = compact({
-      placement: doc.placement, eyebrow: doc.eyebrow, title: doc.title, text: doc.text, buttonLabel: doc.buttonLabel,
+      placement: doc.placement, eyebrow: doc.eyebrow, title: doc.title, titleAr: doc.titleAr, text: doc.text, textAr: doc.textAr,
+      buttonLabel: doc.buttonLabel, buttonLabelAr: doc.buttonLabelAr,
       buttonTarget: doc.buttonTarget, imageAlt: doc.imageAlt, credit: doc.credit, startDate: doc.startDate, endDate: doc.endDate
     });
     const img = doc.image;

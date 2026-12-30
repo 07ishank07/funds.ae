@@ -80,4 +80,25 @@ export function maxPerGroup({type, field, max: maxOf, label}) {
     })
 }
 
+/**
+ * A warning (never a block) when something published already looks like this document. `match` is a GROQ condition on
+ * the other document; `params` picks its values from this one, and returns null while there is nothing to compare.
+ */
+export function maybeDuplicate({type, match, params, name}) {
+  return (rule) =>
+    rule
+      .custom(async (value, context) => {
+        const doc = context.document
+        const values = doc && params(doc)
+        if (!values) return true
+        const id = doc._id.replace(/^drafts\./, '')
+        const other = await context.getClient({apiVersion: API_VERSION}).fetch(
+          `*[_type == $type && !(_id in [$id, $draftId]) && !(_id in path("drafts.**")) && (${match})][0].${name}`,
+          {type, id, draftId: `drafts.${id}`, ...values},
+        )
+        return other ? `This may already be on the site as "${other}". Check before you publish.` : true
+      })
+      .warning()
+}
+
 export {API_VERSION}

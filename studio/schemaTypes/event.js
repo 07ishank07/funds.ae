@@ -3,9 +3,11 @@
 // Fields match EventRecord in backend/src/contracts/models.js.
 
 import {defineField, defineType} from 'sanity'
+import {withMoreOptions} from './simple.js'
 import {EVENT_LIMITS} from './rules.js'
 import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
-import {httpsRule, idRule, textRule} from './validators.js'
+import {showDate, uaeToday} from './campaignRules.js'
+import {httpsRule, idRule, maybeDuplicate, textRule} from './validators.js'
 
 const DAY = 86_400_000
 
@@ -23,7 +25,7 @@ function dateWindow(rule, [minDays, maxDays], {required}) {
   })
 }
 
-export const event = defineType({
+export const event = withMoreOptions(defineType({
   name: 'event',
   title: 'Event',
   type: 'document',
@@ -32,7 +34,10 @@ export const event = defineType({
       name: 'title',
       title: 'Event name',
       type: 'string',
-      validation: (rule) => textRule(rule, EVENT_LIMITS.title),
+      validation: (rule) => [
+        textRule(rule, EVENT_LIMITS.title),
+        maybeDuplicate({type: 'event', name: 'title', match: 'lower(title) == $title && startDate == $start', params: (d) => d.title && d.startDate && {title: d.title.trim().toLowerCase(), start: d.startDate}})(rule),
+      ],
     }),
     defineField({
       name: 'id',
@@ -111,7 +116,10 @@ export const event = defineType({
   ],
   orderings: [{title: 'Start date', name: 'startDate', by: [{field: 'startDate', direction: 'asc'}]}],
   preview: {
-    select: {title: 'title', startDate: 'startDate', city: 'city'},
-    prepare: ({title, startDate, city}) => ({title, subtitle: [startDate, city].filter(Boolean).join(' · ')}),
+    select: {title: 'title', startDate: 'startDate', endDate: 'endDate', city: 'city', featured: 'featured'},
+    prepare: ({title, startDate, endDate, city, featured}) => ({
+      title: `${title || '(no name)'}${featured ? ' ★' : ''}`,
+      subtitle: [(endDate || startDate) < uaeToday() ? 'Past, not shown' : null, showDate(startDate), city].filter(Boolean).join(' · '),
+    }),
   },
-})
+}), ['pillar', 'id'], {idPrefix: 'event'})

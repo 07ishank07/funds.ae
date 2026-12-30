@@ -66,8 +66,8 @@ function grantsLib(mode) {
   const ticks = ['links', 'checked'].map((name) => Object.assign(new El('li'), { hidden: true, attrs: { 'data-hm-tick': name } }));
   const code = connector.slice(connector.indexOf('  var HOME_PROGRAMMES = 6;'), connector.indexOf('  /** Browse by type: the words'));
   const setLink = (a, url) => (httpsUrl(url) ? ((a.href = url), true) : false);
-  const lib = new Function('state', 'api', 'document', 'slots', 'newEl', 'truncate', 'directoryDate', 'sponsorLink', 'GRANT_KINDS', 'GRANT_PLACES', `${code}; return { homeGrants, renderHomeProgrammes, drawHomeGrants };`)(
-    { mode }, { setLink, httpUrl: httpsUrl }, { createTextNode: (t) => ({ textContent: t }), querySelectorAll: () => ticks }, (name) => (name === 'grants-directory' ? [grid] : []),
+  const lib = new Function('shownIn', 'state', 'api', 'document', 'slots', 'newEl', 'truncate', 'directoryDate', 'sponsorLink', 'GRANT_KINDS', 'GRANT_PLACES', `${code}; return { homeGrants, renderHomeProgrammes, drawHomeGrants };`)(
+    (box, usual) => box.shown || usual, { mode }, { setLink, httpUrl: httpsUrl }, { createTextNode: (t) => ({ textContent: t }), querySelectorAll: () => ticks }, (name) => (name === 'grants-directory' ? [grid] : []),
     (tag, cls, text) => Object.assign(new El(tag), { className: cls || '', own: text || '' }), (t) => t, (d) => d || '', (a, item) => setLink(a, item.url), { grant: 'Grant' }, { uae: 'UAE-wide' });
   const shown = () => ticks.filter((t) => !t.hidden).map((t) => t.attrs['data-hm-tick']);
   return { ...lib, grid, shown };
@@ -122,7 +122,7 @@ test('the Studio starts from the page as built: same sections, order, headings, 
     assert.equal(intro ? plain(intro[1]) : null, s.intro, `${s.value}: line under the heading`);
     const link = html.match(/<div class="hm-head">.*?<a class="hm-more" href="[^"]+">([^<]+) →<\/a><\/div>\n/);
     assert.equal(link ? plain(link[1]) : null, s.link, `${s.value}: link text`);
-    assert.deepEqual(HOME_SECTIONS[s.value], { intro: s.intro !== null, link: s.link !== null }, `${s.value}: what it has a place for`);
+    assert.deepEqual(HOME_SECTIONS[s.value], { intro: s.intro !== null, link: s.link !== null, count: 'count' in s }, `${s.value}: what it has a place for`);
   }
 });
 
@@ -137,7 +137,7 @@ test('the layout and hero forms open filled in, not empty', () => {
 test('the layout from Sanity renames, orders and hides sections, and a hidden one stays hidden', () => {
   const code = connector.slice(connector.indexOf('Home page layout ---'), connector.indexOf('Gulf Economy ---'));
   assert.ok(code.length > 1000 && !/innerHTML|insertAdjacentHTML|outerHTML/.test(code), 'textContent only');
-  assert.ok(connector.includes('renderHomeLayout(doc.homePage);') && connector.includes('writeHomeLayout();\n    writeHomeEvents();\n    if (fundList)'), 'applied with the content, rewritten when the language changes');
+  assert.ok(connector.includes('renderHomeLayout(doc.homePage);') && connector.includes('writeHomeLayout();\n    writePageBanner();\n    writeHomeEvents();\n    if (fundList)'), 'applied with the content, rewritten when the language changes');
   assert.ok(code.includes("el.setAttribute('data-hm-off', '')") && css.includes('.hm-sec[data-hm-off] { display: none; }'), 'its own marker: other scripts clear "hidden" as they fill sections');
   for (const file of [connector.replace(code, ''), read('js', 'fundsae-media.js')]) assert.ok(!file.includes('data-hm-off'), 'nothing else touches the marker');
   assert.ok(code.includes('keeping the built-in layout'), 'a layout that does not match the page is ignored');

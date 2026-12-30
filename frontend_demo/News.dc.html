@@ -151,8 +151,9 @@
      (backend/config/taxonomy.json "pillars"); the built-in headlines (data-ren-demo) are demo content, shown in demo mode
      only. Five stories per column show (three on phones); each column's own button (data-fundsae-column-more) adds five.
      The old business funding news address forwards to #grants-funding here. -->
-<!-- Page banner (page-banner.css): 1200 × 531, and 900 × 556 on phones. -->
-<section class="hm-hero hm-hero--page" aria-labelledby="page-title">
+<!-- Page banner (page-banner.css): 1200 × 531, and 900 × 556 on phones. Sanity (Website settings) can replace
+     the words and the photo; js/fundsae-connector.js puts them in. -->
+<section class="hm-hero hm-hero--page" data-fundsae-slot="page-banner" data-fundsae-banner="news" aria-labelledby="page-title">
   <picture class="fx-hero-art"><source media="(max-width: 700px)" srcset="img/news-hero-900x556.webp" width="900" height="556"><img src="img/news-hero-1200x531.webp" alt="" width="1200" height="531" decoding="async" fetchpriority="high"></picture>
   <div class="hm-hero-in">
     <h1 id="page-title">Fund and business news for the Gulf</h1>

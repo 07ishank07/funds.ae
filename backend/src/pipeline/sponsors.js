@@ -16,6 +16,7 @@ import { cleanText } from '../validation/validate.js';
 import { CAREER_RESOURCE_TYPES } from '../jobs/rules.js';
 import { NEWS_PILLARS } from '../news/rules.js';
 
+const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const HEX = /^#[0-9a-f]{6}$/i;
 const IMAGE_PATH = /^assets\/sponsors\/[a-z0-9][a-z0-9._-]{0,120}\.(png|jpe?g|webp)$/i;
 const WEBSITE = /^(?:www\.)?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
@@ -40,7 +41,10 @@ export const SLOT_RULES = {
   fundingTopicSponsors: { maxItems: 12, sponsored: true, text: { title: 40 }, required: ['title'], images: [], colors: [], topic: 'required' },
   fundingListings: { maxItems: 2, sponsored: true, text: { title: 60, label: 40, blurb: 140, logoText: 4 }, required: ['title', 'blurb'], images: ['image'], colors: ['colorFrom', 'colorTo'], topic: 'optional' },
   fundingAdvisers: { maxItems: 3, sponsored: true, text: { title: 60, blurb: 80, logoText: 4 }, required: ['title', 'blurb'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
-  fundsUpdateSponsor: { maxItems: 1, sponsored: true, text: { title: 60, blurb: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] }
+  fundsUpdateSponsor: { maxItems: 1, sponsored: true, text: { title: 60, blurb: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
+  // The photo adverts of Watch & Learn and Events. photo: the image fills the advert, so a sponsor's logo never stands in.
+  watchBanner: { maxItems: 1, sponsored: true, text: { label: 40, title: 60, blurb: 140 }, required: ['title'], images: ['image'], colors: [], photo: true },
+  eventsBanner: { maxItems: 1, sponsored: true, text: { label: 40, title: 60, blurb: 140 }, required: ['title'], images: ['image'], colors: [], photo: true }
 };
 
 // Old field and group names, so a hand-edited file gets a helpful message.
@@ -83,7 +87,7 @@ export function validateSponsors(config) {
   for (const slot of SPONSOR_SLOTS) {
     const rule = SLOT_RULES[slot];
     const items = Array.isArray(config[slot]) ? config[slot] : [];
-    const allowed = new Set(['id', 'enabled', 'url', ...Object.keys(rule.text), ...rule.images, ...rule.colors, ...(rule.kinds ? ['resourceType'] : []), ...(rule.pillar ? ['pillar'] : []), ...(rule.topic ? ['topic'] : [])]);
+    const allowed = new Set(['id', 'enabled', 'url', 'endDate', ...Object.keys(rule.text), ...rule.images, ...rule.colors, ...(rule.kinds ? ['resourceType'] : []), ...(rule.pillar ? ['pillar'] : []), ...(rule.topic ? ['topic'] : [])]);
     const ids = new Set();
     const pillarsTaken = new Set();
     const topicsTaken = new Set();
@@ -139,6 +143,10 @@ export function validateSponsors(config) {
         }
         clean.topic = FUNDING_TYPE_IDS.includes(topic) ? topic : null;
       }
+
+      const end = item.endDate ?? null;
+      if (end !== null && !(typeof end === 'string' && DATE.test(end))) errors.push(`${where}: "endDate" must be a date such as 2027-03-31.`);
+      clean.endDate = end;
 
       const url = checkUrl(item.url);
       if (!url.ok) errors.push(`${where}: link must start with https:// (or be # as a placeholder).`);

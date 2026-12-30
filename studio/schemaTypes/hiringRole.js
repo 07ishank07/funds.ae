@@ -6,10 +6,12 @@
 // Privacy: the dataset is public, so everything here can be read by anyone. Firms and roles only, never a person.
 
 import {defineField, defineType} from 'sanity'
+import {withMoreOptions} from './simple.js'
 import {HIRING_LEVELS, HIRING_LIMITS} from './rules.js'
-import {hexRule, httpsRule, idRule, maxPerGroup, textRule} from './validators.js'
+import {showDate, uaeToday} from './campaignRules.js'
+import {hexRule, httpsRule, idRule, maxPerGroup, maybeDuplicate, textRule} from './validators.js'
 
-export const hiringRole = defineType({
+export const hiringRole = withMoreOptions(defineType({
   name: 'hiringRole',
   title: 'Job or internship',
   type: 'document',
@@ -26,7 +28,15 @@ export const hiringRole = defineType({
       title: 'Role',
       type: 'string',
       description: 'As the employer names it, for example "Vice President, Private Credit".',
-      validation: (rule) => textRule(rule, HIRING_LIMITS.role),
+      validation: (rule) => [
+        textRule(rule, HIRING_LIMITS.role),
+        maybeDuplicate({
+          type: 'hiringRole',
+          name: 'role',
+          match: 'lower(role) == $role && lower(employer) == $employer && lower(city) == $city',
+          params: (d) => d.role && d.employer && d.city && {role: d.role.trim().toLowerCase(), employer: d.employer.trim().toLowerCase(), city: d.city.trim().toLowerCase()},
+        })(rule),
+      ],
     }),
     defineField({
       name: 'level',
@@ -60,10 +70,10 @@ export const hiringRole = defineType({
   ],
   orderings: [{title: 'Order', name: 'position', by: [{field: 'position', direction: 'asc'}]}],
   preview: {
-    select: {role: 'role', level: 'level', city: 'city', employer: 'employer', enabled: 'enabled', position: 'position', endDate: 'endDate'},
-    prepare: ({role, level, city, employer, enabled, position, endDate}) => ({
+    select: {role: 'role', level: 'level', city: 'city', employer: 'employer', enabled: 'enabled', endDate: 'endDate'},
+    prepare: ({role, level, city, employer, enabled, endDate}) => ({
       title: `${role || '(no role)'}${city ? `, ${city}` : ''}${enabled === false ? ' (hidden)' : ''}`,
-      subtitle: [employer, level === 'graduate' || level === 'internship' ? HIRING_LEVELS.find((l) => l.value === level).title : null, Number.isFinite(position) ? `order ${position}` : null, endDate ? `until ${endDate}` : null].filter(Boolean).join(' · '),
+      subtitle: [employer, level === 'graduate' || level === 'internship' ? HIRING_LEVELS.find((l) => l.value === level).title : null, endDate ? `${endDate < uaeToday() ? 'closed' : 'until'} ${showDate(endDate)}` : null].filter(Boolean).join(' · '),
     }),
   },
-})
+}), ['initials', 'color', 'position', 'id'], {idPrefix: 'job'})

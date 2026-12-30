@@ -13,6 +13,7 @@ const { toSponsorsConfig } = await import('../src/cms/mapping.js');
 const { CONTENT_QUERY } = await import('../src/cms/queries.js');
 const { FUNDING_TYPE_IDS, SPONSOR_SLOTS } = await import('../src/contracts/models.js');
 const studio = await import('../../studio/schemaTypes/rules.js');
+const campaigns = await import('../../studio/schemaTypes/campaignRules.js');
 
 const AREAS = ['grantsSponsor', 'fundingTopicSponsors', 'fundingListings', 'fundingAdvisers', 'fundsUpdateSponsor'];
 const firm = (id, extra = {}) => ({ id, title: `Firm ${id}`, url: 'https://firm.example', ...extra });
@@ -53,9 +54,8 @@ test('Sanity carries the topic, and the Studio stops a second sponsor for a type
   assert.equal(config.grantsSponsor[0].topic, undefined, 'areas without a topic drop it');
   assert.ok(CONTENT_QUERY.includes('resourceType, pillar, topic,'));
   assert.deepEqual(studio.FUNDING_TYPES.map((t) => t.value), FUNDING_TYPE_IDS);
-  assert.ok(read('studio', 'schemaTypes', 'sponsorItem.js').includes('This type already has a sponsor.'));
-  const structure = read('studio', 'structure.js');
-  for (const a of AREAS) assert.ok(structure.includes(`sponsorArea(S, '${a}')`), `${a} is in the menu`);
+  assert.ok(read('studio', 'schemaTypes', 'sponsorItem.js').includes('roomProblem(doc, await sameSlot(doc, context))'), 'a clash is blocked (campaigns.test.js has the rules)');
+  for (const a of AREAS) assert.ok(campaigns.BOOKABLE_SLOTS.includes(a), `${a} can be booked (Places and availability)`);
 });
 
 test('the page: every spot is labelled, examples are marked (demo), and sponsors are never counted as programmes', () => {
@@ -77,7 +77,7 @@ test('the script: text only, paid links, and no examples in live mode', () => {
   const code = js.slice(js.indexOf('var LISTING_AFTER'), js.indexOf('function renderGrants('));
   assert.ok(code.includes('textContent') && !/innerHTML/.test(code) && !/\.href\s*=/.test(code), 'text only; links go through sponsorLink');
   assert.equal((code.match(/sponsorLink\(/g) || []).length, 3);
-  assert.ok(js.includes("if (state.mode === 'live') renderFundingSponsors(function () { return []; });"), 'live mode clears the examples first');
+  assert.ok(js.includes("if (state.mode === 'live') { renderFundingSponsors(function () { return []; }); renderAdverts(function () { return []; }); }"), 'live mode clears the examples first');
   const i18n = read('i18n.js');
   for (const s of ['Sponsored', 'Sponsored by', 'Grants & Funding sponsor', 'Funds Update sponsor', 'Get help with your application', 'Visit website', 'Contact']) assert.ok(i18n.includes(`'${s}': '`), `Arabic: ${s}`);
 });

@@ -169,7 +169,7 @@ CREATE INDEX IF NOT EXISTS events_start ON events (start_date);
 -- Editor-maintained in the Sanity Studio (written to config/sponsors.json by cms:pull).
 CREATE TABLE IF NOT EXISTS sponsor_items (
     slot        TEXT NOT NULL CHECK (slot IN ('founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'eliteExclusive', 'careerResources', 'pillarPartners',
-                    'grantsSponsor', 'fundingTopicSponsors', 'fundingListings', 'fundingAdvisers', 'fundsUpdateSponsor')),
+                    'grantsSponsor', 'fundingTopicSponsors', 'fundingListings', 'fundingAdvisers', 'fundsUpdateSponsor', 'watchBanner', 'eventsBanner')),
     id          TEXT NOT NULL CHECK (id ~ '^[a-z0-9][a-z0-9-]{0,60}$'),
     position    INTEGER NOT NULL DEFAULT 0,
     enabled     BOOLEAN NOT NULL DEFAULT TRUE,
@@ -185,6 +185,7 @@ CREATE TABLE IF NOT EXISTS sponsor_items (
     resource_type TEXT CHECK (resource_type IS NULL OR resource_type IN ('Article', 'Guide', 'Career tip', 'External link')),  -- careerResources only
     pillar      TEXT CHECK (pillar IS NULL OR pillar IN ('real-estate', 'funds', 'private-capital', 'business-funding', 'wealth', 'markets')),  -- sponsoredPosts, sponsoredMedia, pillarPartners
     topic       TEXT CHECK (topic IS NULL OR topic IN ('sme-grants', 'startup', 'rd', 'technology', 'green', 'manufacturing', 'export', 'sme-loans', 'islamic', 'emirati', 'venture', 'free-zone')),  -- fundingTopicSponsors, fundingListings
+    end_date    DATE,                                           -- last day (UAE); the website hides it after
     PRIMARY KEY (slot, id)
 );
 
@@ -304,11 +305,14 @@ CREATE TABLE IF NOT EXISTS tracked_funds (
 
 -- Reusable banners (edited in Sanity: banner). One per placement; public content, a photo carries its credit.
 CREATE TABLE IF NOT EXISTS site_banners (
-    placement     TEXT PRIMARY KEY CHECK (placement IN ('careers', 'grants')),
-    eyebrow       TEXT NOT NULL CHECK (char_length(eyebrow) BETWEEN 2 AND 40),
+    placement     TEXT PRIMARY KEY CHECK (placement IN ('careers', 'grants', 'news', 'jobs', 'watch')),
+    eyebrow       TEXT CHECK (eyebrow IS NULL OR char_length(eyebrow) BETWEEN 2 AND 40),
     title         TEXT NOT NULL CHECK (char_length(title) BETWEEN 8 AND 80),
+    title_ar      TEXT CHECK (title_ar IS NULL OR char_length(title_ar) BETWEEN 8 AND 80),
     text          TEXT CHECK (text IS NULL OR char_length(text) <= 160),
+    text_ar       TEXT CHECK (text_ar IS NULL OR char_length(text_ar) <= 160),
     button_label  TEXT CHECK (button_label IS NULL OR char_length(button_label) BETWEEN 2 AND 30),
+    button_label_ar TEXT CHECK (button_label_ar IS NULL OR char_length(button_label_ar) BETWEEN 2 AND 30),
     button_target TEXT CHECK (button_target IS NULL OR button_target IN ('news', 'videos', 'events', 'careers', 'partner', 'grants')),
     image         TEXT CHECK (image IS NULL OR image ~ '^https://'),
     image_alt     TEXT CHECK (image_alt IS NULL OR char_length(image_alt) <= 140),
@@ -316,12 +320,13 @@ CREATE TABLE IF NOT EXISTS site_banners (
     start_date    DATE,
     end_date      DATE CHECK (end_date IS NULL OR start_date IS NULL OR end_date >= start_date),
     enabled       BOOLEAN NOT NULL DEFAULT TRUE,
-    CHECK ((button_label IS NULL) = (button_target IS NULL)),
+    -- the page banners (news, jobs, watch) keep their own button and have no small label
+    CHECK (placement IN ('news', 'jobs', 'watch') OR (eyebrow IS NOT NULL AND (button_label IS NULL) = (button_target IS NULL))),
     CHECK (image IS NULL OR credit IS NOT NULL)
 );
 
 -- Home page layout (edited in Sanity: homePage). One row; public, no personal data. sections: a JSON array in the order
--- to show them ({ id, show, title, titleAr, intro, introAr, linkText, linkTextAr }).
+-- to show them ({ id, show, title, titleAr, intro, introAr, linkText, linkTextAr, count }).
 CREATE TABLE IF NOT EXISTS home_page (
     id                BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (id),
     top_news_title    TEXT NOT NULL CHECK (char_length(top_news_title) BETWEEN 2 AND 60),

@@ -11,8 +11,10 @@
 // only; never a person's name, phone number or personal email.
 
 import {defineField, defineType} from 'sanity'
+import {withMoreOptions} from './simple.js'
 import {FUND_COUNTRIES, FUND_CURRENCIES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUND_TRACKER_LIMITS} from './rules.js'
-import {httpsRule, idRule, maxPerGroup, textRule} from './validators.js'
+import {showDate} from './campaignRules.js'
+import {httpsRule, idRule, maxPerGroup, maybeDuplicate, textRule} from './validators.js'
 
 const title = (list, value) => (list.find((o) => o.value === value) || {}).title || value
 const amountRule = (rule, {required}) => {
@@ -20,14 +22,14 @@ const amountRule = (rule, {required}) => {
   return required ? r.required() : r
 }
 
-export const trackedFund = defineType({
+export const trackedFund = withMoreOptions(defineType({
   name: 'trackedFund',
   title: 'Tracked fund',
   type: 'document',
   description: 'One row of the GCC Fund Tracker (Funds Update on the home page and Find Funding). Shown on the public website and readable by anyone: name firms only, no personal details.',
   validation: maxPerGroup({type: 'trackedFund', field: '_type', max: FUND_TRACKER_LIMITS.maxItems, label: () => 'The GCC Fund Tracker'}),
   fields: [
-    defineField({name: 'name', title: 'Fund name', type: 'string', description: 'For example "Falcon Ridge Credit Fund II".', validation: (rule) => textRule(rule, FUND_TRACKER_LIMITS.name)}),
+    defineField({name: 'name', title: 'Fund name', type: 'string', description: 'For example "Falcon Ridge Credit Fund II".', validation: (rule) => [textRule(rule, FUND_TRACKER_LIMITS.name), maybeDuplicate({type: 'trackedFund', name: 'name', match: 'lower(name) == $name', params: (d) => d.name && {name: d.name.trim().toLowerCase()}})(rule)]}),
     defineField({name: 'id', title: 'Id', type: 'slug', options: {source: 'name', maxLength: 61}, validation: idRule}),
     defineField({name: 'manager', title: 'Manager', type: 'string', description: 'The firm that manages the fund. Not a person.', validation: (rule) => textRule(rule, FUND_TRACKER_LIMITS.manager)}),
     defineField({name: 'strategy', title: 'Strategy', type: 'string', options: {list: FUND_STRATEGIES}, validation: (rule) => rule.required()}),
@@ -71,10 +73,10 @@ export const trackedFund = defineType({
   ],
   orderings: [{title: 'Newest announcement first', name: 'announcedDesc', by: [{field: 'announcedAt', direction: 'desc'}]}],
   preview: {
-    select: {name: 'name', manager: 'manager', status: 'status', target: 'target', currency: 'currency', enabled: 'enabled'},
-    prepare: ({name, manager, status, target, currency, enabled}) => ({
+    select: {name: 'name', manager: 'manager', status: 'status', target: 'target', currency: 'currency', raised: 'raised', announcedAt: 'announcedAt', enabled: 'enabled'},
+    prepare: ({name, manager, status, target, currency, raised, announcedAt, enabled}) => ({
       title: `${name || '(no name)'}${enabled === false ? ' (hidden)' : ''}`,
-      subtitle: [manager, title(FUND_STATUSES, status), target ? `${currency || ''} ${target}m`.trim() : null].filter(Boolean).join(' · '),
+      subtitle: [manager, title(FUND_STATUSES, status), target ? `${currency || ''} ${raised ? `${raised}m of ` : ''}${target}m`.trim() : null, showDate(announcedAt)].filter(Boolean).join(' · '),
     }),
   },
-})
+}), ['country', 'themes', 'id'], {idPrefix: 'fund'})

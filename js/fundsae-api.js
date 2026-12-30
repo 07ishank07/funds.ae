@@ -148,7 +148,8 @@
         DATE.test(e.startDate) && (e.endDate === null || DATE.test(e.endDate));
     },
     sponsorItem: function (i) {
-      return !!i && str(i.id) && optStr(i.title) && optStr(i.url) && typeof i.sponsored === 'boolean' && (i.pillar === undefined || optStr(i.pillar)) && (i.topic === undefined || (optStr(i.topic) && /^[a-z-]*$/.test(i.topic || '')));
+      return !!i && str(i.id) && optStr(i.title) && optStr(i.url) && typeof i.sponsored === 'boolean' && (i.pillar === undefined || optStr(i.pillar)) && (i.topic === undefined || (optStr(i.topic) && /^[a-z-]*$/.test(i.topic || ''))) &&
+        (i.endDate === undefined || i.endDate === null || DATE.test(i.endDate));
     },
     socialHighlight: function (h) {
       return !!h && str(h.id) && str(h.accountName) && str(h.handle) && str(h.text) && str(h.url) && str(h.initials) && optStr(h.color);
@@ -202,6 +203,12 @@
     var ok = list.filter(check);
     if (ok.length !== list.length) warn((list.length - ok.length) + ' ' + label + ' did not match the API contract and were skipped');
     return ok;
+  }
+
+  /** The sponsors of one place in sponsors.json, without any whose last day (UAE) has passed. */
+  function sponsors(doc, slot) {
+    var today = dubaiToday();
+    return items(doc && doc.slots && doc.slots[slot], valid.sponsorItem, slot + ' items').filter(function (i) { return !i.endDate || i.endDate >= today; });
   }
 
   /* -------------------------------- DOM helpers ------------------------------- */
@@ -288,6 +295,7 @@
     submissionsTarget: submissionsTarget,
     valid: valid,
     items: items,
+    sponsors: sponsors,
     httpUrl: httpUrl,
     setLink: setLink,
     setCopyLink: setCopyLink,

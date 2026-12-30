@@ -1,7 +1,5 @@
-// funds.ae content studio. Editors review news in the News Review Queue, review and publish jobs in
-// Careers (posted jobs, employers, Top Employers and Top Jobs), and manage news
-// sources, Capital Types, Asset Classes, sponsors, events, the Top Tweets box, Advertise
-// packages and the About/Privacy/Terms copy here. Publishing triggers the "Publish content"
+// funds.ae content studio: one place to run the site's content (structure.js is the menu, "Start here" the overview).
+// Publishing triggers the "Publish content"
 // GitHub Action, which validates everything again and updates the site.
 // See docs/SANITY-CMS-GUIDE.md and docs/NEWS-REVIEW-GUIDE.md.
 
@@ -9,20 +7,26 @@ import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes/index.js'
-import {hiringTemplates, pageTemplates, sponsorTemplates, structure} from './structure.js'
+import {bannerTemplates, defaultDocumentNode, hiringTemplates, pageTemplates, sponsorTemplates, structure} from './structure.js'
 import {FetchNewsNowAction, newsWorkflowActions, withNewsSave} from './actions/newsActions.jsx'
 import {jobWorkflowActions, withJobSave} from './actions/jobActions.jsx'
 import {fundWorkflowActions} from './actions/fundActions.jsx'
+import {EndNowAction, RenewAction, makeCopyAction} from './actions/campaignActions.jsx'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
 const SINGLETON_TYPES = new Set(['page', 'careersPage', 'homePage', 'homeHero', 'partnerPage'])
 // Created by the importer, the submissions server or the seed, never from the "create" menu.
-// Jobs are created only with Careers > "Add a job", which gives them a private "jobs.<id>" id.
-const NO_CREATE_TYPES = new Set(['newsArticle', 'fundCandidate', 'newsAggregator', 'newsAggregatorState', 'newsPublishSignal', 'careersPage', 'jobPosting', 'homePage', 'homeHero', 'partnerPage'])
+// Jobs and sponsors are created only with "Add a job" and "Add a sponsor", which give them a private id (jobs.<id>,
+// sponsors.<id>).
+const NO_CREATE_TYPES = new Set(['newsArticle', 'fundCandidate', 'newsAggregator', 'newsAggregatorState', 'newsPublishSignal', 'careersPage', 'jobPosting', 'homePage', 'homeHero', 'partnerPage', 'sponsor', 'banner'])
 // Fixed documents that open filled in with today's page: their template carries the starting values (structure.js asks for
 // it). They stay out of the "create" menu like the rest of NO_CREATE_TYPES (newDocumentOptions below).
 const START_FILLED = new Set(['homePage', 'homeHero'])
+// Types whose id must differ: "Make a copy" replaces Sanity's Duplicate, which would copy the id too. The word starts it.
+const COPY = Object.fromEntries(
+  Object.entries({sponsorItem: 'sponsor', event: 'event', fundingProgramme: 'programme', hiringRole: 'job', trackedFund: 'fund', mediaItem: 'watch'}).map(([type, prefix]) => [type, makeCopyAction(prefix)]),
+)
 // Written only by the importer or by the workflow actions.
 const READ_ONLY_TYPES = new Set(['newsAggregatorState', 'newsPublishSignal'])
 
@@ -37,7 +41,7 @@ export default defineConfig({
   dataset,
 
   plugins: [
-    structureTool({structure}),
+    structureTool({structure, defaultDocumentNode}),
     // The GROQ playground is for developers; it is left out of the deployed Studio.
     ...(process.env.NODE_ENV === 'development' ? [visionTool({defaultApiVersion: '2025-02-19'})] : []),
   ],
@@ -48,6 +52,7 @@ export default defineConfig({
       ...previous.filter((t) => t.schemaType !== 'page' && t.schemaType !== 'sponsorItem' && (!NO_CREATE_TYPES.has(t.schemaType) || START_FILLED.has(t.schemaType))),
       ...sponsorTemplates,
       ...hiringTemplates,
+      ...bannerTemplates,
       ...pageTemplates,
     ],
   },
@@ -75,12 +80,19 @@ export default defineConfig({
         const discard = previous.find(({action}) => action === 'discardChanges')
         return [...fundWorkflowActions, publish && {...publish, label: 'Save changes'}, discard].filter(Boolean)
       }
-      if (schemaType === 'careersPage' || schemaType === 'homePage' || schemaType === 'homeHero' || schemaType === 'partnerPage') return previous.filter(({action}) => !['duplicate', 'delete'].includes(action))
+      if (schemaType === 'careersPage' || schemaType === 'homePage' || schemaType === 'homeHero' || schemaType === 'partnerPage' || schemaType === 'banner') return previous.filter(({action}) => !['duplicate', 'delete'].includes(action))
+      if (COPY[schemaType]) {
+        const actions = previous.map((a) => (a.action === 'duplicate' ? COPY[schemaType] : a))
+        // Campaigns: Publish, then Renew and End now. Ended campaigns stay as the record of what ran.
+        return schemaType === 'sponsorItem' ? [actions[0], RenewAction, EndNowAction, ...actions.slice(1)] : actions
+      }
+      if (schemaType === 'sponsor') return previous.filter(({action}) => action !== 'duplicate')
       if (schemaType === 'newsAggregator') return [FetchNewsNowAction]
       if (READ_ONLY_TYPES.has(schemaType)) return []
       return SINGLETON_TYPES.has(schemaType) ? previous.filter(({action}) => action !== 'duplicate') : previous
     },
-    newDocumentOptions: (previous) =>
-      previous.filter((item) => !item.templateId.startsWith('page-') && !NO_CREATE_TYPES.has(item.templateId)),
+    // The "create" menu offers one "Campaign"; each place's own list pre-fills its place.
+    newDocumentOptions: (previous, {creationContext}) =>
+      previous.filter(({templateId}) => !/^(page|banner)-/.test(templateId) && !NO_CREATE_TYPES.has(templateId) && !(creationContext?.type === 'global' && templateId.startsWith('sponsorItem-'))),
   },
 })

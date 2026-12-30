@@ -56,6 +56,15 @@ const homeSection = defineArrayMember({
       hidden: ({parent}) => !sectionOf(parent?.id)?.link,
       validation: (rule) => textRule(rule, HOME_PAGE_LIMITS.linkText, {required: false}),
     }),
+    defineField({
+      name: 'count',
+      title: 'How many to show',
+      type: 'number',
+      description: 'Leave empty for the usual number. It counts your own published items, not the sample ones.',
+      options: {list: HOME_PAGE_LIMITS.counts.map((value) => ({value, title: String(value)}))},
+      hidden: ({parent}) => !sectionOf(parent?.id)?.count,
+      validation: (rule) => rule.valid(HOME_PAGE_LIMITS.counts),
+    }),
   ],
   preview: {
     select: {id: 'id', title: 'title', show: 'show'},
@@ -88,7 +97,7 @@ export const homePage = defineType({
       name: 'sections',
       title: 'Sections, from top to bottom',
       type: 'array',
-      description: 'Drag to change the order. Open one to rename or hide it. What each section shows is edited in its own place under Home page.',
+      description: 'Drag to change the order. Open one to rename or hide it. What each section shows is edited in its own list in the menu.',
       of: [homeSection],
       options: {disableActions: ['add', 'addBefore', 'addAfter', 'duplicate', 'remove', 'copy'], collapseItemsAfter: false},
       initialValue: HOME_SECTIONS.map((s) => ({

@@ -7,6 +7,7 @@
 // to be named.
 
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {withMoreOptions} from './simple.js'
 import {MEDIA_KINDS, MEDIA_LIMITS} from './rules.js'
 import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
 import {httpsRule, idRule, imageRule, maxPerGroup, textRule} from './validators.js'
@@ -14,7 +15,7 @@ import {httpsRule, idRule, imageRule, maxPerGroup, textRule} from './validators.
 const kindTitle = (value) => (MEDIA_KINDS.find((k) => k.value === value) || {}).title || value
 const THUMBS = Array.from({length: MEDIA_LIMITS.thumbs}, (_, i) => ({value: i + 1, title: `Colour ${i + 1}`}))
 
-export const mediaItem = defineType({
+export const mediaItem = withMoreOptions(defineType({
   name: 'mediaItem',
   title: 'Video or podcast',
   type: 'document',
@@ -118,4 +119,4 @@ export const mediaItem = defineType({
       subtitle: [kindTitle(kind), series, date, url ? null : 'no link yet'].filter(Boolean).join(' · '),
     }),
   },
-})
+}), ['thumb', 'pillar', 'id'], {idPrefix: 'watch'})

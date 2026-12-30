@@ -1,14 +1,18 @@
 // The one GROQ query `npm run cms:pull` runs. It asks for exactly the fields
 // the mapping uses, so nothing else in Sanity (drafts, hidden placements,
 // editor notes) is ever downloaded. Hidden sponsors, Top Tweets items and
-// packages (enabled == false) stay in Sanity and never reach the repository.
+// packages (enabled == false) stay in Sanity and never reach the repository. $today is the UAE date: only campaigns that
+// run today are asked for, so one booked for later is not in the public files. Of the private sponsor record only the
+// logo and website are read, never the contact, prices or notes (test/campaigns.test.js).
 
 const published = '!(_id in path("drafts.**"))';
 
 export const CONTENT_QUERY = `{
-  "sponsors": *[_type == "sponsorItem" && enabled != false && ${published}] | order(slot asc, position asc, title asc) {
-    "id": id.current, slot, title, blurb, label, logoText, website, url, colorFrom, colorTo, resourceType, pillar, topic,
-    "image": image.asset->{url, mimeType, size}
+  "sponsors": *[_type == "sponsorItem" && enabled != false && ${published}
+    && (!defined(startDate) || startDate <= $today) && (!defined(endDate) || endDate >= $today)] | order(slot asc, position asc, title asc) {
+    "id": id.current, slot, title, blurb, label, logoText, website, url, colorFrom, colorTo, resourceType, pillar, topic, endDate,
+    "image": image.asset->{url, mimeType, size},
+    "booked": defined(sponsor), "sponsorUrl": sponsor->website, "sponsorLogo": sponsor->logo.asset->{url, mimeType, size}
   },
   "events": *[_type == "event" && ${published}] | order(startDate asc, title asc) {
     "id": id.current, title, eventType, startDate, endDate, city, venue, url, organiser, featured, pillar
@@ -35,7 +39,7 @@ export const CONTENT_QUERY = `{
     country, themes, history[]{ date, status, target, raised, sourceName, sourceUrl }
   },
   "banners": *[_type == "banner" && enabled != false && ${published}] | order(placement asc) {
-    placement, eyebrow, title, text, buttonLabel, buttonTarget, imageAlt, credit, startDate, endDate,
+    placement, eyebrow, title, titleAr, text, textAr, buttonLabel, buttonLabelAr, buttonTarget, imageAlt, credit, startDate, endDate,
     "image": image.asset->{url, mimeType, size}
   },
   "whosHiring": *[_type == "hiringRole" && enabled != false && ${published}] | order(position asc, employer asc) {
@@ -54,7 +58,7 @@ export const CONTENT_QUERY = `{
   },
   "homePage": *[_id == "homePage"][0] {
     "topUaeStoryId": topUaeStory->storyId,
-    sections[]{ id, show, title, titleAr, intro, introAr, linkText, linkTextAr }
+    sections[]{ id, show, title, titleAr, intro, introAr, linkText, linkTextAr, count }
   },
   "settings": *[_id == "siteSettings"][0] {
     "topUaeStoryId": topUaeStory->storyId, footerTagline

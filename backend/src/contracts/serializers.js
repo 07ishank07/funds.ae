@@ -5,7 +5,7 @@
 // Rule: every DTO key in models.js DTO_FIELDS is always present; optional
 // values are null, never "".
 
-import { FUNDING_CATEGORY_BY_KIND, ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_SECTIONS, BANNER_TARGETS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
+import { FUNDING_CATEGORY_BY_KIND, ADVERTISE_PLACEMENT_LABELS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_SECTIONS, BANNER_TARGETS, PAGE_BANNER_PLACEMENTS, FUND_STATUS_LABELS, FUND_STRATEGY_LABELS } from './models.js';
 import { NEWS_PILLAR_LABELS,
   NEWS_GEOGRAPHIES, NEWS_GEOGRAPHY_LABELS, NEWS_TRANSACTION_LABELS, NEWS_TRANSACTION_TYPES, PUBLISHABLE_LICENSE_STATUSES
 } from '../news/rules.js';
@@ -189,6 +189,7 @@ export function toSponsorItemDto(item, { sponsored }) {
     resourceType: nullable(item.resourceType),
     pillar: nullable(item.pillar),
     topic: nullable(item.topic),
+    endDate: nullable(item.endDate),
     sponsored: Boolean(sponsored)
   };
 }
@@ -359,7 +360,8 @@ export function toHomePageDto(p) {
         intro: has.intro ? nullable(s.intro) : null,
         introAr: has.intro && s.intro ? nullable(s.introAr) : null,
         linkText: has.link ? nullable(s.linkText) : null,
-        linkTextAr: has.link && s.linkText ? nullable(s.linkTextAr) : null
+        linkTextAr: has.link && s.linkText ? nullable(s.linkTextAr) : null,
+        count: has.count ? s.count ?? null : null
       };
     })
   };
@@ -370,16 +372,20 @@ export function toSiteSettingsDto(s) {
   return { topUaeStoryId: nullable(s.topUaeStoryId), footerTagline: nullable(s.footerTagline) };
 }
 
-/** One banner; the button opens a site page from BANNER_TARGETS (text and page go together). */
+/** One banner. A page banner's button keeps its place on the page; the others open a site page (text and page go together). */
 export function toBannerDto(b) {
   const href = Object.hasOwn(BANNER_TARGETS, b.buttonTarget || '') ? BANNER_TARGETS[b.buttonTarget] : null;
+  const onPage = PAGE_BANNER_PLACEMENTS.includes(b.placement);
   return {
     placement: b.placement,
-    eyebrow: b.eyebrow,
+    eyebrow: nullable(b.eyebrow),
     title: b.title,
+    titleAr: nullable(b.titleAr),
     text: nullable(b.text),
-    buttonLabel: href ? nullable(b.buttonLabel) : null,
-    buttonHref: nullable(b.buttonLabel) ? href : null,
+    textAr: b.text ? nullable(b.textAr) : null,
+    buttonLabel: href || onPage ? nullable(b.buttonLabel) : null,
+    buttonLabelAr: onPage && b.buttonLabel ? nullable(b.buttonLabelAr) : null,
+    buttonHref: !onPage && nullable(b.buttonLabel) ? href : null,
     image: nullable(b.image),
     imageAlt: nullable(b.imageAlt),
     credit: nullable(b.credit),

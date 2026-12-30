@@ -23,7 +23,7 @@ export const siteSettings = defineType({
       to: [{type: 'newsArticle'}],
       weak: true,
       hidden: ({value}) => !value,
-      description: 'This has moved to Home page > Home page layout. Clear it here and choose the story there.',
+      description: 'This has moved to Home page > Sections: order, headings, hide. Clear it here and choose the story there.',
       options: {filter: 'status == "published" && defined(storyId)', disableNew: true},
     }),
     defineField({

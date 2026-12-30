@@ -6,7 +6,7 @@
 //   pages             About, Privacy and Terms body copy
 //   hero              the home page hero banner (one, or none: the page keeps its built-in banner)
 //   grants            Grants & Funding: the funding types (tiles) and programmes (cards); none keeps the built-in page
-//   banners           reusable banners (Finance Careers banner, Grants & Funding card); none keeps the built-in ones
+//   banners           the photo banners of All News, Jobs and Watch & Learn (and two no page shows); none keeps the built-in ones
 //   homePage          the home page layout: headings, order and show/hide of its sections; none keeps the built-in page
 //   settings          site settings: the pinned Top UAE Story and the footer tagline; none keeps today's behaviour
 //   thoughtLeaders    the home page "UAE Thought Leaders and Influencers" box (the first is the Top voice)
@@ -24,7 +24,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { CONFIG_DIR, readJson } from '../config.js';
 import { log } from '../lib/logger.js';
-import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_CATEGORIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_SECTIONS, HIRING_LEVELS, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
+import { ADVERTISE_PLACEMENTS, BANNER_PLACEMENTS, BANNER_TARGETS, FUND_COUNTRIES, FUND_CURRENCIES, FUND_PUBLIC_STATUSES, FUND_STATUSES, FUND_STRATEGIES, FUND_THEMES, FUNDING_CATEGORIES, FUNDING_KINDS, FUNDING_PLACES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_TYPE_IDS, HERO_BUTTON_TARGETS, HERO_STYLES, HOME_COUNTS, HOME_SECTIONS, HIRING_LEVELS, PAGE_BANNER_PLACEMENTS, PAGE_BLOCK_TYPES, PAGE_LIST_TYPES, MEDIA_KINDS, PAGE_SLUGS, RETIRED_ADVERTISING_TIERS } from '../contracts/models.js';
 import { NEWS_PILLARS } from '../news/rules.js';
 import { toAdvertiseTierDto, toBannerDto, toHomePageDto, toSiteSettingsDto, toFundingProgrammeDto, toFundingTypeDto, toHeroDto, toMediaItemDto, toPageDto, toPartnerPageDto, toSocialHighlightDto, toThoughtLeaderDto, toTrackedFundDto, toHiringRoleDto } from '../contracts/serializers.js';
 import { EMAIL_RE, cleanInline, cleanText, rules, validate } from '../validation/validate.js';
@@ -39,7 +39,7 @@ export const CONTENT_LIMITS = {
   hero: { eyebrow: [2, 60], title: [8, 80], highlight: [0, 30], subtitle: [0, 240], imageAlt: [0, 140], buttonLabel: [2, 30], button2Label: [2, 30], imageMaxBytes: 1572864 },
   grants: { typeTitle: [2, 40], typeDescription: [2, 80], maxProgrammes: 150, provider: [2, 70], organisation: [2, 90], description: [20, 200], types: [1, 3], amount: [2, 60], eligibility: [2, 120] },
   banners: { eyebrow: [2, 40], title: [8, 80], text: [0, 160], buttonLabel: [2, 30], imageAlt: [0, 140], credit: [2, 160], imageMaxBytes: 1572864 },
-  homePage: { title: [2, 60], intro: [2, 160], linkText: [2, 40] },
+  homePage: { title: [2, 60], intro: [2, 160], linkText: [2, 40], counts: HOME_COUNTS },
   settings: { footerTagline: [2, 60] },
   leaders: { maxItems: 15, shown: 7, name: [2, 60], role: [2, 80], initials: [1, 3], photoAlt: [0, 140] },
   hiring: { maxItems: 60, shown: 12, earlyShown: 6, role: [2, 80], city: [2, 40], employer: [2, 60], initials: [1, 3] },
@@ -358,15 +358,19 @@ function validateGrants(grants, { now }) {
   };
 }
 
-// Reusable banners. A photo needs its description and its credit and licence; button text and page go together.
+// Reusable banners. A photo needs its description and its credit and licence. The page banners (All News, Jobs, Watch &
+// Learn) have no small label, and their button stays on its page; for the others, button text and page go together.
 const BANNER_SCHEMA = {
   fields: {
     placement: enumOf(BANNER_PLACEMENTS),
     enabled: enabledFlag(),
-    eyebrow: text({ min: L.banners.eyebrow[0], max: L.banners.eyebrow[1] }),
+    eyebrow: text({ min: L.banners.eyebrow[0], max: L.banners.eyebrow[1], required: false }),
     title: text({ min: L.banners.title[0], max: L.banners.title[1] }),
+    titleAr: text({ min: L.banners.title[0], max: L.banners.title[1], required: false }),
     text: text({ min: 1, max: L.banners.text[1], required: false }),
+    textAr: text({ min: 1, max: L.banners.text[1], required: false }),
     buttonLabel: text({ min: L.banners.buttonLabel[0], max: L.banners.buttonLabel[1], required: false }),
+    buttonLabelAr: text({ min: L.banners.buttonLabel[0], max: L.banners.buttonLabel[1], required: false }),
     buttonTarget: enumOf(Object.keys(BANNER_TARGETS), { required: false }),
     image: httpsUrl({ required: false }),
     imageAlt: text({ min: 1, max: L.banners.imageAlt[1], required: false }),
@@ -377,7 +381,9 @@ const BANNER_SCHEMA = {
   check: (v) => {
     if (v.image && !v.imageAlt) return { imageAlt: 'is required with a photo (describe it for people who cannot see it).' };
     if (v.image && !v.credit) return { credit: 'is required with a photo (who took it, and its licence).' };
-    if (Boolean(v.buttonLabel) !== Boolean(v.buttonTarget)) return { buttonLabel: 'and the page the button opens go together (set both, or neither).' };
+    const onPage = PAGE_BANNER_PLACEMENTS.includes(v.placement);
+    if (!onPage && !v.eyebrow) return { eyebrow: 'is required.' };
+    if (!onPage && Boolean(v.buttonLabel) !== Boolean(v.buttonTarget)) return { buttonLabel: 'and the page the button opens go together (set both, or neither).' };
     if (v.startDate && v.endDate && v.endDate < v.startDate) return { endDate: 'is before the start date.' };
     return null;
   }
@@ -394,8 +400,10 @@ const HOME_SECTION_SCHEMA = {
     intro: homeText('intro'),
     introAr: homeText('intro'),
     linkText: homeText('linkText'),
-    linkTextAr: homeText('linkText')
-  }
+    linkTextAr: homeText('linkText'),
+    count: wholeNumber({ min: 1, max: 99, required: false })
+  },
+  check: (v) => (v.count && !(HOME_SECTIONS[v.id].count && HOME_COUNTS.includes(v.count)) ? { count: `must be one of ${HOME_COUNTS.join(', ')}, in a section that has a choice.` } : null)
 };
 
 /** content.json homePage, or null when absent (the page keeps its built-in headings and order). */
@@ -418,7 +426,7 @@ const SETTINGS_SCHEMA = {
   }
 };
 
-/** content.json banners -> { careers, grants } (null for a placement with no shown banner), or null when absent. */
+/** content.json banners -> one entry per placement (null for a placement with no shown banner), or null when absent. */
 function validateBanners(list, { now }) {
   if (list === undefined || list === null) return { errors: [], banners: null };
   const result = validateList(list, BANNER_SCHEMA, 'banners', { now, key: 'placement' });

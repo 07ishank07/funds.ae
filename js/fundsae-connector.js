@@ -266,8 +266,7 @@
   /* ---------------------------------- sponsors --------------------------------- */
 
   function renderSponsors(doc) {
-    var s = doc.slots || {};
-    var pick = function (name) { return api.items(s[name], api.valid.sponsorItem, name + ' items'); };
+    var pick = function (name) { return api.sponsors(doc, name); };
 
     // Sponsored Posts (home): the sponsor's name ("Zoho:", the item's label), the logo (or initials tile), the
     // headline and " — message". The first four show; the rest stay published for when earlier ones end.
@@ -326,6 +325,33 @@
     });
 
     renderFundingSponsors(pick);
+    renderAdverts(pick);
+  }
+
+  /** The photo adverts of Watch & Learn and Events: a booked campaign takes the example's place; live mode has no example. */
+  function renderAdverts(pick) {
+    [['watch-banner', 'watchBanner', 1600], ['events-banner', 'eventsBanner', 800]].forEach(function (spot) {
+      slots(spot[0]).forEach(function (a) {
+        var item = pick(spot[1])[0];
+        if (item || state.mode === 'live') (a.closest('[data-vp-ad]') || a).hidden = !item;
+        if (!item) return;
+        var part = function (name, text) {
+          var el = a.querySelector('.ad-' + name);
+          el.textContent = text || '';
+          el.hidden = !text;
+        };
+        a.removeAttribute('aria-label');
+        part('label', 'Sponsored');
+        part('eb', item.label);
+        part('title', item.title);
+        part('sub', item.blurb);
+        part('cta', sponsorLink(a, item) ? 'Visit website' : null);
+        var img = a.querySelector('img');
+        var photo = api.imageUrl(item.image);
+        img.hidden = !photo;
+        if (photo) img.src = /^https:\/\/cdn\.sanity\.io\//.test(photo) ? photo.split('?')[0] + '?w=' + spot[2] + '&fit=max&fm=webp&q=80' : photo;
+      });
+    });
   }
 
   /* ------------------------- editorial content (Sanity) ------------------------ */
@@ -683,6 +709,7 @@
   function renderContent(doc) {
     renderHero(doc.hero);
     renderHomeLayout(doc.homePage);
+    renderPageBanner(doc.banners);
     renderGrants(doc.grants);
     renderSettings(doc.settings);
     renderWhosHiring(doc.whosHiring);
@@ -1194,14 +1221,19 @@
   }
 
   /* ----------------------------- Home page layout ----------------------------- */
-  // content.json homePage (Sanity: Home page > Home page layout): the heading of every section, the line under it, the text
+  // content.json homePage (Sanity: Home page > Sections: order, headings, hide): the heading of every section, the line under it, the text
   // of the link beside it, their order and which ones show. Texts go in with textContent; links keep their addresses. A
   // hidden section carries data-hm-off (home.css), because the other scripts set and clear "hidden" as they fill sections.
   // Without it, or if anything is missing, the page keeps its built-in layout.
 
   var HOME_INTRO = ':scope > .hm-in > .hm-lead';
+  var HOME_COUNTS = [3, 6, 9, 12];
+  var COUNTED = { grants: 'grants-directory', funds: 'fund-list', jobs: 'whos-hiring', events: 'home-events' };
   var HOME_LINK = ':scope > .hm-in > .hm-head > .hm-more';
   var homeLayout = null;
+
+  /** How many items a list shows: its data-fundsae-limit, or the usual number. */
+  function shownIn(box, usual) { return parseInt(box.getAttribute('data-fundsae-limit'), 10) || usual; }
 
   /** The editor's own Arabic in Arabic; otherwise the English, which i18n.js translates when it knows the wording. */
   function homeWords(en, ar) { return ar && api.lang() === 'ar' ? ar : en; }
@@ -1245,11 +1277,50 @@
       var el = document.getElementById(s.id);
       if (moved) main.appendChild(el);
       if (s.show === false) el.setAttribute('data-hm-off', ''); else el.removeAttribute('data-hm-off');
+      // "How many to show": the list reads it when it is drawn (shownIn).
+      var list = COUNTED[s.id] && el.querySelector('[data-fundsae-slot="' + COUNTED[s.id] + '"]');
+      if (list && HOME_COUNTS.indexOf(s.count) >= 0) list.setAttribute('data-fundsae-limit', s.count);
     });
     writeHomeLayout();
+    writeHomeEvents();
     // A link such as this.html#jobs still lands on its section, unless the reader has already scrolled away.
     var target = /^#[a-z][a-z-]+$/.test(window.location.hash) && document.getElementById(window.location.hash.slice(1));
     if (moved && target && Math.abs(target.getBoundingClientRect().top) > 4 && !homeReaderMoved) target.scrollIntoView();
+  }
+
+  /* Page banners of All News, Jobs and Watch & Learn (content.json banners.news, .jobs, .watch; Sanity: Website settings).
+     The words and the photo can change; the button keeps what it does. Outside its dates, the built-in banner stays. */
+  var pageBanner = null;
+
+  function writePageBanner() {
+    if (!pageBanner) return;
+    var b = pageBanner.words;
+    homeLine(pageBanner.box.querySelector('h1'), b.title, b.titleAr);
+    homeLine(pageBanner.box.querySelector('.fx-hero-sub'), b.text, b.textAr);
+    if (b.buttonLabel) {
+      var button = pageBanner.box.querySelector('.fx-hero-btn');
+      var words = homeWords(b.buttonLabel, b.buttonLabelAr);
+      if (button.textContent !== words) button.textContent = api.tr(words);
+    }
+  }
+
+  function renderPageBanner(banners) {
+    slots('page-banner').forEach(function (box) {
+      var b = banners && typeof banners === 'object' ? banners[box.getAttribute('data-fundsae-banner')] : null;
+      var today = api.dubaiToday();
+      if (!b || typeof b.title !== 'string' || !b.title || (b.startDate && b.startDate > today) || (b.endDate && b.endDate < today)) return;
+      pageBanner = { box: box, words: b };
+      writePageBanner();
+      var img = box.querySelector('.fx-hero-art img');
+      var src = api.imageUrl(b.image);
+      if (!img || !src) return;
+      var base = /^https:\/\/cdn\.sanity\.io\//.test(src) ? src.split('?')[0] : null;
+      var phone = box.querySelector('.fx-hero-art source');
+      if (phone && base) phone.setAttribute('srcset', base + '?w=900&h=556&fit=crop&fm=webp&q=80');
+      else if (phone) phone.remove();
+      img.src = base ? base + '?w=1200&h=531&fit=crop&fm=webp&q=80' : src;
+      img.alt = typeof b.imageAlt === 'string' ? b.imageAlt : '';
+    });
   }
 
   var homeReaderMoved = false;
@@ -1757,7 +1828,7 @@
     section.hidden = !funds.length;
     var rows = box.querySelector('[data-hm-fund-rows]');
     rows.textContent = '';
-    funds.slice(0, parseInt(box.getAttribute('data-fundsae-limit'), 10) || FUND_SHOWN).forEach(function (f) {
+    funds.slice(0, shownIn(box, FUND_SHOWN)).forEach(function (f) {
       var tr = document.createElement('tr');
       var name = document.createElement('th');
       name.scope = 'row';
@@ -1867,10 +1938,9 @@
   function drawHomeGrants() {
     var list = homeGrants.list;
     if (!list) return;
-    var picked = list.filter(function (p) { return p.featured; }).concat(list.filter(function (p) { return !p.featured; }))
-      .slice(0, HOME_PROGRAMMES - (homeGrants.listing ? 1 : 0));
+    var featuredFirst = list.filter(function (p) { return p.featured; }).concat(list.filter(function (p) { return !p.featured; }));
     slots('grants-directory').forEach(function (grid) {
-      var cards = picked.map(homeProgrammeCard);
+      var cards = featuredFirst.slice(0, shownIn(grid, HOME_PROGRAMMES) - (homeGrants.listing ? 1 : 0)).map(homeProgrammeCard);
       if (homeGrants.listing) cards.splice(HOME_LISTING_AT, 0, homeListingCard(homeGrants.listing));
       grid.textContent = '';
       cards.forEach(function (card) { grid.appendChild(card); });
@@ -1931,9 +2001,9 @@
   }
 
   /** The large event, and the next ones for the list. */
-  function planHomeEvents(events) {
+  function planHomeEvents(events, shown) {
     var lead = events.filter(function (ev) { return ev.featured === true; })[0] || events[0] || null;
-    return { lead: lead, next: events.filter(function (ev) { return ev !== lead; }).slice(0, HOME_EVENTS_LISTED) };
+    return { lead: lead, next: events.filter(function (ev) { return ev !== lead; }).slice(0, shown ? shown - 1 : HOME_EVENTS_LISTED) };
   }
 
   /** The days a month's calendar shows, Monday first, each with the events on it. */
@@ -2090,8 +2160,8 @@
   function writeHomeEvents() {
     if (!homeEvents) return;
     var today = api.dubaiToday();
-    var plan = planHomeEvents(homeEvents);
     slots('home-events').forEach(function (box) {
+      var plan = planHomeEvents(homeEvents, shownIn(box, 0));
       var lead = box.querySelector('[data-hm-ev-lead]');
       var body = box.querySelector('[data-hm-ev-body]');
       if (!lead || !body) return;
@@ -2170,7 +2240,7 @@
     var today = new Date().toISOString().slice(0, 10);
     var fill = function (slot, wanted) {
       slots(slot).forEach(function (box) {
-        var shown = parseInt(box.getAttribute('data-fundsae-limit'), 10) || HIRING_SHOWN_MAX;
+        var shown = shownIn(box, HIRING_SHOWN_MAX);
         if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }
         var rows = api.items(list, api.valid.hiringRole, "Who's Hiring")
           .filter(function (r) { return wanted(r) && (!r.endDate || r.endDate >= today); })
@@ -2229,9 +2299,9 @@
       if (hasSlot('economy')) {
         guard('Gulf economy figures', load('economy.json', 'economy').then(renderEconomy, function (err) { economyUnavailable(); throw err; }));
       }
-      var sponsorSlots = ['sponsor-posts', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types'];
+      var sponsorSlots = ['sponsor-posts', 'pillar-partner', 'grants-sponsor', 'grants-directory', 'funding-types', 'watch-banner', 'events-banner'];
       // Live mode never shows the example sponsors, even if the sponsors cannot be loaded.
-      if (state.mode === 'live') renderFundingSponsors(function () { return []; });
+      if (state.mode === 'live') { renderFundingSponsors(function () { return []; }); renderAdverts(function () { return []; }); }
       if (sponsorSlots.some(hasSlot)) guard('Sponsors', load('sponsors.json', 'sponsors').then(function (doc) { renderSponsors(doc); }));
       if (hasSlot('advertise-tiers') || hasSlot('page-body') || hasSlot('home-hero') || hasSlot('grants-programmes') || hasSlot('funding-directory') || hasSlot('whos-hiring') || hasSlot('fund-tracker') || hasSlot('fund-list') || hasSlot('grants-directory') || hasSlot('partner-pitch') || document.querySelector('footer')) {
         guard('Editorial content', load('content.json', 'content').then(renderContent));
@@ -2246,6 +2316,7 @@
   api.onLanguageChange(function () {
     renderDate();
     writeHomeLayout();
+    writePageBanner();
     writeHomeEvents();
     if (fundList) renderFundTracker(fundList);
     else slots('fund-tracker').forEach(applyFundFilter);

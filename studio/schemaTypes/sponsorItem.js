@@ -1,10 +1,16 @@
-// One sponsor placement. Every slot uses the same document type; the slot
-// decides which fields are shown and how long they may be (rules.js).
+// One sponsor campaign: a place on the site, its wording, and the days it runs. Every place ("slot") uses this document
+// type; the slot decides which fields are shown and how long they may be (rules.js). What the dates mean and which
+// bookings clash is in campaignRules.js. Without dates it is always on, as placements were before campaigns.
+//
+// Privacy: once published, everything here can be read by anyone, even before the start date. Contacts, prices and
+// notes belong in the private sponsor record (sponsor.js).
 // Published as backend/config/sponsors.json -> api/v1/sponsors.json.
 
 import {defineField, defineType} from 'sanity'
+import {withMoreOptions} from './simple.js'
 import {FUNDING_TYPES, SPONSOR_SLOTS} from './rules.js'
-import {API_VERSION, hexRule, httpsRule, idRule, imageRule, maxPerGroup, textRule, websiteRule} from './validators.js'
+import {API_VERSION, hexRule, httpsRule, idRule, imageRule, websiteRule} from './validators.js'
+import {BOOKABLE_SLOTS, RETIRED_SLOTS, SHOWN_AT_ONCE, campaignStatus, checkRoom, roomProblem} from './campaignRules.js'
 import {CAREER_RESOURCE_TYPES} from './jobRules.js'
 import {NEWS_PILLAR_LABELS, NEWS_PILLARS} from './newsRules.js'
 
@@ -17,7 +23,7 @@ const LABELS = {
 }
 const HINTS = {
   blurb: 'One short sentence.',
-  label: 'Sponsored Posts: the sponsor\'s name, shown above the headline (for example Zoho). Sponsored listings: the kind of funding and the place, for example "Trade finance · UAE-wide". Other slots: for example "Sponsored" or "Podcast".',
+  label: 'Page adverts: the small line above the headline, for example "Executive education". Sponsored Posts: the sponsor\'s name, shown above the headline (for example Zoho). Sponsored listings: the kind of funding and the place, for example "Trade finance · UAE-wide". Other slots: for example "Sponsored" or "Podcast".',
   logoText: 'Shown on the coloured tile when there is no logo image.',
   website: 'For example www.example.ae. Shown as text only; the link below is what people click.',
 }
@@ -47,34 +53,60 @@ function textField(name) {
   })
 }
 
-export const sponsorItem = defineType({
+/** The published campaigns in the same place, for the clash check. */
+const sameSlot = (doc, context) =>
+  context.getClient({apiVersion: API_VERSION}).fetch(
+    '*[_type == "sponsorItem" && slot == $slot && enabled != false && !(_id in path("drafts.**"))]{_id, title, slot, topic, pillar, startDate, endDate, enabled, "sponsor": defined(sponsor)}',
+    {slot: doc.slot},
+  )
+
+export const sponsorItem = withMoreOptions(defineType({
   name: 'sponsorItem',
-  title: 'Sponsor placement',
+  title: 'Campaign',
+  description: 'One paid place on the site. Press Publish to approve it: it appears on its start date and leaves by itself after its end date.',
   type: 'document',
-  validation: maxPerGroup({
-    type: 'sponsorItem',
-    field: 'slot',
-    max: (doc) => rulesFor(doc)?.maxItems ?? Infinity,
-    label: (doc) => `"${rulesFor(doc)?.label}"`,
-  }),
+  validation: (rule) => [
+    rule.custom((doc) => (doc?.startDate && doc.endDate && doc.endDate < doc.startDate ? 'The last day is before the first day.' : true)),
+    rule.custom(async (doc, context) => (!doc?.slot || doc.enabled === false ? true : roomProblem(doc, await sameSlot(doc, context)) || true)),
+    rule
+      .custom(async (doc, context) => {
+        const shown = SHOWN_AT_ONCE[doc?.slot]
+        if (!shown || doc.enabled === false) return true
+        const {ok, taken} = checkRoom(doc, await sameSlot(doc, context))
+        return ok && taken >= shown ? `${taken} others run on those dates and ${shown} show at once. The lowest order numbers show first (More options).` : true
+      })
+      .warning(),
+  ],
   fields: [
     defineField({
       name: 'slot',
       title: 'Where it appears',
       type: 'string',
       options: {
-        list: Object.entries(SPONSOR_SLOTS).map(([value, r]) => ({value, title: r.label})),
-        layout: 'radio',
+        list: BOOKABLE_SLOTS.map((value) => ({value, title: SPONSOR_SLOTS[value].label})),
       },
-      description: 'Each area of the site accepts different fields.',
+      description: 'Each place uses different fields. Places and availability shows what is free.',
+      // A place the site no longer shows keeps its value; it is not offered for new campaigns.
+      hidden: ({document}) => RETIRED_SLOTS.includes(document?.slot),
       validation: (rule) => rule.required(),
     }),
+    defineField({
+      name: 'sponsor',
+      title: 'Sponsor',
+      type: 'reference',
+      to: [{type: 'sponsor'}],
+      weak: true,
+      options: {disableNew: true},
+      description: 'Choose the company. Add it first with Sponsors & campaigns > Add a sponsor. Without one this counts as an example, and a real campaign takes its place.',
+    }),
+    defineField({name: 'startDate', title: 'First day', type: 'date', description: 'Appears during the morning of this day, UAE time. Leave empty to start straight away.'}),
+    defineField({name: 'endDate', title: 'Last day', type: 'date', description: 'Leaves the site at midnight, UAE time, at the end of this day. Leave empty for no end.'}),
     defineField({
       name: 'enabled',
       title: 'Show on the site',
       type: 'boolean',
       initialValue: true,
-      description: 'Switch off to take a placement down without deleting it.',
+      description: 'Switch off to take it down without deleting it.',
     }),
     defineField({
       name: 'id',
@@ -125,20 +157,12 @@ export const sponsorItem = defineType({
       options: {list: FUNDING_TYPES},
       hidden: ({document}) => !rulesFor(document)?.topic,
       validation: (rule) =>
-        rule.custom(async (value, context) => {
-          const doc = context.document
-          const r = rulesFor(doc)
+        rule.custom((value, context) => {
+          const r = rulesFor(context.document)
           if (!r?.topic) return true
           if (!value) return r.topic === 'required' ? 'Choose the type of funding this firm sponsors.' : true
           if (!FUNDING_TYPES.some((t) => t.value === value)) return 'Choose one of the listed types.'
-          if (r.topic !== 'required' || doc.enabled === false) return true
-          // One sponsor per type: the site refuses a second one, so stop it here, before it is published.
-          const id = doc._id.replace(/^drafts\./, '')
-          const taken = await context.getClient({apiVersion: API_VERSION}).fetch(
-            'count(*[_type == "sponsorItem" && slot == $slot && topic == $topic && enabled != false && !(_id in [$id, $draftId]) && !(_id in path("drafts.**"))])',
-            {slot: doc.slot, topic: value, id, draftId: `drafts.${id}`},
-          )
-          return taken ? 'This type already has a sponsor. Switch that one off first.' : true
+          return true
         }),
     }),
     textField('blurb'),
@@ -156,14 +180,14 @@ export const sponsorItem = defineType({
       name: 'url',
       title: 'Link',
       type: 'url',
-      description: 'https:// only. Leave empty for a placeholder that is not clickable.',
+      description: 'https:// only. Leave empty to use the sponsor\'s website.',
       validation: (rule) => httpsRule(rule),
     }),
     defineField({
       name: 'image',
       title: 'Logo or image',
       type: 'image',
-      description: 'PNG, JPG or WebP up to 500 KB.',
+      description: 'PNG, JPG or WebP up to 500 KB. Leave empty to use the sponsor\'s logo. The Watch & Learn and Events page adverts need a photo that fills the space, with a plain area for the words.',
       options: {accept: 'image/png,image/jpeg,image/webp'},
       hidden: ({document}) => !uses(document, 'image'),
       validation: imageRule,
@@ -186,11 +210,11 @@ export const sponsorItem = defineType({
   ],
   orderings: [{title: 'Order', name: 'position', by: [{field: 'position', direction: 'asc'}]}],
   preview: {
-    select: {title: 'title', slot: 'slot', enabled: 'enabled', media: 'image'},
-    prepare: ({title, slot, enabled, media}) => ({
+    select: {title: 'title', slot: 'slot', enabled: 'enabled', startDate: 'startDate', endDate: 'endDate', sponsor: 'sponsor._ref', media: 'image'},
+    prepare: ({title, slot, enabled, startDate, endDate, sponsor, media}) => ({
       title: title || '(no name)',
-      subtitle: [SPONSOR_SLOTS[slot]?.label || 'No slot', enabled === false ? 'hidden' : null].filter(Boolean).join(' · '),
+      subtitle: [campaignStatus({slot, enabled, startDate, endDate, sponsor}).label, SPONSOR_SLOTS[slot]?.label || 'No place chosen'].join(' · '),
       media,
     }),
   },
-})
+}), ['resourceType', 'position', 'logoText', 'website', 'colorFrom', 'colorTo', 'id'], {idPrefix: 'sponsor'})

@@ -8,8 +8,10 @@
 // programmes and organisations only; never enter a person's name, phone number or personal email.
 
 import {defineField, defineType} from 'sanity'
+import {withMoreOptions} from './simple.js'
 import {FUNDING_KINDS, FUNDING_CATEGORIES, FUNDING_PROVIDER_TYPES, FUNDING_STAGES, FUNDING_PLACES, FUNDING_TYPES, GRANTS_LIMITS} from './rules.js'
-import {httpsRule, idRule, maxPerGroup, textRule} from './validators.js'
+import {addDays, showDate, uaeToday} from './campaignRules.js'
+import {httpsRule, idRule, maxPerGroup, maybeDuplicate, textRule} from './validators.js'
 
 const PUBLIC_NOTE = 'Shown on the public website and readable by anyone: describe organisations only, no personal details.'
 const label = (list, value) => (list.find((o) => o.value === value) || {}).title || value
@@ -59,7 +61,10 @@ export const fundingType = defineType({
   },
 })
 
-export const fundingProgramme = defineType({
+/** Programmes not checked against their official page for this long are listed in Start here. */
+export const PROGRAMME_CHECK_DAYS = 90
+
+export const fundingProgramme = withMoreOptions(defineType({
   name: 'fundingProgramme',
   title: 'Funding programme',
   type: 'document',
@@ -70,7 +75,15 @@ export const fundingProgramme = defineType({
       title: 'Programme or provider name',
       type: 'string',
       description: 'The programme\'s name, for example "SME Growth Grant". Not a person.',
-      validation: (rule) => textRule(rule, GRANTS_LIMITS.provider),
+      validation: (rule) => [
+        textRule(rule, GRANTS_LIMITS.provider),
+        maybeDuplicate({
+          type: 'fundingProgramme',
+          name: 'provider',
+          match: '(defined($url) && url == $url) || (lower(provider) == $provider && lower(coalesce(organisation, "")) == $organisation)',
+          params: (d) => d.provider && {provider: d.provider.trim().toLowerCase(), organisation: (d.organisation || '').trim().toLowerCase(), url: d.url || null},
+        })(rule),
+      ],
     }),
     defineField({
       name: 'id',
@@ -152,8 +165,8 @@ export const fundingProgramme = defineType({
       name: 'url',
       title: 'Link to the programme',
       type: 'url',
-      description: 'The provider\'s https page. Leave empty to show "View details" as coming soon.',
-      validation: (rule) => httpsRule(rule),
+      description: 'The official page of the organisation that runs it (https). Without one, the card says "coming soon".',
+      validation: (rule) => [httpsRule(rule), rule.custom((url) => (url ? true : 'Add the official page, so readers can check the details.')).warning()],
     }),
     defineField({
       name: 'amount',
@@ -181,7 +194,8 @@ export const fundingProgramme = defineType({
       name: 'lastChecked',
       title: 'Last checked',
       type: 'date',
-      description: 'When you last checked these details against the provider\'s own page. The card shows "Checked <date>".',
+      description: 'When you last checked these details against the official page. The card shows "Checked <date>". Start here reminds you after 90 days.',
+      validation: (rule) => rule.custom((date) => (!date ? 'Add the date you checked the official page.' : date < addDays(uaeToday(), -PROGRAMME_CHECK_DAYS) ? `Last checked ${showDate(date)}: check the official page again.` : true)).warning(),
     }),
     defineField({name: 'featured', title: 'Featured', type: 'boolean', initialValue: false, description: 'Highlighted at the top of the list.'}),
     defineField({name: 'position', title: 'Order', type: 'number', initialValue: 10, validation: (rule) => rule.integer().min(0).max(999)}),
@@ -189,10 +203,10 @@ export const fundingProgramme = defineType({
   ],
   orderings: [{title: 'Order', name: 'position', by: [{field: 'position', direction: 'asc'}]}],
   preview: {
-    select: {title: 'provider', organisation: 'organisation', kind: 'kind', place: 'place', featured: 'featured', enabled: 'enabled'},
-    prepare: ({title, organisation, kind, place, featured, enabled}) => ({
+    select: {title: 'provider', organisation: 'organisation', kind: 'kind', place: 'place', featured: 'featured', enabled: 'enabled', deadline: 'deadline', lastChecked: 'lastChecked'},
+    prepare: ({title, organisation, kind, place, featured, enabled, deadline, lastChecked}) => ({
       title: `${title || '(no name)'}${featured ? ' ★' : ''}${enabled === false ? ' (hidden)' : ''}`,
-      subtitle: [organisation, label(FUNDING_KINDS, kind), label(FUNDING_PLACES, place)].filter(Boolean).join(' · '),
+      subtitle: [organisation, label(FUNDING_KINDS, kind), label(FUNDING_PLACES, place), deadline ? `${deadline < uaeToday() ? 'closed' : 'closes'} ${showDate(deadline)}` : null, lastChecked ? `checked ${showDate(lastChecked)}` : 'not checked yet'].filter(Boolean).join(' · '),
     }),
   },
-})
+}), ['category', 'providerType', 'stages', 'nationalsOnly', 'position', 'id'], {idPrefix: 'programme'})

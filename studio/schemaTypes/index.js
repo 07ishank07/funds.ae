@@ -14,6 +14,7 @@ import {page} from './page.js'
 import {partnerPage} from './partnerPage.js'
 import {siteSettings} from './siteSettings.js'
 import {socialHighlight} from './socialHighlight.js'
+import {sponsor} from './sponsor.js'
 import {sponsorItem} from './sponsorItem.js'
 import {thoughtLeader} from './thoughtLeader.js'
 import {hiringRole} from './hiringRole.js'
@@ -37,6 +38,7 @@ export const schemaTypes = [
   fundingProgramme,
   banner,
   siteSettings,
+  sponsor,
   sponsorItem,
   event,
   socialHighlight,

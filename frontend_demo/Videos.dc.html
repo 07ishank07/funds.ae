@@ -74,8 +74,9 @@
     </div>
   </div>
 </header>
-<!-- Page banner (page-banner.css): 1200 × 531, and 900 × 556 on phones. -->
-<section class="hm-hero hm-hero--page" aria-labelledby="page-title">
+<!-- Page banner (page-banner.css): 1200 × 531, and 900 × 556 on phones. Sanity (Website settings) can replace
+     the words and the photo; js/fundsae-connector.js puts them in. -->
+<section class="hm-hero hm-hero--page" data-fundsae-slot="page-banner" data-fundsae-banner="watch" aria-labelledby="page-title">
   <picture class="fx-hero-art"><source media="(max-width: 700px)" srcset="img/watch-hero-900x556.webp" width="900" height="556"><img src="img/watch-hero-1200x531.webp" alt="" width="1200" height="531" decoding="async" fetchpriority="high"></picture>
   <div class="hm-hero-in">
     <h1 id="page-title">Watch and learn from Gulf private capital</h1>
@@ -104,8 +105,8 @@
   <div class="hm-in">
     <!-- Banner advert (example): a learning institute's executive education programme, on a full-width photo of a
          library atrium (Unsplash, free licence; see img/CREDITS.md). Labelled as sponsored; it opens the Partner with us
-         packages, where this space is booked. No real university or institute is named. -->
-    <a class="ad-learning" dir="ltr" href="PartnerWithUs.dc.html#packages" aria-label="Sponsored (demo): Master private markets, on your schedule. Advertise in this space">
+         packages, where this space is booked. A booked campaign takes its place. No real university or institute is named. -->
+    <a class="ad-learning" data-fundsae-slot="watch-banner" dir="ltr" href="PartnerWithUs.dc.html#packages" aria-label="Sponsored (demo): Master private markets, on your schedule. Advertise in this space">
       <img src="img/ad-learning.jpg" alt="" width="1600" height="560" loading="lazy">
       <span class="ad-label">Sponsored · demo</span>
       <span class="ad-in">

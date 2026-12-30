@@ -79,6 +79,17 @@ export const SPONSOR_SLOTS = {
     label: 'Funds Update sponsor',
     where: 'Find Funding page, above the Funds Update figures. Best for fund administrators and law firms.',
     maxItems: 1, sponsored: true, text: { title: 60, blurb: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
+  },
+  // photo: the image fills the advert, so a sponsor's logo never stands in for it.
+  watchBanner: {
+    label: 'Watch & Learn advert',
+    where: 'Watch & Learn page: the wide photo advert below the first group of videos.',
+    maxItems: 1, sponsored: true, text: { label: 40, title: 60, blurb: 140 }, required: ['title'], images: ['image'], colors: [], photo: true
+  },
+  eventsBanner: {
+    label: 'Events page advert',
+    where: 'Events page: the tall photo advert beside the list of events.',
+    maxItems: 1, sponsored: true, text: { label: 40, title: 60, blurb: 140 }, required: ['title'], images: ['image'], colors: [], photo: true
   }
 };
 
@@ -195,7 +206,17 @@ export const BANNER_LIMITS = { eyebrow: [2, 40], title: [8, 80], text: [0, 160],
 export const BANNER_PLACEMENTS = [
   {value: 'careers', title: 'Finance Careers banner (not shown on the site)'},
   {value: 'grants', title: 'Grants & Funding card (not shown on the site)'},
+  {value: 'news', title: 'All News banner'},
+  {value: 'jobs', title: 'Jobs banner'},
+  {value: 'watch', title: 'Watch & Learn banner'},
 ];
+/** The three page banners as they are built into the pages: what each starts with in the Studio. The button's words can
+ *  change, not what it does. backend/test/homePage.test.js compares these with the pages. */
+export const PAGE_BANNERS = {
+  news: {title: 'Fund and business news for the Gulf', text: 'Real estate, funds, wealth, private capital, markets and business funding, all on one page.', buttonLabel: 'Browse by topic', photo: 'news-hero-1200x531.webp'},
+  jobs: {title: 'Jobs and internships in Gulf finance', text: 'Open roles at the Gulf’s funds, managers and advisers.', buttonLabel: 'See open roles', photo: 'jobs-hero-1200x531.webp'},
+  watch: {title: 'Watch and learn from Gulf private capital', text: 'Videos, podcasts, interviews and events.', buttonLabel: 'Watch the latest', photo: 'watch-hero-1200x531.webp'},
+};
 export const BANNER_TARGETS = {...HERO_BUTTON_TARGETS};
 
 /** Home page "UAE Thought Leaders and Influencers" (equal to CONTENT_LIMITS.leaders in the backend). The first by order
@@ -279,18 +300,19 @@ export const FUND_EVIDENCE_FIELDS = ['name', 'manager', 'target', 'raised', 'sta
 export const FUND_CANDIDATE_LIMITS = { quote: [3, 280], note: [0, 300], headline: [1, 300], excerpt: [0, 280], reason: [0, 200], evidence: 10, conflictTolerance: 0.05 };
 
 /** Home page layout (equal to CONTENT_LIMITS.homePage and HOME_SECTIONS in the backend). The sections in their built-in
- *  order, with the texts the page is built with; null: the section has no such line or link. */
+ *  order, with the texts the page is built with; null: the section has no such line or link. count: how many items show
+ *  when "How many to show" is empty (jobs: the jobs list); sections without one always show the same. */
 export const HOME_SECTIONS = [
-  {value: 'grants', title: 'Funding programmes', intro: 'Grants, loans, investment and trade finance for UAE businesses, from start-up to scale-up.', link: 'See all programmes'},
+  {value: 'grants', title: 'Funding programmes', intro: 'Grants, loans, investment and trade finance for UAE businesses, from start-up to scale-up.', link: 'See all programmes', count: 6},
   {value: 'browse', title: 'Browse by type', intro: null, link: null},
   {value: 'top-news', title: 'Fund News', intro: null, link: 'All News'},
-  {value: 'funds', title: 'Funds Update', intro: null, link: 'All funds'},
+  {value: 'funds', title: 'Funds Update', intro: null, link: 'All funds', count: 6},
   {value: 'economy', title: 'Gulf economy', intro: null, link: null},
-  {value: 'jobs', title: 'Jobs & Internships', intro: null, link: 'All jobs'},
+  {value: 'jobs', title: 'Jobs & Internships', intro: null, link: 'All jobs', count: 12},
   {value: 'watch', title: 'Top Videos', intro: null, link: 'All videos'},
-  {value: 'events', title: 'Events', intro: null, link: 'All events'},
+  {value: 'events', title: 'Events', intro: null, link: 'All events', count: 6},
 ];
-export const HOME_PAGE_LIMITS = { title: [2, 60], intro: [2, 160], linkText: [2, 40] };
+export const HOME_PAGE_LIMITS = { title: [2, 60], intro: [2, 160], linkText: [2, 40], counts: [3, 6, 9, 12] };
 
 /** Site settings (equal to CONTENT_LIMITS.settings in the backend). */
 export const SETTINGS_LIMITS = { footerTagline: [2, 60] };

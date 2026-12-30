@@ -105,10 +105,10 @@ test('content.json has the Sanity-managed slots and pages, with the contract fie
   const grantsJs = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
   const grantsFn = grantsJs.slice(grantsJs.indexOf('function programmeCard('), grantsJs.indexOf('/* ------------------------------- Gulf Economy'));
   assert.ok(grantsFn.includes('textContent') && !/innerHTML/.test(grantsFn) && grantsFn.includes('{ httpsOnly: true }'), 'programme cards: textContent, https links');
-  // Reusable banners (edited in Sanity): { careers, grants }, each null or the contract fields; null keeps the built-in ones.
+  // Reusable banners (edited in Sanity): one entry per placement, each null or the contract fields; null keeps the built-in ones.
   assert.ok('banners' in doc, 'content.json carries banners');
   if (doc.banners !== null) {
-    assert.deepEqual(Object.keys(doc.banners).sort(), ['careers', 'grants']);
+    assert.deepEqual(Object.keys(doc.banners).sort(), ['careers', 'grants', 'jobs', 'news', 'watch']);
     for (const [placement, b] of Object.entries(doc.banners)) if (b !== null) sameKeys(b, DTO_FIELDS.banner, `banner ${placement}`);
   }
   // Site settings (edited in Sanity): the pinned Top UAE Story and the footer tagline; null keeps today's behaviour.
@@ -515,7 +515,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     !readFileSync(path.join(backend, 'config', 'content.json'), 'utf8').includes('Exclusive Elite Sponsor box'), 'no package promises the box');
   // Events column 2: the travel advert (a premium airline / hotel style ad on a licensed photo, labelled sponsored and
   // opening the Partner with us packages), then the submit forms.
-  assert.ok(/<aside>\s*<!--[^>]*-->\s*<a class="ad-travel" href="PartnerWithUs\.dc\.html#packages"[\s\S]*?<\/a>\s*<!-- Field names are the API contract/.test(events), 'Events: the travel advert, then the submit forms');
+  assert.ok(/<aside>\s*<!--[^>]*-->\s*<a class="ad-travel" data-fundsae-slot="events-banner" href="PartnerWithUs\.dc\.html#packages"[\s\S]*?<\/a>\s*<!-- Field names are the API contract/.test(events), 'Events: the travel advert, then the submit forms');
   assert.ok(events.includes('<span class="ad-label">Sponsored · demo</span>') && events.includes('<img src="img/ad-travel.jpg" alt=""') && !events.includes('fx-careers-banner') && !events.includes('careers-banner.css'), 'the advert is labelled and replaces the careers card');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'ad-travel.jpg')).size < 200 * 1024 && readFileSync(path.join(repo, 'frontend_demo', 'img', 'CREDITS.md'), 'utf8').includes('| `ad-travel.jpg` |'), 'advert photo is light and credited');
   const sponsorConnector = readFileSync(path.join(repo, 'js', 'fundsae-connector.js'), 'utf8');
@@ -623,7 +623,7 @@ test('Videos & Podcasts: a header link on every page and a video hub page of dum
   assert.ok(page.includes('<div data-vp-library id="library"></div>') && page.includes('src="../js/fundsae-media.js"') && page.includes('href="home.css?v=20"'), 'the library is drawn by the media script, styled by home.css');
   assert.ok(!/vp-card|vp-head|vp-thumb|vp-intro|Demo videos:/.test(page), 'none of the old layout');
   // The sponsor advert (example: a learning institute), labelled sponsored; the script puts it below the first section.
-  assert.ok(/data-vp-ad>\s*<div class="hm-in">[\s\S]*?<a class="ad-learning" dir="ltr" href="PartnerWithUs\.dc\.html#packages"[\s\S]*?<span class="ad-label">Sponsored · demo<\/span>[\s\S]*?<\/a>/.test(page), 'the advert');
+  assert.ok(/data-vp-ad>\s*<div class="hm-in">[\s\S]*?<a class="ad-learning" data-fundsae-slot="watch-banner" dir="ltr" href="PartnerWithUs\.dc\.html#packages"[\s\S]*?<span class="ad-label">Sponsored · demo<\/span>[\s\S]*?<\/a>/.test(page), 'the advert');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', 'ad-learning.jpg')).size < 300 * 1024 && read('frontend_demo', 'img', 'CREDITS.md').includes('| `ad-learning.jpg` |'), 'advert photo is light and credited');
   const vpMain = page.slice(page.indexOf('<main'), page.indexOf('</main>')).replace('<img src="img/ad-learning.jpg" alt="" width="1600" height="560" loading="lazy">', '');
   assert.ok(!/<img|<video|<iframe|url\(/.test(vpMain), 'no other images, players or embeds in the page itself');
