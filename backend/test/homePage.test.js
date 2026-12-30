@@ -154,8 +154,8 @@ test('01: the editors pick, five top stories, filtered latest news; paid places 
   // Every headline names its publisher; the source links come from the API's URL checks.
   assert.ok(homeJs.includes("meta.appendChild(document.createTextNode(story.source + (age ? ' \\u00b7 ' + age : '')));"), 'source on every row');
   assert.ok(homeJs.includes('api.setLink(a, story.url);') && homeJs.includes("a.href = 'news/' + story.slug + '.html';"), 'a story page, else the original article');
-  // Paid places: Sponsored Posts carry the Paid placement label; each Spotlight card says Sponsored, with no label on the heading.
-  assert.equal((latest.match(/<span class="hm-paid">Paid placement<\/span>/g) || []).length, 1, 'Sponsored Posts say Paid placement');
+  // Paid places: the Sponsored Posts heading says so, with no second label; each Spotlight card says Sponsored, with no label on the heading.
+  assert.ok(home.includes('<div class="hm-rail-head"><h3 id="sponsored-title">Sponsored Posts</h3></div>') && !home.includes('Paid placement'), 'Sponsored Posts are named as sponsored');
   const spot = section('spotlight');
   assert.ok(spot.includes('<div class="hm-head"><h2 id="platinum-sponsors-title">Spotlight</h2></div>') && !spot.includes('Paid placement'), 'Spotlight has no Paid placement label');
   assert.equal((spot.match(/<span class="fx-platinum-tag">Sponsored<\/span>/g) || []).length, 5, 'every Spotlight card says Sponsored');

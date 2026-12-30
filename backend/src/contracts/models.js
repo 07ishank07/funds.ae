@@ -20,7 +20,7 @@ export const CATEGORY_IDS = ['uae', 'world'];
 export const EMPLOYMENT_TYPES = ['Full-time', 'Part-time', 'Contract', 'Internship', 'Temporary'];
 export const JOB_STATUSES = ['open', 'closed', 'expired'];
 export const SPONSOR_SLOTS = ['founding', 'platinum', 'gold', 'sponsoredPosts', 'sponsoredMedia', 'professionalServices', 'eliteExclusive', 'careerResources', 'pillarPartners',
-  // Funding Opportunities page (GrantsFunding.dc.html)
+  // Find Funding page (GrantsFunding.dc.html)
   'grantsSponsor', 'fundingTopicSponsors', 'fundingListings', 'fundingAdvisers', 'fundsUpdateSponsor'];
 export const SUBMISSION_KINDS = ['contact', 'newsletter', 'advertise', 'event', 'job'];
 export const SUBMISSION_STATUSES = ['new', 'pending-review', 'approved', 'rejected', 'spam'];

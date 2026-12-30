@@ -325,8 +325,8 @@
     // Videos & Podcasts strip, ahead of the library items.
 
     // Pillar partner (slot "pillar-partner", data-pillar): "In partnership with" and the partner's logo or name, linked
-    // as a sponsored link. Without a partner for that pillar, the page's invitation to become one stays
-    // (Markets and Business Funding have none: their line is empty and hidden until a partner is set).
+    // as a sponsored link. The lines are empty and hidden until a partner is set; only Funds keeps an invitation to
+    // become one.
     slots('pillar-partner').forEach(function (line) {
       var partner = pick('pillarPartners').filter(function (item) { return item.pillar === line.getAttribute('data-pillar'); })[0];
       if (!partner) return;
@@ -953,7 +953,7 @@
     return art;
   }
 
-  /* Sponsor spots of the Funding Opportunities page (sponsors.json: grantsSponsor, fundingTopicSponsors, fundingListings,
+  /* Sponsor spots of the Find Funding page (sponsors.json: grantsSponsor, fundingTopicSponsors, fundingListings,
      fundingAdvisers, fundsUpdateSponsor). A published sponsor replaces the examples of its own spot; live mode hides a
      spot without one. Nothing here touches the programmes, their order or their count. */
   var LISTING_AFTER = [5, 12]; // sponsored listings follow the 5th and the 12th programme (or the last one)

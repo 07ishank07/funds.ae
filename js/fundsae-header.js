@@ -11,8 +11,8 @@
 (function () {
   'use strict';
 
-  var MENU = [['All News', 'News.dc.html'], ['Watch & Learn', 'Videos.dc.html'], ['Funding Opportunities', 'GrantsFunding.dc.html'],
-    ['Industry Events', 'Events.dc.html'], ['Partner with us', 'PartnerWithUs.dc.html'],
+  var MENU = [['All News', 'News.dc.html'], ['Find Funding', 'GrantsFunding.dc.html'], ['Watch & Learn', 'Videos.dc.html'],
+    ['Events', 'Events.dc.html'], ['Partner with us', 'PartnerWithUs.dc.html'],
     ['About', 'About.dc.html'], ['Contact us', 'PartnerWithUs.dc.html#contact']];
   var tr = function (s) { return (window.__fundsTr || function (x) { return x; })(s); };
 

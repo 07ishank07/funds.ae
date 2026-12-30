@@ -45,7 +45,6 @@
     'Wealth Management': 'إدارة الثروات',
     'Markets and Economy': 'الأسواق والاقتصاد',
     'Watch & Learn': 'شاهد وتعلّم',
-    'Funding Opportunities': 'فرص التمويل',
     'Industry Events': 'فعاليات القطاع',
     'Jobs by location': 'الوظائف حسب الموقع',
     'Top hiring companies': 'أكثر الشركات توظيفًا',
@@ -271,10 +270,7 @@
     'More Banking news': 'المزيد من أخبار البنوك',
     'More Grants & Funding news': 'المزيد من أخبار المنح والتمويل',
     'More Business Finance news': 'المزيد من أخبار تمويل الشركات',
-    'Become the Real Estate and Property news partner →': 'كن شريك أخبار العقارات ←',
     'Become the Funds and Asset Management news partner →': 'كن شريك أخبار الصناديق وإدارة الأصول ←',
-    'Become the Wealth Management news partner →': 'كن شريك أخبار إدارة الثروات ←',
-    'Become the Private Capital and Investments news partner →': 'كن شريك أخبار رأس المال الخاص والاستثمارات ←',
     // Real estate news and story pages
     'Real Estate News': 'أخبار العقارات',
     'Real Estate Capital News': 'أخبار رأس المال العقاري',
@@ -498,7 +494,7 @@
     'Find Funding': 'ابحث عن تمويل',
     'Grants, loans, equity and trade finance for UAE businesses. Choose a type to filter the list.': 'منح وقروض واستثمار وتمويل تجارة للشركات في الإمارات. اختر نوعًا لتصفية القائمة.',
     'All private capital news →': 'كل أخبار رأس المال الخاص ←',
-    // Sponsor spots on Funding Opportunities (GrantsFunding.dc.html); sponsor names stay as written.
+    // Sponsor spots on Find Funding (GrantsFunding.dc.html); sponsor names stay as written.
     'Grants & Funding sponsor': 'راعي المنح والتمويل',
     'Funds Update sponsor': 'راعي مستجدات الصناديق',
     'Sponsored by': 'برعاية',
@@ -551,7 +547,6 @@
     'Filter the headlines by country': 'تصفية العناوين حسب الدولة',
     'No stories from this country yet. Check back soon.': 'لا توجد أخبار من هذه الدولة بعد. عد قريبًا.',
     'More news': 'المزيد من الأخبار',
-    'Paid placement': 'مساحة مدفوعة',
     'Intelligence': 'تحليلات',
     'Opportunities': 'فرص',
     'UAE': 'الإمارات',

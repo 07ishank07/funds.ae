@@ -34,7 +34,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 
 | In Sanity (Studio menu) | Shown on the site | Sanity type | Published as |
 |---|---|---|---|
-| **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner, and the five spots on Funding Opportunities (12.1). Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
+| **Sponsors**, grouped by area | Spotlight (home page), Sponsored Posts, Videos and Podcasts, Featured Partners (the Partners logo strip on Careers), Career Resources, each news pillar's partner, and the five spots on Find Funding (12.1). Gold Sponsors, Exclusive Elite Sponsor and the Elite Founding Sponsor are kept but not shown (the hero banner replaced the founding banner) | `sponsorItem` | `config/sponsors.json` → `api/v1/sponsors.json` |
 | **Home page layout** | The home page itself: section headings, the line under each, link texts, the order, which sections show, and the Editor's selection (pinned story) | `homePage` (one document) | … `homePage`; the pin in `settings` |
 | **Home page hero banner** | The banner under the header bar on the home page, and on About, Privacy, Terms, Post a Job, every story page and every job page: small line, headline with a gold word, subtitle, image | `homeHero` (one document) | `config/content.json` → `api/v1/content.json` `hero` |
 | **Events** | Home "Events" (one large event, a calendar and the next two months), Events page | `event` | `config/events.json` → `api/v1/events.json` |
@@ -43,7 +43,7 @@ The Careers section (posted jobs, employers, the Top Employers and Top Jobs list
 | **Pages** | About, Privacy Policy, Terms of Service body copy | `page` | … `pages.{about,privacy,terms}` |
 | **Thought Leaders** | Not shown on the site since Industry Voices left the home page (December 2026); kept in the Studio | `thoughtLeader` | … `thoughtLeaders` |
 | **Who's Hiring** | Home Jobs & Internships: jobs under "Who's Hiring in Private Capital?" (the first twenty in the order), graduate roles and internships under "Graduate & Internship Opportunities" (the first ten) | `hiringRole` | … `whosHiring` |
-| **GCC Fund Tracker** | "Funds Update" on the home page and Funding Opportunities: figures and fund table | `trackedFund` | … `fundTracker` |
+| **GCC Fund Tracker** | "Funds Update" on the home page and Find Funding: figures and fund table | `trackedFund` | … `fundTracker` |
 | **Videos & Podcasts** | The Watch & Learn library (Videos & Podcasts page) and each item's own page; items link out to YouTube, Spotify or Apple Podcasts | `mediaItem` | … `media` |
 | **Partner with us page copy** | The headline, "Our readers", the "Be seen." benefits, the contact details and the contact form's Subject menu | `partnerPage` (one document) | … `partnerPage` |
 
@@ -434,7 +434,7 @@ keeps its last good content while a run is failing. Add a new unattended workflo
   as "Zoho:" above the headline (up to 40 characters; left empty, the line is hidden), the logo image (or the
   **Logo text** initials on the tile colour) on the right, and **Name or headline** followed by " — **One-line message**".
   The first 8 by **Order** show; the rest wait their turn.
-- **Pillar partner** (News (six pillars) → Pillar partner): one partner per news pillar, shown as the "In partnership with" line at the top of that pillar's page. Choose the pillar, fill in the name, an image and the link. Without one, the line invites firms to become the partner.
+- **Pillar partner** (News (six pillars) → Pillar partner): one partner per news pillar, shown as the "In partnership with" line at the top of that pillar's page. Choose the pillar, fill in the name, an image and the link. Without one, no line shows (only Funds still invites firms to become its partner).
 - **Exclusive Elite Sponsor** and **Gold Sponsors** are not shown on the site at present; their documents are kept in case the boxes return.
 - **Links:** they must start with `https://`. On pages, `mailto:` also works.
 - **If the site doesn't update:** tell the developer. The GitHub Action log says exactly which item broke which rule, and the site keeps the last good version in the meantime.
@@ -554,7 +554,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 ### 12.1 Grants & Funding
 
-**Sponsors on this page** (Grants & Funding → Sponsors on this page) are the five paid spots of Funding Opportunities:
+**Sponsors on this page** (Grants & Funding → Sponsors on this page) are the five paid spots of Find Funding:
 
 | Area | Where it shows | Room for |
 |---|---|---|
@@ -578,7 +578,7 @@ The Studio's menu is organised like the website. Open the page you want to chang
 
 #### UAE Grants & Business Funding Directory
 
-The directory page (`FundingDirectory.dc.html`, linked from the home section, Funding Opportunities and every footer) lists every published programme, featured first. Readers filter by **group**, emirate, business stage and who runs it, search by keyword, and tick *Open now* or *Open to non-nationals*. The filters stay in the address, so a filtered view can be shared. Choosing an emirate also shows the UAE-wide programmes (and, for Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah, the Northern Emirates ones).
+The directory page (`FundingDirectory.dc.html`, linked from the home section, Find Funding and every footer) lists every published programme, featured first. Readers filter by **group**, emirate, business stage and who runs it, search by keyword, and tick *Open now* or *Open to non-nationals*. The filters stay in the address, so a filtered view can be shared. Choosing an emirate also shows the UAE-wide programmes (and, for Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah, the Northern Emirates ones).
 
 Fields that feed it (all optional; fill in only what the provider's own page says):
 - **Directory group:** Government grants, Startup support, SME financing, Innovation programmes or Investment. Left empty, the programme is grouped by *What it offers* (grant: Government grants; loan or trade finance: SME financing; equity: Investment; support: Startup support).
@@ -612,7 +612,7 @@ Each card links to the provider's own https page ("Official site ↗") and has i
 
 - One document per fund (Home page → Funds Update → Funds), from a **public announcement only**: fund name, manager, strategy, currency, **Target** and **Raised so far** in millions of that currency (750 means 750m; 1200 shows as 1.2bn), status (Launched, Raising, First close, Interim close, Final close, Withdrawn), the announcement date, and the **source name and https link** (required: each fund in the table links to it). Optional: the main GCC country, themes (Climate) and the **fundraising history** (one milestone per announcement, oldest first).
 - Leave *Raised so far* empty when it has not been announced; a final close needs it. Untick *Show on the site* to hide a fund. A **Withdrawn** fund keeps its history in Sanity but never shows on the site.
-- The section **Funds Update**, on the home page and Funding Opportunities, is built from these funds:
+- The section **Funds Update**, on the home page and Find Funding, is built from these funds:
   - **Figures**: funds tracked; raising now (Raising, First close, Interim close); launched in the last 90 days (the first step of the history); target capital tracked and capital raised (disclosed), in US dollars for USD, AED, SAR, QAR, BHD and OMR at their fixed pegs. Funds in other currencies, such as KWD, stay out of the dollar totals. In live mode the figures show once at least 15 funds are published; below that the table shows alone.
   - **Fund table**: country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman; a country with no funds is hidden), ten rows, then *All N funds* opens the rest. Columns: fund and manager (linked to the announcement), country, asset class, target, raised, status, launched (the first step) and updated (the newest step), newest first.
 - With nothing published, demo mode shows sample figures and rows; live mode hides the section. The fund history still sets the Launched and Updated columns and the 90-day figure.
@@ -646,7 +646,7 @@ Claude can propose funds and updates from the news, so the tracker does not have
 
 | Section | Where its content comes from |
 |---|---|
-| Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, story and job pages. The Funding Opportunities banner takes the same shape |
+| Hero banner | Home page hero banner: full width, 4.5:1 up to 320 px high (pictures 1440 × 320), 3:2 up to 500 px on phones (750 × 500); also on About, Privacy, Terms, story and job pages. The Find Funding banner takes the same shape |
 | 01 Top News | Published news (the pin in Home page layout, then featured, then newest); Latest news with country tabs (All, UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman: UAE and Saudi Arabia from the story's geography, every country also from place names in its headline and summary); Subscribe; Sponsored Posts |
 | 02 Real Estate & Infrastructure | News sections Residential, Commercial, Infrastructure, Special & Alternative (UAE stories). It ends with GCC Economy: IMF figures for six countries (`npm run economy`) |
 | 03 Business Grants & Funding | Grants & Funding: Programmes. Tabs by kind (All, Grants, Loans, Equity, Trade finance, with counts; an empty kind is hidden) and six cards, the featured one large with Apply when it has a link |

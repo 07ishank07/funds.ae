@@ -327,14 +327,14 @@ test('Business Funding news is on All News only; the old page forwards there', (
   const taxonomy = JSON.parse(readFileSync(path.join(backend, 'config', 'taxonomy.json'), 'utf8'));
   const read = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
   const grants = read('GrantsFunding.dc.html');
-  assert.ok(!/funding-news|news-column|gf-news|Business funding news<|data-ren-demo/.test(grants), 'no news section on Funding Opportunities');
+  assert.ok(!/funding-news|news-column|gf-news|Business funding news<|data-ren-demo/.test(grants), 'no news section on Find Funding');
   for (const id of taxonomy.pillars.find((p) => p.id === 'business-funding').sections) assert.ok(read('News.dc.html').includes(`data-fundsae-slot="news-column" data-fundsae-sections="${id}"`), `${id} is on All News`);
   assert.ok(grants.includes('<span>On this page:</span> <a href="#funding-programmes">Find Funding</a> <a href="#funds-update">Funds Update</a></p>') && grants.includes('<section class="gf-types" id="funding-programmes"'), 'links at the top to the two parts of the page');
   const stub = read('BusinessFundingNews.dc.html');
   assert.ok(stub.includes("location.replace('News.dc.html#grants-funding');") && stub.includes('<meta name="robots" content="noindex">'), 'old page forwards');
 });
 
-test('Funding Opportunities shows Find Funding and Funds Update, the same fund table as the home page', () => {
+test('Find Funding shows Find Funding and Funds Update, the same fund table as the home page', () => {
   const read = (...p) => readFileSync(path.join(repo, ...p), 'utf8').replace(/\r\n/g, '\n');
   const grants = read('frontend_demo', 'GrantsFunding.dc.html');
   const order = ['<p class="gf-jump">', '<h2 id="gf-types-title">Find Funding</h2>', 'data-fundsae-slot="grants-programmes"', 'href="FundingDirectory.dc.html">Browse the full directory', '<section class="gf-funds" id="funds-update"', '<section class="gf-cta"'].map((s) => grants.indexOf(s));
@@ -396,7 +396,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     const html = read(file);
     assert.ok(html.includes('fundsae-connector.js'), `${file} does not load the connector, so the banner would never update`);
     assert.ok(!/Platinum (Sponsors|Partner)/.test(html), `${file} still shows "Platinum" instead of "Elite"`);
-    if (file !== 'this.html') assert.match(html, /<a href="Events\.dc\.html"( aria-current="page")?>Industry Events<\/a>/, `${file}: nav Industry Events link`);
+    if (file !== 'this.html') assert.match(html, /<a href="Events\.dc\.html"( aria-current="page")?>Events<\/a>/, `${file}: nav Events link`);
     assert.ok(!html.includes('fx-founding') && !html.includes('founding-banner.css') && !html.includes('Your firm here'), `${file} has no Elite Founding Sponsor banner`);
     if (inner.includes(file)) for (const t of heroAt('')) assert.ok(html.includes(t), `${file}: hero lacks ${t}`);
     else if (file !== 'this.html') assert.ok(!html.includes('fx-hero') && !html.includes('hero-banner.css'), `${file} has no hero banner`);
@@ -414,8 +414,8 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   const heroCss = readFileSync(path.join(repo, 'frontend_demo', 'hero-banner.css'), 'utf8').replace(/\r\n/g, '\n');
   assert.ok(heroCss.includes('.fx-hero--photo { display: flex; width: 100%; min-height: min(calc(100vw / 4.5), 320px); }') && !heroCss.includes('max-width: 1440px') &&
     heroCss.includes('@media (max-width: 760px) {\n  .fx-hero--photo { min-height: min(calc(100vw * 2 / 3), 500px); }'), 'banner sizes');
-  // Funding Opportunities: its top banner takes the same shape.
-  assert.ok(read('GrantsFunding.dc.html').includes('.gf-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(calc(100vw / 4.5), 320px);') && read('GrantsFunding.dc.html').includes('min-height: min(calc(100vw * 2 / 3), 500px)'), 'Funding Opportunities banner');
+  // Find Funding: its top banner takes the same shape.
+  assert.ok(read('GrantsFunding.dc.html').includes('.gf-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(calc(100vw / 4.5), 320px);') && read('GrantsFunding.dc.html').includes('min-height: min(calc(100vw * 2 / 3), 500px)'), 'Find Funding banner');
   for (const f of ['grants-hero-1440x320.webp', 'grants-hero-750x500.webp']) assert.ok(statSync(path.join(repo, 'frontend_demo', 'img', f)).size < 250 * 1024, `${f} under 250 KB`);
   const home = read('this.html');
   // Home: a hero banner (headline and an original illustration, no form or links) in place of the Elite Founding Sponsor banner.
@@ -471,25 +471,25 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     assert.ok(!catbar.includes('?category=') && !catbar.includes('?capital='), `${page} category bar has no investor-type links`);
     assert.ok(!catbar.includes('<details') && !catbar.includes('fx-news'), `${page} has no News menu`);
     const links = [...catbar.matchAll(/<a href="([^"]+)"[^>]*>([^<>]+)<\/a>/g)].map((m) => [m[1], m[2]]);
-    assert.deepEqual(links, [['News.dc.html', 'All News'], ['Videos.dc.html', 'Watch &amp; Learn'], ['GrantsFunding.dc.html', 'Funding Opportunities'], ['Events.dc.html', 'Industry Events']], `${page} header sections and order`);
+    assert.deepEqual(links, [['News.dc.html', 'All News'], ['GrantsFunding.dc.html', 'Find Funding'], ['Videos.dc.html', 'Watch &amp; Learn'], ['Events.dc.html', 'Events']], `${page} header sections and order`);
   }
   const headerJs = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
   assert.ok(!/runSearch|Search news, funds and firms|fxh-search-panel/.test(headerJs) && headerJs.includes("header.fxb button[aria-label=\"Open menu\"]"), 'header script: menu only, no search');
-  // The home page look on Watch & Learn (section headings) and Funding Opportunities (results line):
+  // The home page look on Watch & Learn (section headings) and Find Funding (results line):
   // the 2px ink rule of the home section heading, no gold touch (siteStyle.test.js checks the rest).
   {
     const pageOf = (f) => readFileSync(path.join(repo, 'frontend_demo', f), 'utf8');
     assert.ok(!pageOf('Videos.dc.html').includes('.vp-head h2::after') && pageOf('Videos.dc.html').includes('border-top: 2px solid var(--ink); }'), 'Watch & Learn headings: the ink rule only');
-    assert.ok(pageOf('GrantsFunding.dc.html').includes('.gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--ink); }') && !pageOf('GrantsFunding.dc.html').includes('.gf-results::before'), 'Funding Opportunities results under the ink rule');
+    assert.ok(pageOf('GrantsFunding.dc.html').includes('.gf-results { position: relative; scroll-margin-top: 70px; margin-top: 32px; padding-top: 14px; border-top: 2px solid var(--ink); }') && !pageOf('GrantsFunding.dc.html').includes('.gf-results::before'), 'Find Funding results under the ink rule');
   }
-  // One bar in the header: All News | Watch & Learn, Funding Opportunities, Industry Events.
+  // One bar in the header: All News | Find Funding, Watch & Learn, Events.
   {
     const tpl = (name) => readFileSync(path.join(backend, 'templates', name), 'utf8');
     for (const name of ['story.html', 'job.html']) {
       assert.ok(tpl(name).includes('<a href="../News.dc.html">All News</a>') && !tpl(name).includes('fx-news'), `${name} links to All News`);
     }
-    const hdr = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8');
-    assert.ok(hdr.includes("var MENU = [['All News', 'News.dc.html'], ['Watch & Learn', 'Videos.dc.html'], ['Funding Opportunities', 'GrantsFunding.dc.html'],") && !hdr.includes('fx-news'), 'phone menu: All News, then the sections');
+    const hdr = readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8').replace(/\r\n/g, '\n');
+    assert.ok(hdr.includes("var MENU = [['All News', 'News.dc.html'], ['Find Funding', 'GrantsFunding.dc.html'], ['Watch & Learn', 'Videos.dc.html'],\n    ['Events', 'Events.dc.html'],") && !hdr.includes('fx-news'), 'phone menu: All News, then the sections');
     const css = readFileSync(path.join(repo, 'frontend_demo', 'site-header.css'), 'utf8');
     assert.ok(!css.includes('fx-news'), 'no News menu styles left');
   }
@@ -499,9 +499,9 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
     .map((m) => [m[1], m[2].replace(/&amp;/g, '&'), m[3]]);
   assert.equal(pageTypes.length, 12, 'twelve types on the Grants & Funding page');
   assert.ok(!home.includes('data-fund-type'), 'no grant type chips on the home page');
-  assert.ok(readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8').includes("['Funding Opportunities', 'GrantsFunding.dc.html']"), 'mobile menu links to Funding Opportunities');
+  assert.ok(readFileSync(path.join(repo, 'js', 'fundsae-header.js'), 'utf8').includes("['Find Funding', 'GrantsFunding.dc.html']"), 'mobile menu links to Find Funding');
   for (const tpl of ['story.html', 'job.html']) {
-    assert.ok(readFileSync(path.join(backend, 'templates', tpl), 'utf8').includes('<a href="../GrantsFunding.dc.html">Funding Opportunities</a>'), `${tpl} header links to Funding Opportunities`);
+    assert.ok(readFileSync(path.join(backend, 'templates', tpl), 'utf8').includes('<a href="../GrantsFunding.dc.html">Find Funding</a>'), `${tpl} header links to Find Funding`);
   }
   assert.ok(!home.includes('fx-investorbar'), 'no separate investor row');
   assert.ok(!connector.includes('renderCatbar') && !connector.includes('fx-catbar'), 'the connector does not touch the category bar');
@@ -511,7 +511,7 @@ test('the pages that had the Elite Founding Sponsor banner show the hero banner 
   assert.ok(connector.includes("var REGIONS = { uae: 'News', world: 'Global' };") && connector.includes("li.setAttribute('data-country', countriesOf(story).join(' '));"), 'connector regions, and every Latest News row gets its GCC countries');
   // (Business Funding was once a news tab; it is now a pillar, so only the old tab markup is checked.)
   assert.ok(!/'(UAE News|Global News)'/.test(home + connector) && !/data-news-region="Business Funding"|\['Business Funding', /.test(home), 'old tab names are gone');
-  assert.ok(home.includes('<a href="Events.dc.html">Industry Events</a>') && home.includes('href="Events.dc.html">All events'), 'home links to the Events page');
+  assert.ok(home.includes('<a href="Events.dc.html">Events</a>') && home.includes('href="Events.dc.html">All events'), 'home links to the Events page');
   assert.ok(home.includes('<a href="PartnerWithUs.dc.html#contact">Contact us</a>') && home.includes('src="../js/fundsae-header.js"'), 'home footer and shared header script');
   assert.ok(read('Events.dc.html').includes('data-fundsae-slot="events"'), 'the Events page lists events');
   assert.ok(read('GrantsFunding.dc.html').includes('<p class="gf-hero-eb">Grants &amp; Funding <span class="hm-type hm-type--opp">Opportunities</span></p>'), 'Grants hero label without UAE');

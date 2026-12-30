@@ -1,4 +1,4 @@
-// One fund in "Funds Update" (the home page and Funding Opportunities; the "GCC Fund Tracker"): a fund launch, a close or a
+// One fund in "Funds Update" (the home page and Find Funding; the "GCC Fund Tracker"): a fund launch, a close or a
 // fundraising update, as announced in public. Amounts are in millions of the fund's currency. Each row links to the
 // announcement it comes from. Published as backend/config/content.json -> api/v1/content.json (fundTracker); the
 // figures above the table are worked out from these rows.
@@ -24,7 +24,7 @@ export const trackedFund = defineType({
   name: 'trackedFund',
   title: 'Tracked fund',
   type: 'document',
-  description: 'One row of the GCC Fund Tracker (Funds Update on the home page and Funding Opportunities). Shown on the public website and readable by anyone: name firms only, no personal details.',
+  description: 'One row of the GCC Fund Tracker (Funds Update on the home page and Find Funding). Shown on the public website and readable by anyone: name firms only, no personal details.',
   validation: maxPerGroup({type: 'trackedFund', field: '_type', max: FUND_TRACKER_LIMITS.maxItems, label: () => 'The GCC Fund Tracker'}),
   fields: [
     defineField({name: 'name', title: 'Fund name', type: 'string', description: 'For example "Falcon Ridge Credit Fund II".', validation: (rule) => textRule(rule, FUND_TRACKER_LIMITS.name)}),

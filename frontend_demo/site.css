@@ -60,7 +60,7 @@ html:not([lang="ar"]) body *:not(svg):not(svg *) { font-family: 'Inter', 'Segoe 
 .hm-more:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hm-note { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--ghost); }
 .hm-empty { padding: 12px 0; font-size: 14px; color: var(--ghost); }
-/* Paid places: "Paid placement" / "Sponsored". The --dark variant sits on a photo or a dark panel. */
+/* Paid places: "Sponsored". The --dark variant sits on a photo or a dark panel. */
 .hm-paid { display: inline-block; padding: 1px 6px; border: 1px solid #E7CFA9; border-radius: 2px; background: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.5; text-transform: uppercase; color: var(--opp); }
 .hm-paid--dark { border-color: rgba(231, 207, 169, 0.7); background: rgba(4, 22, 26, 0.55); color: #F1DDB8; }
 /* The pillar partner line on the news pages (styled in site-header.css): its label takes the paid pill. */

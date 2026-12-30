@@ -1,4 +1,4 @@
-// Sponsor spots on Funding Opportunities (GrantsFunding.dc.html): the five areas, their rules, the path from Sanity to
+// Sponsor spots on Find Funding (GrantsFunding.dc.html): the five areas, their rules, the path from Sanity to
 // the API, and the page: always labelled, never counted as programmes, hidden in live mode without a sponsor.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

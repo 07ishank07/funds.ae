@@ -35,7 +35,7 @@ export const SLOT_RULES = {
   careerResources: { maxItems: 12, sponsored: false, text: { title: 70, logoText: 5 }, required: ['title'], images: [], colors: ['colorFrom', 'colorTo'], kinds: CAREER_RESOURCE_TYPES },
   // "In partnership with <logo>" at the top of one news pillar's page: one partner per pillar.
   pillarPartners: { maxItems: 6, sponsored: true, text: { title: 60 }, required: ['title'], images: ['image'], colors: [], pillar: 'required' },
-  // Funding Opportunities page. topic: the type of funding, 'required' (one sponsor per type) or 'optional'.
+  // Find Funding page. topic: the type of funding, 'required' (one sponsor per type) or 'optional'.
   grantsSponsor: { maxItems: 1, sponsored: true, text: { title: 60, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo'] },
   fundingTopicSponsors: { maxItems: 12, sponsored: true, text: { title: 40 }, required: ['title'], images: [], colors: [], topic: 'required' },
   fundingListings: { maxItems: 2, sponsored: true, text: { title: 60, label: 40, blurb: 140, logoText: 4 }, required: ['title', 'blurb'], images: ['image'], colors: ['colorFrom', 'colorTo'], topic: 'optional' },

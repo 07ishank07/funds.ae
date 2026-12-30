@@ -57,27 +57,27 @@ export const SPONSOR_SLOTS = {
   },
   grantsSponsor: {
     label: 'Page sponsor',
-    where: 'Funding Opportunities page, at the top beside "On this page": one firm sponsors the whole page.',
+    where: 'Find Funding page, at the top beside "On this page": one firm sponsors the whole page.',
     maxItems: 1, sponsored: true, text: { title: 60, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
   },
   fundingTopicSponsors: {
     label: 'Topic sponsors',
-    where: 'Funding Opportunities page: "Sponsored by" on one type-of-funding tile, and a link above the results when a reader chooses that type. One sponsor per type.',
+    where: 'Find Funding page: "Sponsored by" on one type-of-funding tile, and a link above the results when a reader chooses that type. One sponsor per type.',
     maxItems: 12, sponsored: true, text: { title: 40 }, required: ['title'], images: [], colors: [], topic: 'required'
   },
   fundingListings: {
     label: 'Sponsored listings',
-    where: 'Funding Opportunities page, among the programme cards. Labelled Sponsored and never counted as a programme. With a type of funding, it also shows when a reader chooses that type.',
+    where: 'Find Funding page, among the programme cards. Labelled Sponsored and never counted as a programme. With a type of funding, it also shows when a reader chooses that type.',
     maxItems: 2, sponsored: true, text: { title: 60, label: 40, blurb: 140, logoText: 4 }, required: ['title', 'blurb'], images: ['image'], colors: ['colorFrom', 'colorTo'], topic: 'optional'
   },
   fundingAdvisers: {
     label: 'Application help',
-    where: 'Funding Opportunities page, "Get help with your application" below the programmes: accountants, grant advisers and business set-up firms.',
+    where: 'Find Funding page, "Get help with your application" below the programmes: accountants, grant advisers and business set-up firms.',
     maxItems: 3, sponsored: true, text: { title: 60, blurb: 80, logoText: 4 }, required: ['title', 'blurb'], images: ['image'], colors: ['colorFrom', 'colorTo']
   },
   fundsUpdateSponsor: {
     label: 'Funds Update sponsor',
-    where: 'Funding Opportunities page, above the Funds Update figures. Best for fund administrators and law firms.',
+    where: 'Find Funding page, above the Funds Update figures. Best for fund administrators and law firms.',
     maxItems: 1, sponsored: true, text: { title: 60, blurb: 80, logoText: 4 }, required: ['title'], images: ['image'], colors: ['colorFrom', 'colorTo']
   }
 };

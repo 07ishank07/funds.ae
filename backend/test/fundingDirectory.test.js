@@ -34,7 +34,7 @@ test('the directory page: hero, five group tiles, filters, results slot and its 
   assert.ok(page.includes('data-fundsae-slot="funding-directory"') && page.includes('data-fd-count') && page.includes('data-fd-empty'), 'slot, count, empty note');
   assert.ok(page.includes('<script src="../js/fundsae-connector.js" defer></script>\n<script src="../js/fundsae-directory.js" defer></script>'), 'connector, then the filter script');
   assert.ok(page.includes('href="directory.css?v=1"') && page.includes('img/grants-hero-1440x320.webp') && page.includes('img/grants-hero-750x500.webp'), 'styles and the responsive hero');
-  assert.ok(page.includes('<a href="GrantsFunding.dc.html" aria-current="page">Funding Opportunities</a>'), 'nav marks Funding Opportunities');
+  assert.ok(page.includes('<a href="GrantsFunding.dc.html" aria-current="page">Find Funding</a>'), 'nav marks Find Funding');
   assert.ok(page.includes('Information only, not financial advice.'), 'disclaimer');
 });
 
@@ -101,7 +101,7 @@ test('Sanity mapping copies the new fields and leaves empty ones out', () => {
   assert.ok(!('stages' in g.programmes[1]) && !('nationalsOnly' in g.programmes[1]) && !('organisation' in g.programmes[1]), 'empty fields left out');
 });
 
-test('every page footer links to the directory; Funding Opportunities and the home section point at it', () => {
+test('every page footer links to the directory; Find Funding and the home section point at it', () => {
   const pages = readdirSync(path.join(repo, 'frontend_demo')).filter((f) => f.endsWith('.html'));
   for (const f of pages) {
     const html = read('frontend_demo', f);
