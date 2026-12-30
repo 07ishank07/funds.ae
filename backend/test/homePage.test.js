@@ -41,7 +41,7 @@ test('the home page is plain HTML with a mobile viewport and its markup in the f
   assert.ok(home.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'mobile viewport');
   assert.ok(home.includes('<main class="hm">') && home.includes('<footer class="site-footer"'), 'page markup is in the file');
   assert.ok(!home.includes('innerHTML') && !home.includes('<style'), 'no markup built from strings, styles in home.css');
-  assert.ok(home.includes('<link rel="stylesheet" href="site-header.css?v=8">\n<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="page-banner.css?v=1">\n<link rel="stylesheet" href="home.css?v=20">') && !home.includes('href="hero-banner.css') && !home.includes('href="funds-update.css'), 'shared header, site and home styles only');
+  assert.ok(home.includes('<link rel="stylesheet" href="site-header.css?v=8">\n<link rel="stylesheet" href="site.css?v=3">\n<link rel="stylesheet" href="page-banner.css?v=1">\n<link rel="stylesheet" href="home.css?v=21">') && !home.includes('href="hero-banner.css') && !home.includes('href="funds-update.css'), 'shared header, site and home styles only');
   assert.ok(home.includes('family=Inter:wght@400;500;600;700;800&display=swap') && !/@font-face|font\/woff2/.test(home + css), 'Inter from the font link, no embedded fonts');
   assert.ok(statSync(path.join(repo, 'frontend_demo', 'this.html')).size < 300 * 1024, 'home page file under 300 KB');
   const scripts = [...home.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
@@ -54,6 +54,7 @@ class El {
   get textContent() { return this.own + this.kids.map((k) => k.textContent).join(''); }
   set textContent(v) { this.own = String(v); this.kids = []; }
   appendChild(k) { this.kids.push(k); return k; }
+  append(...kids) { kids.forEach((k) => this.appendChild(typeof k === 'string' ? { textContent: k } : k)); }
   setAttribute(k, v) { this.attrs[k] = v; }
   getAttribute(k) { return this.attrs[k] ?? null; }
   closest() { return this; }
@@ -244,7 +245,7 @@ test('the career band is gone, with its counts', () => {
 
 test("Jobs: twelve roles and six graduate roles on the home page, every role on the Jobs page, each opening the employer's own site", () => {
   const page = read('frontend_demo', 'Jobs.dc.html');
-  const row = (tail) => new RegExp('<li><span class="hm-wh-logo" style="background:#[0-9A-F]{6}" aria-hidden="true">[A-Z]{2}</span><a href="https://example\\.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">[^<]+</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">([^<]+) <span class="hm-wh-city">· [^<]+</span></span></a>' + tail + '</li>', 'g');
+  const row = (tail) => new RegExp('<li><span class="hm-wh-logo" style="background:#[0-9A-F]{6}" aria-hidden="true">[A-Z]{2}</span><a href="https://example\\.com/" target="_blank" rel="noopener noreferrer"><span class="hm-wh-role">[^<]+</span><span class="hm-wh-out" aria-hidden="true">↗</span><span class="hm-wh-firm">([^<]+)(?: <span class="hm-wh-city">· [^<]+</span></span>|</span><span class="hm-wh-meta"><span class="hm-wh-city">[^·<]+</span>(?:<span class="hm-wh-closes" data-hm-closes-in="\\d+" hidden></span>)?</span>)</a>' + tail + '</li>', 'g');
   const count = (html) => {
     const at = html.indexOf('data-fundsae-slot="graduate-roles"');
     const rows = [...html.slice(0, at).matchAll(row(''))];
@@ -256,6 +257,7 @@ test("Jobs: twelve roles and six graduate roles on the home page, every role on 
   const jobs = section('jobs');
   assert.deepEqual(count(jobs), [12, 6]);
   assert.deepEqual(count(page), [20, 10], 'the Jobs page lists every sample role');
+  assert.ok(jobs.includes('hm-wh--cards') && jobs.includes('hm-wh--panel') && jobs.includes('href="Jobs.dc.html#graduates">See all graduate roles</a>') && page.includes('id="graduates"') && !page.includes('hm-wh--cards'), 'home: job cards, and a panel for graduate roles');
   assert.ok(jobs.includes('data-fundsae-slot="whos-hiring" data-fundsae-limit="12"') && jobs.includes('data-fundsae-slot="graduate-roles" data-fundsae-limit="6"') && !page.includes('data-fundsae-limit'), 'only the home page is limited');
   assert.ok(jobs.includes('<a class="hm-more" href="Jobs.dc.html">All jobs →</a>') && page.includes('<a href="Jobs.dc.html" aria-current="page">Jobs</a>'), 'All jobs opens the page; the header marks it');
   assert.ok(page.includes('<h1 id="page-title">Jobs and internships in Gulf finance</h1>') && page.includes('data-hm-no-roles hidden>No open roles right now.'), 'heading, and a line for when no role is open');
@@ -344,6 +346,20 @@ test('Events: the calendar file is valid and safe', () => {
   assert.ok(!eventCalendarFile(ev('x', '2027-01-28', null, { url: 'javascript:alert(1)' }), new Date()).includes('URL:'), 'https links only');
 });
 
+test('a job card: the city and the closing date on their own line; the Jobs page keeps its rows', () => {
+  const code = connector.slice(connector.indexOf('  function writeCloses('), connector.indexOf('  /** Phones show part of each list'));
+  assert.ok(!/innerHTML/.test(code), 'text only');
+  const make = (tag) => Object.assign(new El(tag), { className: '', own: '' });
+  const row = new Function('document', 'api', 'initials', 'EARLY_LABEL', `${code}; return hiringRow;`)(
+    { createElement: make }, { setLink: (a, url) => Boolean(httpsUrl(url)), hex: () => null, dubaiToday: () => '2026-12-30' }, () => 'EC', { graduate: 'Graduate' });
+  const role = { role: 'Analyst', employer: 'Employer Co', city: 'Dubai', url: 'https://employer.example/1', endDate: '2027-01-05', level: 'experienced' };
+  const words = (li, cls) => li.all(cls).map((e) => e.textContent).join('|');
+  assert.deepEqual([words(row(role, true), 'hm-wh-city'), words(row(role, true), 'hm-wh-closes')], ['Dubai', 'Closes 5 Jan']);
+  assert.equal(words(row({ ...role, endDate: null }, true), 'hm-wh-closes'), '', 'no closing date: nothing');
+  assert.deepEqual([words(row(role, false), 'hm-wh-city'), words(row(role, false), 'hm-wh-closes')], ['· Dubai', '']);
+  assert.equal(row({ ...role, url: 'http://employer.example/1' }, true), null, 'https links only');
+});
+
 test('every line on the home page and the Jobs page has Arabic', () => {
   const i18n = read('i18n.js');
   const keys = new Set([...i18n.matchAll(/^ {4}'((?:[^'\\]|\\.)*)':/gm)].map((m) => m[1].replace(/\\'/g, "'")));
@@ -355,7 +371,7 @@ test('every line on the home page and the Jobs page has Arabic', () => {
   const jobs = read('frontend_demo', 'Jobs.dc.html');
   const lines = [...own(home.slice(home.indexOf('<section class="hm-hero"'), home.indexOf('</main>'))), ...own(jobs.slice(jobs.indexOf('<main'), jobs.indexOf('</main>'))), ...PAGE_BANNERS.flatMap(([f]) => own(bannerOf(read('frontend_demo', f)))), 'Business funding and fund news for the UAE and Gulf', 'Jobs', 'Find Funding'];
   assert.ok(lines.length > 60, 'lines found');
-  for (const line of [...lines, 'Sample', 'Sponsored', 'Official page', 'View details', 'Advertisement', 'Visit website ↗', 'Visit event page', 'Add to calendar', 'See all events', 'Growth', 'Inflation', 'Graduate', 'Internship', 'Video', 'Podcast', 'Interview', 'Event']) assert.ok(keys.has(line), `Arabic for "${line}"`);
+  for (const line of [...lines, 'Sample', 'Sponsored', 'Official page', 'View details', 'Advertisement', 'Visit website ↗', 'Visit event page', 'Add to calendar', 'See all events', 'Growth', 'Inflation', 'Graduate', 'Internship', 'Closes', 'Video', 'Podcast', 'Interview', 'Event']) assert.ok(keys.has(line), `Arabic for "${line}"`);
 });
 
 test('Funding programmes: six cards, featured first, and samples say Sample', () => {
@@ -418,7 +434,7 @@ test('home fillers build with textContent and validated data only', () => {
 
 test('home page photos are light, and lazy below the banner', () => {
   const imgs = [...home.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
-  assert.equal(imgs.length, 6, 'the banner, the large story and four top stories');
+  assert.equal(imgs.length, 7, 'the banner, the large story, four top stories and the graduate panel');
   for (const tag of imgs) {
     const src = tag.match(/src="([^"]+)"/)[1];
     if (!src.includes('home-hero')) assert.ok(tag.includes('loading="lazy"'), `lazy: ${src}`);

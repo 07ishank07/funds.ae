@@ -2192,7 +2192,28 @@
   var HIRING_SHOWN_MAX = 60; // HIRING_LIMITS.maxItems
   var EARLY_LABEL = { graduate: 'Graduate', internship: 'Internship' };
 
-  function hiringRow(r) {
+  /** "Closes 15 Jan", each word on its own so i18n.js can put it in Arabic. */
+  function writeCloses(el, iso) {
+    var month = document.createElement('span');
+    month.textContent = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+iso.slice(5, 7) - 1];
+    var word = document.createElement('span');
+    word.textContent = 'Closes';
+    el.textContent = '';
+    el.append(word, ' ' + +iso.slice(8, 10) + ' ', month);
+    el.hidden = false;
+  }
+
+  /** Sample roles only: closing dates a few days or weeks from today, so they never look out of date. */
+  function sampleCloses() {
+    document.querySelectorAll('[data-hm-closes-in]').forEach(function (el) {
+      var day = new Date(api.dubaiToday() + 'T00:00:00Z');
+      day.setUTCDate(day.getUTCDate() + Number(el.getAttribute('data-hm-closes-in')));
+      writeCloses(el, day.toISOString());
+    });
+  }
+
+  /** One role. As a card (home page), the city and the closing date have a line of their own. */
+  function hiringRow(r, card) {
     var a = document.createElement('a');
     if (!api.setLink(a, r.url, { httpsOnly: true })) return null;
     var li = document.createElement('li');
@@ -2211,14 +2232,25 @@
     out.textContent = '↗';
     var firm = document.createElement('span');
     firm.className = 'hm-wh-firm';
-    firm.textContent = r.employer + ' ';
+    firm.textContent = r.employer + (card ? '' : ' ');
     var city = document.createElement('span');
     city.className = 'hm-wh-city';
-    city.textContent = '\u00b7 ' + r.city;
-    firm.appendChild(city);
+    city.textContent = (card ? '' : '\u00b7 ') + r.city;
     a.appendChild(role);
     a.appendChild(out);
     a.appendChild(firm);
+    if (card) {
+      var line = document.createElement('span');
+      line.className = 'hm-wh-meta';
+      line.appendChild(city);
+      if (r.endDate) {
+        var closes = document.createElement('span');
+        closes.className = 'hm-wh-closes';
+        writeCloses(closes, r.endDate);
+        line.appendChild(closes);
+      }
+      a.appendChild(line);
+    } else firm.appendChild(city);
     li.appendChild(logo);
     li.appendChild(a);
     if (EARLY_LABEL[r.level]) {
@@ -2244,7 +2276,7 @@
         if (list === null || list === undefined) { if (state.mode === 'live') box.hidden = true; return; }
         var rows = api.items(list, api.valid.hiringRole, "Who's Hiring")
           .filter(function (r) { return wanted(r) && (!r.endDate || r.endDate >= today); })
-          .map(hiringRow).filter(Boolean).slice(0, shown);
+          .map(function (r) { return hiringRow(r, box.classList.contains('hm-wh--cards')); }).filter(Boolean).slice(0, shown);
         box.hidden = !rows.length;
         var ul = box.querySelector('.hm-wh-list');
         if (!ul) return;
@@ -2279,6 +2311,7 @@
     slots('home-latest').forEach(function (box) { bindHomeLatest(box); applyHomeLatest(box); });
     slots('fund-tracker').forEach(function (box) { bindFundTracker(box); applyFundFilter(box); });
     slots('whos-hiring').concat(slots('graduate-roles')).forEach(bindShowAll);
+    sampleCloses();
     api.meta().then(function (meta) {
       state.mode = meta.mode === 'live' ? 'live' : 'demo';
       state.newsLive = state.mode === 'live' || meta.newsLive === true;

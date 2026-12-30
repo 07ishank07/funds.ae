@@ -620,7 +620,7 @@ test('Videos & Podcasts: a header link on every page and a video hub page of dum
   // Tabs: All, Videos, Podcasts, Interviews, Events; js/fundsae-media.js draws the sections in the home page's look.
   const tabs = [...page.matchAll(/<button type="button" class="hm-tab" data-vp-tab="([a-z]+)" aria-pressed="(?:true|false)">([^<]+)<\/button>/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(tabs, [['all', 'All'], ['videos', 'Videos'], ['podcasts', 'Podcasts'], ['interviews', 'Interviews'], ['events', 'Events']], 'section tabs');
-  assert.ok(page.includes('<div data-vp-library id="library"></div>') && page.includes('src="../js/fundsae-media.js"') && page.includes('href="home.css?v=20"'), 'the library is drawn by the media script, styled by home.css');
+  assert.ok(page.includes('<div data-vp-library id="library"></div>') && page.includes('src="../js/fundsae-media.js"') && page.includes('href="home.css?v=21"'), 'the library is drawn by the media script, styled by home.css');
   assert.ok(!/vp-card|vp-head|vp-thumb|vp-intro|Demo videos:/.test(page), 'none of the old layout');
   // The sponsor advert (example: a learning institute), labelled sponsored; the script puts it below the first section.
   assert.ok(/data-vp-ad>\s*<div class="hm-in">[\s\S]*?<a class="ad-learning" data-fundsae-slot="watch-banner" dir="ltr" href="PartnerWithUs\.dc\.html#packages"[\s\S]*?<span class="ad-label">Sponsored · demo<\/span>[\s\S]*?<\/a>/.test(page), 'the advert');
