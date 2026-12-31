@@ -4,6 +4,86 @@
     {
       "command": "economy",
       "mode": "demo",
+      "startedAt": "2026-12-31T10:21:30.790Z",
+      "steps": {
+        "economy": {
+          "ok": true,
+          "countries": 6,
+          "from": "imf",
+          "version": "6c2cf075b3cd"
+        }
+      },
+      "finishedAt": "2026-12-31T10:21:32.489Z",
+      "status": "ok",
+      "warnings": [
+        {
+          "at": "2026-12-31T10:21:30.800Z",
+          "event": "config.warning",
+          "detail": "2 enabled SEC source(s) (sec-edgar-form-d, sec-press-releases) but no contact email: the SEC may block requests. Set \"contactEmail\" in settings.json or FUNDSAE_CONTACT_EMAIL."
+        }
+      ],
+      "errors": [],
+      "durationMs": 1700
+    },
+    {
+      "command": "jobs",
+      "mode": "demo",
+      "startedAt": "2026-12-31T10:21:30.156Z",
+      "steps": {
+        "jobs": {
+          "sources": {
+            "demo-gulf-finance-jobs": {
+              "name": "Demo Gulf Finance Jobs",
+              "status": "ok",
+              "fetched": 8,
+              "kept": 3
+            },
+            "demo-sandline-ventures": {
+              "name": "Sandline Ventures careers (demo)",
+              "status": "ok",
+              "fetched": 3,
+              "kept": 2
+            },
+            "demo-qirsh": {
+              "name": "Qirsh careers (demo)",
+              "status": "ok",
+              "fetched": 3,
+              "kept": 1
+            },
+            "demo-harbourline": {
+              "name": "Harbourline careers (demo)",
+              "status": "ok",
+              "fetched": 3,
+              "kept": 2
+            }
+          },
+          "fetched": 31,
+          "added": 0,
+          "updated": 22,
+          "closed": 0,
+          "filtered": {
+            "duplicate": 1,
+            "not-uae": 4,
+            "not-finance": 3,
+            "too-old": 1
+          }
+        }
+      },
+      "finishedAt": "2026-12-31T10:21:30.178Z",
+      "status": "ok",
+      "warnings": [
+        {
+          "at": "2026-12-31T10:21:30.166Z",
+          "event": "config.warning",
+          "detail": "2 enabled SEC source(s) (sec-edgar-form-d, sec-press-releases) but no contact email: the SEC may block requests. Set \"contactEmail\" in settings.json or FUNDSAE_CONTACT_EMAIL."
+        }
+      ],
+      "errors": [],
+      "durationMs": 444
+    },
+    {
+      "command": "economy",
+      "mode": "demo",
       "startedAt": "2026-12-30T10:24:57.303Z",
       "steps": {
         "economy": {
@@ -1750,296 +1830,6 @@
       "warnings": [],
       "errors": [],
       "durationMs": 1937
-    },
-    {
-      "command": "all",
-      "mode": "demo",
-      "startedAt": "2026-12-13T17:09:46.451Z",
-      "steps": {
-        "news": {
-          "sources": {
-            "demo-gulf-wire": {
-              "name": "Demo Gulf Wire",
-              "status": "ok",
-              "fetched": 10,
-              "added": 5
-            },
-            "demo-emirates-markets": {
-              "name": "Demo Emirates Markets",
-              "status": "ok",
-              "fetched": 7,
-              "added": 5
-            },
-            "demo-private-capital-daily": {
-              "name": "Demo Private Capital Daily",
-              "status": "ok",
-              "fetched": 7,
-              "added": 6
-            },
-            "demo-property-sme-wire": {
-              "name": "Demo Property and SME Wire",
-              "status": "ok",
-              "fetched": 8,
-              "added": 8
-            },
-            "demo-venture-ledger": {
-              "name": "Demo Venture Ledger",
-              "status": "ok",
-              "fetched": 7,
-              "added": 5
-            }
-          },
-          "fetched": 39,
-          "added": 25,
-          "duplicates": 1,
-          "filtered": {
-            "opinion": 2,
-            "advertorial": 2,
-            "not-relevant": 3,
-            "too-old": 1,
-            "not-an-article": 1
-          },
-          "grouped": 4,
-          "newStories": 25,
-          "attached": 0,
-          "pruned": 0,
-          "queue": {
-            "created": 25,
-            "patched": 0,
-            "deleted": 0,
-            "documents": 25,
-            "drafts": 0
-          }
-        },
-        "demoDecisions": {
-          "published": 22,
-          "rejected": 1,
-          "unmatched": 0
-        },
-        "jobs": {
-          "sources": {
-            "demo-gulf-finance-jobs": {
-              "name": "Demo Gulf Finance Jobs",
-              "status": "ok",
-              "fetched": 8,
-              "kept": 3
-            },
-            "demo-sandline-ventures": {
-              "name": "Sandline Ventures careers (demo)",
-              "status": "ok",
-              "fetched": 3,
-              "kept": 2
-            },
-            "demo-qirsh": {
-              "name": "Qirsh careers (demo)",
-              "status": "ok",
-              "fetched": 3,
-              "kept": 1
-            },
-            "demo-harbourline": {
-              "name": "Harbourline careers (demo)",
-              "status": "ok",
-              "fetched": 3,
-              "kept": 2
-            }
-          },
-          "fetched": 31,
-          "added": 22,
-          "updated": 0,
-          "closed": 0,
-          "filtered": {
-            "duplicate": 1,
-            "not-uae": 4,
-            "not-finance": 3,
-            "too-old": 1
-          }
-        },
-        "events": {
-          "ok": true,
-          "events": 12,
-          "version": "86e35da55cc6"
-        },
-        "sponsors": {
-          "ok": true,
-          "counts": {
-            "founding": 0,
-            "platinum": 5,
-            "gold": 10,
-            "sponsoredPosts": 20,
-            "sponsoredMedia": 15,
-            "professionalServices": 20,
-            "eliteExclusive": 0,
-            "careerResources": 11,
-            "pillarPartners": 0
-          },
-          "version": "fca3143f5b59"
-        },
-        "economy": {
-          "ok": true,
-          "countries": 6,
-          "from": "imf",
-          "version": "6c2cf075b3cd"
-        },
-        "content": {
-          "ok": true,
-          "counts": {
-            "socialHighlights": 0,
-            "advertiseTiers": 2,
-            "pages": 3
-          },
-          "version": "e9924f326032"
-        }
-      },
-      "finishedAt": "2026-12-13T17:09:48.024Z",
-      "status": "ok",
-      "warnings": [],
-      "errors": [],
-      "durationMs": 1600
-    },
-    {
-      "command": "all",
-      "mode": "demo",
-      "startedAt": "2026-12-12T17:51:04.213Z",
-      "steps": {
-        "news": {
-          "sources": {
-            "demo-gulf-wire": {
-              "name": "Demo Gulf Wire",
-              "status": "ok",
-              "fetched": 10,
-              "added": 5
-            },
-            "demo-emirates-markets": {
-              "name": "Demo Emirates Markets",
-              "status": "ok",
-              "fetched": 7,
-              "added": 5
-            },
-            "demo-private-capital-daily": {
-              "name": "Demo Private Capital Daily",
-              "status": "ok",
-              "fetched": 7,
-              "added": 6
-            },
-            "demo-property-sme-wire": {
-              "name": "Demo Property and SME Wire",
-              "status": "ok",
-              "fetched": 8,
-              "added": 8
-            },
-            "demo-venture-ledger": {
-              "name": "Demo Venture Ledger",
-              "status": "ok",
-              "fetched": 7,
-              "added": 5
-            }
-          },
-          "fetched": 39,
-          "added": 25,
-          "duplicates": 1,
-          "filtered": {
-            "opinion": 2,
-            "advertorial": 2,
-            "not-relevant": 3,
-            "too-old": 1,
-            "not-an-article": 1
-          },
-          "grouped": 4,
-          "newStories": 25,
-          "attached": 0,
-          "pruned": 0,
-          "queue": {
-            "created": 25,
-            "patched": 0,
-            "deleted": 0,
-            "documents": 25,
-            "drafts": 0
-          }
-        },
-        "demoDecisions": {
-          "published": 22,
-          "rejected": 1,
-          "unmatched": 0
-        },
-        "jobs": {
-          "sources": {
-            "demo-gulf-finance-jobs": {
-              "name": "Demo Gulf Finance Jobs",
-              "status": "ok",
-              "fetched": 8,
-              "kept": 3
-            },
-            "demo-sandline-ventures": {
-              "name": "Sandline Ventures careers (demo)",
-              "status": "ok",
-              "fetched": 3,
-              "kept": 2
-            },
-            "demo-qirsh": {
-              "name": "Qirsh careers (demo)",
-              "status": "ok",
-              "fetched": 3,
-              "kept": 1
-            },
-            "demo-harbourline": {
-              "name": "Harbourline careers (demo)",
-              "status": "ok",
-              "fetched": 3,
-              "kept": 2
-            }
-          },
-          "fetched": 31,
-          "added": 22,
-          "updated": 0,
-          "closed": 0,
-          "filtered": {
-            "duplicate": 1,
-            "not-uae": 4,
-            "not-finance": 3,
-            "too-old": 1
-          }
-        },
-        "events": {
-          "ok": true,
-          "events": 12,
-          "version": "defa8894561c"
-        },
-        "sponsors": {
-          "ok": true,
-          "counts": {
-            "founding": 0,
-            "platinum": 5,
-            "gold": 10,
-            "sponsoredPosts": 20,
-            "sponsoredMedia": 15,
-            "professionalServices": 20,
-            "eliteExclusive": 0,
-            "careerResources": 11,
-            "pillarPartners": 0
-          },
-          "version": "fca3143f5b59"
-        },
-        "economy": {
-          "ok": true,
-          "countries": 6,
-          "from": "imf",
-          "version": "6c2cf075b3cd"
-        },
-        "content": {
-          "ok": true,
-          "counts": {
-            "socialHighlights": 0,
-            "advertiseTiers": 2,
-            "pages": 3
-          },
-          "version": "e9924f326032"
-        }
-      },
-      "finishedAt": "2026-12-12T17:51:05.920Z",
-      "status": "ok",
-      "warnings": [],
-      "errors": [],
-      "durationMs": 1738
     }
   ]
 }
