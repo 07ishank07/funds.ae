@@ -1,9 +1,9 @@
 {
   "apiVersion": 1,
   "mode": "demo",
-  "generatedAt": "2026-12-31T10:21:30.790Z",
+  "generatedAt": "2027-01-01T02:22:18.585Z",
   "notice": "Funds.ae public data API.",
-  "buildId": "20261231102130790",
+  "buildId": "20270101022218585",
   "counts": {
     "stories": 22,
     "uae": 13,
@@ -22,7 +22,7 @@
   },
   "newsLive": true,
   "versions": {
-    "events": "27f65eef3f77",
+    "events": "11995c2e7197",
     "sponsors": "5980556d1797",
     "news": "07b99218ac1e",
     "jobs": "a955822f4d10",
