@@ -57,8 +57,8 @@
       "lastItemCount": 8,
       "lastError": null,
       "pausedUntil": null,
-      "lastFetchedAt": "2027-01-01T10:47:43.633Z",
-      "lastSuccessAt": "2027-01-01T10:47:43.633Z"
+      "lastFetchedAt": "2027-01-02T09:58:50.669Z",
+      "lastSuccessAt": "2027-01-02T09:58:50.669Z"
     },
     "jobs:demo-sandline-ventures": {
       "consecutiveFailures": 0,
@@ -66,8 +66,8 @@
       "lastItemCount": 3,
       "lastError": null,
       "pausedUntil": null,
-      "lastFetchedAt": "2027-01-01T10:47:43.633Z",
-      "lastSuccessAt": "2027-01-01T10:47:43.633Z"
+      "lastFetchedAt": "2027-01-02T09:58:50.669Z",
+      "lastSuccessAt": "2027-01-02T09:58:50.669Z"
     },
     "jobs:demo-qirsh": {
       "consecutiveFailures": 0,
@@ -75,8 +75,8 @@
       "lastItemCount": 3,
       "lastError": null,
       "pausedUntil": null,
-      "lastFetchedAt": "2027-01-01T10:47:43.633Z",
-      "lastSuccessAt": "2027-01-01T10:47:43.633Z"
+      "lastFetchedAt": "2027-01-02T09:58:50.669Z",
+      "lastSuccessAt": "2027-01-02T09:58:50.669Z"
     },
     "jobs:demo-harbourline": {
       "consecutiveFailures": 0,
@@ -84,8 +84,8 @@
       "lastItemCount": 3,
       "lastError": null,
       "pausedUntil": null,
-      "lastFetchedAt": "2027-01-01T10:47:43.633Z",
-      "lastSuccessAt": "2027-01-01T10:47:43.633Z"
+      "lastFetchedAt": "2027-01-02T09:58:50.669Z",
+      "lastSuccessAt": "2027-01-02T09:58:50.669Z"
     }
   }
 }
